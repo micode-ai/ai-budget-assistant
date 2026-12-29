@@ -9,7 +9,7 @@
 | Бюджет — Сегодня | `BudgetWidgetSmall` | 110×40 dp | каждые 30 мин |
 | Бюджет — Неделя | `BudgetWidgetMedium` | 250×110 dp | каждые 30 мин |
 | Бюджет — Обзор | `BudgetWidgetLarge` | 250×180 dp | каждые 30 мин |
-| Бюджет — Быстрое добавление | `QuickActionWidget` | 250×60 dp | статично (0) |
+| Бюджет — Быстрое добавление | `QuickActionWidget` | 250×60 dp | никогда (0) |
 
 ---
 
@@ -25,7 +25,7 @@ apps/mobile/
 │   ├── widgetTaskHandler.tsx        # Роутинг событий Android к компонентам
 │   └── index.ts                     # Реэкспорт всех виджетов
 ├── src/services/
-│   └── widgetData.ts                # Мост данных (SQLite → формат виджета)
+│   └── widgetData.ts                # Мост данных (хранилища Zustand → защищённое хранилище → виджет)
 │
 ├── android/app/src/main/
 │   ├── java/com/budget/assistant/widget/
@@ -41,6 +41,7 @@ apps/mobile/
 │   ├── res/values/strings.xml       # Строки описания виджетов
 │   └── AndroidManifest.xml          # Записи <receiver> для каждого виджета
 │
+├── index.js                         # registerWidgetTaskHandler(widgetTaskHandler)
 └── app.json                         # Конфиг плагина (массив widgets)
 ```
 
@@ -48,40 +49,42 @@ apps/mobile/
 
 ## Компоненты виджетов
 
-Все виджеты — это React-компоненты, которые рендерятся через примитивы `FlexWidget` / `TextWidget` из `react-native-android-widget` (без стандартных RN-компонентов — виджеты работают вне JS-потока в контексте RemoteViews).
+Все виджеты — это React-компоненты, которые рендерятся через примитивы `FlexWidget` / `TextWidget` / `ImageWidget` из `react-native-android-widget`. Стандартные компоненты React Native здесь не работают: Android рисует виджет вне приложения.
 
 ### Виджеты с данными (Small / Medium / Large)
 
-Данные загружаются асинхронно в `widgetTaskHandler.tsx` через `WidgetDataService`:
+Виджеты не обращаются к базе данных. Пока приложение работает, `refreshWidgetData()` (`src/services/widgetData.ts`, вызывается из `expenseStore`) считает цифры по хранилищам Zustand, сохраняет их уже отформатированными в `expo-secure-store` под ключом `widget_data` и просит Android перерисовать три виджета с данными. `widgetTaskHandler.tsx` только читает эту копию, поэтому обновление раз в 30 минут повторяет цифры последнего обновления в приложении. Если сохранённых данных нет, виджет предлагает открыть приложение.
+
+Цифры показаны в основной валюте аккаунта, а суммы видны, даже если приложение их скрывает (режим приватности).
 
 ```typescript
 // widgetTaskHandler.tsx (упрощённо)
 case 'WIDGET_ADDED':
 case 'WIDGET_UPDATE':
 case 'WIDGET_RESIZED': {
-  // Quick Add пропускает загрузку данных
+  const data = await WidgetDataService.getWidgetData();
+  // Quick Add нужны только переведённые подписи кнопок
   if (widgetName === WIDGET_NAMES.QUICK_ACTION) {
-    props.renderWidget(<QuickActionWidget />);
+    props.renderWidget(<QuickActionWidget labels={data?.labels} />);
     break;
   }
-  const data = await WidgetDataService.getWidgetData();
   // ... рендер нужного виджета
 }
 ```
 
 ### Виджет «Быстрое добавление»
 
-`QuickActionWidget` — **статичный виджет**. Рендерит три кнопки с deep link без загрузки данных:
+`QuickActionWidget` — **статичный виджет**: три кнопки с deep link, на каждой иконка из `assets/widget-icons/` и подпись. Подписи берутся из сохранённых данных на языке приложения, запасной вариант — английский. Упрощённо:
 
 ```tsx
-<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget:///expense/voice' }}>
-  🎤 Голос
+<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget://expense/voice' }}>
+  <ImageWidget image={require('@/../assets/widget-icons/voice_input.png')} /> {labels.voice}
 </FlexWidget>
-<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget:///expense/receipt' }}>
-  📷 Скан
+<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget://expense/receipt' }}>
+  <ImageWidget image={require('@/../assets/widget-icons/scan_receipt.png')} /> {labels.scan}
 </FlexWidget>
-<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget:///expense/new' }}>
-  ✏️ Добавить
+<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget://expense/new' }}>
+  <ImageWidget image={require('@/../assets/widget-icons/add_expense.png')} /> {labels.add}
 </FlexWidget>
 ```
 
@@ -95,14 +98,14 @@ Deep link виджетов:
 
 | Кнопка | URI | Открывает |
 |--------|-----|-----------|
-| Голос | `budget:///expense/voice` | `app/expense/voice.tsx` |
-| Скан | `budget:///expense/receipt` | `app/expense/receipt.tsx` |
-| Добавить | `budget:///expense/new` | `app/expense/new.tsx` |
+| Голос | `budget://expense/voice` | `app/expense/voice.tsx` |
+| Скан | `budget://expense/receipt` | `app/expense/receipt.tsx` |
+| Добавить | `budget://expense/new` | `app/expense/new.tsx` |
 
 Тест через adb:
 ```bash
 adb shell am start -a android.intent.action.VIEW \
-  -d "budget:///expense/voice" com.budget.assistant
+  -d "budget://expense/voice" com.budget.assistant
 ```
 
 ---
@@ -130,8 +133,6 @@ public class QuickActionWidget extends RNWidgetProvider {}
     android:resizeMode="none"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/rn_widget"
-    android:configure="com.budget.assistant.WidgetConfigurationActivity"
-    android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen"
     android:description="@string/widget_quickactionwidget_description"
     android:previewImage="@drawable/quickactionwidget_preview" />
@@ -163,7 +164,6 @@ public class QuickActionWidget extends RNWidgetProvider {}
   "description": "Quick buttons to add expenses by voice, scan, or manually",
   "previewImage": "./assets/widget-quickaction-preview.png",
   "resizeMode": "none",
-  "widgetFeatures": "reconfigurable",
   "updatePeriodMillis": 0,
   "taskHandlerName": "BUDGET_WIDGET_TASK_HANDLER"
 }
@@ -193,8 +193,9 @@ const WIDGET_NAMES = {
 - [ ] Добавить `<receiver>` в `AndroidManifest.xml`
 - [ ] Добавить строку в `res/values/strings.xml`
 - [ ] Добавить запись в массив `widgets` в `app.json`
-- [ ] Добавить превью-изображение в `assets/`
-- [ ] Выполнить `npx expo prebuild --clean && npx expo run:android`
+- [ ] Добавить превью-изображение в `assets/` и в `res/drawable*`
+- [ ] Если виджет показывает данные, дополнить `src/services/widgetData.ts` и его список перерисовываемых виджетов
+- [ ] Выполнить `npx expo run:android`
 
 ---
 
@@ -203,12 +204,11 @@ const WIDGET_NAMES = {
 ```bash
 # Требуется полная пересборка нативного кода после изменений манифеста
 cd apps/mobile
-npx expo prebuild --clean
 npx expo run:android
 
 # Тест deep link виджетов
 adb shell am start -a android.intent.action.VIEW \
-  -d "budget:///expense/voice" com.budget.assistant
+  -d "budget://expense/voice" com.budget.assistant
 ```
 
-> **Важно**: Изменения в виджетах требуют полной пересборки. Горячая перезагрузка (hot reload) не применяется к компонентам виджетов.
+> **Важно**: Android-проект хранится в репозитории и правится вручную. Не запускайте `npx expo prebuild --clean`: команда создаёт проект заново и удаляет собственный нативный код (см. `docs/wiki/features/mobile-native-constraints.md`). Одной записи в `app.json` недостаточно — повторите изменение в манифесте, XML и Java-классе.

@@ -55,7 +55,6 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 ## Known gaps
 - The password-change limit is per 15 minutes with no daily cap, a session revocation leaves OAuth/MCP tokens alive, and the reset flow sends no "password changed" e-mail.
 - A stranger can exhaust someone's password-reset quota (keyed by e-mail), and register's 409 and login's Google-only message reveal that an address is registered.
-- The code-flow rate limits (`resetRequestAttempts`, `emailChangeVerifyAttempts`, …) are in-memory `Map`s on `AuthService`, reset on every deploy and not shared between instances — tracked as tech-debt `auth-rate-limit-in-memory-maps`. The fix pattern exists: `CacheService.incrementWindow`.
 - `EXPO_PUBLIC_GOOGLE_ANDROID_CLIENT_ID` is read nowhere — native sign-in uses the web OAuth client through the relay.
 
 ## Cross-references

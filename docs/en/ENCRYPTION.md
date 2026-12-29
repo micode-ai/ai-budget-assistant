@@ -2,118 +2,141 @@
 
 ## Overview
 
-End-to-End Encryption ensures that sensitive financial data (descriptions, notes, names) is encrypted on the user's device before being sent to the server. The server stores only encrypted blobs and cannot read the content. This protects user data even if the server database is compromised.
+End-to-end encryption is an optional setting. When it is on and unlocked, the app encrypts selected fields (descriptions, notes, names and some others) on the user's device before sending a record to the server. The server stores the ciphertext and cannot read those fields. A copy of the server database does not reveal them either, as long as the passphrase is strong.
+
+It does not cover everything. Amounts, dates and currencies stay readable, receipt line items and receipt images are not encrypted, and a record saved while encryption is locked goes to the server as plain text. Read [What Stays Readable](#what-stays-readable) and [Current Limitations](#current-limitations) before relying on it.
 
 ## User Guide
 
 ### Setting Up Encryption
 
-1. Open **Settings** in the app
-2. Scroll to the **Security** section
-3. Tap **Enable Encryption**
-4. Enter an **encryption passphrase** (minimum 8 characters)
+1. Open **Settings** > **Security & Encryption**
+2. Tap **Set Up Encryption**
+3. Enter an **encryption passphrase** (minimum 8 characters)
    - This is separate from your login password
    - The server never sees this passphrase
-5. Confirm the passphrase
-6. **Save the Recovery Key** that appears on screen
-   - Format: `XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX`
-   - Store it offline (write it down, save in a password manager)
-   - This is the only way to recover your data if you forget the passphrase
+4. Confirm the passphrase and tap **Enable Encryption**
+5. The app shows a **Recovery Key** once. Save it, but do not count on it: the app has no screen for using it yet (see [Current Limitations](#current-limitations))
+
+**Keep the passphrase in a password manager.** If it is lost, the encrypted data cannot be read again.
+
+Setup turns on Tier 1 for the account that is open at that moment. Other accounts stay unencrypted.
+
+Records created before that are not re-encrypted. An old record becomes encrypted when one of its encrypted fields is edited.
 
 ### Unlocking Encryption
 
-After app restart or session expiry, encryption is locked. To unlock:
+The keys live only in memory, so encryption is locked after every app restart. To unlock:
 
-1. Open **Settings** > **Security**
+1. Open **Settings** > **Security & Encryption**
 2. Tap **Unlock Encryption**
 3. Enter your encryption passphrase
-4. Encrypted data becomes readable again
+
+Unlock before adding or editing records. While encryption is locked, encrypted text is not shown on a device that has no readable local copy, and new records are sent to the server unencrypted.
 
 ### What Gets Encrypted
 
-| Tier | Encrypted Fields | Server Features |
+| Tier | Encrypted Fields | How to turn it on |
 |------|-----------------|-----------------|
-| **Tier 1** (default) | descriptions, notes, names, locations, receipts | Analytics, budgets, AI insights work normally |
-| **Tier 2** (opt-in) | Everything in Tier 1 + amounts, prices, exchange rates | Server analytics unavailable; computed locally |
+| **Tier 1** | Descriptions, notes, merchant, place name, debt contact name; names of categories, tags, projects, budgets and children | Setup in the app |
+| **Tier 2** | Everything in Tier 1, plus amounts, discounts, place coordinates, wallet balances, exchange amounts and rates | Supported by the code and the API; the app has no switch for it |
+
+The exact list is in [Encrypted Fields by Entity](#encrypted-fields-by-entity).
+
+### What Stays Readable
+
+The server can always read:
+
+- dates, currencies, and the links between records (which category, tag, project or account a record belongs to)
+- payment method and card, deposit and tip amounts, recurrence, debt due dates
+- receipt line items (names, quantities, prices), receipt images, and category split amounts and notes
+- on Tier 1: all amounts, and the coordinates of a saved place
+- shopping lists, goals, subscriptions and insurance, loans, pets, vehicles, comments, chat messages, and everything else not listed in [Encrypted Fields by Entity](#encrypted-fields-by-entity)
+
+Some input is processed on the server, and by OpenAI, before it can be encrypted: receipt photos, voice recordings, chat messages, imported statements and forwarded e-receipts. Records created by the bots and by import are saved in plain text.
 
 ### Recovery
 
-If you forget your passphrase:
-
-1. Open **Settings** > **Security** > **Recover**
-2. Enter your Recovery Key
-3. Set a new passphrase
-4. A new Recovery Key is generated (save it again)
+There is no way to recover the data without the passphrase at the moment. The recovery key is created and shown, but it cannot be used: see [Current Limitations](#current-limitations).
 
 ### Resetting Encryption
 
-If you lose both passphrase and recovery key:
+If you forgot the passphrase:
 
-1. Open **Settings** > **Security**
-2. Tap **Reset Encryption** (red button)
+1. Open **Settings** > **Security & Encryption** while encryption is locked
+2. Tap **Reset Encryption**
 3. Confirm the action
-4. **Warning**: Previously encrypted data on the server becomes permanently unreadable
-5. You can set up encryption again with a new passphrase
+4. **Warning**: data that is already encrypted on the server becomes permanently unreadable
+5. Set up encryption again with a new passphrase
 
 ### Shared Accounts
 
-When a shared account has encryption enabled:
+End-to-end encryption is not suitable for a shared account yet. The other members do not receive the account key, so they see empty text instead of encrypted fields, and what they write themselves is saved unencrypted. See [Current Limitations](#current-limitations).
 
-- The account owner must **grant encryption keys** to each member
-- New members can see metadata (amounts, dates, categories) but cannot read encrypted text fields until the owner grants access
-- Key grant happens automatically when the owner opens the app and approves pending members
+### Current Limitations
+
+- **Locked means plain text.** While encryption is locked, or the account key is not loaded, or the account's tier could not be read from the server, the app sends records unencrypted. Two exceptions: a child's name is refused, and on the phone a new or renamed tag or project waits on the device until encryption is unlocked.
+- **The recovery key does not work.** The app has no recovery screen. The displayed key is also only half of the key that wraps the Master Key, and the client and server disagree on the request format.
+- **Account keys cannot be passed to other members.** The endpoints exist, but the app has no screen for it, and the client and server disagree on the response format.
+- **Key rotation is not available in the app**, and existing data would not be re-encrypted.
+- **Tier 2 has no switch in the app.**
+- **Existing records are not encrypted in the background.**
+- **A weak passphrase can be guessed.** The server keeps the salt and the wrapped keys, so anyone with a copy of the database can try passphrases offline. Use a long one.
 
 ---
 
 ## Technical Documentation
+
+How write routes treat the ciphertext, and the rules that must not break: [E2EE write contract](../wiki/features/e2ee-write-contract.md).
 
 ### Cryptographic Primitives
 
 | Purpose | Algorithm | Library | Platform |
 |---------|-----------|---------|----------|
 | Symmetric encryption | XSalsa20-Poly1305 (NaCl secretbox) | tweetnacl | All |
-| Key derivation | PBKDF2-HMAC-SHA256, 100K iterations | Pure JS (custom) | All |
-| SHA-256 hashing | SHA-256 | Pure JS (custom) | All |
-| Key exchange (ECDH) | X25519 | tweetnacl | All |
-| Digital signatures | Ed25519 | tweetnacl | All |
+| Key derivation | PBKDF2-HMAC-SHA256, 100,000 iterations | Pure JS (custom) / `crypto.subtle` with the JS version as a fallback | Native / Web |
+| Key exchange (ECDH) | X25519 (`nacl.box.before`) | tweetnacl | All |
+| Key pair for signatures | Ed25519 (generated and stored, not used to sign anything) | tweetnacl | All |
 | Random bytes | `ExpoCrypto.getRandomBytes` / `crypto.getRandomValues` | expo-crypto / Web Crypto | Native / Web |
 
-**Why pure JS SHA-256?** PBKDF2 with 100K iterations requires ~200K SHA-256 calls. Using `expo-crypto.digest()` would create 200K async native bridge crossings on React Native (Hermes), causing the app to hang. The pure JS implementation runs synchronously in the JS thread (~1-2 seconds).
+**Why pure JS SHA-256 on native?** React Native on Hermes has no `crypto.subtle`, and calling `expo-crypto` for each of the many SHA-256 rounds of PBKDF2 would cross the native bridge every time and hang the app. The pure JS implementation runs synchronously in the JS thread.
 
-**Why NaCl secretbox instead of AES-GCM?** React Native on Hermes does not have `crypto.subtle`. NaCl secretbox (XSalsa20-Poly1305) provides equivalent authenticated encryption via tweetnacl (pure JS, zero native deps).
+**Why NaCl secretbox instead of AES-GCM?** For the same reason: it gives authenticated encryption in pure JS with no native dependency. Some functions in the code still have `AesGcm` in their names; they use secretbox.
 
 ### Key Hierarchy
 
 ```
 User encryption passphrase (NOT the login password)
-     | PBKDF2 (random salt, 100K iterations)
+     | PBKDF2 (random 32-byte salt, 100,000 iterations)
      v
-Master Key (MK) -- 256-bit, never leaves device memory
+Master Key (MK) -- 256-bit, kept only in memory
      |
      |---> Wraps Account Key 1 (AK1) -- per-account symmetric key
-     |       |---> Encrypts all data for Account 1
+     |       |---> Encrypts the listed fields of Account 1
      |
      |---> Wraps Account Key 2 (AK2)
-     |       |---> Encrypts all data for Account 2
+     |       |---> Encrypts the listed fields of Account 2
      |
-     |---> Wraps Identity Key Pair (X25519 + Ed25519)
-             |---> Private keys for receiving AK from shared account owner
-             |---> Public keys published to the server
+     |---> Wraps Identity Key Pairs (X25519 + Ed25519)
+             |---> Private keys: stored on the server only in wrapped form
+             |---> Public keys: published to the server
 ```
 
 ### Key Storage
 
-| Platform | Storage | Security |
-|----------|---------|----------|
-| iOS | Keychain via expo-secure-store | Hardware-backed |
-| Android | EncryptedSharedPreferences via expo-secure-store | Hardware-backed |
-| Web | localStorage + PBKDF2 from passphrase | Passphrase required each session |
+| What | Where | Form |
+|------|-------|------|
+| Passphrase | Nowhere | Entered at each unlock |
+| Master Key, unwrapped account keys, private keys | Memory of the running app | Plain, gone after a lock or restart |
+| Wrapped account keys | Server; on iOS and Android also SQLite (`encryption_keys`) | Encrypted with the Master Key |
+| Salt, public keys, wrapped private keys | Server | Salt and public keys are plain |
+| `e2ee_setup` flag | `expo-secure-store` on native, `localStorage` on web | Not a secret |
 
-Account keys are cached locally in SQLite (`encryption_keys` table), wrapped with the Master Key. They are only usable after unlocking with the passphrase.
+On web there is no local database: the wrapped key of the open account is loaded from the server at unlock.
 
 ### Encrypted Data Format
 
-Each entity carries an `encryptedPayload` column (TEXT) containing a JSON blob:
+An encrypted record carries an `encryptedPayload` column (TEXT) containing a JSON blob:
 
 ```json
 {
@@ -127,59 +150,64 @@ Each entity carries an `encryptedPayload` column (TEXT) containing a JSON blob:
 ```
 
 - `v` -- encryption format version
-- `kv` -- account key version (for key rotation)
+- `kv` -- account key version
 - Each field has its own random 24-byte nonce (`iv`), ciphertext (`ct`), and 16-byte Poly1305 tag (`tag`)
-- Original plaintext columns are set to `NULL` (text) or `0` (numeric) when encrypted
+- The plain columns get `NULL` (text) or `0` (numbers). A required name gets the placeholder `enc:<id>`, which is what server-written text such as reports and bot replies shows
+- Global system categories are never encrypted, because all accounts share them
 
 ### Encrypted Fields by Entity
 
 | Entity | Tier 1 (text fields) | Tier 2 (additionally) |
 |--------|---------------------|----------------------|
-| Expense | description, notes, locationName, receiptUrl | amount, discountAmount |
-| ExpenseItem | description | unitPrice, totalPrice |
-| Income | description, notes | amount |
+| Expense | description, notes, merchant, locationName, receiptUrl, debtContactName | amount, discountAmount, locationLat, locationLng |
+| Income | description, notes, debtContactName | amount |
 | Budget | name | amount |
 | Category | name | -- |
 | Tag | name | -- |
+| Child | name | -- |
 | Project | name, description | budget |
 | CurrencyExchange | notes | fromAmount, toAmount, exchangeRate |
-| ExpenseCategorySplit | notes | amount, percentage |
 | WalletBalance | -- | initialAmount |
 
 Configuration: `packages/shared-utils/src/constants/index.ts` -> `ENCRYPTION_FIELDS`
+
+The configuration also lists fields that the app does **not** encrypt in practice, because the save path sends them as they are: `receiptImageBase64` of an expense, the description, prices and discount of an expense item, and the notes and amount of a category split.
 
 ### Architecture
 
 #### Files
 
-**Mobile (client-side encryption/decryption)**
+**Mobile (client-side encryption/decryption, `apps/mobile/`)**
 
 | File | Purpose |
 |------|---------|
 | `src/services/crypto.native.ts` | Crypto primitives for iOS/Android (Hermes) |
-| `src/services/crypto.web.ts` | Crypto primitives for web (crypto.subtle + fallback) |
-| `src/services/crypto.ts` | Barrel re-export (Metro resolves `.native.ts` on mobile) |
+| `src/services/crypto.web.ts` | Crypto primitives for web (`crypto.subtle` with a JS fallback) |
+| `src/services/crypto.ts` | Re-export for TypeScript; Metro picks the `.native.ts` or `.web.ts` file |
 | `src/services/encryptionMiddleware.ts` | `encryptForSync()` / `decryptFromSync()` -- field-level encrypt/decrypt |
 | `src/services/encryptionHelper.ts` | `maybeEncrypt()` / `maybeDecrypt()` -- tier-aware wrappers for stores |
+| `src/services/encryptedWrite.ts` | Name placeholder and `sendUpdate()` for edits |
+| `src/services/encryption.api.ts` | Client of the `/encryption` endpoints |
+| `src/services/secureStorage.native.ts`, `secureStorage.web.ts` | Storage of the `e2ee_setup` flag |
 | `src/stores/encryptionStore.ts` | Zustand store: setup, unlock, lock, enable, grant, rotate, recover, reset |
-| `src/db/encryptionRepository.ts` | SQLite CRUD for local account key cache |
-| `src/db/schema/index.ts` | `encryption_keys` table definition (Drizzle) |
-| `src/db/client.native.ts` | `CREATE TABLE IF NOT EXISTS encryption_keys` in `initializeDatabase()` |
+| `src/components/settings/security/SecuritySettings.tsx` | The settings screen |
+| `src/db/encryptionRepository.ts` | SQLite access to the cached account keys |
 
-**Server (key management, passthrough)**
+**Server (key management, `apps/api/src/`)**
 
 | File | Purpose |
 |------|---------|
-| `modules/encryption/encryption.module.ts` | NestJS module |
 | `modules/encryption/encryption.controller.ts` | REST endpoints |
-| `modules/encryption/encryption.service.ts` | Business logic: setup, profile, enable, grant, rotate, recover, reset |
+| `modules/encryption/encryption.service.ts` | Setup, profile, enable, grant, rotate, recover, reset |
 | `modules/encryption/dto/index.ts` | Validation DTOs |
+| `common/dto/encrypted-fields.dto.ts` | The two ciphertext fields a write DTO accepts |
+| `common/utils/encrypted-payload.ts` | Keeps stored ciphertext in step on updates |
 
 **Shared**
 
 | File | Purpose |
 |------|---------|
-| `packages/shared-types/src/dto/index.ts` | TypeScript interfaces for encryption DTOs |
+| `packages/shared-types/src/dto/encryption.ts` | TypeScript interfaces for encryption DTOs |
 | `packages/shared-utils/src/constants/index.ts` | `ENCRYPTION_CONFIG`, `ENCRYPTION_FIELDS` |
 
 #### Database Schema
@@ -195,8 +223,8 @@ model UserEncryptionProfile {
   publicKeyEd25519           String   // Base64-encoded public key
   wrappedPrivateKeyX25519    String   // Private key encrypted with MK
   wrappedPrivateKeyEd25519   String   // Private key encrypted with MK
-  recoveryKeyHash            String?  // bcrypt hash of recovery key
-  wrappedMasterKeyByRecovery String?  // MK encrypted with recovery key
+  recoveryKeyHash            String?  // bcrypt hash of the displayed recovery key
+  wrappedMasterKeyByRecovery String?  // MK encrypted with the full recovery key
   keyVersion                 Int      @default(1)
   createdAt                  DateTime @default(now())
   updatedAt                  DateTime @updatedAt
@@ -206,24 +234,24 @@ model AccountEncryptionKey {
   id                String   @id @default(uuid())
   accountId         String
   userId            String
-  wrappedAccountKey String   // AK encrypted with MK or ECDH shared secret
+  wrappedAccountKey String   // AK encrypted with MK or an ECDH shared secret
   wrappedBy         String   // userId of the person who wrapped
-  wrappingMethod    String   // 'master_key' | 'ecdh'
+  wrappingMethod    String   // 'master_key' | 'ecdh' | 'public_key'
   keyVersion        Int      @default(1)
   @@unique([accountId, userId])
 }
 
-// Added to Account model:
+// In the Account model:
 // encryptionEnabled  Boolean @default(false)
 // encryptionTier     Int     @default(0)   // 0=off, 1=text, 2=full
 // keyRotationNeeded  Boolean @default(false)
 
-// Added to all syncable models (Expense, Income, Budget, Category, Tag, Project, etc.):
+// In the models that can be encrypted (Expense, Income, Budget, Category, Tag, Child, Project, etc.):
 // encryptedPayload      String?
 // encryptionKeyVersion  Int?
 ```
 
-**SQLite (mobile, local cache)**
+**SQLite (iOS and Android, local cache)**
 
 ```sql
 CREATE TABLE IF NOT EXISTS encryption_keys (
@@ -241,17 +269,19 @@ All endpoints require `Authorization: Bearer <jwt>` header.
 | Endpoint | Method | Description |
 |----------|--------|-------------|
 | `/encryption/setup` | POST | Create/update encryption profile (salt, public keys, wrapped private keys) |
-| `/encryption/profile` | GET | Fetch encryption profile (for login from new device) |
-| `/encryption/profile` | DELETE | Reset encryption profile (deletes all encryption data) |
-| `/encryption/account/:id/enable` | POST | Enable E2EE for account (tier + wrapped AK). Requires `owner` role |
-| `/encryption/account/:id/key` | GET | Fetch wrapped AK for current user |
-| `/encryption/account/:id/status` | GET | Get account encryption status (tier, keyVersion, rotationNeeded) |
-| `/encryption/account/:id/grant-key` | POST | Grant AK to new member (ECDH-wrapped). Requires `owner` role |
-| `/encryption/account/:id/pending-grants` | GET | List members awaiting key grant |
-| `/encryption/account/:id/rotate-key` | POST | Key rotation (new wrapped keys for all members). Requires `owner` role |
-| `/encryption/members/:id/public-keys` | GET | Get all members' public X25519 keys |
-| `/encryption/recovery/setup` | POST | Set up recovery key (server stores bcrypt hash + wrapped MK) |
-| `/encryption/recovery/recover` | POST | Recover access with recovery key |
+| `/encryption/profile` | GET | Fetch encryption profile |
+| `/encryption/profile` | DELETE | Delete the encryption profile. Wrapped account keys and the account's tier stay as they are |
+| `/encryption/account/:accountId/enable` | POST | Enable E2EE for the account (tier `1` or `2` + wrapped AK). Requires `owner` role |
+| `/encryption/account/:accountId/key` | GET | Fetch wrapped AK for current user |
+| `/encryption/account/:accountId/status` | GET | Account encryption status |
+| `/encryption/account/:accountId/grant-key` | POST | Store the AK wrapped for a member; `409` if the member already has one. Requires `owner` role |
+| `/encryption/account/:accountId/pending-grants` | GET | List members without a key. Requires `owner` role |
+| `/encryption/account/:accountId/rotate-key` | POST | Replace the wrapped keys of the listed members. Requires `owner` role |
+| `/encryption/members/:accountId/public-keys` | GET | Members' public X25519 keys |
+| `/encryption/recovery/setup` | POST | Store the bcrypt hash of the recovery key and the wrapped MK |
+| `/encryption/recovery/recover` | POST | Check the recovery key (e-mail + key) and return the wrapped MK; 5 attempts per 15 minutes per e-mail, then `429` |
+
+Enabling encryption also changes data on the server: notes of budget period limits are cleared on Tier 1; on Tier 2 the limits are deleted, addresses for e-receipts that lead to the account are disabled, and their unfinished receipts are deleted.
 
 ### Data Flows
 
@@ -267,37 +297,40 @@ Client                                    Server
   |  5. Wrap MK with recovery key           |
   |                                         |
   |  POST /encryption/setup  ------------->  |  Store profile (upsert)
-  |  POST /encryption/recovery/setup ---->  |  Store bcrypt(recoveryKey) + wrappedMK
+  |  POST /encryption/recovery/setup ---->  |  Hash the displayed key (bcrypt),
+  |                                         |  store the hash + wrapped MK
   |                                         |
   |  6. Generate Account Key (AK)           |
   |  7. Wrap AK with MK                     |
   |                                         |
   |  POST /encryption/account/:id/enable -> |  Store wrappedAK, set tier
   |                                         |
-  |  8. Cache wrapped AK in SQLite          |
-  |  9. Store AK in memory                  |
+  |  8. Cache wrapped AK in SQLite (native) |
+  |  9. Keep AK in memory                   |
   |                                         |
 ```
 
-#### Encrypt-on-Sync Flow
+#### Encrypt-on-Save Flow
 
 ```
 addExpense() --> maybeEncrypt('expense', data, accountId)
   |
-  |--> Check isUnlocked? --> no --> return plain data
-  |--> Check getAccountKey(accountId)? --> null --> return plain data
-  |--> Check getAccountEncryptionTier(accountId)? --> 0 --> return plain data
+  |--> isUnlocked?                       --> no --> return plain data
+  |--> getAccountKey(accountId)?         --> null --> return plain data
+  |--> getAccountEncryptionTier(...)?    --> 0 --> return plain data
   |
   |--> encryptForSync('expense', data, accountKey, tier, keyVersion)
-  |      |--> For each field in ENCRYPTION_FIELDS.expense.tier1:
+  |      |--> For each field in ENCRYPTION_FIELDS.expense (tier1, and tier2 on Tier 2):
   |      |      |--> encryptField(value, accountKey) --> {iv, ct, tag}
-  |      |      |--> Set plainPayload[field] = null
+  |      |      |--> Set plainPayload[field] = null (or 0 for a number)
   |      |--> Return { plainPayload, encryptedPayload: JSON string }
   |
-  |--> api.createExpense({ ...plainPayload, encryptedPayload })
+  |--> Send { ...plainPayload, encryptedPayload } + items, splits and receipt image as they are
 ```
 
 #### Key Distribution for Shared Accounts
+
+The intended design. The server endpoints exist, but the flow does not work from the app yet (see [Current Limitations](#current-limitations)).
 
 ```
 Owner                           Server                      New Member
@@ -328,52 +361,63 @@ Owner                           Server                      New Member
 
 ### Impact on Server-Side Features
 
-| Feature | Tier 0 (off) | Tier 1 (text) | Tier 2 (full) |
-|---------|-------------|---------------|---------------|
-| Analytics (amounts, charts) | Full | Full | Unavailable (`encryptionRestricted: true`) |
-| Budget alerts | Full | Full | Unavailable |
-| AI Chat | Full | Partial (amounts only, no descriptions) | Unavailable |
-| AI Insights | Full | Partial (notice in prompt: "focus on amounts") | Unavailable |
-| AI Story | Full | Partial (descriptions replaced with "Expense") | Unavailable |
-| Project suggestion | Full | Unavailable (returns null) | Unavailable |
-| Tag suggestion (AI) | Full | Degraded (empty descriptions) | Unavailable |
-| Categorization (AI) | Full | Degraded (filters null descriptions) | Unavailable |
-| OCR / Voice input | Full | Full (processed before encryption) | Full |
-| Sync | Full | Full (passthrough of encryptedPayload) | Full |
+| Feature | Tier 1 (text) | Tier 2 (full) |
+|---------|---------------|---------------|
+| Analytics | Full; encrypted names come as placeholders | Unavailable (`encryptionRestricted: true`) |
+| Budget alerts | Full | Do not fire: the server sees amounts as `0` |
+| AI Chat | Works with amounts; texts and names are not available to it | Refuses to answer; nothing is sent to the model |
+| AI Insights | Work with amounts; the prompt says texts are hidden | Unavailable |
+| AI Story | Descriptions replaced with "Expense" | Unavailable |
+| AI suggestions of categories and tags | Work on the text the device sends for that request | Same |
+| Project suggestion | None for records without a readable description | None |
+| Receipt scan and voice input | Work; processed in plain text before saving | Work; processed in plain text before saving |
+| Receipt price check | Works | Skipped |
+| AI import of statements, forwarded e-receipts | Work; the created records are plain text | Refused |
+| Reports and digests by e-mail | Work; names come as placeholders | Unavailable |
+| Public API and MCP connector | Read only; encrypted texts are `null` and listed in `encrypted_fields` | `403 account_encrypted` |
+| Transaction comments, private expenses | Unavailable | Unavailable |
+| Sync | Full (ciphertext is passed through) | Full (ciphertext is passed through) |
 
 ### Key Rotation
 
-Triggered when a member is removed from a shared account or key compromise is suspected.
+When a member is removed from an encrypted account, the server deletes that member's key and sets `keyRotationNeeded`. The rest is a design that does not work from the app yet:
 
 1. Owner generates new AK
 2. Wraps new AK for each remaining member via ECDH
 3. Uploads all wrapped keys to server
-4. Server increments `keyVersion`, clears `keyRotationNeeded` flag
-5. Re-encryption of existing data with new AK is a future background process
+4. Server increments `keyVersion`, clears `keyRotationNeeded`
+
+Existing data is not re-encrypted, so rotation would protect only new records.
 
 ### Recovery Mechanism
 
-1. During setup, a 256-bit recovery key is generated (displayed as `XXXX-XXXX-...`)
-2. `AES-wrap(recovery_key, MK) --> wrapped_MK` stored on server
-3. `bcrypt(recovery_key)` stored on server for verification
-4. Recovery flow: user enters recovery key --> server verifies via bcrypt --> returns `wrapped_MK` --> client unwraps MK --> user sets new passphrase --> re-wraps everything
+1. During setup the client generates a random 256-bit recovery key and wraps the Master Key with it
+2. The screen shows the first 128 bits as `XXXX-XXXX-...`
+3. The displayed string is sent to the server over TLS. The server keeps only its bcrypt hash, together with the wrapped Master Key
+4. In the intended flow the user enters the key, the server checks the hash and returns the wrapped Master Key, and the client unwraps it and sets a new passphrase
+
+Step 4 cannot succeed now: the displayed half cannot unwrap the Master Key, and account keys are not wrapped again with the new one.
 
 ### Security Properties
 
-**What the server never sees:**
+**What the server never receives:**
 - Encryption passphrase
 - Master Key (MK) in plaintext
-- Account Keys (AK) in plaintext
-- Decrypted field values (descriptions, notes, names, amounts in Tier 2)
-- Recovery key in plaintext (only bcrypt hash)
+- Account Keys (AK) and private keys in plaintext
+- The original values of the fields listed in [Encrypted Fields by Entity](#encrypted-fields-by-entity), for a record saved while encryption was unlocked. Text that went through a scan, voice input or chat first was seen by the server at that moment
+
+**What the server receives but does not store:**
+- The displayed recovery key, during setup
 
 **What the server stores:**
-- PBKDF2 salt (needed for key derivation on new devices)
+- PBKDF2 salt
 - Public keys (X25519, Ed25519)
-- Wrapped (encrypted) private keys
-- Wrapped (encrypted) account keys
+- Wrapped (encrypted) private keys and account keys
 - Encrypted payload blobs
-- bcrypt hash of recovery key + MK wrapped with recovery key
+- bcrypt hash of the displayed recovery key + MK wrapped with the full recovery key
+- Everything listed in [What Stays Readable](#what-stays-readable)
+
+Database backups contain exactly what the server stores.
 
 ### Configuration
 
@@ -387,25 +431,22 @@ export const ENCRYPTION_CONFIG = {
   saltLengthBytes: 32,           // PBKDF2 salt
   encryptionFormatVersion: 1,    // For future format migrations
   recoveryKeyLengthBytes: 32,    // 256-bit recovery key
-  migrationBatchSize: 50,        // For future background data re-encryption
+  migrationBatchSize: 50,        // Not used
 } as const;
 ```
 
 ### Dependencies
 
-- `tweetnacl` (v1.0.3) -- NaCl crypto: secretbox, box (X25519), sign (Ed25519)
-- `tweetnacl-util` (v0.15.1) -- Base64/UTF-8 encoding helpers
+- `tweetnacl` -- NaCl crypto: secretbox, box (X25519), sign (Ed25519)
+- `tweetnacl-util` -- Base64/UTF-8 encoding helpers
 - `expo-crypto` -- Random bytes on native (Hermes lacks `crypto.getRandomValues`)
-- `expo-secure-store` -- Keychain/Keystore access for storing `e2ee_setup` flag
+- `expo-secure-store` -- Storage of the `e2ee_setup` flag on native
 - `bcrypt` (server only) -- Hashing recovery keys
 
 ### Testing
 
-Test file: `apps/mobile/src/services/__tests__/crypto.test.ts`
+In `apps/mobile/src/`:
 
-- SHA-256 correctness: verified against known test vectors (empty string, "abc")
-- PBKDF2 cross-verification: pure JS output matches `crypto.subtle.deriveBits`
-- NaCl secretbox: encrypt/decrypt round-trip
-- Key wrapping: wrap/unwrap round-trip
-- Encryption middleware: field-level encrypt/decrypt for all entity types
-- 26 tests total (19 crypto + 7 middleware)
+- `services/__tests__/crypto.test.ts` -- SHA-256 against known vectors, PBKDF2 against `crypto.subtle.deriveBits`, secretbox and key wrapping round-trips. It covers the web implementation
+- `services/__tests__/encryptionMiddleware.test.ts` -- field-level encrypt/decrypt
+- `stores/__tests__/encryptedPushNoPlaintext.test.ts` -- real stores with real encryption: nothing readable leaves the device in the encrypted fields

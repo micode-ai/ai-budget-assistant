@@ -26,8 +26,8 @@ tests still exercise real app code rather than a stub of it. Semantics mirror `c
 
 **A suite that needs real rows mocks its repository, not the driver.**
 
-**Nothing renders a component.** There is no `react-test-renderer` or
-`@testing-library/react-native` dependency. Anything that could be numerically wrong therefore
+**Almost nothing renders a component.** `@testing-library/react-native` is not installed. A few hook and
+chat-chart tests use `react-test-renderer`, which `apps/mobile/package.json` does not declare. Anything that could be numerically wrong therefore
 lives in a pure module the test can call directly — `desktopTable.ts`, `itemShares.ts`,
 `budget-projection.ts`, `receipt-check.util.ts` — while layout, focus traps and colour contrast
 are verified by hand. When a feature's correctness is trapped inside a component, extract the

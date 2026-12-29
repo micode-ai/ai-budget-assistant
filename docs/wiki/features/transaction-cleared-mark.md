@@ -16,7 +16,7 @@ The bulk call sends the **ids of the rows the user saw** (server PK or local id,
 
 ## Invariants
 - The column must be written at all three `ExpensesService` write sites and listed in `findAll`'s `select`, or it is silently dropped.
-- `cleared-through` is declared before `:id` and scoped to `req.accountId`; viewers are blocked.
+- `PATCH /expenses/cleared` is declared before `:id` and scoped to `req.accountId`; viewers are blocked.
 - The bulk call bumps `syncVersion`.
 - The pull must map `isCleared` (and `worthIt`) onto the built expense: `upsertExpense` writes both columns from that object, so an omitted field resets every local tick or rating on each pull. `worthIt` had been reset this way since ABA-875; fixed together with this.
 

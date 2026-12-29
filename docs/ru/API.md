@@ -1,6 +1,6 @@
 # Справочник API
 
-Последнее обновление: 2026-09-27
+Последнее обновление: 2026-12-29
 
 Базовый URL: `/api/v1`
 
@@ -20,13 +20,15 @@ Authorization: Bearer <access_token>
 X-Account-Id: <account-uuid>
 ```
 
-Middleware `AccountContextGuard` проверяет, что аутентифицированный пользователь является участником указанного аккаунта, и устанавливает `accountId` и `accountRole` в объекте запроса.
+`AccountContextGuard` проверяет, что аутентифицированный пользователь является участником указанного аккаунта, и устанавливает `accountId`, `accountRole` и `monthAnchorDay` в объекте запроса. Без заголовка берётся аккаунт пользователя по умолчанию; если он удалён или в архиве — другой действующий аккаунт этого пользователя.
+
+Ошибки — `403`: нет членства, `code: "ACCOUNT_DELETED"` для удалённого аккаунта и `code: "ACCOUNT_ARCHIVED"` для любого запроса, кроме чтения, к архивному аккаунту.
 
 **Роли аккаунта:**
 | Роль | Разрешения |
 |------|------------|
 | `owner` | Полный доступ, управление участниками и приглашениями |
-| `editor` | Создание, чтение, обновление расходов/бюджетов/категорий |
+| `editor` | Создание, чтение, обновление и удаление расходов/бюджетов/категорий |
 | `viewer` | Доступ только для чтения |
 
 ---
@@ -46,7 +48,7 @@ Content-Type: application/json
 }
 ```
 
-Необязательные поля: `currencyCode`, `timezone`, `language`, `referralCode` (`^[A-Z0-9]{4,10}$`) и `acquisition` (`{ src?, loc?, lang?, plan?, referrerRaw? }` — атрибуция первого касания, которую собирают веб и лендинг, см. `docs/wiki/features/acquisition-tracking.md`). Вместе с пользователем создаётся личный аккаунт по умолчанию.
+Необязательные поля: `currencyCode`, `timezone`, `language`, `referralCode` (`^[A-Z0-9]{4,10}$`) и `acquisition` (`{ src?, loc?, lang?, plan?, referrerRaw? }` — атрибуция первого касания, которую собирают веб и лендинг, см. `docs/wiki/features/acquisition-tracking.md`). `name` — от 2 до 100 символов; требования к паролю — в разделе **Сброс пароля**. Вместе с пользователем создаётся личный аккаунт по умолчанию. `409`, если e-mail занят; `400`, если у его домена нет почтового сервера.
 
 **Ответ** `201 Created`
 ```json
@@ -106,6 +108,10 @@ Content-Type: application/json
 
 Неподтверждённый пользователь получает `200` с пустыми токенами и `isVerified: false` (приложение переводит его на экран подтверждения). Деактивированный аккаунт, неверный пароль и аккаунт только через Google (без пароля — «Use Google sign-in for this account») — `401`. Access-токен живёт `JWT_EXPIRES_IN` (по умолчанию `7d`), refresh-токен — 30 дней.
 
+Если включён вход с двухфакторной проверкой, верный пароль возвращает `200` с `{ "twoFactorRequired": true, "challengeToken": "..." }` без токенов; вход завершает `POST /auth/login/2fa` (см. **Двухфакторная аутентификация** ниже).
+
+**Ограничение частоты:** 10 попыток на e-mail и 50 на IP-адрес за 15 минут, затем `429`.
+
 ### Обновление токена
 
 ```http
@@ -125,7 +131,7 @@ Content-Type: application/json
 }
 ```
 
-**Скользящая сессия**: каждое обновление возвращает **новый** refresh-токен вместе с новым access-токеном, и клиенты его сохраняют, поэтому пользователь, активный хотя бы раз за время жизни refresh-токена (30 дней), никогда не вынужден входить заново. Токены — stateless JWT без списка отзыва: предыдущий refresh-токен остаётся действительным до своего срока. Заодно обновляется отметка последней активности пользователя. `401` — для недействительного токена или неактивного пользователя.
+**Скользящая сессия**: каждое обновление возвращает **новый** refresh-токен вместе с новым access-токеном, и клиенты его сохраняют, поэтому пользователь, активный хотя бы раз за время жизни refresh-токена (30 дней), никогда не вынужден входить заново. Токены — stateless JWT, поэтому предыдущий refresh-токен остаётся действительным до своего срока. Отзываются они все сразу: в каждом записана `tokenVersion` пользователя, и её повышают сброс и смена пароля, смена e-mail, включение и выключение двухфакторной проверки, вход по резервному коду и **Выход на других устройствах** — после этого все ранее выданные access- и refresh-токены отклоняются. Заодно обновляется отметка последней активности пользователя. `401` — для недействительного токена или неактивного пользователя.
 
 ### Восстановление пароля
 
@@ -147,11 +153,13 @@ Content-Type: application/json
 }
 ```
 
+Код действует 30 минут.
+
 **Ограничение частоты:** 3 запроса на email за 15 минут. Возвращает `429 Too Many Requests` при превышении.
 
 ### Сброс пароля
 
-Проверка 6-значного кода и установка нового пароля.
+Проверка 6-значного кода и установка нового пароля. Все сессии пользователя завершаются; войдите заново с новым паролем.
 
 ```http
 POST /auth/reset-password
@@ -188,7 +196,7 @@ Content-Type: application/json
 
 Подтверждает 6-значный код, отправленный при регистрации, и возвращает полноценную сессию, чтобы пользователь продолжил без повторного входа.
 
-**Ответ** `200 OK` — `{ "message": "Email verified successfully", "accessToken": "...", "refreshToken": "...", "user": { ... }, "accounts": [ ... ] }` (тот же блок `user`, что и при входе). `400` — для неверного или просроченного кода.
+**Ответ** `200 OK` — `{ "message": "Email verified successfully", "accessToken": "...", "refreshToken": "...", "user": { ... }, "accounts": [ ... ] }` (тот же блок `user`, что и при входе). Код действует 24 часа. `400` — для неверного или просроченного кода, `429` — после 10 попыток на e-mail за 15 минут.
 
 ### Повторная отправка кода подтверждения
 
@@ -199,7 +207,7 @@ Content-Type: application/json
 { "email": "user@example.com" }
 ```
 
-**Ответ** `200 OK` — всегда `{ "message": "If this email is unverified, a new code has been sent" }` (без перебора e-mail).
+**Ответ** `200 OK` — всегда `{ "message": "If this email is unverified, a new code has been sent" }`, зарегистрирован адрес или нет. Неподтверждённый пользователь получает не более 3 кодов за 15 минут, затем `429`.
 
 ### Вход через Google
 
@@ -216,9 +224,9 @@ Content-Type: application/json
 }
 ```
 
-Публичный. Клиент получает Google **ID token** (мобильное приложение и веб — через `expo-auth-session`), сервер его проверяет (`GoogleTokenVerifier`, audiences из `GOOGLE_OAUTH_CLIENT_IDS`, обязателен `email_verified`). Порядок: по `googleId` → автопривязка по подтверждённому e-mail (деактивированный аккаунт отклоняется, а не привязывается) → иначе новый подтверждённый пользователь без пароля и аккаунт по умолчанию. Обязателен только `idToken`. Подробности: `docs/wiki/auth.md`.
+Публичный. Клиент получает Google **ID token** (мобильное приложение и веб — через `expo-auth-session`), сервер его проверяет (`GoogleTokenVerifier`, audiences из `GOOGLE_OAUTH_CLIENT_IDS`, обязателен `email_verified`). Порядок: по `googleId` → автопривязка по подтверждённому e-mail (деактивированный аккаунт отклоняется, а не привязывается; аккаунт с неподтверждённым e-mail становится подтверждённым и теряет пароль) → иначе новый подтверждённый пользователь без пароля и аккаунт по умолчанию. Обязателен только `idToken`. Подробности: `docs/wiki/auth.md`.
 
-**Ответ** `200 OK` — та же форма, что и при входе.
+**Ответ** `200 OK` — та же форма, что и при входе. Второй фактор при входе через Google не запрашивается.
 
 ### Смена e-mail
 
@@ -232,7 +240,7 @@ Content-Type: application/json
 { "newEmail": "new@example.com", "currentPassword": "securePassword123" }
 ```
 
-Отправляет 6-значный код на новый адрес. **Ответ** `200 OK` — `{ "message": "Verification code sent to new email address" }`. Для аккаунта только через Google (без пароля) отклоняется.
+Отправляет 6-значный код на новый адрес. **Ответ** `200 OK` — `{ "message": "Verification code sent to new email address" }`. Код действует 30 минут. `400` — для неверного пароля, того же адреса или аккаунта только через Google (без пароля), `409` — если новый адрес занят, `429` — после 3 запросов за 15 минут.
 
 ```http
 POST /auth/change-email/confirm
@@ -242,7 +250,50 @@ Content-Type: application/json
 { "code": "123456" }
 ```
 
-**Ответ** `200 OK` — `{ "message": "Email changed successfully", "accessToken": "...", "refreshToken": "..." }` (токены выпускаются заново, потому что e-mail входит в payload JWT).
+**Ответ** `200 OK` — `{ "message": "Email changed successfully", "accessToken": "...", "refreshToken": "..." }` (новые токены для этого устройства; остальные сессии завершаются). `400` — для неверного или просроченного кода, `429` — после 5 попыток за 15 минут.
+
+### Смена пароля
+
+```http
+POST /auth/change-password
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "currentPassword": "securePassword123", "newPassword": "NewSecurePass1", "code": "123456" }
+```
+
+`code` (код из приложения-аутентификатора или резервный) нужен, только если включена двухфакторная проверка. Завершает все остальные сессии и отправляет пользователю уведомление по e-mail.
+
+**Ответ** `200 OK` — `{ "accessToken": "...", "refreshToken": "..." }`, новая пара для этого устройства.
+
+Неверные данные — это `400`, а не `401`, с полем `code`: `CHANGE_PASSWORD_WRONG`, `CHANGE_PASSWORD_SAME`, `CHANGE_PASSWORD_NO_PASSWORD` (аккаунт только через Google), `CHANGE_PASSWORD_CODE_REQUIRED` или `TWO_FACTOR_INVALID_CODE`. `429` — после 5 попыток за 15 минут.
+
+### Выход на других устройствах
+
+```http
+POST /auth/logout-all
+Authorization: Bearer <token>
+```
+
+Отклоняет все ранее выданные токены и удаляет учётные данные восстановления. Подключённые приложения и привязки ботов остаются. `429` — после 5 вызовов за 15 минут.
+
+**Ответ** `200 OK` — `{ "message": "Signed out of all other devices", "accessToken": "...", "refreshToken": "..." }`, новая пара для этого устройства.
+
+### Двухфакторная аутентификация
+
+Коды из приложения-аутентификатора (TOTP) как второй шаг входа по паролю. `code` принимает 6-значный код или — везде, кроме `enable` — одноразовый резервный код. Для настройки на сервере нужен `TOTP_ENC_KEY`. Подробности: `docs/wiki/features/two-factor-authentication.md`.
+
+| Метод | Путь | Тело | Ответ `200 OK` |
+|-------|------|------|----------------|
+| `GET` | `/auth/2fa` | — | `{ "enabled", "available", "hasPassword", "recoveryCodesLeft" }` (`available` равно `false`, если на сервере нет ключа) |
+| `POST` | `/auth/2fa/setup` | `{ "password" }` | `{ "secret", "otpauthUri" }`; двухфакторная проверка остаётся выключенной до `enable` |
+| `POST` | `/auth/2fa/enable` | `{ "code" }` | `{ "recoveryCodes": [...], "accessToken", "refreshToken" }`; резервные коды показываются только один раз |
+| `POST` | `/auth/2fa/disable` | `{ "code" }` | `{ "accessToken", "refreshToken" }` |
+| `POST` | `/auth/login/2fa` | `{ "challengeToken", "code" }` | Та же форма, что и при входе, плюс `recoveryCodeUsed` и `recoveryCodesLeft` |
+
+Все маршруты защищены JWT, кроме публичного `POST /auth/login/2fa`: `challengeToken` выдаёт вход по паролю, живёт он 5 минут. `enable`, `disable` и вход по резервному коду завершают все остальные сессии.
+
+**Ошибки** содержат `code`: `TWO_FACTOR_NO_PASSWORD`, `TWO_FACTOR_WRONG_PASSWORD`, `TWO_FACTOR_NOT_PENDING`, `TWO_FACTOR_NOT_ENABLED` и `TWO_FACTOR_INVALID_CODE` (`400`; последняя на `/auth/login/2fa` — `401`), `TWO_FACTOR_CHALLENGE_EXPIRED` (`401`), `TWO_FACTOR_ALREADY_ENABLED` (`409`), `TWO_FACTOR_UNAVAILABLE` (`503`). `429` — после 5 неверных кодов за 15 минут или 30 за сутки, а также после 5 попыток ввода пароля в `setup` за 15 минут.
 
 ### Учётные данные восстановления (восстановление сессии на Android)
 
@@ -261,7 +312,7 @@ Content-Type: application/json
 
 { "response": { /* RegistrationResponseJSON */ } }
 ```
-**Ответ** `200 OK` — `{ "ok": true }`. `401`, если регистрация не начата или проверка не прошла.
+**Ответ** `201 Created` — `{ "ok": true }`. `401`, если регистрация не начата или проверка не прошла.
 
 ```http
 DELETE /auth/restore
@@ -280,7 +331,7 @@ Content-Type: application/json
 
 { "response": { /* AuthenticationResponseJSON */ } }
 ```
-Публичный, ограничение 10 запросов/мин с IP. **Ответ** `200 OK` — та же форма, что и при входе. `401` — для неизвестного/просроченного challenge, неизвестных учётных данных, непрошедшей проверки подписи или деактивированного/неподтверждённого пользователя.
+Публичный, ограничение 10 запросов/мин с IP. **Ответ** `201 Created` — та же форма, что и при входе. `401` — для неизвестного/просроченного challenge, неизвестных учётных данных, непрошедшей проверки подписи или деактивированного/неподтверждённого пользователя.
 
 ---
 
@@ -303,16 +354,23 @@ Authorization: Bearer <token>
   "timezone": "UTC",
   "aiResponseMode": "balanced",
   "aiModel": "balanced",
+  "contributeCommunityPrices": false,
+  "themeMode": "system",
+  "accentColor": null,
+  "paymentMethod": null,
+  "paymentHandle": null,
   "paymentMethods": [
     { "method": "revolut", "handle": "johndoe" },
     { "method": "blik", "handle": "+48123456789" }
   ],
-  "isAdmin": false,
-  "createdAt": "2024-01-01T00:00:00Z"
+  "inflationCountry": null,
+  "leafletConsentNoticeAt": null,
+  "createdAt": "2024-01-01T00:00:00.000Z",
+  "isAdmin": false
 }
 ```
 
-`paymentMethods` — упорядоченный (по `sortOrder`) список способов оплаты, которые гостевая ссылка [разделения чека](#разделение-чека) предлагает другу; пустой массив, если пользователь ничего не настроил. О том, как этот список записывается, см. **Заменить способы оплаты** ниже.
+`paymentMethods` — упорядоченный (по `sortOrder`) список способов оплаты, которые гостевая ссылка [разделения чека](#разделение-чека) предлагает другу; пустой массив, если пользователь ничего не настроил. О том, как этот список записывается, см. **Заменить способы оплаты** ниже. `paymentMethod`/`paymentHandle` — прежняя одиночная пара. `leafletConsentNoticeAt` — когда пользователь увидел уведомление о рекламных листовках.
 
 ### Обновить профиль
 
@@ -333,9 +391,9 @@ Content-Type: application/json
 }
 ```
 
-Все поля необязательны: `name`, `currencyCode`, `timezone`, `language`, `contributeCommunityPrices`, `themeMode`, `accentColor` (`null` сбрасывает), `paymentMethod`/`paymentHandle` (устаревшая одиночная пара — лучше **Заменить способы оплаты**), `inflationCountry` (страна для [реальной зарплаты](#реальная-зарплата), `null` — определить по часовому поясу). Переключателей уведомлений здесь **нет** — они в `PATCH /users/me/notification-preferences` (см. [Оповещения об аномалиях](#оповещения-об-аномалиях)).
+Все поля необязательны: `name`, `currencyCode`, `timezone`, `language`, `contributeCommunityPrices`, `themeMode` (`light`, `dark`, `system`), `accentColor` (`#RRGGBB`, `null` сбрасывает), `paymentMethod`/`paymentHandle` (устаревшая одиночная пара — лучше **Заменить способы оплаты**), `inflationCountry` (страна для [реальной зарплаты](#реальная-зарплата), `null` — определить по часовому поясу), `leafletConsentNoticeAt` (только строка `"now"`; время ставит сервер — и так же при `contributeCommunityPrices: true`). Недопустимое значение — `400`; любой другой ключ игнорируется. Переключателей уведомлений здесь **нет** — они в `PATCH /users/me/notification-preferences` (см. [Оповещения об аномалиях](#оповещения-об-аномалиях)).
 
-**Ответ** `200 OK`
+**Ответ** `200 OK` — обновлённый профиль: поля выше плюс `id` и `email`, без `language`.
 
 ### Обновить стиль ответов ИИ
 
@@ -432,7 +490,7 @@ Content-Type: application/json
 { "src": "referral", "loc": "hero", "lang": "pl", "plan": "pro", "referrerRaw": "https://..." }
 ```
 
-Атрибуция первого касания для пользователя, пришедшего до регистрации (все поля необязательны). **Ответ** `204 No Content`. См. `docs/wiki/features/acquisition-tracking.md`.
+Атрибуция первого касания для пользователя, у которого её ещё нет (все поля необязательны). Если источник уже записан, следующие вызовы ничего не меняют. **Ответ** `204 No Content`. См. `docs/wiki/features/acquisition-tracking.md`.
 
 ### Поиск пользователей
 
@@ -478,6 +536,17 @@ Content-Type: application/json
 
 Все поля необязательны. `400` — если `channel` не привязан, если выбран WhatsApp до настройки шаблона или если включение невозможно из-за отсутствия канала доставки (без `channel` выбирается первый привязанный канал, способный доставить дайджест). **Ответ** `200 OK` — обновлённые настройки.
 
+### Выгрузить все мои данные
+
+```http
+GET /users/me/export?includeReceipts=true
+Authorization: Bearer <token>
+```
+
+Один ZIP со всем, что сервер хранит о пользователе, по всем его аккаунтам; `X-Account-Id` не нужен. Внутри `README.txt`, `profile.json`, `user-data.json`, `transactions.csv` и `accounts/<name>_<id>/backup.json` для каждого аккаунта. Аккаунты, которыми пользователь владеет, выгружаются целиком, остальные — только с его собственными записями. `includeReceipts=true` добавляет изображения чеков и вложенные файлы, до 100 МБ; если они не поместились, в архиве будет `export-incomplete.txt`. Подробности: `docs/wiki/features/data-export.md`.
+
+**Ответ** `200 OK` — `application/zip`, отдаётся потоком как `ai-budget-export_<date>.zip`. `429` с `code: "EXPORT_BUSY"`, пока идёт другая выгрузка, или `"EXPORT_RATE_LIMITED"` после 5 выгрузок за час.
+
 ### Удалить аккаунт пользователя
 
 ```http
@@ -485,7 +554,50 @@ DELETE /users/me
 Authorization: Bearer <token>
 ```
 
-Деактивирует пользователя. **Ответ** `200 OK` — `{ "success": true }`.
+Деактивирует пользователя; все его токены перестают работать. Аккаунты и их данные сохраняются. Общие группы, которыми он владел, переходят другому участнику, а его переписка с поддержкой удаляется. **Ответ** `200 OK` — `{ "success": true }`.
+
+---
+
+## Уведомления
+
+История уведомлений пользователя: отправленные ему push-уведомления по всем его аккаунтам. Только JWT — `X-Account-Id` не нужен, отмечать прочитанным может и viewer. Подробности: `docs/wiki/features/notification-history.md`.
+
+### Список уведомлений
+
+```http
+GET /notifications
+Authorization: Bearer <token>
+```
+
+**Ответ** `200 OK` — `UserNotificationListResponse` (`packages/shared-types/src/entities/notification.ts`):
+```json
+{
+  "items": [
+    {
+      "id": "uuid",
+      "type": "budget_alert",
+      "title": "Оповещение о бюджете",
+      "body": "Еда: израсходовано 80% лимита",
+      "data": { "type": "budget_alert", "budgetId": "uuid" },
+      "accountId": "uuid",
+      "readAt": null,
+      "createdAt": "2024-01-15T12:35:00.000Z"
+    }
+  ],
+  "unreadCount": 1
+}
+```
+
+Последние 100 записей за 60 дней. `type` и `accountId` могут быть `null`; `data` определяет, куда ведёт нажатие. Записи об аккаунте или общей группе, к которым у пользователя больше нет доступа, и о чужом личном расходе не показываются. Напоминания о записи трат, оповещения об аномалиях и приглашения в аккаунт сюда не попадают: у оповещений и приглашений свои списки.
+
+### Отметить уведомления прочитанными
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| `POST` | `/notifications/:id/read` | Отметить прочитанной одну запись пользователя; неизвестный id ничего не меняет |
+| `POST` | `/notifications/read-all` | Отметить прочитанными все записи пользователя |
+
+**Ответ** `201 Created` — `{ "success": true }`.
 
 ---
 
@@ -506,7 +618,9 @@ Content-Type: application/json
 }
 ```
 
-**Значения type**: `personal`, `business`, `shared`
+**Значения type**: `personal`, `business`, `shared`, `investment`, `trip`. Обязательны только `name` и `type`; `currencyCode` по умолчанию `USD`. Для `trip` нужен ещё `tripEndDate` и можно передать `tripStartDate` (по умолчанию сегодня).
+
+`409`, если у пользователя уже есть действующий аккаунт типа `personal`, `business` или `investment` (по одному каждого). `403` при достижении лимита аккаунтов тарифа: Free — 3, Pro — 5, Business — без ограничений; удалённые и архивные не считаются. Аккаунты всех типов, кроме `investment`, создаются с категориями по умолчанию.
 
 **Ответ** `201 Created`
 ```json
@@ -538,11 +652,17 @@ Authorization: Bearer <token>
     "type": "personal",
     "currencyCode": "RUB",
     "ownerId": "user-uuid",
-    "role": "owner",
-    "memberCount": 1
+    "icon": null,
+    "isActive": true,
+    "monthAnchorDay": null,
+    "fixedCategoryIds": [],
+    "createdAt": "2024-01-15T10:30:00.000Z",
+    "myRole": "owner"
   }
 ]
 ```
+
+Каждая строка — весь аккаунт (пример сокращён) и роль пользователя в `myRole`. Удалённые и архивные аккаунты не входят; закрытая поездка остаётся в списке.
 
 ### Получить аккаунт
 
@@ -550,6 +670,8 @@ Authorization: Bearer <token>
 GET /accounts/:id
 Authorization: Bearer <token>
 ```
+
+Аккаунт с `myRole` и `members` (у каждого `user: { id, name, email }`). `404`, если пользователь не участник.
 
 ### Обновить аккаунт
 
@@ -565,7 +687,19 @@ Content-Type: application/json
 }
 ```
 
-**Только для владельца.** `monthAnchorDay` (1..31, либо явный `null` для сброса) сдвигает «финансовый месяц» аккаунта для периодов бюджета — например, `10` заставляет месячный период бюджета идти с 10-го по 9-е число вместо с 1-го по последний день месяца. `null`/отсутствие поля означает календарный месяц. Изменение задним числом пересчитывает и прошлые периоды в истории бюджета, не меняя сами расходы/доходы. Дни больше, чем есть в конкретном месяце (например, 31 в феврале), округляются до последнего дня этого месяца. В рамках первой волны это затрагивает только бюджеты (`GET /budgets/:id/progress`, `GET /budgets/:id/history`) — аналитика, отчёты и другие представления по месяцам всё ещё используют календарный месяц.
+**Только для владельца**; для архивного аккаунта — `403` с `code: "ACCOUNT_ARCHIVED"`. Поля, все необязательны: `name`, `currencyCode`, `icon`, `monthAnchorDay`. `monthAnchorDay` (1..31, либо явный `null` для сброса) сдвигает «финансовый месяц» аккаунта для периодов бюджета — например, `10` заставляет месячный период бюджета идти с 10-го по 9-е число вместо с 1-го по последний день месяца. `null`/отсутствие поля означает календарный месяц. Изменение задним числом пересчитывает и прошлые периоды в истории бюджета, не меняя сами расходы/доходы. Дни больше, чем есть в конкретном месяце (например, 31 в феврале), округляются до последнего дня этого месяца. Кроме бюджетов, сервер учитывает его в расчёте свободных денег (Safe-to-Spend), списке счетов к оплате, закрытии месяца, историях месяца, Fat Finder и Wrapped, ежемесячном дайджесте и AI-чате. См. `docs/wiki/features/budgets.md`.
+
+### Отметить категорию как постоянный расход
+
+```http
+PUT /accounts/:id/fixed-categories
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "categoryId": "uuid", "fixed": true }
+```
+
+Для владельца и редакторов. Отмечает (`true`) одну категорию расходов этого аккаунта как постоянный расход или снимает отметку (`false`). `categoryId` — серверный id или `clientId`; `404`, если такой категории в аккаунте нет. **Ответ** `200 OK` — `{ "fixedCategoryIds": ["uuid"] }`; если у категории два id, в списке оба.
 
 ### Удалить аккаунт
 
@@ -574,7 +708,59 @@ DELETE /accounts/:id
 Authorization: Bearer <token>
 ```
 
-**Ответ** `204 No Content`
+Только для владельца. Аккаунт закрывается для всех, но в течение 30 дней его можно восстановить; `400` для аккаунта пользователя по умолчанию. Участники получают уведомление, подключённые приложения теряют доступ. См. `docs/wiki/features/account-restore.md`.
+
+**Ответ** `200 OK` — `{ "success": true }`
+
+### Восстановить удалённый аккаунт
+
+```http
+GET /accounts/deleted
+Authorization: Bearer <token>
+```
+
+Аккаунты, которыми пользователь владел и которые удалил за последние 30 дней, сначала недавно удалённые: `[{ "id", "name", "type", "icon", "currencyCode", "deletedAt", "restorableUntil", "daysLeft" }]`.
+
+```http
+GET /accounts/removed
+Authorization: Bearer <token>
+```
+
+Аккаунты, где пользователь был участником, а удалил их владелец, — чтобы приложение объяснило, куда делся аккаунт: `[{ "id", "name", "ownerName", "restorableUntil" }]`.
+
+```http
+POST /accounts/:id/restore
+Authorization: Bearer <token>
+```
+
+Только для владельца. Возвращает аккаунт вместе с участниками; доступ подключённых приложений остаётся отозванным. `404`, если 30 дней прошли, `403` и `409` — по тем же лимитам, что и при создании аккаунта. **Ответ** `201 Created` — аккаунт.
+
+### Архивировать аккаунт
+
+Архивный аккаунт доступен только для чтения и исчезает из основного списка и всех списков выбора. Обе операции записи — только для владельца. См. `docs/wiki/features/account-archive.md`.
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| `GET` | `/accounts/archived` | Архивные аккаунты, где пользователь участник, в форме **Списка аккаунтов** |
+| `POST` | `/accounts/:id/archive` | Отправить в архив. `400` для аккаунта пользователя по умолчанию и для поездки — для неё есть **Архивировать поездку** ниже |
+| `POST` | `/accounts/:id/unarchive` | Вернуть из архива; `403` и `409` — по тем же лимитам, что и при создании аккаунта. Пропущенные за это время продления подписок не списываются |
+
+**Ответ** операций записи `201 Created` — `{ "success": true }`.
+
+### Передать владение
+
+Владелец предлагает аккаунт другому участнику, и до его согласия ничего не меняется. Предложение действует 14 дней; новое заменяет прежнее. См. `docs/wiki/features/account-ownership-transfer.md`.
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| `GET` | `/accounts/ownership-transfers` | Открытые предложения, сделанные пользователем или ему: `[{ "accountId", "accountName", "fromUserId", "fromUserName", "toUserId", "toUserName", "expiresAt" }]` |
+| `POST` | `/accounts/:id/ownership-transfer` | Владелец. Тело `{ "memberId": "<id строки участника>" }` |
+| `DELETE` | `/accounts/:id/ownership-transfer` | Владелец отменяет предложение или получатель отказывается |
+| `POST` | `/accounts/:id/ownership-transfer/accept` | Получатель становится владельцем, прежний владелец — редактором |
+
+**Ответ** операций записи — `{ "success": true }` (`201` для `POST`, `200` для `DELETE`).
+
+**Ошибки** содержат `code`: `TRANSFER_NOT_ALLOWED` (`400` — личный, архивный или удалённый аккаунт либо участник, который не может войти), `TRANSFER_NEEDS_KEY` (`400` — у участника нет ключа зашифрованного аккаунта), `TRANSFER_GONE` (`409` — предложение закрыто или истекло), `TRANSFER_ACCOUNT_LIMIT` и `TRANSFER_TYPE_TAKEN` (`409` — получателю некуда принять аккаунт).
 
 ### Создать приглашение
 
@@ -584,16 +770,21 @@ Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "invitedEmail": "friend@example.com",
-  "role": "editor"
+  "email": "friend@example.com",
+  "role": "editor",
+  "expiresInDays": 7
 }
 ```
+
+Только для владельца. Все поля необязательны: `email` отправляет код письмом, `invitedUserId` (из **Поиска пользователей**) — push-уведомлением, а без них код нужно передать самому. `role` — `editor` (по умолчанию) или `viewer`; `expiresInDays` — от 1 до 30 (по умолчанию 7).
+
+`400` для личного или архивного аккаунта, `409`, если человек уже участник, `403` при достижении лимита участников тарифа владельца: Free — 1 (только сам владелец), Pro — 5, Business — без ограничений.
 
 **Ответ** `201 Created`
 ```json
 {
   "id": "uuid",
-  "inviteCode": "ABC123XYZ",
+  "inviteCode": "a1b2c3d4",
   "role": "editor",
   "status": "pending",
   "expiresAt": "2024-01-22T10:30:00Z"
@@ -607,12 +798,16 @@ GET /accounts/:id/invitations
 Authorization: Bearer <token>
 ```
 
+Только для владельца. Ожидающие приглашения аккаунта, сначала новые.
+
 ### Отменить приглашение
 
 ```http
 DELETE /accounts/:id/invitations/:invitationId
 Authorization: Bearer <token>
 ```
+
+Только для владельца. **Ответ** `200 OK` — приглашение, уже со `status: "expired"`. `404`, если оно больше не ожидает ответа.
 
 ### Принять приглашение
 
@@ -622,9 +817,11 @@ Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "inviteCode": "ABC123XYZ"
+  "inviteCode": "a1b2c3d4"
 }
 ```
+
+**Ответ** `201 Created` — `{ "member": {...}, "account": {...} }`. `404` для неизвестного кода, `400`, если он использован, истёк или аккаунт в архиве, `409`, если пользователь уже участник.
 
 ### Отклонить приглашение
 
@@ -634,9 +831,11 @@ Authorization: Bearer <token>
 Content-Type: application/json
 
 {
-  "inviteCode": "ABC123XYZ"
+  "inviteCode": "a1b2c3d4"
 }
 ```
+
+**Ответ** `201 Created` — приглашение, уже со `status: "declined"`. `404`, если ожидающего приглашения с таким кодом нет.
 
 ### Список участников
 
@@ -674,12 +873,16 @@ Content-Type: application/json
 }
 ```
 
+Только для владельца. `role` — `editor` или `viewer`; роль самого владельца меняется только через **Передать владение** (здесь — `400`).
+
 ### Удалить участника
 
 ```http
 DELETE /accounts/:id/members/:memberId
 Authorization: Bearer <token>
 ```
+
+Только для владельца; удалить самого владельца нельзя (`400`). В зашифрованном аккаунте удаляется и ключ участника, а `keyRotationNeeded` становится `true`. **Ответ** `200 OK` — `{ "success": true }`.
 
 ### Покинуть аккаунт
 
@@ -688,6 +891,8 @@ POST /accounts/:id/leave
 Authorization: Bearer <token>
 ```
 
+`400` для владельца: ему нужно передать владение или удалить аккаунт. **Ответ** `201 Created` — `{ "success": true }`.
+
 ### Мои ожидающие приглашения
 
 ```http
@@ -695,7 +900,7 @@ GET /accounts/invitations/mine
 Authorization: Bearer <token>
 ```
 
-Ожидающие непросроченные приглашения на e-mail пользователя (при отсутствии строки пользователя возвращает `[]` — никогда не все ожидающие приглашения).
+Ожидающие приглашения, адресованные пользователю по id или e-mail, сначала новые: `[{ "id", "accountId", "accountName", "accountType", "inviterName", "role", "createdAt" }]`. Приглашение с истёкшим сроком может оставаться в списке; ответ на него — `400`.
 
 ### Ответить на приглашение
 
@@ -707,7 +912,7 @@ Content-Type: application/json
 { "action": "accept" }
 ```
 
-`action` — `accept` или `decline`. Приглашение должно быть адресовано вызывающему (проверяется первым делом) и не должно быть просрочено.
+`action` — `accept` или `decline`. Приглашение должно быть адресовано вызывающему (иначе `403`) и не должно быть просрочено (`400`); принять приглашение в архивный аккаунт нельзя (`400`). **Ответ** `200 OK` — при согласии `{ "member", "account" }`, при отказе само приглашение.
 
 ### Обновить мои платёжные данные (кошелёк поездки)
 
@@ -719,7 +924,7 @@ Content-Type: application/json
 { "paymentMethod": "blik", "paymentHandle": "+48 600 100 200" }
 ```
 
-Собственные платёжные данные участника в этом аккаунте, используемые при расчёте поездки. `paymentMethod`: `blik`, `revolut`, `paypal`, `cash`, `other`; `paymentHandle` должен соответствовать `^[A-Za-z0-9+ ._-]{1,50}$`.
+Собственные платёжные данные участника в этом аккаунте, используемые при расчёте поездки. `paymentMethod`: `blik`, `revolut`, `paypal`, `cash`, `other`; `paymentHandle` должен соответствовать `^[A-Za-z0-9+ ._-]{1,50}$`. **Ответ** `200 OK` — сохранённая пара.
 
 ### Архивировать поездку
 
@@ -731,7 +936,7 @@ Content-Type: application/json
 { "force": false }
 ```
 
-Только владелец (иначе `403`). Архивирует аккаунт типа `trip`, делая его доступным только для чтения. `400`, пока есть неподтверждённые транзакции расчёта, если не передан `force: true`. См. `docs/wiki/features/trip-wallet.md`.
+Только владелец (иначе `403`). Закрывает аккаунт типа `trip`: его расходы больше нельзя добавлять, менять, удалять и переносить (`403`). `400`, пока есть неподтверждённые транзакции расчёта, если не передан `force: true`. См. `docs/wiki/features/trip-wallet.md`.
 
 ### Расчёт поездки (settle-up)
 
@@ -765,7 +970,7 @@ Content-Type: application/json
 { "fromUserId": "uuid-a", "toUserId": "uuid-b", "amount": 42.50 }
 ```
 
-После архивации поездки блокируется `TripArchivedGuard` (в статусе `settling` разрешено). **Ответ** — `{ "transactionId", "paymentLink", "manualInstructions", "paymentHandle" }` (`paymentLink` — deep-ссылка Revolut/PayPal, если у получателя она есть).
+`fromUserId` — сам вызывающий (иначе `403`), а платёж должен совпадать с одним из `suggestedTransfers` (иначе `400`). После архивации поездки блокируется `TripArchivedGuard` (в статусе `settling` разрешено). **Ответ** `201 Created` — `{ "transactionId", "paymentLink", "manualInstructions", "paymentHandle" }` (`paymentLink` — deep-ссылка Revolut/PayPal, если у получателя она есть; `manualInstructions` равен `true` для BLIK).
 
 ```http
 PATCH /accounts/:id/settle-up/:txnId/confirm
@@ -775,11 +980,28 @@ X-Account-Id: <account-uuid>
 
 Подтвердить может только получатель. Намеренно без гарда архивации, чтобы платёж «в полёте» в принудительно заархивированной поездке всё ещё можно было подтвердить.
 
+```http
+GET /accounts/:id/settle-up/recap
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Поездка в цифрах — по всей группе и никогда по отдельным участникам; `400`, пока поездка не закончилась. **Ответ** `200 OK` — `TripRecap` (`packages/shared-types/src/dto/expense.ts`): `{ "currencyCode", "fxApproximate", "total", "memberCount", "dayCount", "perPerson", "perPersonPerDay", "biggestDay": { "date", "amount" }, "topCategories": [{ "name", "amount", "percent" }], "expenseCount" }`. См. `docs/wiki/features/trip-recap.md`.
+
+```http
+GET /trip-budget-estimate?days=7&travellers=2
+Authorization: Bearer <token>
+```
+
+Бюджет новой поездки: медиана дневных трат на человека по завершённым поездкам пользователя, в его валюте. Только JWT. `days` (1–365) и `travellers` (1–50) обязательны; `accountIds` (через запятую) ограничивает набор поездок. **Ответ** `200 OK` — `TripBudgetEstimate`: `{ "available": false }`, если подходящих поездок нет, иначе `{ "available": true, "currencyCode", "basedOnTrips", "confidence", "perPersonPerDay", "total", "days", "travellers", "fxApproximate", "categories" }`; `confidence` — `low` для одной поездки и `ok` для нескольких.
+
 ---
 
 ## Расходы
 
-Все эндпоинты расходов требуют заголовок `X-Account-Id`.
+Все эндпоинты расходов требуют заголовок `X-Account-Id`. Любая запись закрыта для viewer, а `:id` принимает серверный id или `clientId` устройства. В заархивированной поездке изменение самого расхода и его документов — `403`.
+
+Суммы, количества и координаты сохранённых записей приходят **строками** (`"29.99"`), даты — в виде даты и времени ISO 8601. Чужой личный расход приходит со скрытыми деталями, а изменить его нельзя; см. `docs/wiki/features/private-expense.md`.
 
 ### Список расходов
 
@@ -795,8 +1017,11 @@ X-Account-Id: <account-uuid>
 | `startDate` | ISO 8601 | Фильтр от даты |
 | `endDate` | ISO 8601 | Фильтр до даты |
 | `categoryId` | UUID | Фильтр по категории |
-| `limit` | number | Макс. результатов (по умолч.: 50) |
-| `offset` | number | Смещение для пагинации |
+| `search` | string | Текст в описании или заметках |
+| `isDebt` | boolean | Только долги (`true`) или всё, кроме долгов (`false`) |
+| `isDebtRepayment` | boolean | То же для возвратов долга |
+| `page` | number | Номер страницы, с 1 (по умолч.: 1) |
+| `limit` | number | Строк на странице, 1–10000 (по умолч.: 20) |
 
 **Ответ** `200 OK`
 ```json
@@ -806,14 +1031,14 @@ X-Account-Id: <account-uuid>
       "id": "uuid",
       "clientId": "client-uuid",
       "categoryId": "uuid",
-      "amount": 1500.00,
+      "amount": "1500",
       "discountAmount": null,
       "currencyCode": "RUB",
       "description": "Обед в ресторане",
-      "date": "2024-01-15",
+      "date": "2024-01-15T00:00:00.000Z",
       "time": "12:30",
-      "locationLat": 55.7558,
-      "locationLng": 37.6173,
+      "locationLat": "55.7558",
+      "locationLng": "37.6173",
       "locationName": "Перекрёсток, ул. Тверская 1",
       "notes": "Деловой обед",
       "receiptUrl": null,
@@ -829,11 +1054,18 @@ X-Account-Id: <account-uuid>
       }
     }
   ],
-  "total": 150,
-  "limit": 50,
-  "offset": 0
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 150,
+    "totalPages": 8,
+    "hasNext": true,
+    "hasPrev": false
+  }
 }
 ```
+
+Сначала новые. Пример сокращён: в строке есть и остальные поля из **Создать расход** (но не изображение чека), а также `items`, `expenseTags`, `expenseChildren`, `categorySplits`, `projectExpenses`, `createdByUserName` и `createdByApp`. Неизвестный параметр запроса — `400`; `source` принимается, но не фильтрует.
 
 ### Создать расход
 
@@ -844,7 +1076,7 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "clientId": "client-generated-uuid",
+  "localId": "client-generated-uuid",
   "categoryId": "uuid",
   "amount": 1500.00,
   "discountAmount": 250.00,
@@ -860,7 +1092,23 @@ Content-Type: application/json
 }
 ```
 
-**Примечание:** `tagIds` — опциональное поле. Теги автоматически привязываются к расходу.
+**Обязательные поля:** `localId` (UUID, созданный клиентом, хранится как `clientId`), `amount` (≥ 0), `currencyCode`, `date` и `source`. Повторная отправка того же `localId` обновляет этот расход, а не добавляет второй. Теги, которых сервер не знает, пропускаются.
+
+**Остальные необязательные поля** (`CreateExpenseDto`, `apps/api/src/modules/expenses/dto/index.ts`):
+
+| Поля | Значение |
+|------|----------|
+| `merchant`, `projectId`, `categoryName` | `categoryName` используется, только если `categoryId` не найден |
+| `depositAmount`, `tipAmount` | Залог за тару и чаевые, оба входят в `amount` |
+| `paymentMethod`, `paymentCard` | `cash`, `card`, `transfer` или `other`; название карты до 40 символов |
+| `items`, `splits` | Строки чека и разбиение по категориям |
+| `receiptImageBase64`, `receiptMimeType`, `receiptImageParts` | Фото чека и до 3 следующих частей длинного чека |
+| `isRecurring`, `recurringId`, `recurringPeriod`, `recurringEndsOn` | Повторяющийся расход и его последний день |
+| `isDebt`, `isDebtRepayment`, `debtContactName`, `debtDueDate`, `relatedDebtIncomeId` | Долги, см. [Долги](#долги) |
+| `isPrivate`, `privateUntil`, `isCleared`, `worthIt` | Скрыт от других участников, сверен с банком, оценка «стоило ли того» |
+| `paidByUserId`, `splitType`, `shares` | Кто заплатил за расход поездки и как он делится |
+| `mergeWithExpenseId`, `externalRef`, `scanAttestation` | Захваченный из банка расход, который заменяет этот чек; номер операции в банке; токен сканирования |
+| `encryptedPayload`, `encryptionKeyVersion` | Сквозное шифрование |
 
 **Отпечаток чека:** `receiptFingerprint` (необязательно, 64 символа SHA-256 в нижнем регистре, возвращается [сканированием чека](#сканирование-чека)) сохраняется, чтобы повторную загрузку того же файла можно было отметить ещё до OCR — см. [Проверка дубликата чека](#проверка-дубликата-чека).
 
@@ -890,6 +1138,8 @@ Content-Type: application/json
 }
 ```
 
+Все поля необязательны, и то, что не передано, не меняется. `tagIds` заменяет весь набор тегов. `localId`, `source`, `items`, `splits`, `categoryName` и поля чека не принимаются (`400`): у строк, разбиения и изображений свои маршруты. Изменение суммы пересчитывает разбиение по категориям из строк чека. **Ответ** `200 OK` — расход.
+
 ### Удалить расход
 
 ```http
@@ -898,11 +1148,11 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+Мягкое удаление. **Ответ** `200 OK` — `{ "success": true }`
 
 ### Массовое обновление расходов
 
-Массовое обновление или мягкое удаление нескольких расходов одним запросом. Обеспечивает работу мобильного режима множественного выбора (массовое удаление / смена категории / добавление тегов).
+Массовое обновление или мягкое удаление нескольких расходов одним запросом. Обеспечивает работу мобильного режима множественного выбора (массовое удаление / смена категории / добавление тегов / проект).
 
 ```http
 PATCH /expenses/bulk
@@ -914,11 +1164,12 @@ Content-Type: application/json
   "ids": ["uuid-1", "uuid-2"],
   "categoryId": "uuid",
   "tagIds": ["tag-uuid-1"],
+  "projectId": "uuid",
   "isDeleted": false
 }
 ```
 
-**Гарды:** `JwtAuthGuard` + `AccountContextGuard` + `ViewerBlockGuard` (операция записи — наблюдателям запрещена).
+**Гарды:** `JwtAuthGuard` + `AccountContextGuard` + `ViewerBlockGuard` + `TripArchivedGuard`.
 
 **Тело** (`BulkUpdateExpensesDto`)
 | Поле | Тип | Описание |
@@ -926,16 +1177,32 @@ Content-Type: application/json
 | `ids` | string[] | Обязательное. От 1 до 500 идентификаторов расходов. |
 | `categoryId` | string \| null | Опциональное. Назначить категорию; `null` очищает её. |
 | `tagIds` | string[] | Опциональное. Теги, добавляемые к каждому расходу. |
-| `isDeleted` | boolean | Опциональное. При `true` мягко удаляет расходы (имеет приоритет над `categoryId`/`tagIds`). |
+| `projectId` | string \| null | Опциональное. Перенести в этот проект; `null` убирает расходы из проекта. `404`, если проект неизвестен. |
+| `isDeleted` | boolean | Опциональное. При `true` мягко удаляет расходы (имеет приоритет над остальными полями). |
 
-**Поведение:** Проверяет, что идентификаторы принадлежат счёту. При `isDeleted: true` найденные расходы мягко удаляются; иначе применяются переданные `categoryId` и/или `tagIds` (теги добавляются, а не заменяют существующие).
+**Поведение:** Id из других аккаунтов и чужие личные расходы пропускаются. При `isDeleted: true` найденные расходы мягко удаляются; иначе применяются переданные поля (теги добавляются, а не заменяют существующие). Если категория не найдена, она не меняется.
 
-**Примечание:** `ids` и `tagIds` могут быть **серверными PK или локальными `clientId` мобильного клиента** (offline-first). Сервис разрешает оба варианта через `OR: [{ id }, { clientId }]`, поэтому синхронизированные и несинхронизированные строки сопоставляются одинаково.
+**Примечание:** `ids`, `tagIds` и `projectId` могут быть **серверными PK или локальными `clientId` мобильного клиента** (offline-first). Сервис разрешает оба варианта через `OR: [{ id }, { clientId }]`, поэтому синхронизированные и несинхронизированные строки сопоставляются одинаково.
 
 **Ответ** `200 OK`
 ```json
 { "updated": 2 }
 ```
+
+### Отметить расходы сверенными
+
+```http
+PATCH /expenses/cleared
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "ids": ["uuid-1", "uuid-2"], "cleared": true }
+```
+
+Ставит или снимает отметку «сверено с банком» ровно у этих расходов. Закрыто для viewer и для заархивированной поездки. До 5000 id (серверные или `clientId`); `cleared` по умолчанию `true`. Запланированные расходы пропускаются. См. `docs/wiki/features/transaction-cleared-mark.md`.
+
+**Ответ** `200 OK` — `{ "updated": 2 }`, число расходов, у которых отметка изменилась.
 
 ### Позиции расхода
 
@@ -953,9 +1220,10 @@ X-Account-Id: <account-uuid>
   {
     "id": "uuid",
     "description": "Яблоки органические",
-    "quantity": 2.0,
-    "unitPrice": 199.00,
-    "totalPrice": 398.00,
+    "quantity": "2",
+    "unitPrice": "199",
+    "totalPrice": "398",
+    "lineDiscount": "0",
     "sortOrder": 0
   }
 ]
@@ -979,7 +1247,9 @@ Content-Type: application/json
 }
 ```
 
-`lineDiscount` (необязательно, ≥ 0, принимается и при обновлении) — скидка, напечатанная на этой строке; разделение чека пропорционально учитывает её в долях.
+`lineDiscount` (необязательно, ≥ 0, принимается и при обновлении) — скидка, напечатанная на этой строке; разделение чека пропорционально учитывает её в долях. Если скидки строк в сумме больше `discountAmount` чека, он повышается до этой суммы.
+
+`expenseAmount` (необязательно, ≥ 0, при создании и обновлении) — новая сумма всего расхода после изменения, записывается в одной транзакции со строкой. Без него сумма расхода не меняется. Любое изменение строк пересчитывает разбиение по категориям. **Ответ** `201 Created` — позиция.
 
 #### Обновить позицию
 
@@ -998,10 +1268,12 @@ Content-Type: application/json
 #### Удалить позицию
 
 ```http
-DELETE /expenses/:id/items/:itemId
+DELETE /expenses/:id/items/:itemId?expenseAmount=398
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
+
+`expenseAmount` необязателен, как и выше. **Ответ** `200 OK` — `{ "success": true }`.
 
 ### Изображение чека
 
@@ -1021,7 +1293,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-`mimeType` — `image/jpeg` для фото или `application/pdf` для PDF-чеков (например, из Telegram).
+`mimeType` — `image/jpeg` для фото или `application/pdf` для PDF-чеков (например, из Telegram). `404`, если у расхода нет изображения чека.
 
 #### Сохранить изображение чека
 
@@ -1032,9 +1304,12 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "imageBase64": "data:image/jpeg;base64,/9j/4AAQ..."
+  "imageBase64": "/9j/4AAQ...",
+  "mimeType": "image/jpeg"
 }
 ```
+
+`imageBase64` — чистый base64, без префикса `data:`; `mimeType` по умолчанию `image/jpeg`. Остальные части прежнего длинного чека удаляются. **Ответ** `200 OK` — `{ "success": true }`.
 
 #### Удалить изображение чека
 
@@ -1044,6 +1319,93 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+Удаляет все части чека. **Ответ** `200 OK` — `{ "success": true }`.
+
+### Части чека
+
+Длинный чек, снятый по частям (до 4), сверху вниз. Часть 1 — это изображение чека выше. См. `docs/wiki/features/long-receipt.md`.
+
+```http
+GET /expenses/:id/receipt-parts
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+**Ответ** `200 OK` — `[{ "index": 1, "imageBase64": "...", "mimeType": "image/jpeg" }]` или `[]`, если чека нет. `?from=2` не включает часть 1.
+
+```http
+PUT /expenses/:id/receipt-parts
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "parts": [ { "imageBase64": "/9j/4AAQ...", "mimeType": "image/jpeg" } ] }
+```
+
+Закрыто для viewer. Заменяет весь чек на 1–4 изображения (JPEG, PNG или WebP, до 8 МБ каждое; PDF нельзя). **Ответ** `200 OK` — `{ "success": true }`.
+
+### Документы расхода
+
+Файлы, прикреплённые к расходу, например счёт или гарантия: не более 3 на расход, до 5 МБ каждый, PDF, JPEG, PNG или WebP. См. `docs/wiki/features/expense-documents.md`.
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| `GET` | `/expenses/:id/documents` | Список: `[{ "id", "name", "mimeType", "sizeBytes", "createdAt" }]` |
+| `POST` | `/expenses/:id/documents` | Прикрепить. Тело `{ "name", "mimeType", "dataBase64" }`; `201` и новая запись |
+| `GET` | `/expenses/:id/documents/:docId` | Один документ с `dataBase64` |
+| `DELETE` | `/expenses/:id/documents/:docId` | Удалить; `{ "success": true }` |
+
+Запись закрыта для viewer и для заархивированной поездки. `400` с сообщением `document_name`, `document_mime`, `document_empty` или `document_size`; `409` с `documents_limit` или, для расхода со сквозным шифрованием, `documents_encrypted`.
+
+### Хранилище чеков
+
+Все расходы с изображением чека, без самих изображений. См. `docs/wiki/features/receipt-vault.md`.
+
+```http
+GET /expenses/receipts?search=lidl&page=1&limit=30
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+**Параметры запроса** (все необязательны)
+| Параметр | Описание |
+|----------|----------|
+| `search` | Текст в названии магазина или описании |
+| `merchant` | Точное название магазина, без учёта регистра |
+| `categoryId`, `categoryName` | Категория по id или `clientId`; имя используется, только если id не передан |
+| `startDate`, `endDate` | Диапазон дат, оба дня включены |
+| `minAmount`, `maxAmount` | Диапазон сумм, в валюте каждого расхода |
+| `page`, `limit` | Страница с 1; от 1 до 60 строк (по умолчанию 30) |
+
+**Ответ** `200 OK` — `{ "data": [{ "id", "clientId", "merchant", "description", "amount", "currencyCode", "date", "encrypted", "isPdf" }], "pagination": {...} }`; `amount` здесь — число. Записи со сквозным шифрованием не попадают в выборку с фильтром по тексту, магазину или сумме.
+
+```http
+GET /expenses/receipts/merchants
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+**Ответ** `200 OK` — `[{ "name", "count" }]`: до 300 магазинов для фильтра, сначала те, где чеков больше.
+
+```http
+GET /expenses/receipts/export?startDate=2024-01-01&endDate=2024-12-31&includeIncome=true
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Те же фильтры одним ZIP, который отдаётся потоком: изображения и `index.csv`, не более 100 расходов и 100 МБ. `includeIncome=true` добавляет собственные документы доходов пользователя за те же даты. Если архив обрезан по размеру, в нём есть `export-incomplete.txt`.
+
+**Ответ** `200 OK` — `application/zip` с заголовками `X-Export-Count`, `X-Export-Truncated`, `X-Export-Skipped-Encrypted` и `X-Export-Income-Truncated`. `404`, если ничего не найдено, `409` с `code: "RECEIPT_EXPORT_ENCRYPTED"`, если все найденные записи зашифрованы.
+
+### Стоило ли того?
+
+Оценка, стоила ли покупка своих денег: задаётся полем `worthIt` расхода (`true`, `false` или `null`). Запланированные расходы, долги и доли других людей в разделённом чеке не учитываются. См. `docs/wiki/features/worth-it-rating.md`.
+
+| Метод | Путь | Описание |
+|-------|------|----------|
+| `GET` | `/expenses/worth-it/summary` | Параметры `from`, `to` (необязательные даты). `{ "byCategory", "byMerchant" }`, каждый — список `{ "key", "label", "currencyCode", "ratedSpend", "notWorthSpend", "regretShare", "ratedCount" }`, сначала с большим `regretShare` (0–1); валюты не смешиваются |
+| `GET` | `/expenses/worth-it/check-in` | Неоценённые покупки за последние 14 дней, сначала крупные. Параметры `minAmount` (по умолчанию 10) и `limit` (1–10, по умолчанию 3) |
+
 ### Остановить повторение
 
 ```http
@@ -1052,7 +1414,22 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer. Ставит расходу `isRecurring: false`, и ежедневный cron повторяющихся расходов перестаёт клонировать серию; история сохраняется.
+Закрыто для viewer. Ставит `isRecurring: false` всем расходам серии, и ежедневный cron повторяющихся расходов перестаёт добавлять новые; история сохраняется. **Ответ** `200 OK` — `{ "id": "uuid", "isRecurring": false }`.
+
+### Задать окончание серии
+
+```http
+PATCH /expenses/:id/recurring-end
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "endsOn": "2025-06-30" }
+```
+
+Закрыто для viewer. Последний день повторяющегося расхода включительно; `null` — без окончания. Действует на всю серию. `400`, если расход не входит в серию. См. `docs/wiki/features/recurring-expenses.md`.
+
+**Ответ** `200 OK` — `{ "id": "uuid", "recurringEndsOn": "2025-06-30T00:00:00.000Z" }`.
 
 ### Перенести расход в другой аккаунт
 
@@ -1065,9 +1442,9 @@ Content-Type: application/json
 { "targetAccountId": "uuid" }
 ```
 
-Закрыто для viewer и для заархивированной поездки на стороне источника; вызывающий должен быть не-viewer участником целевого аккаунта. Категория переносится по имени без учёта регистра (иначе очищается); теги, связи с проектами и разбиения по категориям снимаются; конфликт `clientId` в целевом аккаунте решается новым UUID. Расходы со сквозным шифрованием отклоняются с `400`.
+Закрыто для viewer и для заархивированной поездки на стороне источника; вызывающий должен быть не-viewer участником целевого аккаунта. Категории расхода и его строк переносятся по имени без учёта регистра (иначе очищаются); теги, связи с проектами, разбиения по категориям, доли поездки и привязки к детям снимаются; конфликт `clientId` в целевом аккаунте решается новым UUID. `400` — для расхода со сквозным шифрованием или связанного с группой (`code: "EXPENSE_LINKED"`), `409` с `code: "EXPENSE_ALREADY_IN_TARGET"` — если в целевом аккаунте уже есть та же банковская операция.
 
-**Ответ** `200 OK` — `{ "id": "uuid", "accountId": "target-uuid", "categoryId": "uuid-or-null" }`.
+**Ответ** `201 Created` — `{ "id": "uuid", "accountId": "target-uuid", "categoryId": "uuid-or-null" }`.
 
 ### Объединить два расхода
 
@@ -1084,15 +1461,15 @@ Content-Type: application/json
 }
 ```
 
-Закрыто для viewer. Вливает `mergeId` в `keepId` (например, автоматически захваченное банковское уведомление и отсканированный чек той же покупки). Каждый флаг `fieldChoices`, равный `true`, берёт это поле у объединяемой строки; остающаяся строка сохраняет свою сумму и валюту. Позиции чека переходят к ней, если своих у неё нет.
+Закрыто для viewer. Вливает `mergeId` в `keepId` (например, автоматически захваченное банковское уведомление и отсканированный чек той же покупки). Остающийся расход сохраняет свою сумму и валюту, а `merchant`, `notes`, `categoryId`, проект и изображение чека берёт у объединяемого, если своих нет; флаг `fieldChoices`, равный `true`, берёт поле, даже если своё есть. Теги обоих расходов объединяются всегда, поэтому `tagIds` ни на что не влияет. Позиции чека переходят к остающемуся расходу, если своих у него нет. `400`, если хотя бы один из расходов личный.
 
-**Ответ** `200 OK` — `{ "keptId": "uuid", "mergedId": "uuid" }`.
+**Ответ** `201 Created` — `{ "keptId": "uuid", "mergedId": "uuid" }`.
 
 ---
 
 ## Доходы
 
-Все эндпоинты доходов требуют заголовок `X-Account-Id`.
+Все эндпоинты доходов требуют заголовок `X-Account-Id`. Любая запись закрыта для viewer, а `:id` принимает серверный id или `clientId` устройства. Суммы сохранённых записей приходят строками, даты — в виде даты и времени ISO 8601, как и у расходов.
 
 ### Список доходов
 
@@ -1108,8 +1485,11 @@ X-Account-Id: <account-uuid>
 | `startDate` | ISO 8601 | Фильтр от даты |
 | `endDate` | ISO 8601 | Фильтр до даты |
 | `categoryId` | UUID | Фильтр по категории |
-| `limit` | number | Макс. результатов (по умолч.: 50) |
-| `offset` | number | Смещение для пагинации |
+| `search` | string | Текст в описании или заметках |
+| `isDebt` | boolean | Только долги (`true`) или всё, кроме долгов (`false`) |
+| `isDebtRepayment` | boolean | То же для возвратов долга |
+| `page` | number | Номер страницы, с 1 (по умолч.: 1) |
+| `limit` | number | Строк на странице, 1–10000 (по умолч.: 20) |
 
 **Ответ** `200 OK`
 ```json
@@ -1119,10 +1499,10 @@ X-Account-Id: <account-uuid>
       "id": "uuid",
       "clientId": "client-uuid",
       "categoryId": "uuid",
-      "amount": 200000.00,
+      "amount": "200000",
       "currencyCode": "RUB",
       "description": "Зарплата за январь",
-      "date": "2024-01-15",
+      "date": "2024-01-15T00:00:00.000Z",
       "notes": "Основной доход",
       "syncVersion": 1,
       "createdAt": "2024-01-15T10:00:00Z",
@@ -1133,11 +1513,18 @@ X-Account-Id: <account-uuid>
       }
     }
   ],
-  "total": 10,
-  "limit": 50,
-  "offset": 0
+  "pagination": {
+    "page": 1,
+    "limit": 20,
+    "total": 10,
+    "totalPages": 1,
+    "hasNext": false,
+    "hasPrev": false
+  }
 }
 ```
+
+Сначала новые. Пример сокращён: в строке есть все сохранённые поля, а также `incomeTags`, `projectIncomes`, `createdByUserName` и `createdByApp`.
 
 ### Создать доход
 
@@ -1157,6 +1544,8 @@ Content-Type: application/json
   "date": "2024-01-15T00:00:00Z"
 }
 ```
+
+**Обязательные поля:** `localId`, `amount` (≥ 0), `currencyCode` и `date`; повторная отправка того же `localId` обновляет этот доход. **Остальные необязательные поля:** `source` (по умолчанию `manual`), `categoryName` (используется, только если `categoryId` не найден), `tagIds`, `projectId`, `isDebt`, `isDebtRepayment`, `debtContactName`, `debtDueDate`, `relatedDebtExpenseId`, `childBenefitChildId` (ребёнок, на которого получено пособие), `encryptedPayload`, `encryptionKeyVersion`.
 
 **Ответ** `201 Created`
 
@@ -1182,6 +1571,8 @@ Content-Type: application/json
 }
 ```
 
+Все поля из **Создать доход**, кроме `localId`, `source` и `categoryName`, каждое необязательно. **Ответ** `200 OK` — доход.
+
 ### Удалить доход
 
 ```http
@@ -1190,7 +1581,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+Мягкое удаление. **Ответ** `200 OK` — `{ "success": true }`
 
 ### Массовое обновление доходов
 
@@ -1207,46 +1598,161 @@ Content-Type: application/json
 
 **Ответ** `200 OK` — `{ "updated": 2 }`.
 
----
+### Документы дохода
 
-## Бюджеты
+Расчётные листы, счета и другие файлы, прикреплённые к доходу. Типы и лимиты те же, что в разделе **Документы расхода**. Видит и меняет файлы только участник, который добавил доход: все остальные, включая владельца аккаунта, получают `403`. См. `docs/wiki/features/income-documents.md`.
 
-Все эндпоинты бюджетов требуют заголовок `X-Account-Id`.
+| Метод | Путь | Описание |
+|-------|------|----------|
+| `GET` | `/incomes/:id/documents` | Список: `[{ "id", "name", "mimeType", "sizeBytes", "createdAt" }]` |
+| `POST` | `/incomes/:id/documents` | Прикрепить (закрыто для viewer). Тело `{ "name", "mimeType", "dataBase64" }`; `201` и новая запись |
+| `GET` | `/incomes/:id/documents/:docId` | Один документ с `dataBase64` |
+| `DELETE` | `/incomes/:id/documents/:docId` | Удалить (закрыто для viewer); `{ "success": true }` |
+| `GET` | `/incomes/document-marks` | `{ "incomeIds": [...] }` — серверные id и `clientId` доходов пользователя, у которых есть файл |
+| `GET` | `/incomes/documents` | Все документы доходов пользователя. Параметры, все необязательны: `search` (имя файла или описание), `startDate`, `endDate`, `minAmount`, `maxAmount`, `page`, `limit` (1–60, по умолчанию 30). `{ "data": [{ "documentId", "incomeId", "name", "mimeType", "sizeBytes", "date", "description", "category", "amount", "currencyCode", "encrypted" }], "pagination": {...} }` |
+| `GET` | `/incomes/documents/export` | Те же фильтры одним ZIP с `income-index.csv`, который отдаётся потоком, не более 300 файлов и 100 МБ. Заголовки `X-Export-Count`, `X-Export-Truncated`, `X-Export-Skipped-Encrypted`; `404` и `409` — как при выгрузке чеков |
 
-### Список бюджетов
+### Привязать возврат
+
+Отмечает доход как возврат денег за прежний расход. См. `docs/wiki/features/refund-linked-expense.md`.
 
 ```http
-GET /budgets
+GET /incomes/:id/refund-candidates
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+До 20 расходов, за которые мог быть этот возврат, сначала самые подходящие: та же валюта, последние 180 дней до даты дохода, невозвращённого остатка хватает. **Ответ** `200 OK` — `[{ "id", "description", "merchant", "amount", "currencyCode", "date", "categoryId", "refundedAmount", "refundableAmount", "score" }]`.
+
+```http
+PUT /incomes/:id/refund-link
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "expenseId": "uuid" }
+```
+
+Закрыто для viewer. `400`, если валюты разные, возвраты превысили бы расход или одна из записей не подходит (долги, запланированные расходы, доли других людей в разделённом чеке, зашифрованные записи). **Ответ** `200 OK` — доход с `refundOfExpenseId`.
+
+```http
+DELETE /incomes/:id/refund-link
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Закрыто для viewer. Снимает привязку. **Ответ** `200 OK` — доход.
+
+---
+
+## Комментарии к операциям
+
+Обсуждение расхода или дохода в общем аккаунте. JWT + контекст аккаунта; комментировать может и viewer. Для личного аккаунта и аккаунта со сквозным шифрованием — `403`, для чужого личного расхода — `404`. См. `docs/wiki/features/transaction-comments.md`.
+
+### Список комментариев
+
+```http
+GET /transaction-comments?entityType=expense&entityId=<uuid>
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+`entityType` — `expense` или `income`; `entityId` — серверный id или `clientId`.
+
+**Ответ** `200 OK` — до 200 комментариев, сначала старые:
+```json
+[
+  {
+    "id": "uuid",
+    "entityType": "expense",
+    "entityId": "uuid",
+    "authorUserId": "uuid",
+    "authorName": "Анна",
+    "body": "Это на день рождения?",
+    "createdAt": "2024-01-15T12:35:00.000Z"
+  }
+]
+```
+
+### Количество комментариев
+
+```http
+GET /transaction-comments/counts?entityType=expense&ids=<uuid-1>,<uuid-2>
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Для значков в списке; учитываются первые 200 id. **Ответ** `200 OK` — `{ "<uuid-1>": 3 }`: ключи — переданные id, без тех, у которых комментариев нет. `{}` там, где комментарии недоступны.
+
+### Добавить комментарий
+
+```http
+POST /transaction-comments
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "entityType": "expense", "entityId": "uuid", "body": "Это на день рождения?" }
+```
+
+`body` — от 1 до 1000 символов. Участник, добавивший операцию, получает push-уведомление, если комментарий написал не он сам. **Ответ** `201 Created` — комментарий.
+
+### Удалить комментарий
+
+```http
+DELETE /transaction-comments/:id
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Удалить можно только свой комментарий (иначе `403`). **Ответ** `200 OK` — `{ "deleted": true }`.
+
+---
+
+## Бюджеты
+
+Все эндпоинты бюджетов работают с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Запись закрыта для viewer. `:id` — серверный id или клиентский `clientId`. Денежные поля самого бюджета (`amount`) приходят строками, вычисленные значения — числами.
+
+### Список бюджетов
+
+```http
+GET /budgets?isActive=true
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+`isActive` необязателен. Сначала новые. Бюджет без `categoryAllocations` охватывает все траты.
+
 **Ответ** `200 OK`
 ```json
-{
-  "data": [
-    {
-      "id": "uuid",
-      "clientId": "client-uuid",
-      "name": "Бюджет на еду",
-      "amount": 30000.00,
-      "currencyCode": "RUB",
-      "period": "monthly",
-      "startDate": "2024-01-01",
-      "endDate": null,
-      "categoryId": "uuid",
-      "alertThreshold": 80,
-      "isActive": true,
-      "syncVersion": 1,
-      "category": {
-        "id": "uuid",
-        "name": "Еда и рестораны",
-        "icon": "utensils",
-        "color": "#FF6B6B"
+[
+  {
+    "id": "uuid",
+    "clientId": "client-uuid",
+    "name": "Бюджет на еду",
+    "amount": "30000",
+    "currencyCode": "RUB",
+    "period": "monthly",
+    "startDate": "2024-01-01T00:00:00.000Z",
+    "endDate": null,
+    "alertThreshold": 80,
+    "isActive": true,
+    "syncVersion": 1,
+    "categoryAllocations": [
+      {
+        "categoryId": "uuid",
+        "amount": "30000",
+        "category": {
+          "id": "uuid",
+          "name": "Еда и рестораны",
+          "icon": "utensils",
+          "color": "#FF6B6B"
+        }
       }
-    }
-  ]
-}
+    ],
+    "periodOverrides": []
+  }
+]
 ```
 
 ### Создать бюджет
@@ -1258,20 +1764,22 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "clientId": "client-generated-uuid",
+  "localId": "client-generated-uuid",
   "name": "Бюджет на еду",
   "amount": 30000.00,
   "currencyCode": "RUB",
   "period": "monthly",
   "startDate": "2024-01-01",
-  "categoryId": "uuid",
-  "alertThreshold": 80
+  "alertThreshold": 80,
+  "categories": [{ "categoryId": "uuid", "amount": 30000.00 }]
 }
 ```
 
 **Значения period**: `daily`, `weekly`, `monthly`, `yearly`, `custom`
 
-**Ответ** `201 Created`
+`localId`, `name`, `amount`, `currencyCode`, `period` и `startDate` обязательны. Необязательны: `endDate`, `alertThreshold` (процент, по умолчанию 80) и `categories`; `categoryId` — серверный id, `clientId` или название категории, а элемент, которому не нашлось категории в аккаунте, пропускается. Создание **идемпотентно по `localId`**: повторная отправка возвращает существующий бюджет.
+
+**Ответ** `201 Created` — бюджет в том же виде, что и в списке.
 
 ### Получить прогресс бюджета
 
@@ -1281,24 +1789,39 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+Прогресс текущего периода; месячный период учитывает день начала финансового месяца аккаунта. `limit` — лимит этого периода: `amount` бюджета или лимит на период, если он задан (тогда его строка лежит в `periodOverride`). В `spent` не входят запланированные расходы и суммы, которые должны вернуть при разделении чека; возвраты вычтены. `projectedTotal` — прогноз на период плюс `scheduledPayments` (неоплаченные платежи по планам в этом периоде); пока прошло слишком мало времени для прогноза, вместо него берётся `spent`. `estimatedExhaustionDate` есть, только если деньги закончатся до конца периода; `categoryBreakdown` — только у бюджета с категориями. См. `docs/wiki/features/budgets.md`.
+
 **Ответ** `200 OK`
 ```json
 {
-  "budget": {
-    "id": "uuid",
-    "name": "Бюджет на еду",
-    "amount": 30000.00,
-    "period": "monthly"
-  },
+  "budget": { "id": "uuid", "name": "Бюджет на еду", "amount": "30000", "period": "monthly" },
+  "periodStart": "2024-01-01T00:00:00.000Z",
+  "periodEnd": "2024-01-31T23:59:59.999Z",
+  "limit": 30000,
   "spent": 19530.00,
   "remaining": 10470.00,
-  "percentage": 65.1,
-  "daysRemaining": 15,
+  "overBy": 0,
+  "percentageUsed": 65.1,
+  "isOverBudget": false,
+  "daysRemaining": 16,
+  "projectedTotal": 40362.00,
+  "scheduledPayments": 0,
   "dailyBurnRate": 1302.00,
-  "dailyAllowance": 698.00,
-  "projectedTotal": 39060.00,
-  "estimatedExhaustionDate": "2024-01-23",
-  "onTrack": true
+  "estimatedExhaustionDate": "2024-01-24T09:00:00.000Z",
+  "categoryBreakdown": [
+    {
+      "categoryId": "uuid",
+      "categoryName": "Еда и рестораны",
+      "categoryColor": "#FF6B6B",
+      "allocated": 30000,
+      "spent": 19530.00,
+      "remaining": 10470.00,
+      "percentageUsed": 65.1,
+      "isOverBudget": false,
+      "ownSpent": 19530.00,
+      "subcategories": []
+    }
+  ]
 }
 ```
 
@@ -1316,6 +1839,10 @@ Content-Type: application/json
 }
 ```
 
+Любое поле создания, кроме `localId`, а также `isActive`. `categories` заменяет весь список категорий бюджета. Смена `currencyCode` удаляет лимиты на отдельные периоды.
+
+**Ответ** `200 OK` — обновлённый бюджет.
+
 ### Удалить бюджет
 
 ```http
@@ -1324,7 +1851,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — `{ "success": true }`
 
 ### Получить бюджет
 
@@ -1345,7 +1872,7 @@ Content-Type: application/json
 { "amount": 1500, "note": "holidays" }
 ```
 
-Меняет лимит только текущего или следующего периода; `amount` бюджета не меняется. `note` необязательна (до 200 символов). Возвращает бюджет с `periodOverrides`. `400` — для бюджета `custom`, если `periodStart` не первый день текущего или следующего периода, при шифровании уровня 2+, а также для заметки на уровне 1. Наблюдатель получает `403`. `DELETE` по тому же пути отменяет изменение. Прогресс возвращает действующий `limit`; записи истории содержат `limit`, `baseLimit`, `isAdjusted`, `note`.
+Меняет лимит только текущего или следующего периода; `amount` бюджета не меняется. `note` необязательна (до 200 символов). Возвращает бюджет с `periodOverrides`. `400` — для бюджета `custom`, если `periodStart` не первый день текущего или следующего периода, при шифровании уровня 2+, а также для заметки на уровне 1. Наблюдатель получает `403`. `DELETE /budgets/:id/period-limits/:periodStart` отменяет изменение и возвращает бюджет. `amount` — от 0.01. Прогресс возвращает действующий `limit`; записи истории содержат `limit`, `baseLimit`, `isAdjusted`, `note`. См. `docs/wiki/features/budget-period-limit.md`.
 
 ### История бюджета
 
@@ -1355,20 +1882,51 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Прошлые периоды бюджета, от старых к новым. `periods` по умолчанию 6, ограничивается диапазоном 1–12; месячные периоды учитывают день начала финансового месяца аккаунта. Бюджет `custom` возвращает `[]`.
+Текущий период и предыдущие, от старых к новым. `periods` по умолчанию 6, ограничивается диапазоном 1–12; месячные периоды учитывают день начала финансового месяца аккаунта. Бюджет `custom` возвращает `[]`.
 
 **Ответ** `200 OK`
 ```json
 [
-  { "periodStart": "2026-08-01", "periodEnd": "2026-08-31", "limit": 2000, "actual": 2140.50, "isOverBudget": true }
+  {
+    "periodStart": "2026-08-01T00:00:00.000Z",
+    "periodEnd": "2026-08-31T23:59:59.999Z",
+    "limit": 2000,
+    "baseLimit": 2000,
+    "isAdjusted": false,
+    "note": null,
+    "actual": 2140.50,
+    "isOverBudget": true
+  }
 ]
+```
+
+### Подсказки лимитов
+
+```http
+GET /budgets/suggestions
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Предлагаемые месячные лимиты по категориям в валюте отображения пользователя: округлённая медиана трёх последних полных финансовых месяцев. Категории нужны траты хотя бы в двух из них. Если траты есть меньше чем в двух месяцах, приходит `eligible: false` и пустой список. Без AI, бесплатно.
+
+**Ответ** `200 OK`
+```json
+{
+  "eligible": true,
+  "currencyCode": "PLN",
+  "monthsWithData": 3,
+  "suggestions": [
+    { "categoryId": "uuid", "categoryName": "Продукты", "amount": 1500, "monthsWithSpend": 3, "alreadyBudgeted": false }
+  ]
+}
 ```
 
 ---
 
 ## Категории
 
-Все эндпоинты категорий требуют заголовок `X-Account-Id`.
+Все эндпоинты категорий работают с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Для записи нужна роль `editor` или выше.
 
 ### Список категорий
 
@@ -1378,22 +1936,29 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+Сначала системные категории, затем собственные категории аккаунта, по названию. Архивные тоже приходят (`isArchived: true`).
+
 **Ответ** `200 OK`
 ```json
-{
-  "data": [
-    {
-      "id": "uuid",
-      "name": "Еда и рестораны",
-      "icon": "utensils",
-      "color": "#FF6B6B",
-      "type": "expense",
-      "isSystem": true,
-      "parentId": null,
-      "syncVersion": 1
-    }
-  ]
-}
+[
+  {
+    "id": "uuid",
+    "clientId": "client-uuid",
+    "accountId": "uuid",
+    "name": "Еда и рестораны",
+    "icon": "utensils",
+    "color": "#FF6B6B",
+    "type": "expense",
+    "isSystem": false,
+    "systemKey": null,
+    "nameCustomized": false,
+    "parentId": null,
+    "isArchived": false,
+    "coicopDivision": "CP01",
+    "spendingNature": null,
+    "syncVersion": 1
+  }
+]
 ```
 
 ### Создать категорию
@@ -1415,7 +1980,11 @@ Content-Type: application/json
 
 **Значения type**: `expense`, `income`
 
-Необязательный `clientId` (локальный id устройства) делает создание **идемпотентным**: повторная отправка с тем же `clientId` возвращает строку, созданную в первый раз. Обновление и удаление понимают `:id` и как серверный PK, и как этот `clientId`.
+Обязательны только `name` и `type`. Необязательный `clientId` (локальный id устройства) делает создание **идемпотентным**: повторная отправка с тем же `clientId` возвращает строку, созданную в первый раз. Если такое название в аккаунте уже есть (или это та же встроенная категория на другом языке), возвращается эта категория, при необходимости восстановленная из архива. Все маршруты ниже понимают `:id` и как серверный id, и как этот `clientId`.
+
+Уровней вложенности два: `400` (`Invalid parent category`), если родитель сам является подкатегорией, находится в архиве, имеет другой `type` или если одна из двух категорий — категория залога за тару.
+
+**Ответ** `201 Created` — категория.
 
 ### Обновить категорию
 
@@ -1432,7 +2001,11 @@ Content-Type: application/json
 }
 ```
 
-`coicopDivision` (`TOTAL`, `CP01` … `CP13`) задаёт ценовую группу, с весом которой категория учитывается в [реальной зарплате](#реальная-зарплата); изменение сбрасывает кэш реальной зарплаты аккаунта.
+`coicopDivision` (`TOTAL`, `CP01` … `CP13`) задаёт ценовую группу, с весом которой категория учитывается в [реальной зарплате](#реальная-зарплата); изменение сбрасывает кэш реальной зарплаты аккаунта. `spendingNature` (`essential`, `flexible` или `null` — значение по умолчанию) определяет, куда категория попадёт в [обязательных и необязательных тратах](#обязательные-и-необязательные-траты). Для системной категории оба поля дают `403`.
+
+Принимаются также `type`, `icon`, `parentId` (`null` делает категорию корневой). Категории с подкатегориями нельзя назначить родителя (`400`). `409` — если такие название и тип уже есть у другой категории аккаунта, в том числе удалённой: `details` содержит `{ "name", "type", "conflictIsDeleted" }`.
+
+**Ответ** `200 OK` — обновлённая категория.
 
 ### Удалить категорию
 
@@ -1442,13 +2015,66 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+Помечает удалённой категорию, на которую ничего не ссылается.
+
+**Ответ** `200 OK` — категория с `isDeleted: true`.
+
+- `404` — категория не найдена.
+- `409` — у неё остались связанные записи. Перенесите их через **Объединить категории** или отправьте категорию в архив.
+
+```json
+{
+  "statusCode": 409,
+  "message": "Category has related records",
+  "details": {
+    "expenses": 5,
+    "incomes": 0,
+    "budgetCategories": 1,
+    "splits": 0,
+    "children": 0
+  }
+}
+```
+
+Системная категория — одна строка на все аккаунты, поэтому её удаление скрывает категорию у всех.
+
+### Объединить категории
+
+```http
+POST /categories/:id/merge
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "targetId": "uuid" }
+```
+
+Переносит расходы, доходы, части разделённых расходов, строки чеков, выученные правила, лимиты бюджетов и подкатегории в `targetId`, затем помечает исходную категорию удалённой. Если обе категории есть в одном бюджете, их лимиты складываются. Отмены нет. `400` — исходная категория системная; цель — та же категория, архивная или другого `type`; категория или её живые записи зашифрованы. См. `docs/wiki/features/category-merge.md`.
+
+**Ответ** `201 Created`
+```json
+{
+  "merged": true,
+  "sourceId": "uuid",
+  "targetId": "uuid",
+  "moved": { "expenses": 12, "incomes": 0, "splits": 2, "budgetCategories": 1, "children": 0 }
+}
+```
+
+### Архивировать и восстановить категорию
+
+| Метод и путь | Действие |
+|--------------|----------|
+| `POST /categories/:id/archive` | Убирает категорию и её подкатегории из списков выбора и автоматической категоризации; существующие записи её сохраняют |
+| `POST /categories/:id/restore` | Возвращает категорию с подкатегориями, а для подкатегории — и её родителя |
+
+Оба отвечают `201 Created` с `{ "categories": [ ... ] }`: все категории, состояние которых изменилось; пусто, если менять было нечего. `400` — для системной категории. См. `docs/wiki/features/category-archive.md`.
 
 ---
 
 ## Теги
 
-Все эндпоинты тегов требуют заголовок `X-Account-Id`.
+Все эндпоинты тегов работают с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Запись закрыта для viewer. id тега и расхода — серверный или клиентский `clientId`.
 
 ### Список тегов
 
@@ -1458,21 +2084,22 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+Сначала самые используемые.
+
 **Ответ** `200 OK`
 ```json
-{
-  "data": [
-    {
-      "id": "uuid",
-      "name": "командировка",
-      "color": "#3498DB",
-      "icon": "briefcase",
-      "usageCount": 12,
-      "syncVersion": 1,
-      "createdAt": "2026-01-15T10:00:00Z"
-    }
-  ]
-}
+[
+  {
+    "id": "uuid",
+    "clientId": "client-uuid",
+    "name": "командировка",
+    "color": "#3498DB",
+    "icon": "briefcase",
+    "usageCount": 12,
+    "syncVersion": 1,
+    "createdAt": "2026-01-15T10:00:00.000Z"
+  }
+]
 ```
 
 ### Создать тег
@@ -1486,11 +2113,14 @@ Content-Type: application/json
 {
   "name": "командировка",
   "color": "#3498DB",
-  "icon": "briefcase"
+  "icon": "briefcase",
+  "clientId": "client-generated-id"
 }
 ```
 
-**Ответ** `201 Created`
+Обязательно только `name` (до 30 символов); `color` — `#RRGGBB`, `icon` — до 50 символов. Создание идемпотентно по названию: существующий тег возвращается без изменений, удалённый восстанавливается.
+
+**Ответ** `201 Created` — тег.
 
 ### Обновить тег
 
@@ -1514,7 +2144,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — тег с `isDeleted: true`.
 
 ### Добавить тег к расходу
 
@@ -1524,7 +2154,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `201 Created`
+**Ответ** `201 Created` — `{ "success": true }`
 
 ### Удалить тег с расхода
 
@@ -1534,7 +2164,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — `{ "success": true }`
 
 REST-маршрута для тегов **дохода** нет: методы `TagsService.addToIncome`/`removeFromIncome` существуют, но ни один контроллер их не открывает.
 
@@ -1542,7 +2172,7 @@ REST-маршрута для тегов **дохода** нет: методы `T
 
 ## Проекты
 
-Все эндпоинты проектов требуют заголовок `X-Account-Id`.
+Все эндпоинты проектов работают с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Запись закрыта для viewer. id проекта, расхода и дохода — серверный или клиентский `clientId`.
 
 ### Список проектов
 
@@ -1555,29 +2185,28 @@ X-Account-Id: <account-uuid>
 **Параметры запроса**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `archived` | boolean | Фильтр по статусу архивации |
+| `archived` | boolean | `false` убирает архивные проекты; без параметра или с `true` возвращаются все |
 
 **Ответ** `200 OK`
 ```json
-{
-  "data": [
-    {
-      "id": "uuid",
-      "clientId": "client-uuid",
-      "name": "Ремонт кухни",
-      "description": "Полный ремонт кухни",
-      "color": "#E74C3C",
-      "icon": "home",
-      "startDate": "2026-01-01",
-      "endDate": "2026-03-31",
-      "budget": 300000.00,
-      "currencyCode": "RUB",
-      "isArchived": false,
-      "syncVersion": 1,
-      "createdAt": "2026-01-01T10:00:00Z"
-    }
-  ]
-}
+[
+  {
+    "id": "uuid",
+    "clientId": "client-uuid",
+    "name": "Ремонт кухни",
+    "description": "Полный ремонт кухни",
+    "color": "#E74C3C",
+    "icon": "home",
+    "startDate": "2026-01-01T00:00:00.000Z",
+    "endDate": "2026-03-31T00:00:00.000Z",
+    "budget": "300000",
+    "currencyCode": "RUB",
+    "isArchived": false,
+    "syncVersion": 1,
+    "createdAt": "2026-01-01T10:00:00.000Z",
+    "_count": { "projectExpenses": 8, "projectIncomes": 0 }
+  }
+]
 ```
 
 ### Получить проект
@@ -1589,7 +2218,7 @@ X-Account-Id: <account-uuid>
 ```
 
 **Ответ** `200 OK`
-Возвращает проект с привязанными расходами и доходами.
+Проект и его связи: `projectExpenses[].expense` и `projectIncomes[].income`.
 
 ### Создать проект
 
@@ -1612,7 +2241,9 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `201 Created`
+Обязательны только `localId` (UUID) и `name` (до 100 символов); `description` — до 500, `color` — `#RRGGBB`, `icon` — до 50. Создание идемпотентно по `localId`: повторная отправка обновляет тот же проект.
+
+**Ответ** `201 Created` — проект.
 
 ### Обновить проект
 
@@ -1637,7 +2268,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — проект с `isDeleted: true`.
 
 ### Добавить расход в проект
 
@@ -1652,7 +2283,9 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `201 Created`
+`expenseId` должен быть UUID.
+
+**Ответ** `201 Created` — связь.
 
 ### Удалить расход из проекта
 
@@ -1662,7 +2295,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — связь с `isDeleted: true`.
 
 ### Добавить доход в проект
 
@@ -1677,7 +2310,9 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `201 Created`
+`incomeId` должен быть UUID.
+
+**Ответ** `201 Created` — связь.
 
 ### Удалить доход из проекта
 
@@ -1687,7 +2322,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — связь с `isDeleted: true`.
 
 ### Получить аналитику проекта
 
@@ -1700,8 +2335,6 @@ X-Account-Id: <account-uuid>
 **Ответ** `200 OK`
 ```json
 {
-  "projectId": "uuid",
-  "projectName": "Ремонт кухни",
   "totalExpenses": 192000.00,
   "totalIncome": 0,
   "netAmount": -192000.00,
@@ -1725,6 +2358,8 @@ X-Account-Id: <account-uuid>
   ]
 }
 ```
+
+Суммы складываются как записаны, без пересчёта валют. У проекта без бюджета `budgetRemaining` равен `null`; расходы без категории собраны под `categoryId: "uncategorized"`.
 
 ---
 
@@ -1758,35 +2393,30 @@ Content-Type: application/json
 }
 ```
 
-**Валидация**: от 2 до 10 разделений на расход.
+Закрыто для viewer. Список заменяет прежнее разделение. `:id` — только серверный id. `categoryId` — серверный id, `clientId` или название категории; `400`, если такой категории в аккаунте нет. Число частей и совпадение их суммы с суммой расхода маршрут не проверяет, поэтому это должен делать клиент. Разделить приватный расход другого участника нельзя.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created` — расход целиком; разделение лежит в `categorySplits`:
 ```json
 {
-  "splits": [
+  "id": "expense-uuid",
+  "categorySplits": [
     {
       "id": "uuid",
       "expenseId": "expense-uuid",
       "categoryId": "food-uuid",
-      "amount": 1800.00,
-      "percentage": 60,
+      "amount": "1800",
+      "percentage": "60",
       "notes": "Продукты",
-      "category": {
-        "id": "food-uuid",
-        "name": "Еда и рестораны"
-      }
+      "category": { "id": "food-uuid", "name": "Еда и рестораны" }
     },
     {
       "id": "uuid",
       "expenseId": "expense-uuid",
       "categoryId": "household-uuid",
-      "amount": 1200.00,
-      "percentage": 40,
+      "amount": "1200",
+      "percentage": "40",
       "notes": "Бытовая химия",
-      "category": {
-        "id": "household-uuid",
-        "name": "Бытовые товары"
-      }
+      "category": { "id": "household-uuid", "name": "Бытовые товары" }
     }
   ]
 }
@@ -1800,7 +2430,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+Закрыто для viewer. **Ответ** `200 OK` — `{ "success": true }`
 
 **Примечание:** Если расход разделён, аналитика агрегирует по категориям разделения вместо единственной категории расхода.
 
@@ -1808,7 +2438,7 @@ X-Account-Id: <account-uuid>
 
 ## Кошелёк
 
-Все эндпоинты кошелька требуют заголовок `X-Account-Id`.
+Все эндпоинты кошелька работают с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Запись закрыта для viewer.
 
 ### Установить баланс
 
@@ -1819,11 +2449,15 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "clientId": "client-generated-uuid",
+  "localId": "client-generated-uuid",
   "currencyCode": "RUB",
   "initialAmount": 300000.00
 }
 ```
+
+Задаёт начальный баланс валюты: создаёт строку либо обновляет её и возвращает, если она была удалена. `localId` необязателен; `initialAmount` не может быть отрицательным.
+
+**Ответ** `201 Created` — строка баланса.
 
 ### Список балансов
 
@@ -1839,13 +2473,13 @@ X-Account-Id: <account-uuid>
   {
     "id": "uuid",
     "currencyCode": "RUB",
-    "initialAmount": 300000.00,
+    "initialAmount": "300000",
     "syncVersion": 1
   },
   {
     "id": "uuid",
     "currencyCode": "EUR",
-    "initialAmount": 2000.00,
+    "initialAmount": "2000",
     "syncVersion": 1
   }
 ]
@@ -1870,6 +2504,26 @@ X-Account-Id: <account-uuid>
 оно должно переживать следующую транзакцию в ней. Чтобы вернуть, задайте для неё
 баланс заново.
 
+**Ответ** `200 OK`
+```json
+{
+  "balances": [
+    {
+      "currencyCode": "EUR",
+      "initialAmount": 2000,
+      "totalIncomes": 500,
+      "totalExpenses": 320.50,
+      "totalExchangedIn": 0,
+      "totalExchangedOut": 0,
+      "totalTransferredIn": 0,
+      "totalTransferredOut": 0,
+      "totalAdjustments": -20,
+      "currentBalance": 2159.50
+    }
+  ]
+}
+```
+
 ### Сводки по всем моим аккаунтам
 
 ```http
@@ -1881,6 +2535,37 @@ X-Account-Id: <account-uuid>
 Балансы кошелька для **всех** аккаунтов пользователя за один запрос — форме перевода нужен баланс и другого аккаунта. Гард контекста аккаунта на уровне класса остаётся, но `X-Account-Id` намеренно игнорируется: членства перечисляются по пользователю; каждая строка строится тем же `buildWalletBalanceRow`, что и в `GET /wallet/summary`, поэтому оба экрана показывают одинаковый баланс. См. `docs/wiki/features/account-transfers.md`.
 
 **Ответ** `200 OK` — `{ "accounts": [ { "accountId": "uuid", "balances": [ /* как в сводке кошелька */ ] } ] }`.
+
+### Исправить баланс
+
+```http
+POST /wallet/adjustments
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "currencyCode": "PLN", "actualBalance": 1214.50 }
+```
+
+Записывает разницу между настоящим балансом и рассчитанным. Меняется только кошелёк; траты, бюджеты и аналитика остаются прежними. Закрыто для viewer; для архивной поездки — `403`. `400` — для валюты, которой нет в кошельке. Если разницы нет, `adjustment` равен `null` и ничего не сохраняется. `untrackedThisMonth` — сумма исправлений в меньшую сторону за этот месяц в этой валюте. См. `docs/wiki/features/wallet-balance-true-up.md`.
+
+**Ответ** `201 Created`
+```json
+{
+  "adjustment": {
+    "id": "uuid",
+    "accountId": "uuid",
+    "currencyCode": "PLN",
+    "delta": -35.5,
+    "balanceBefore": 1250,
+    "balanceAfter": 1214.5,
+    "createdAt": "2026-12-01T10:00:00.000Z"
+  },
+  "untrackedThisMonth": 35.5
+}
+```
+
+`GET /wallet/adjustments` возвращает все исправления аккаунта, сначала новые, массивом таких же объектов.
 
 ### История баланса (по дням)
 
@@ -1913,16 +2598,17 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Чистое изменение баланса по каждой валюте за каждый календарный месяц (доход +, расход −, обмен ±, переводы ±). `months` по умолчанию `6`, ограничено диапазоном `1`–`12`. Возвращаются все месяцы диапазона, включая месяцы без операций.
+Чистое изменение баланса по каждой валюте за каждый календарный месяц (доход +, расход −, обмен ±, переводы ±, исправления баланса ±). `months` по умолчанию `6`, ограничено диапазоном `1`–`12`. Возвращаются все месяцы диапазона, включая месяцы без операций; в `deltas` есть только валюты, по которым были движения. `adjustments` повторяет исправления, уже учтённые в `deltas`. `monthEndRates` — курсы на последний день каждого месяца, кроме текущего (`1 EUR = курс`); если курсы получить не удалось, месяца в ответе нет. См. `docs/wiki/features/wallet-balance-history.md`.
 
 **Ответ** `200 OK`
 ```json
 {
   "months": [
-    { "month": "2026-01", "deltas": { "USD": 320.00, "EUR": -50.00 } },
-    { "month": "2026-02", "deltas": { "USD": -120.50, "EUR": 0 } }
+    { "month": "2026-01", "deltas": { "USD": 320.00, "EUR": -50.00 }, "adjustments": { "EUR": -50.00 } },
+    { "month": "2026-02", "deltas": { "USD": -120.50 }, "adjustments": {} }
   ],
-  "currencies": ["USD", "EUR"]
+  "currencies": ["USD", "EUR"],
+  "monthEndRates": { "2026-01": { "EUR": 1, "USD": 1.08 } }
 }
 ```
 
@@ -1939,13 +2625,13 @@ X-Account-Id: <account-uuid>
 из своих движений заново, в отличие от валюты, у которой строки никогда не было
 (см. **Получить сводку по кошельку**).
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — `{ "success": true }`; `404`, если у валюты нет строки баланса.
 
 ---
 
 ## Правила категорий для продавцов
 
-Выученные связи `продавец → категория`. Правило создаётся/обновляется автоматически, когда расходу с указанным продавцом назначается категория; при будущих импортах из банков и Wise соответствующая категория подставляется автоматически. Все эндпоинты требуют JWT + заголовок `X-Account-Id`.
+Выученные связи `продавец → категория`. Правило запоминается, когда пользователь меняет категорию или продавца у расхода — по одному или массово; приватные расходы ничему не учат, а разовое исключение из привычной категории продавца не запоминается. Категорию подставляют импорт из банков и Wise, распознавание чеков и подсказки категорий; правило с архивной категорией приостановлено. Аккаунт берётся из заголовка `X-Account-Id` (без него — аккаунт по умолчанию). См. `docs/wiki/features/merchant-category-rules.md`.
 
 ### Список правил
 
@@ -1964,6 +2650,7 @@ X-Account-Id: <account-uuid>
     "categoryId": "uuid",
     "categoryName": "Shopping",
     "categoryIcon": "cart",
+    "categoryArchived": false,
     "createdAt": "2026-06-15T10:00:00.000Z",
     "updatedAt": "2026-06-15T10:00:00.000Z"
   }
@@ -1980,7 +2667,7 @@ X-Account-Id: <account-uuid>
 
 Перестаёт автоматически назначать эту категорию. **Роль viewer заблокирована** (403).
 
-**Ответ** `200 OK`
+**Ответ** `200 OK` с пустым телом; `404`, если в этом аккаунте такого правила нет.
 
 ### Предпросмотр повторного применения правила
 
@@ -1990,7 +2677,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Сколько существующих расходов этого продавца лежит в других категориях и перейдёт в категорию правила.
+Сколько существующих расходов этого продавца лежит в других категориях и перейдёт в категорию правила. Запланированные, долговые, зашифрованные расходы и суммы к возврату при разделении чека не учитываются.
 
 **Ответ** `200 OK`
 ```json
@@ -2015,13 +2702,13 @@ Content-Type: application/json
 { "categoryIds": ["uuid"] }
 ```
 
-Закрыто для viewer. Переносит расходы продавца из перечисленных исходных категорий в категорию правила. **Ответ** `200 OK` — `{ "updated": 5 }`.
+Закрыто для viewer. Переносит расходы продавца из перечисленных исходных категорий в категорию правила. В `categoryIds` нужен хотя бы один id. **Ответ** `201 Created` — `{ "updated": 5 }`; `0`, если категория правила в архиве.
 
 ---
 
 ## Обмен валют
 
-Все эндпоинты обмена валют требуют заголовок `X-Account-Id`.
+Все эндпоинты обмена валют работают с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Запись закрыта для viewer. `:id` — серверный id или клиентский `clientId`. Суммы и `exchangeRate` сохранённого обмена приходят строками.
 
 ### Создать обмен
 
@@ -2032,7 +2719,7 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "clientId": "client-generated-uuid",
+  "localId": "client-generated-uuid",
   "fromCurrency": "RUB",
   "toCurrency": "EUR",
   "fromAmount": 100000.00,
@@ -2043,13 +2730,21 @@ Content-Type: application/json
 }
 ```
 
+Обязательно всё, кроме `notes`. `400`, если валюты совпадают.
+
+**Ответ** `201 Created` — обмен.
+
 ### Список обменов
 
 ```http
-GET /currency-exchanges
+GET /currency-exchanges?startDate=2024-01-01&endDate=2024-01-31&currency=EUR
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
+
+Все фильтры необязательны; `currency` ищет в обеих валютах обмена.
+
+**Ответ** `200 OK` — массив обменов, сначала новые.
 
 ### Получить курсы валют
 
@@ -2067,9 +2762,12 @@ X-Account-Id: <account-uuid>
     "EUR": 0.0092,
     "GBP": 0.0079,
     "USD": 0.011
-  }
+  },
+  "updatedAt": "2024-01-15T10:00:00.000Z"
 }
 ```
+
+`base` по умолчанию `USD`. Возвращаются только поддерживаемые приложением валюты. Курсы кэшируются на час; если провайдер недоступен, приходят последние известные с прежним `updatedAt`.
 
 ### Получить обмен
 
@@ -2086,6 +2784,8 @@ DELETE /currency-exchanges/:id
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
+
+**Ответ** `200 OK` — `{ "success": true }`
 
 ### Обновить обмен
 
@@ -2110,7 +2810,7 @@ Content-Type: application/json
 
 Все три эндпоинта закрыты `JwtAuthGuard + AccountContextGuard`, то есть обычный заголовок
 `X-Account-Id` от мобильного клиента принимается, но сервис **полностью его игнорирует** —
-тот же precedent, что и `GET /wallet/summaries`. `ViewerBlockGuard` нет: наблюдатель может
+так же, как `GET /wallet/summaries`. `ViewerBlockGuard` нет: наблюдатель может
 задать личную цель по курсу так же, как валюту отображения или акцентный цвет.
 
 ### Создать оповещение
@@ -2130,7 +2830,8 @@ Content-Type: application/json
 
 `direction` — `above` или `below`; сравнивается всегда курс вида `1 fromCurrency =
 <rate> toCurrency`. Обе валюты должны быть из поддерживаемого списка
-(`USD`, `EUR`, `PLN`, `GBP`, `UAH`, `RUB`, `BYN`) и различаться. `targetRate` проверяется
+(`USD`, `EUR`, `PLN`, `GBP`, `UAH`, `RUB`, `BYN`, `CZK`, `SEK`, `NOK`, `DKK`, `HUF`,
+`RON`, `CHF`, `BRL`) и различаться. `targetRate` проверяется
 на диапазон `[0.000001, 999999]` — колонка `Decimal(12,6)`.
 
 **Ответ** `201 Created`
@@ -2160,7 +2861,7 @@ GET /rate-watches
 Authorization: Bearer <token>
 ```
 
-Все оповещения текущего пользователя, новые первыми — **включая уже сработавшие**
+Все оповещения текущего пользователя, новые первыми — **включая сработавшие за последние 90 дней**
 (`isActive: false`): это единственная запись о том, что оповещение отработало. Фильтрация
 по конкретной паре выполняется на клиенте.
 
@@ -2195,8 +2896,8 @@ Authorization: Bearer <token>
 ```
 
 Удаление — это и способ отключить оповещение: отдельной настройки уведомлений для
-`rate_watch_hit` нет (само существование оповещения и есть согласие — тот же precedent,
-что `account_invitation` / `split_payment_claimed`). Строка другого пользователя даёт
+`rate_watch_hit` нет (само существование оповещения и есть согласие, так же как у
+`account_invitation` / `split_payment_claimed`). Строка другого пользователя даёт
 `404 Not Found`, а не `403`, чтобы ответ не выдавал её существование.
 
 ### Как выполняется проверка
@@ -2204,7 +2905,7 @@ Authorization: Bearer <token>
 `ExchangeRateAlertCron` запускается раз в час (`0 * * * *`), листает активные оповещения
 через `paginateById` и группирует каждую страницу по `fromCurrency` перед вызовом общего
 `ExchangeRateService` — поэтому один прогон стоит не более одного запроса к провайдеру на
-каждую отслеживаемую `fromCurrency` (максимум 7), независимо от числа пользователей и
+каждую `fromCurrency` на странице активных оповещений, независимо от числа пользователей и
 оповещений. Неизвестный курс `toCurrency` пропускается и проверяется через час.
 
 Оповещение **одноразовое**: при попадании строка переводится в `isActive: false` с
@@ -2212,34 +2913,38 @@ Authorization: Bearer <token>
 отправили его дважды), а при неудачной отправке возвращается в активное состояние, чтобы
 следующий прогон повторил — у одноразового оповещения нет другой поверхности, которая
 сообщила бы о срабатывании, поэтому потерянный пуш не должен стать окончательным. Пуш
-(`rate_watch_hit`, локализован на всех 9 языках) несёт только `{ fromCurrency, toCurrency }`
-и открывает экран обмена в мобильном приложении с уже выбранной парой.
+(`rate_watch_hit`, локализован на всех языках приложения) несёт
+`{ fromCurrency, toCurrency, watchId, targetRate }` и открывает экран обмена в мобильном приложении с уже выбранной парой.
+
+Ежедневная задача (`0 3 * * *`) удаляет оповещения, сработавшие больше 90 дней назад.
 
 ---
 
 ## Переводы между счетами
 
-Эндпоинты закрыты `JwtAuthGuard + AccountContextGuard`, то есть заголовок `X-Account-Id`
-**обязателен**, и счёт, от имени которого вы действуете, должен быть стороной перевода
+Эндпоинты закрыты `JwtAuthGuard + AccountContextGuard`, то есть вы действуете от имени
+счёта из `X-Account-Id` (без него — счёта по умолчанию), и он должен быть стороной перевода
 (отправителем или получателем). Для записи дополнительно требуется быть участником
-**обоих** счетов и не быть наблюдателем на списывающей стороне — правило «изменить или
+**обоих** счетов и не быть наблюдателем на списывающей стороне, а оба счёта не должны быть удалены или в архиве — правило «изменить или
 удалить перевод может тот, кто мог бы его создать», проверяется на каждой записи, а не
 только при смене счетов.
 
 `GET` возвращает все переводы, которые касаются счёта, **независимо от автора**: кошелёк
 считает переводы по счёту без фильтра по пользователю, поэтому баланс общего счёта и так
-всегда учитывал перевод, сделанный другим участником (ABA-473). Поле `userId` в строке —
+всегда учитывал перевод, сделанный другим участником. Поле `userId` в строке —
 только атрибуция автора.
 
 Перевод можно перенести на счета, при которых текущий счёт перестаёт быть стороной, —
 именно так с экрана Family исправляется «эти деньги ушли на House, а не на Family»: строка
-переезжает к двум счетам, которым теперь принадлежит (ABA-472).
+переезжает к двум счетам, которым теперь принадлежит. Суммы и
+`exchangeRate` приходят строками. См. `docs/wiki/features/account-transfers.md`.
 
 ### Создать перевод
 
 ```http
 POST /account-transfers
 Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
@@ -2266,16 +2971,39 @@ Content-Type: application/json
 потерян, возвращает существующую строку, а не дубликат и не `500` (на это опирается
 очередь записи в мобильном приложении).
 
+`countAsIncome` (по умолчанию `false`) и `notes` (до 500 символов) необязательны.
+
 **Ответ** `201 Created`
+```json
+{
+  "id": "uuid",
+  "clientId": "client-generated-uuid",
+  "userId": "user-uuid",
+  "fromAccountId": "source-account-uuid",
+  "fromCurrency": "USD",
+  "fromAmount": "1000",
+  "toAccountId": "destination-account-uuid",
+  "toCurrency": "EUR",
+  "toAmount": "920",
+  "exchangeRate": "0.92",
+  "date": "2024-01-15T00:00:00.000Z",
+  "notes": "Ежемесячный перевод на личный",
+  "countAsIncome": false,
+  "linkedIncomeId": null,
+  "createdAt": "2024-01-15T12:00:00.000Z",
+  "updatedAt": "2024-01-15T12:00:00.000Z"
+}
+```
 
 ### Список переводов
 
 ```http
 GET /account-transfers
 Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK` — массив переводов для текущего пользователя.
+**Ответ** `200 OK` — массив таких же объектов, сначала новые.
 
 ### Изменить перевод
 
@@ -2314,18 +3042,72 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Помечает удалённым перевод и связанный с ним доход (если он есть).
+Помечает удалённым перевод и связанный с ним доход (если он есть). Если перевод был сделан из сохранённой записи, запись возвращается.
 
 **Ответ** `200 OK`
 ```json
 { "success": true }
 ```
 
+### Превратить запись в перевод
+
+Превращает сохранённый расход или доход текущего счёта в перевод на `otherAccountId` или с него. Нужно быть участником обоих счетов и ни в одном не быть наблюдателем.
+
+```http
+GET /account-transfers/convert/preview?kind=expense&rowId=<id>&otherAccountId=<account-uuid>
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Показывает, что произойдёт, ничего не записывая. `rowId` — серверный id или `clientId`. `blocker` — причина, по которой запись нельзя превратить, или `null`: `planned`, `debt`, `split`, `group`, `recurring`, `encrypted`, `private`, `linked`, `amount`. `losses` — что не перейдёт в перевод: `receipt`, `documents`, `items`, `tags`, `project`. `candidates` — встречные записи другого счёта с той же суммой и валютой в пределах трёх дней.
+
+**Ответ** `200 OK`
+```json
+{
+  "blocker": null,
+  "losses": ["receipt"],
+  "direction": "out",
+  "amount": 500,
+  "currencyCode": "PLN",
+  "date": "2026-12-01",
+  "candidates": [
+    { "id": "uuid", "kind": "income", "date": "2026-12-02", "amount": 500, "currencyCode": "PLN", "description": null, "losses": [] }
+  ]
+}
+```
+
+```http
+POST /account-transfers/convert
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{
+  "kind": "expense",
+  "rowId": "expense-uuid",
+  "otherAccountId": "other-account-uuid",
+  "localId": "client-generated-uuid",
+  "counterpartId": "income-uuid"
+}
+```
+
+Помечает удалённой запись (и запись `counterpartId`, если она передана) и создаёт перевод; идемпотентно по `localId`. `otherCurrency` и `otherAmount` необязательны: без них и без встречной записи вторая сторона получает ту же сумму и валюту, а при другой валюте `otherAmount` нужен. Закрыто для viewer.
+
+**Ответ** `201 Created` — перевод. Ошибки содержат `code`: `400` `CONVERT_BLOCKED`, `CONVERT_BAD_COUNTERPART`, `CONVERT_AMOUNT_REQUIRED`; `409` `CONVERT_ROW_GONE`.
+
+```http
+POST /account-transfers/:id/undo-conversion
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Удаляет перевод и возвращает записи, из которых он сделан. Закрыто для viewer. **Ответ** `201 Created` — `{ "success": true }`; `400` `NOT_A_CONVERSION` для обычного перевода.
+
 ---
 
 ## Инсайты
 
-Требуется заголовок `X-Account-Id`.
+Работает с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию). Маршруты с пометкой **Pro** на бесплатном тарифе отвечают `403` с `code: "TIER_REQUIRED"`; остальные бесплатны и доступны для чтения роли viewer.
 
 ### Получить инсайты
 
@@ -2352,7 +3134,7 @@ X-Account-Id: <account-uuid>
     {
       "budgetId": "uuid",
       "budgetName": "Бюджет на еду",
-      "estimatedExhaustionDate": "2024-01-25",
+      "estimatedExhaustionDate": "2024-01-25T09:00:00.000Z",
       "dailyBurnRate": 1302.00,
       "daysRemaining": 15,
       "projectedTotal": 39060.00,
@@ -2361,6 +3143,8 @@ X-Account-Id: <account-uuid>
   ]
 }
 ```
+
+`anomalies` — категории, где траты хотя бы на 30% выше среднего за те же дни трёх предыдущих месяцев, в валюте отображения пользователя. `predictions` — все активные бюджеты с цифрами из их прогресса, в валюте самого бюджета; если бюджета хватает на период, `estimatedExhaustionDate` нет. Полностью зашифрованный аккаунт (уровень 2) получает пустые списки и `encryptionRestricted: true`.
 
 ### Получить Inflation Shield (щит от инфляции)
 
@@ -2384,7 +3168,7 @@ X-Account-Id: <account-uuid>
       "projectedPrice": 27.10,
       "quantity": 3,
       "projectedSaving": 3.17,
-      "store": null,
+      "store": "Lidl",
       "currencyOriginal": "PLN",
       "affordableToday": true
     }
@@ -2398,7 +3182,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-`items[].projectedSaving` — это оценка по модели «наполовину пройденной линейной рампы»: `(projectedPrice − currentPrice) / 2 × quantity`, а не полный разрыв на конец горизонта. `store` в Plan 1 равен `null` (только персональные данные; community-буст отложен). `savedSoFar` — реализованная экономия, засчитанная при фактической покупке рекомендованного товара, просуммированная с конвертацией валют в `baseCurrency`. При `hasEnoughData: false` возвращается пустой массив `items` — данных ниже порога (≥3 ценовые точки на товар).
+`items[].projectedSaving` — это оценка по модели «наполовину пройденной линейной рампы»: `(projectedPrice − currentPrice) / 2 × quantity`, а не полный разрыв на конец горизонта. `store` — продавец последней покупки этого товара или `null`. `savedSoFar` — реализованная экономия, засчитанная при фактической покупке рекомендованного товара, просуммированная с конвертацией валют в `baseCurrency`. При `hasEnoughData: false` возвращается пустой массив `items` — ни у одного товара нет достаточной истории цен (по умолчанию не меньше 3 цен за срок не короче 14 дней). См. `docs/wiki/features/inflation-shield.md`.
 
 **DTO** (`packages/shared-types/src/dto/insights.ts`): `InflationShieldResponse`, `ShieldItem`.
 
@@ -2410,7 +3194,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Бесплатно (без гарда тарифа). Главное число на домашнем экране: `max(0, (walletBalance + expectedIncome − obligations − buffer) / daysRemaining)` до конца месяца или до следующего ожидаемого дохода — что наступит раньше. Кэшируется на 5 минут по аккаунту и валюте.
+Бесплатно (без гарда тарифа). Главное число на домашнем экране: `max(0, (walletBalance + expectedIncome − obligations − buffer) / daysRemaining)`, где obligations — подписки, регулярные расходы, платежи по планам и взносы на цели, до конца (финансового) месяца аккаунта или до следующего ожидаемого дохода — что наступит раньше. Кэшируется на 5 минут по аккаунту и валюте. `walletBalanceUnset: true` — начальный баланс ни разу не задавали, и кошелёк считается от нуля.
 
 **Ответ** `200 OK` — `SafeToSpendResponse` (`packages/shared-types/src/dto/insights.ts`):
 ```json
@@ -2419,13 +3203,135 @@ X-Account-Id: <account-uuid>
   "safeToSpendToday": 84.20,
   "projectedAvailable": 1010.40,
   "daysRemaining": 12,
-  "horizonDate": "2026-10-10",
-  "incomeInferred": true,
+  "horizonDate": "2026-09-30",
+  "incomeInferred": false,
   "fxApproximate": false,
-  "breakdown": { "walletBalance": 2400, "expectedIncome": 0, "upcomingSubscriptions": 120, "upcomingRecurring": 800, "goalContributions": 469.60, "buffer": 0 },
-  "computedAt": "2026-09-27T10:00:00.000Z"
+  "walletBalanceUnset": false,
+  "breakdown": { "walletBalance": 2400, "expectedIncome": 0, "upcomingSubscriptions": 120, "upcomingRecurring": 800, "upcomingInstallments": 0, "goalContributions": 469.60, "buffer": 0 },
+  "computedAt": "2026-09-19T10:00:00.000Z"
 }
 ```
+
+### Прогноз баланса
+
+```http
+GET /insights/cash-flow-forecast
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Баланс аккаунта на ближайшие 30 дней по дням, в валюте отображения пользователя: регулярный доход, подписки, регулярные и запланированные расходы, платежи по планам, взятые долги и обычный день прочих трат. Без AI. Кэшируется на 5 минут.
+
+**Ответ** `200 OK` — `CashFlowForecastResponse`; в `days` 31 запись, первая — сегодня:
+```json
+{
+  "baseCurrency": "PLN",
+  "startBalance": 2400,
+  "typicalDailySpend": 62.4,
+  "spendingHistoryShort": false,
+  "days": [ { "date": "2026-12-01", "balance": 2400, "scheduled": 0 } ],
+  "events": [ { "date": "2026-12-05", "kind": "subscription", "label": "Netflix", "amount": -43 } ],
+  "lowest": { "date": "2026-12-31", "balance": 485 },
+  "endBalance": 485,
+  "fxApproximate": false,
+  "walletBalanceUnset": false,
+  "irregularDailyIncome": 0,
+  "expectedInflows": [],
+  "computedAt": "2026-12-01T10:00:00.000Z"
+}
+```
+
+`kind` события — `income`, `subscription`, `recurring`, `planned`, `installment` или `debt`. `expectedInflows` (деньги, которые должны пользователю, `kind: "owed"`) и `irregularDailyIncome` приходят отдельно и в `days` не входят. Если истории меньше 14 дней, `spendingHistoryShort` равен `true`, а `typicalDailySpend` — 0. Аккаунт с шифрованием уровня 2 получает только `encryptionRestricted: true` и `baseCurrency`. См. `docs/wiki/features/cash-flow-forecast.md`.
+
+### Список счетов к оплате
+
+```http
+GET /insights/bills-checklist
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Что осталось оплатить в текущем финансовом месяце аккаунта: подписки и регулярные расходы (кроме еженедельных), платежи по планам и взятые долги, включая просроченные долги прошлых месяцев. `status` — `paid`, `due` или `overdue`; `source` — `subscription`, `recurring`, `installment` или `debt`.
+
+**Ответ** `200 OK` — `BillsChecklistResponse`:
+```json
+{
+  "baseCurrency": "PLN",
+  "periodStart": "2026-12-01",
+  "periodEnd": "2026-12-31",
+  "items": [
+    {
+      "key": "sub:uuid:2026-12-05",
+      "source": "subscription",
+      "label": "Netflix",
+      "dueDate": "2026-12-05",
+      "amount": 43,
+      "status": "due",
+      "route": "/subscriptions"
+    }
+  ],
+  "totalRemaining": 43,
+  "paidCount": 0,
+  "dueCount": 1,
+  "fxApproximate": false
+}
+```
+
+В элементе также могут быть `paidExpenseId`, `suggestedExpenseId` (вероятный платёж, который не отмечен как оплата), `link` (расход, похожий на платёж по плану) и `recordPrefill` (чем заполнить форму при записи регулярного счёта). При шифровании уровня 2 приходят только `encryptionRestricted: true` и `baseCurrency`. См. `docs/wiki/features/bills-checklist.md`.
+
+### Обязательные и необязательные траты
+
+```http
+GET /insights/needs-wants?months=6
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Траты по календарным месяцам, разделённые на обязательные, необязательные и неразмеченные. `months` по умолчанию 6, ограничивается диапазоном 1–12. `categories` относится к текущему месяцу; `source` показывает, откуда взялась метка (`user`, `default`, `inherited`, `none`). Метка задаётся полем `spendingNature` в `PATCH /categories/:id`.
+
+**Ответ** `200 OK` — `NeedsWantsResponse`:
+```json
+{
+  "baseCurrency": "PLN",
+  "months": [ { "month": "2026-12", "essential": 2100, "flexible": 900, "unsorted": 50 } ],
+  "current": { "essential": 2100, "flexible": 900, "unsorted": 50, "essentialPct": 70 },
+  "categories": [
+    { "categoryId": "uuid", "name": "Продукты", "icon": "cart", "nature": "essential", "source": "default", "amount": 1400 }
+  ],
+  "fxApproximate": false
+}
+```
+
+При шифровании уровня 2 приходят только `encryptionRestricted: true` и `baseCurrency`. См. `docs/wiki/features/needs-wants-split.md`.
+
+### Контекстные подсказки
+
+```http
+GET /insights/hints?from=2026-12-01&to=2026-12-31&exclude=<account-id>,<account-id>
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Данные для небольших подсказок в приложении; считаются без AI и кэшируются на 10 минут: похожие категории, ежемесячные списания, не заведённые как подписки, категории без использования полгода, расход и доход, похожие на один перевод между своими счетами, продавцы, которых обычно записывают на другой счёт. `from` и `to` влияют только на `otherAccountsActive`; без них он равен `false`. `exclude` — счета, исключённые из общего вида по всем счетам. У зашифрованного аккаунта (уровень 1 или 2) списки пустые.
+
+**Ответ** `200 OK` — `ContextHintsResponse` (`packages/shared-types/src/dto/hints.ts`):
+```json
+{
+  "accountId": "uuid",
+  "similarCategories": [
+    { "sourceId": "uuid", "targetId": "uuid", "reason": "sharedMerchants", "sharedMerchants": ["Lidl"] }
+  ],
+  "recurringCandidates": [],
+  "unusedCategories": [ { "categoryId": "uuid", "type": "expense", "lastUsedAt": null } ],
+  "otherAccountsActive": false,
+  "mirrorPairs": [],
+  "otherAccountMerchants": [],
+  "currentAccountHasTransactions": true,
+  "otherAccountsHaveTransactions": true
+}
+```
+
+См. `docs/wiki/features/context-hints.md`.
 
 ### Финансовые итоги года (Wrapped)
 
@@ -2435,9 +3341,9 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Бесплатно. Колода карточек «итоги года», собранная из существующих данных; `year` ограничивается диапазоном `[2000, текущий год]`. Включаются только карточки с данными; `hasEnoughData: false` с пустыми `cards` — если записей меньше 5 или аккаунт tier-2 зашифрован. Кэшируется на 1 час.
+Бесплатно. Колода карточек «итоги года», собранная из существующих данных; `year` вне диапазона `[2000, текущий год]` заменяется текущим годом. С параметром `month` (`1`–`12`) колода охватывает финансовый месяц аккаунта, который начинается в этом месяце; будущий или неверный месяц заменяется текущим. Включаются только карточки с данными; `hasEnoughData: false` с пустыми `cards` — если записей меньше 5 или аккаунт tier-2 зашифрован. Кэшируется на 1 час.
 
-**Ответ** `200 OK` — `WrappedResponse`: `{ "year", "baseCurrency", "generatedAt", "hasEnoughData", "fxApproximate", "cards": WrappedCard[] }`, где каждая карточка — размеченное объединение по `type` (`intro`, `total_tracked`, `top_merchant`, `biggest_month`, `top_category`, `category_mix`, `receipts_scanned`, `savings`, `personal_inflation`, `streak`).
+**Ответ** `200 OK` — `WrappedResponse`: `{ "year", "month"?, "periodStart"?, "periodEnd"?, "baseCurrency", "generatedAt", "hasEnoughData", "fxApproximate", "cards": WrappedCard[] }`, где каждая карточка — размеченное объединение по `type` (`intro`, `total_tracked`, `top_merchant`, `biggest_month`, `top_category`, `category_mix`, `receipts_scanned`, `savings`, `personal_inflation`, `streak`, `outro`; только в месячной колоде: `biggest_purchase`, `busiest_weekday`, `vs_last_month`). См. `docs/wiki/features/financial-wrapped.md`.
 
 ### Реальная зарплата
 
@@ -2487,7 +3393,7 @@ Content-Type: application/json
 { "salaryKey": "<candidate key>", "manualPreviousMonthly": 7200 }
 ```
 
-Закрыто для viewer. `manualPreviousMonthly` — месячная зарплата год назад, когда истории не хватает.
+Закрыто для viewer. `manualPreviousMonthly` — месячная зарплата год назад в валюте самой зарплаты, когда истории не хватает. Оба поля могут быть `null`. **Ответ** `200 OK` — сохранённый профиль.
 
 ```http
 GET /insights/real-salary/categories
@@ -2495,7 +3401,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK` — `[{ "id", "name", "icon", "coicopDivision" }]`: категории аккаунта и ценовая группа COICOP, с весом которой учитывается каждая (меняется полем `coicopDivision` в `PATCH /categories/:id`).
+**Ответ** `200 OK` — `[{ "id", "name", "icon", "coicopDivision", "spend", "spendCurrency" }]`: категории расходов аккаунта, траты по ним за последние 12 месяцев и ценовая группа COICOP, с весом которой учитывается каждая (меняется полем `coicopDivision` в `PATCH /categories/:id`).
 
 ```http
 POST /insights/real-salary/brief?lang=pl
@@ -2516,13 +3422,155 @@ Content-Type: application/json
 { "month": 9, "year": 2026, "language": "ru", "forceRegenerate": false }
 ```
 
-**Pro.** AI-аудит трат за месяц; типы находок — `subscription`, `recurring_splurge`, `large_one_off`, `category_excess`, `service_overuse`. Все поля необязательны (по умолчанию — текущий месяц). Считается и подписывается в `user.currencyCode`, а не в валюте какой-либо строки. **Ответ** — `FatFinderResponse` (`packages/shared-types/src/dto/fat-finder.ts`).
+**Pro.** AI-аудит трат за месяц; типы находок — `subscription`, `recurring_splurge`, `large_one_off`, `category_excess`, `service_overuse`. Все поля необязательны (по умолчанию — текущий месяц; месяц — финансовый месяц аккаунта). Отчёт кэшируется на 30 дней, `forceRegenerate` обходит кэш. Считается и подписывается в `user.currencyCode`, а не в валюте какой-либо строки. **Ответ** `201 Created` — `FatFinderResponse` (`packages/shared-types/src/dto/fat-finder.ts`).
+
+---
+
+## Закрытие месяца
+
+Список пробелов в данных текущего месяца. Работает с аккаунтом из заголовка `X-Account-Id`. См. `docs/wiki/features/month-end-close-out.md`.
+
+### Получить список закрытия месяца
+
+```http
+GET /close-out
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Охватывает текущий финансовый месяц аккаунта. `uncategorized` — число расходов без категории; `duplicates` — число групп с одинаковыми датой, суммой, валютой, продавцом и описанием (сами группы в `duplicateGroups`); `recurring_missing` — число регулярных счетов, ещё не оплаченных по [списку счетов](#список-счетов-к-оплате) (сами счета в `missingRecurring`, в том же виде). В последний день `daysLeft` равен 0.
+
+**Ответ** `200 OK` — `CloseOutChecklist` (`packages/shared-types/src/dto/close-out.ts`):
+```json
+{
+  "periodStart": "2026-12-01",
+  "periodEnd": "2026-12-31",
+  "daysLeft": 2,
+  "steps": [
+    { "key": "uncategorized", "count": 3 },
+    { "key": "duplicates", "count": 1 },
+    { "key": "recurring_missing", "count": 0 }
+  ],
+  "duplicateGroups": [
+    {
+      "key": "closeout-dup:<hash>",
+      "label": "Lidl",
+      "date": "2026-12-20",
+      "amount": 42.5,
+      "currencyCode": "PLN",
+      "items": [
+        { "expenseId": "uuid", "authorName": "Анна", "createdAt": "2026-12-20T10:00:00.000Z" },
+        { "expenseId": "uuid", "authorName": "Анна", "createdAt": "2026-12-20T10:01:00.000Z" }
+      ]
+    }
+  ],
+  "missingRecurring": [],
+  "hasWork": true
+}
+```
+
+### Оставить похожие записи
+
+```http
+POST /close-out/keep-duplicates
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "expenseIds": ["uuid", "uuid"] }
+```
+
+Отмечает для всего аккаунта, что записи группы — разные покупки, и группа больше не показывается. От 2 до 200 серверных id расходов; `400`, если какой-то из них не из этого аккаунта. Закрыто для viewer.
+
+**Ответ** `204 No Content`
+
+`CloseOutCron` запускается ежедневно (`30 9 * * *`) и за два дня до конца периода отправляет один пуш `month_end_closeout` пользователям, у которых в аккаунте по умолчанию остались недоделки. Пуш можно отключить (`notifyMonthEndCloseout`).
+
+---
+
+## Список желаний
+
+Покупки, отложенные на время раздумий. Список личный: каждый видит только свои записи, даже в общем аккаунте (`X-Account-Id`). Запись закрыта для viewer. См. `docs/wiki/features/wishlist-cooling-off.md`.
+
+### Получить список желаний
+
+```http
+GET /wishlist
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Открытые записи (`WAITING` или `READY`), сначала ближайшие по сроку, до 100. `affordability` — можно ли купить это сейчас, или `null`, если посчитать не удалось. `savedByWaiting` — сумма цен записей, от которых отказались, по валютам.
+
+**Ответ** `200 OK` — `WishlistSummary` (`packages/shared-types/src/entities/wishlist.ts`):
+```json
+{
+  "items": [
+    {
+      "id": "id",
+      "accountId": "uuid",
+      "name": "Наушники",
+      "price": 899,
+      "currency": "PLN",
+      "url": "https://example.com/item",
+      "waitHours": 168,
+      "remindAt": "2026-12-08T10:00:00.000Z",
+      "status": "WAITING",
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "affordability": {
+        "affordable": true,
+        "amount": 899,
+        "currencyCode": "PLN",
+        "safeToSpendToday": 84.2,
+        "amountInBase": 899,
+        "reasonCode": "within_available_tight",
+        "baseCurrency": "PLN"
+      }
+    }
+  ],
+  "savedByWaiting": { "PLN": 1250 },
+  "droppedCount": 4
+}
+```
+
+### Добавить желание
+
+```http
+POST /wishlist
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{
+  "name": "Наушники",
+  "price": 899,
+  "currency": "PLN",
+  "url": "https://example.com/item",
+  "waitHours": 168
+}
+```
+
+`name` — до 200 символов, `price` — больше 0, `waitHours` — от 1 до 8760. `url` необязателен (`http` или `https`).
+
+**Ответ** `201 Created` — запись без `affordability`.
+
+### Принять решение
+
+| Метод и путь | Действие |
+|--------------|----------|
+| `POST /wishlist/:id/buy` | Ставит статус `BOUGHT`; расход не создаётся. `201` с записью |
+| `POST /wishlist/:id/drop` | Ставит статус `DROPPED`; цена попадает в `savedByWaiting`. `201` с записью |
+| `DELETE /wishlist/:id` | Удаляет запись насовсем. `204 No Content` |
+
+`404` — запись принадлежит не вам; `409` — `buy` или `drop` для записи, по которой решение уже принято.
+
+`WishlistCron` запускается раз в час (`5 * * * *`): запись, срок которой истёк, становится `READY`, и её владелец получает один пуш.
 
 ---
 
 ## AI Инсайты
 
-Требуется заголовок `X-Account-Id`. Доступно на всех тарифах подписки. Использует AI-запросы из ежемесячного лимита.
+**Pro** (на бесплатном тарифе — `403` с `code: "TIER_REQUIRED"`). Работает с аккаунтом из заголовка `X-Account-Id`. Новый ответ расходует месячный лимит AI, ответ из кэша — нет.
 
 ### Получить AI-сгенерированные инсайты
 
@@ -2535,7 +3583,7 @@ X-Account-Id: <account-uuid>
 **Параметры запроса**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `language` | string | Код языка ответа (en, ru, de, es, fr, pl, ua) |
+| `language` | string | Код языка ответа (en, ru, de, es, fr, pl, ua, pt, br); для остальных ответ на английском |
 
 **Ответ** `200 OK`
 ```json
@@ -2565,13 +3613,13 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-**Примечание:** Результаты кешируются на 24 часа.
+**Примечание:** Охватывает текущий календарный месяц, до 5 инсайтов. `insightType` — `anomaly_spike`, `category_comparison`, `trend_change`, `budget_burndown` или `savings_opportunity`; `severity` — `info`, `warning` или `critical`. Результаты кешируются на 24 часа для аккаунта независимо от `language`. Аккаунт с шифрованием уровня 2 получает пустой список и `encryptionRestricted: true`; список пуст и при неудачной генерации.
 
 ---
 
 ## История расходов
 
-Требуется заголовок `X-Account-Id`. Доступно на всех тарифах подписки. Использует AI-запросы из ежемесячного лимита.
+**Pro** (на бесплатном тарифе — `403` с `code: "TIER_REQUIRED"`). Работает с аккаунтом из заголовка `X-Account-Id`. Новый ответ расходует месячный лимит AI, ответ из кэша — нет.
 
 ### Сгенерировать историю расходов
 
@@ -2591,11 +3639,14 @@ Content-Type: application/json
 **Параметры тела**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `period` | string | `week` или `month` |
+| `period` | string | `week` или `month` (по умолчанию `month`) |
 | `forceRegenerate` | boolean | Принудительная регенерация (обходит 24ч кеш) |
 | `language` | string | Код языка ответа |
+| `month`, `year` | number | Месяц, в котором начинается период; нужны оба, по умолчанию текущий период |
 
-**Ответ** `200 OK`
+История за месяц охватывает финансовый месяц аккаунта. Суммы пересчитываются в валюту отображения пользователя.
+
+**Ответ** `201 Created`
 ```json
 {
   "story": {
@@ -2624,11 +3675,13 @@ Content-Type: application/json
 
 **Типы блоков:** `hero_metric`, `narrative_text`, `chart`, `comparison`, `callout`, `achievement`
 
+`fxConverted` и `fxApproximate` добавляются, если суммы пересчитывались или были пропущены из-за неизвестного курса. Аккаунт с шифрованием уровня 2 получает историю без блоков и `encryptionRestricted: true`.
+
 ---
 
 ## Детализация аналитики
 
-Требуется заголовок `X-Account-Id`.
+Работает с аккаунтом из заголовка `X-Account-Id` (без него — с аккаунтом пользователя по умолчанию).
 
 ### Получить данные детализации
 
@@ -2639,38 +3692,40 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "level": "month",
-  "parentId": null,
+  "level": "year",
   "startDate": "2026-01-01",
   "endDate": "2026-12-31",
-  "currencyCode": "PLN"
+  "currencyCode": "PLN",
+  "locale": "ru"
 }
 ```
 
 **Параметры тела**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `level` | string | `year`, `month`, `week`, `day`, `transactions` |
-| `parentId` | string | ID категории или ключ даты для следующего уровня |
+| `level` | string | `year` (суммы по месяцам), `month` (по неделям), `week` (по дням), `day` или `transactions` (сами расходы) |
+| `parentId` | string | Необязателен; `id` открытой точки, возвращается в `breadcrumb`. Данные не фильтрует: период задают даты |
 | `startDate` | ISO 8601 | Начало периода |
 | `endDate` | ISO 8601 | Конец периода |
-| `currencyCode` | string | Фильтр по валюте |
+| `currencyCode` | string | Необязательный фильтр по валюте; без него суммы разных валют складываются без пересчёта |
+| `locale` | string | Необязателен; язык названий месяцев и дней (по умолчанию `en-US`) |
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "chart": {
     "chartType": "bar",
-    "title": "Расходы по месяцам",
+    "title": "Monthly Spending",
     "data": [
-      { "label": "Янв", "value": 72000, "id": "2026-01" },
-      { "label": "Фев", "value": 58800, "id": "2026-02" }
+      { "label": "янв.", "value": 72000, "id": "2026-01" },
+      { "label": "февр.", "value": 58800, "id": "2026-02" }
     ],
     "drillDown": {
       "enabled": true,
       "currentLevel": "year",
       "nextLevel": "month"
-    }
+    },
+    "formatting": { "currencyCode": "PLN", "showValues": true }
   },
   "breadcrumb": [
     { "level": "year", "label": "2026" }
@@ -2678,22 +3733,31 @@ Content-Type: application/json
 }
 ```
 
+На уровнях `day` и `transactions` в ответе есть ещё `transactions` (`id`, `description`, `amount`, `date`, `categoryName`, `currencyCode`), сначала самые крупные, а график показывает первые 10. `title` всегда на английском. Аккаунт с шифрованием уровня 2 получает `encryptionRestricted: true` без данных.
+
 ---
 
 ## AI сервисы
+
+Все маршруты `/ai/*` защищены `JwtAuthGuard + AccountContextGuard`. «С учётом AI» означает, что вызов стоит указанное число единиц AI, умноженное на коэффициент выбранной пользователем модели; сверх месячного лимита возвращается `403 Forbidden`. Поле тела, которого нет в описании, на маршрутах с проверкой тела отклоняется с `400`.
 
 ### Транскрипция аудио
 
 ```http
 POST /ai/transcribe
 Authorization: Bearer <token>
-Content-Type: multipart/form-data
+X-Account-Id: <account-uuid>
+Content-Type: application/json
 
-audio: <аудио файл>
-language: "ru" (опционально)
+{
+  "audio": "<аудиофайл в base64>",
+  "language": "ru"
+}
 ```
 
-**Ответ** `200 OK`
+`audio` обязательно, до 34 000 000 символов base64 (около 25 МБ звука); формат (m4a, wav, ogg, webm, mp3, flac) определяется по содержимому файла. `language` необязательно, до 10 символов. С учётом AI (`voice`, 1.0).
+
+**Ответ** `201 Created`
 ```json
 {
   "text": "Потратил полторы тысячи рублей на обед сегодня",
@@ -2707,6 +3771,7 @@ language: "ru" (опционально)
 ```http
 POST /ai/parse-expense
 Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
@@ -2714,46 +3779,50 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `200 OK`
+`text` обязательно, до 10 000 символов. С учётом AI (`parse`, 1.0).
+
+**Ответ** `201 Created`
 ```json
 {
   "amount": 1500.00,
   "currencyCode": "RUB",
   "description": "Обед в итальянском ресторане",
-  "date": "2024-01-15",
-  "suggestedCategory": "Еда и рестораны",
-  "confidence": 0.92
+  "categoryId": "uuid",
+  "categorySuggestion": "Еда и рестораны",
+  "confidence": 0.92,
+  "merchant": "Итальянский ресторан"
 }
 ```
+
+`amount` равно `0`, если сумма в тексте не названа; если не названа валюта, берётся валюта пользователя. Даты в ответе нет.
 
 ### Автокатегоризация расхода
 
 ```http
 POST /ai/categorize
 Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "description": "Uber до аэропорта",
-  "amount": 2500.00
+  "description": "Uber до аэропорта"
 }
 ```
 
-**Ответ** `200 OK`
+`description` обязательно, до 2000 символов; других полей маршрут не принимает. С учётом AI (`categorization`, 0.5).
+
+**Ответ** `201 Created`
 ```json
 {
   "categoryId": "uuid",
   "categoryName": "Транспорт",
-  "confidence": 0.95,
-  "alternatives": [
-    { "categoryId": "uuid", "name": "Путешествия", "confidence": 0.75 }
-  ]
+  "confidence": 0.95
 }
 ```
 
 ### Сканирование чека
 
-Принимает изображение чека (камера/галерея) или PDF-файл в кодировке base64.
+Принимает изображение чека (камера/галерея), длинный чек, снятый по частям, или PDF-файл в кодировке base64. С учётом AI (`ocr`, 2.0 за каждое изображение).
 
 ```http
 POST /ai/scan-receipt
@@ -2771,19 +3840,27 @@ Content-Type: application/json
 **Параметры тела запроса**
 | Параметр | Тип | Обязательный | Описание |
 |----------|-----|--------------|----------|
-| `imageBase64` | string | Да | Изображение (JPEG/PNG) или PDF в кодировке base64 |
+| `imageBase64` | string | Одно из двух | Изображение или PDF в кодировке base64 |
+| `images` | array | Одно из двух | 2–4 фотографии одного длинного чека, сверху вниз: `[{ "imageBase64", "mimeType"? }]`; только JPEG, PNG или WebP, без PDF. См. `docs/wiki/features/long-receipt.md` |
 | `userPrompt` | string | Нет | Заметка для ИИ об этом чеке (макс. 300 символов). Воспринимается как пассивная аннотация, а не как инструкция. |
 | `mimeType` | string | Нет | Укажите `application/pdf` для PDF; не указывайте для изображений |
+| `password` | string | Нет | Пароль защищённого PDF (до 128 символов); не сохраняется |
+| `communityBaseline` | boolean | Нет | Разрешить для `priceFindings` сравнение с ценой сообщества в том же магазине |
 
 **Логика обработки PDF:**
-- Текстовые PDF (например, электронные чеки) — текст извлекается и отправляется ИИ в текстовом виде (дешевле)
+- Текстовые PDF (например, электронные чеки, от 50 значимых символов) — текст извлекается и отправляется ИИ в текстовом виде (дешевле)
 - Сканированные PDF — весь PDF-файл отправляется ИИ для визуального анализа
 
-**Ответ** `200 OK`
+**Ошибки** `400`: `image_or_images` (переданы оба поля или ни одного), `parts_count`, `parts_empty`, `parts_with_pdf`, `parts_mime`, `PDF_PASSWORD_REQUIRED`, `PDF_PASSWORD_INCORRECT`. Единицы AI за запрос, отклонённый с одним из этих кодов, возвращаются.
+
+**Ответ** `201 Created`
 ```json
 {
   "amount": 548.00,
   "discountAmount": null,
+  "depositAmount": null,
+  "paymentMethod": "card",
+  "paymentCard": "Visa •1234",
   "currencyCode": "RUB",
   "description": "Перекрёсток (2 позиции)",
   "categoryId": "uuid",
@@ -2792,17 +3869,30 @@ Content-Type: application/json
   "date": "2024-01-15",
   "confidence": 0.88,
   "receiptItems": [
-    { "description": "Яблоки органические", "quantity": 1, "unitPrice": 299.00, "totalPrice": 299.00 },
-    { "description": "Миндальное молоко", "quantity": 1, "unitPrice": 249.00, "totalPrice": 249.00 }
+    { "description": "Яблоки органические", "canonicalName": "Яблоки органические", "quantity": 1, "unitPrice": 299.00, "totalPrice": 299.00 },
+    { "description": "Миндальное молоко", "canonicalName": "Миндальное молоко", "quantity": 1, "unitPrice": 249.00, "totalPrice": 249.00 }
   ],
   "location": { "lat": 55.7558, "lng": 37.6173, "name": "ул. Тверская 1, Москва" },
-  "priceFindings": []
+  "priceFindings": [],
+  "categorySplits": [],
+  "fuel": null,
+  "documentKind": null,
+  "fingerprint": "<sha-256 hex>",
+  "possibleDuplicate": null
 }
 ```
 
+- `paymentMethod` — `cash`, `card`, `transfer`, `other` или `null`, если в чеке это не указано; `paymentCard` бывает только при `card`.
+- В `receiptItems[]` могут быть ещё `lineDiscount` (скидка на эту позицию, уже входит в `discountAmount`), `categoryId` и `categoryName`. См. `docs/wiki/features/receipt-line-discounts.md`.
+- `categorySplits` — есть всегда, пустой, если делить нечего: `[{ "categoryId", "categoryName", "amount", "percentage", "itemIndexes" }]`; `categoryId` равен `null` для категории, которой ещё нет. См. `docs/wiki/features/receipt-category-split.md`.
+- `fuel` — `{ "litres", "pricePerLitre", "fuelType" }` для чека с заправки, если цифры сходятся, иначе `null`.
+- `documentKind` — `utility_bill` или `payment_plan`, если документ не чек из магазина, иначе `null`.
+- `fingerprint` — SHA-256 от base64-текста файла; передайте его при создании расхода. `possibleDuplicate` — совпадение из раздела **Проверка дубликата чека** или `null`.
+- `scanAttestation` — подписанный сервером токен, есть только у сканов, которые подходят для карты цен сообщества; передайте его при создании расхода.
+
 **`location`** — геокодированные координаты магазина, полученные по адресу, напечатанному на чеке, или `null`, если адрес отсутствует либо не удалось определить. Сервер извлекает адрес магазина (точки продажи), игнорируя юридический адрес продавца, и геокодирует его через OpenStreetMap/Nominatim (структурированный запрос, результаты кэшируются). Клиент прикрепляет этот `location` при создании расхода. Геокодирование fail-silent: сбой поиска никогда не блокирует сканирование чека.
 
-**`priceFindings`** (ABA-373, проверка цен по чеку) — позиции этого чека, которые стоят заметно дороже собственной **медианной** цены пользователя за этот же товар в этом же магазине за последние 12 недель. **Поле присутствует всегда и никогда не опускается; пустой массив означает, что сообщать не о чем.** Каждый элемент:
+**`priceFindings`** (проверка цен по чеку) — позиции этого чека, которые стоят заметно дороже собственной **медианной** цены пользователя за этот же товар в этом же магазине за последние 12 недель. **Поле присутствует всегда и никогда не опускается; пустой массив означает, что сообщать не о чем.** Каждый элемент:
 
 ```json
 {
@@ -2819,7 +3909,7 @@ Content-Type: application/json
 }
 ```
 
-`baselineUnitPrice` — медиана предыдущих покупок пользователя (`source: "personal"`; значение `"community"` зарезервировано под будущий краудсорсинговый фолбэк и пока не используется). `confidence` равен `"low"`, когда база опирается ровно на минимальные 2 предыдущие покупки, и `"high"` — от 3 и более; клиент показывает предупреждение «на основе только двух предыдущих покупок» именно для находок с `"low"`. `overpaidAmount = (paidUnitPrice − baselineUnitPrice) × quantity`. Сравнение выполняется **только для того же товара, в том же магазине, в той же валюте** — оно никогда не конвертируется и не сравнивается между магазинами или валютами, а рост цены выше настроенного предела отбрасывается как «вероятно, другой товар», а не сообщается (см. `RECEIPT_CHECK_MAX_RISE_PCT` в [ARCHITECTURE.md](./ARCHITECTURE.md#проверка-цен-по-чеку)). Это детерминированная арифметика, а не вызов ИИ, и она никогда не подразумевает, что пользователя обманули или что скидку не применили намеренно — только то, что позиция стоит дороже обычного и её стоит проверить.
+`baselineUnitPrice` — медиана предыдущих покупок пользователя (`source: "personal"`) либо, если в запросе передано `communityBaseline: true`, а своей истории мало, цена сообщества в том же магазине (`source: "community"`, всегда с `confidence: "low"`). В остальных случаях `confidence` равен `"low"`, когда база опирается ровно на минимальные 2 предыдущие покупки, и `"high"` — от 3 и более; клиент показывает предупреждение «на основе только двух предыдущих покупок» именно для находок с `"low"`. Сообщается не более 5 позиций. `overpaidAmount = (paidUnitPrice − baselineUnitPrice) × quantity`. Сравнение выполняется **только для того же товара, в том же магазине, в той же валюте** — оно никогда не конвертируется и не сравнивается между магазинами или валютами, а рост цены выше настроенного предела отбрасывается как «вероятно, другой товар», а не сообщается (см. `RECEIPT_CHECK_MAX_RISE_PCT` в [ARCHITECTURE.md](./ARCHITECTURE.md#проверка-цен-по-чеку)). Это детерминированная арифметика, а не вызов ИИ, и она никогда не подразумевает, что пользователя обманули или что скидку не применили намеренно — только то, что позиция стоит дороже обычного и её стоит проверить.
 
 ### Поиск по адресу (геокодирование)
 
@@ -2879,16 +3969,17 @@ X-Account-Id: <account-uuid>
     {
       "name": "встреча-с-клиентом",
       "confidence": 0.78,
-      "source": "ai",
-      "existingTagId": null
+      "source": "ai"
     }
   ]
 }
 ```
 
-**Стоимость AI**: 0.5 единиц (только если из истории < 3 результатов)
+До 5 тегов. У тега, которого ещё нет, поле `existingTagId` отсутствует.
 
-**Значения source**: `history` (из похожих прошлых расходов), `ai` (сгенерировано GPT-4)
+**Стоимость AI**: 0.5 единиц за вызов (`tag_suggestion`), независимо от источника ответа
+
+**Значения source**: `history` (из похожих прошлых расходов), `embedding` (существующие теги, близкие по смыслу), `ai` (сгенерировано моделью)
 
 ### Подсказка проекта
 
@@ -2905,7 +3996,7 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "projectId": "uuid",
@@ -2914,9 +4005,9 @@ Content-Type: application/json
 }
 ```
 
-Возвращает `null`, если подходящий проект не найден (confidence < 0.6).
+`description` (до 2000 символов) и `date` (ISO 8601) обязательны, `locationName` (до 500) необязательно. Проект сначала ищется по датам и названию, затем по близости смысла, затем моделью. Возвращает `null`, если подходящий проект не найден (ответ модели с confidence ниже 0.6 отбрасывается).
 
-**Стоимость AI**: 0.5 единиц
+**Стоимость AI**: 0.5 единиц (`project_suggestion`)
 
 ### Чат с AI ассистентом
 
@@ -2929,12 +4020,22 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "conversationId": "uuid" (опционально),
+  "conversationId": "uuid",
   "message": "Сколько я потратил на еду в этом месяце?"
 }
 ```
 
-**Ответ (Запрос)** `200 OK`
+**Параметры тела запроса**
+| Параметр | Тип | Обязательный | Описание |
+|----------|-----|--------------|----------|
+| `message` | string | Да | До 10 000 символов |
+| `conversationId` | string | Нет | Продолжить этот разговор; без него начинается новый |
+| `mentions` | array | Нет | Упомянутые участники аккаунта, `[{ "userId" }]`, не более 50 |
+| `isShared` | boolean | Нет | Сделать новый разговор видимым всему аккаунту |
+
+С учётом AI (`chat`, 1.0). Каждый ответ содержит ещё `aiResponded`, `userMessageId`, `userMessageCreatedAt`, а если ассистент ответил — `assistantMessageId` и `assistantCreatedAt`. Упоминание другого участника в общем разговоре отправляет ему уведомление, а AI молчит (`aiResponded: false`, пустой `message`). В полностью зашифрованном (tier-2) аккаунте сообщение не доходит до модели: `aiResponded: false`, `encryptionRestricted: true`. Если записать что-то просит viewer, в `message` приходит отказ: у него доступ только для чтения. См. `docs/wiki/features/chat-architecture.md`.
+
+**Ответ (Запрос)** `201 Created`
 ```json
 {
   "conversationId": "uuid",
@@ -2942,7 +4043,7 @@ Content-Type: application/json
 }
 ```
 
-**Ответ (Требуется действие — Запись)** `200 OK`
+**Ответ (Требуется действие — Запись)** `201 Created`
 ```json
 {
   "conversationId": "uuid",
@@ -2962,7 +4063,7 @@ Content-Type: application/json
 }
 ```
 
-**Ответ (Действие выполнено — Чтение)** `200 OK`
+**Ответ (Действие выполнено — Чтение)** `201 Created`
 ```json
 {
   "conversationId": "uuid",
@@ -2978,30 +4079,43 @@ Content-Type: application/json
 }
 ```
 
-**AI функции (14):**
-- `create_expense` — Создать расход (требует подтверждения)
-- `create_income` — Создать доход (требует подтверждения)
-- `create_budget` — Создать бюджет (требует подтверждения)
-- `create_category` — Создать категорию расходов/доходов (требует подтверждения)
-- `get_expenses` — Запросить расходы; поддерживает необязательный параметр `descriptionKeyword` для семантического поиска по товарам/позициям чека, например «сколько я потратил на пиво» (выполняется немедленно)
-- `get_budget_status` — Запросить статус бюджетов (выполняется немедленно)
-- `get_category_breakdown` — Запросить расходы по категориям (выполняется немедленно)
-- `record_debt_repayment` — Зафиксировать погашение долга (требует подтверждения)
-- `create_debt` — Создать запись о долге (я одолжил / мне одолжили) (требует подтверждения)
-- `get_debt_summary` — Запросить сводку по активным долгам (выполняется немедленно)
-- `update_goal_balance` — Обновить текущий баланс сберегательной цели (требует подтверждения)
-- `check_affordability` — «Оракул доступности»: детерминированный вердикт «по карману / не по карману» от движка Safe-to-Spend (выполняется немедленно, без подтверждения)
-- `add_to_shopping_list` — Добавить товары в список покупок (выполняется немедленно, без подтверждения)
-- `get_inflation_shield` — Запросить рекомендации «что закупить впрок сейчас» и реализованную экономию от движка Inflation Shield (выполняется немедленно, без параметров)
+**AI функции** (схемы: `apps/api/src/modules/ai/services/ai-tool-schemas.ts`)
+
+Запись, требуют подтверждения:
+- `create_expense` — Создать расход
+- `create_expenses` — Создать несколько расходов из одного сообщения. См. `docs/wiki/features/chat-multiple-expenses.md`
+- `create_income` — Создать доход
+- `create_budget` — Создать бюджет
+- `create_category` — Создать категорию расходов/доходов
+- `create_debt` — Создать запись о долге (я одолжил / мне одолжили)
+- `record_debt_repayment` — Зафиксировать погашение долга
+- `update_goal_balance` — Обновить текущий баланс сберегательной цели
+- `undo_last_action` — Отменить последнюю запись, сделанную в этом разговоре за последние 15 минут. См. `docs/wiki/features/chat-undo-last-action.md`
+
+Выполняются сразу:
+- `get_expenses` — Запросить расходы; поддерживает необязательный параметр `descriptionKeyword` для семантического поиска по товарам/позициям чека, например «сколько я потратил на пиво», и фильтры по категории, способу оплаты и карте
+- `get_budget_status` — Запросить статус бюджетов
+- `get_category_breakdown` — Запросить расходы по категориям
+- `get_debt_summary` — Запросить долги с остатками
+- `check_affordability` — «Оракул доступности»: детерминированный вердикт «по карману / не по карману» от движка Safe-to-Spend
+- `add_to_shopping_list` / `remove_from_shopping_list` — Добавить товары в список покупок или убрать их
+- `get_shopping_suggestions` — Что заканчивается, и текущие скидки на регулярные покупки
+- `get_inflation_shield` — Рекомендации «что закупить впрок сейчас» и реализованная экономия от движка Inflation Shield
+- `get_deposit_total` / `get_discount_total` — Оплаченные залоги и полученные скидки за период
+- `get_utility_bills` — Счета за коммунальные услуги и показания счётчиков. См. `docs/wiki/features/utility-bill-readings.md`
+- `show_chart` — Готовый график, боты присылают его картинкой
+- `draw_chart` — График по вопросу пользователя. См. `docs/wiki/features/adhoc-charts.md`
+- `show_receipt` — Сохранённый чек. См. `docs/wiki/features/chat-show-receipt.md`
+- `search_help` — Поиск по справке приложения
 
 **Определение языка:**
-AI автоматически определяет язык пользователя из истории разговора и содержимого сообщения (русский, украинский, белорусский, немецкий, испанский, французский, польский, английский) и отвечает на том же языке.
+AI отвечает на языке сообщения. Язык определяется по самому сообщению; если этого мало — по языку приложения, затем по истории разговора. Поддерживаются все языки приложения.
 
 ---
 
 ### Подтвердить действие в чате
 
-Подтверждение ожидающего действия записи (create_expense, create_income, create_budget, create_category, create_debt, record_debt_repayment, update_goal_balance). Действия чтения (`get_*`, `check_affordability`) и `add_to_shopping_list` выполняются сразу и не проходят через этот эндпоинт.
+Подтверждение ожидающего действия записи (одной из функций, отмеченных выше как требующие подтверждения; остальные выполняются сразу и не проходят через этот эндпоинт). Нужна роль `editor` или выше. С учётом AI (`chat`, 0.5).
 
 ```http
 POST /ai/chat/confirm
@@ -3015,7 +4129,9 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `200 OK`
+Для `create_expenses` в теле можно передать ещё `skipIndexes` (номера строк, которые нужно пропустить) и `amountOverrides` (номер строки → исправленная сумма); не более 10 строк.
+
+**Ответ** `201 Created`
 ```json
 {
   "conversationId": "uuid",
@@ -3035,6 +4151,8 @@ Content-Type: application/json
 }
 ```
 
+В ответе есть ещё `assistantMessageId` и `assistantCreatedAt`. Ожидающее действие действительно 30 минут. **Ошибки:** `404` — не найдено или истекло; `400` — не выбрано ни одной строки; `403` — роль viewer или `ACCOUNT_ARCHIVED`.
+
 ---
 
 ### Отклонить действие в чате
@@ -3050,11 +4168,13 @@ Content-Type: application/json
 {
   "conversationId": "uuid",
   "actionId": "action-uuid",
-  "reason": "Передумал" (опционально)
+  "reason": "Передумал"
 }
 ```
 
-**Ответ** `200 OK`
+`reason` необязательно, до 500 символов. Квоту AI не расходует. В ответе есть ещё `assistantMessageId` и `assistantCreatedAt`.
+
+**Ответ** `201 Created`
 ```json
 {
   "conversationId": "uuid",
@@ -3108,15 +4228,24 @@ X-Account-Id: <account-uuid>
 [
   {
     "id": "message-uuid",
+    "conversationId": "conversation-uuid",
     "role": "user",
     "content": "Сколько я потратил на еду в этом месяце?",
     "senderUserId": "user-uuid",
+    "senderName": "John",
+    "mentionedUserIds": [],
+    "tokensUsed": null,
     "createdAt": "2026-05-20T14:30:00Z"
   },
   {
     "id": "message-uuid",
+    "conversationId": "conversation-uuid",
     "role": "assistant",
     "content": "В этом месяце вы потратили 20 550 ₽ на категорию \"Еда и рестораны\".",
+    "senderUserId": null,
+    "senderName": null,
+    "mentionedUserIds": [],
+    "tokensUsed": 512,
     "createdAt": "2026-05-20T14:30:02Z"
   }
 ]
@@ -3139,19 +4268,21 @@ X-Account-Id: <account-uuid>
 |----------|-----|----------|
 | `since` | ISO 8601 | Вернуть только сообщения, созданные после этой метки времени (опционально) |
 
-**Ответ** `200 OK`
+**Ответ** `200 OK` — простой массив, от старых к новым, до 50 сообщений:
 ```json
-{
-  "messages": [
-    {
-      "id": "message-uuid",
-      "role": "user",
-      "content": "@John можешь проверить это?",
-      "senderUserId": "user-uuid",
-      "createdAt": "2026-05-20T14:31:00Z"
-    }
-  ]
-}
+[
+  {
+    "id": "message-uuid",
+    "conversationId": "conversation-uuid",
+    "role": "user",
+    "content": "@John можешь проверить это?",
+    "senderUserId": "user-uuid",
+    "senderName": "Anna",
+    "mentionedUserIds": ["user-uuid"],
+    "tokensUsed": null,
+    "createdAt": "2026-05-20T14:31:00Z"
+  }
+]
 ```
 
 ---
@@ -3245,6 +4376,61 @@ Content-Type: application/json
 }
 ```
 
+### Поиск по разговорам
+
+```http
+GET /ai/chat/conversations/search?q=продукты
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Поиск без учёта регистра по сообщениям пользователей и ассистента во всех разговорах, которые видит вызывающий. `q` обрезается по краям и до 100 символов; короче 2 символов ничего не находит. До 20 разговоров, до 3 совпадений в каждом. В аккаунте tier-2 результат пуст, а `encryptionRestricted` равно `true`. См. `docs/wiki/features/chat-conversation-search.md`.
+
+**Ответ** `200 OK`
+```json
+{
+  "results": [
+    {
+      "conversationId": "conversation-uuid",
+      "title": "Расходы на еду в этом месяце",
+      "isShared": false,
+      "updatedAt": "2026-05-20T14:30:00Z",
+      "hits": [
+        { "messageId": "message-uuid", "role": "user", "createdAt": "2026-05-20T14:30:00Z", "snippet": "…потратил на продукты в этом месяце?" }
+      ]
+    }
+  ],
+  "encryptionRestricted": false
+}
+```
+
+### Закреплённые вопросы
+
+Сохранённые вопросы к чату самого пользователя, одинаковые во всех аккаунтах. См. `docs/wiki/features/chat-pinned-questions.md`.
+
+| Метод | Путь | Описание |
+|---|---|---|
+| `GET` | `/ai/chat/pinned-questions` | `[{ "id", "text", "createdAt" }]`, от старых к новым |
+| `POST` | `/ai/chat/pinned-questions` | Тело `{ "text": "Сколько я потратил за неделю?" }` (1–500 символов, не пустое). `201`; повторное закрепление того же текста ничего не меняет; не более 8, дальше `400 PIN_LIMIT_REACHED` |
+| `DELETE` | `/ai/chat/pinned-questions/:id` | `204`; `404`, если вопрос принадлежит не вызывающему |
+
+### Оценить ответ
+
+```http
+PUT /ai/chat/messages/:messageId/feedback
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "rating": "down", "reason": "wrong_numbers", "comment": "Итог занижен", "locale": "ru" }
+```
+
+Одна оценка на пользователя и сообщение ассистента; повторная отправка заменяет её. `rating` — `up` или `down`. Необязательны: `reason` (`wrong_numbers`, `misunderstood`, `wrong_action`, `other`) и `comment` (до 280 символов), оба сохраняются только при `down`, а также `locale` (до 10). Квоту AI не расходует. `404`, если это не ответ ассистента в разговоре, который видит вызывающий; `403 CHAT_FEEDBACK_UNAVAILABLE` в аккаунте tier-2. См. `docs/wiki/features/chat-answer-feedback.md`.
+
+**Ответ** `200 OK` — `{ "messageId", "rating", "reason" }`.
+
+`DELETE /ai/chat/messages/:messageId/feedback` удаляет оценку, `204 No Content`.
+
 ### Разбор дохода из текста
 
 ```http
@@ -3256,7 +4442,7 @@ Content-Type: application/json
 { "text": "сегодня пришла зарплата 5000 zł" }
 ```
 
-С учётом AI (`parse`, 1.0). Аналог разбора расхода для доходов — сопоставляет с категориями **доходов**.
+С учётом AI (`parse`, 1.0). Аналог разбора расхода для доходов — сопоставляет с категориями **доходов**. Те же ограничения и ответ, но без `merchant`.
 
 ### Извлечь текст из изображения
 
@@ -3270,6 +4456,35 @@ Content-Type: application/json
 ```
 
 С учётом AI (`ocr`, 2.0). Простой OCR — возвращает `{ "text": "..." }` без разбора чека.
+
+### Сканирование ценника
+
+```http
+POST /ai/scan-price-tag
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "imageBase64": "<base64>", "mimeType": "image/jpeg" }
+```
+
+С учётом AI (`ocr`, 1.0). Читает один ценник с полки; ничего не создаёт.
+
+**Ответ** `201 Created`
+```json
+{
+  "productName": "Масло 82%",
+  "price": 6.99,
+  "currencyCode": "PLN",
+  "size": "200 g",
+  "unitPriceText": "34.95 / kg",
+  "regularPrice": 8.49,
+  "promoUntil": "2026-09-30",
+  "requiresLoyaltyCard": false
+}
+```
+
+Любое поле, кроме `requiresLoyaltyCard`, может быть `null`.
 
 ### Подсказать категорию
 
@@ -3289,7 +4504,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Первый этап предупреждения о дубликате чека: сканировали ли и сохраняли ли уже этот самый файл? Клиент отправляет только отпечаток, посчитанный на устройстве. Намеренно **не** учитывается в квоте AI. Второй этап (другой файл с тем же продавцом/суммой/валютой/датой ±1 день) сообщает сам `POST /ai/scan-receipt`. См. `docs/wiki/features/receipt-duplicate-warning.md`.
+Первый этап предупреждения о дубликате чека: сканировали ли и сохраняли ли уже этот самый файл? Клиент отправляет только отпечаток, посчитанный на устройстве. `fingerprint` — SHA-256 от base64-текста файла, 64 шестнадцатеричных символа в нижнем регистре. Намеренно **не** учитывается в квоте AI. Второй этап (другой файл с тем же продавцом/суммой/валютой/датой ±1 день) сообщает сам `POST /ai/scan-receipt`. См. `docs/wiki/features/receipt-duplicate-warning.md`.
 
 **Ответ** `200 OK`
 ```json
@@ -3302,12 +4517,13 @@ X-Account-Id: <account-uuid>
     "description": null,
     "amount": 84.37,
     "currencyCode": "PLN",
-    "date": "2026-09-20"
+    "date": "2026-09-20T00:00:00.000Z",
+    "source": "ocr"
   }
 }
 ```
 
-`duplicate` равен `null`, если совпадений нет.
+`duplicate` равен `null`, если совпадений нет. `kind` — `exact` для того же файла и `likely` для совпадения второго этапа; у второго могут быть ещё `amountOnly` и `withoutItems`.
 
 ### Категоризация расходов / доходов без категории
 
@@ -3318,9 +4534,9 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer, **только чтение**: предлагает категории для строк аккаунта без категории; клиент применяет проверенный результат через эндпоинты категорий и `PATCH /expenses/bulk` / `PATCH /incomes/bulk`. Правила категорий продавцов применяются первыми, до любого обращения к модели. Вне месячной квоты AI, со своим суточным лимитом на аккаунт (`AI_CATEGORIZE_MAX_PER_DAY`, общий для обоих проходов). См. `docs/wiki/features/categorize-uncategorized.md`.
+Закрыто для viewer, **только чтение**: предлагает категории для строк аккаунта без категории; клиент применяет проверенный результат через эндпоинты категорий и `PATCH /expenses/bulk` / `PATCH /incomes/bulk`. Для расходов сначала применяются правила категорий продавцов, до любого обращения к модели. Вне месячной квоты AI, со своим суточным лимитом на аккаунт (`AI_CATEGORIZE_MAX_PER_DAY`, общий для обоих проходов). См. `docs/wiki/features/categorize-uncategorized.md`.
 
-**Ответ** `200 OK` — `CategorizeSuggestionsResponse` (для доходов — `incomes` вместо `expenses`, `packages/shared-types/src/dto/ai.ts`):
+**Ответ** `201 Created` — `CategorizeSuggestionsResponse` (для доходов — `incomes` вместо `expenses`, `packages/shared-types/src/dto/ai.ts`):
 ```json
 {
   "expenses": [ { "id": "uuid", "clientId": "uuid", "merchant": "Orlen", "description": null, "amount": 250, "currencyCode": "PLN", "date": "2026-09-12" } ],
@@ -3332,7 +4548,7 @@ X-Account-Id: <account-uuid>
 }
 ```
 
-Группа с `categoryId: null` содержит `proposedName` для ещё не существующей категории.
+У доходов вместо `merchant` поле `source`; в обоих случаях id лежат в `groups[].expenseIds`. Группа с `categoryId: null` содержит `proposedName` для ещё не существующей категории.
 
 ### Цели накоплений
 
@@ -3344,14 +4560,14 @@ Content-Type: application/json
 
 { "name": "Отпуск", "targetAmount": 5000, "currencyCode": "EUR", "deadline": "2027-06-01" }
 ```
-Закрыто для viewer, с учётом AI (`goal_plan`, 2.0). Создаёт цель и AI-план накоплений. **Ответ** — `{ "goal": SavingsGoal, "plan": GoalPlan }`.
+Закрыто для viewer, с учётом AI (`goal_plan`, 2.0). Создаёт цель и AI-план накоплений. `name` — до 200 символов. **Ответ** `201 Created` — `{ "goal": SavingsGoal, "plan": GoalPlan }`.
 
 ```http
 GET /ai/goals
 GET /ai/goals/:id
 GET /ai/goals/:id/progress
 ```
-`progress` возвращает `{ "goal", "percentComplete", "onTrack", "projectedCompletionDate", "monthlyNeeded", "behindByAmount" }`.
+`progress` возвращает `{ "goal", "percentComplete", "onTrack", "projectedCompletionDate", "monthlyNeeded", "behindByAmount" }`; `projectedCompletionDate` — `YYYY-MM-DD` или `"N/A"`.
 
 ```http
 PATCH /ai/goals/:id
@@ -3359,25 +4575,25 @@ Content-Type: application/json
 
 { "currentAmount": 1200 }
 ```
-Закрыто для viewer. Любые из `name`, `targetAmount`, `deadline`, `currentAmount`, `status`. Рост `currentAmount` записывается ещё и как взнос; достижение `targetAmount` завершает цель.
+Закрыто для viewer. Любые из `name`, `targetAmount`, `deadline`, `currentAmount`, `status` (`active`, `paused`, `completed`, `failed`). Рост `currentAmount` записывается ещё и как взнос; достижение `targetAmount` завершает активную цель.
 
 ```http
 DELETE /ai/goals/:id
 GET /ai/goals/:id/contributions
 POST /ai/goals/:id/regenerate-plan
 ```
-`DELETE` закрыт для viewer. `contributions` возвращает последние 20 взносов, от новых к старым. `regenerate-plan` закрыт для viewer и учитывается в квоте AI (`goal_plan`, 2.0).
+`DELETE` закрыт для viewer и возвращает `{ "success": true }`. `contributions` возвращает последние 20 взносов, от новых к старым. `regenerate-plan` закрыт для viewer и учитывается в квоте AI (`goal_plan`, 2.0).
 
 ---
 
 ## Аналитика
 
-Все эндпоинты аналитики требуют заголовок `X-Account-Id`.
+Эндпоинты `/analytics/*` требуют заголовок `X-Account-Id`.
 
 ### Сводка по расходам
 
 ```http
-GET /analytics/summary
+GET /analytics/summary?startDate=2026-09-01&endDate=2026-09-30
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
@@ -3392,15 +4608,14 @@ X-Account-Id: <account-uuid>
 ```json
 {
   "period": {
-    "startDate": "2024-01-01T00:00:00Z",
-    "endDate": "2024-01-31T23:59:59Z"
+    "start": "2026-09-01T00:00:00.000Z",
+    "end": "2026-09-30T00:00:00.000Z"
   },
-  "totalExpenses": 125045.50,
   "totalIncome": 200000.00,
+  "totalExpenses": 125045.50,
+  "totalDiscountSavings": 1840.00,
   "netSavings": 74954.50,
-  "expenseCount": 47,
-  "averageExpense": 2660.54,
-  "categoryBreakdown": [
+  "expensesByCategory": [
     {
       "categoryId": "uuid",
       "categoryName": "Еда и рестораны",
@@ -3409,21 +4624,31 @@ X-Account-Id: <account-uuid>
       "count": 15
     }
   ],
+  "expensesByCurrency": [
+    { "currencyCode": "RUB", "totalExpenses": 125045.50, "transactionCount": 47 }
+  ],
   "topExpenses": [
     {
       "id": "uuid",
       "description": "Аренда квартиры",
       "amount": 50000.00,
-      "date": "2024-01-01T00:00:00Z"
+      "date": "2026-09-01T00:00:00.000Z",
+      "categoryName": "Жильё"
     }
-  ]
+  ],
+  "trends": {
+    "vsLastPeriod": 16.3,
+    "vsAverage": 7.5
+  }
 }
 ```
+
+В `topExpenses` до 10 строк. `trends` — проценты: к предыдущему периоду и к среднему за три предыдущих календарных месяца. Возвраты уменьшают траты. Суммы складываются как записаны, без пересчёта валют; разбивку по валютам даёт `expensesByCurrency`. В аккаунте tier-2 приходит та же структура с нулями и `"encryptionRestricted": true`.
 
 ### Тренды расходов
 
 ```http
-GET /analytics/trends
+GET /analytics/trends?startDate=2026-09-01&endDate=2026-09-30
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
@@ -3433,27 +4658,16 @@ X-Account-Id: <account-uuid>
 |----------|-----|----------|
 | `startDate` | ISO 8601 | Начало периода (обязательно) |
 | `endDate` | ISO 8601 | Конец периода (обязательно) |
-| `groupBy` | string | `day`, `week`, `month` (по умолч.: week) |
 
-**Ответ** `200 OK`
+**Ответ** `200 OK` — простой массив сумм по дням; дня без расходов в нём нет:
 ```json
-{
-  "trends": [
-    {
-      "period": "2024-01-01",
-      "total": 26264.58,
-      "count": 12
-    }
-  ],
-  "comparison": {
-    "previousPeriod": 107738.00,
-    "currentPeriod": 125045.50,
-    "change": 17307.50,
-    "changePercentage": 16.3
-  },
-  "monthlyAverage": 116391.75
-}
+[
+  { "date": "2026-09-01", "amount": 26264.58 },
+  { "date": "2026-09-03", "amount": 1250.00 }
+]
 ```
+
+В аккаунте tier-2 ответ вместо этого — `{ "encryptionRestricted": true, "data": [] }`.
 
 ### Разбивка по тегам
 
@@ -3493,7 +4707,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Без параметров запроса — суммы охватывают всё время жизни каждого проекта.
+Без параметров запроса — суммы охватывают всё время жизни каждого проекта. `budget` равен `null`, если у проекта нет бюджета.
 
 **Ответ** `200 OK` — простой массив (или `{ "encryptionRestricted": true, "data": [] }` для tier-2 аккаунта):
 ```json
@@ -3519,12 +4733,12 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Топ-50 позиций чеков за период по сумме трат, сгруппированных по описанию.
+Топ-50 позиций чеков за период по сумме трат, сгруппированных по описанию (без пробелов по краям, в нижнем регистре). Учитываются только расходы со сканированного чека (`source: "ocr"`); `count` — суммарное количество. В аккаунте tier-2 ответ — `{ "encryptionRestricted": true, "data": [] }`.
 
 **Ответ** `200 OK`
 ```json
 [
-  { "description": "Молоко 2%", "totalSpent": 42.60, "count": 12, "avgPrice": 3.55 }
+  { "description": "молоко 2%", "totalSpent": 42.60, "count": 12, "avgPrice": 3.55 }
 ]
 ```
 
@@ -3535,7 +4749,7 @@ GET /all-accounts/analytics?start=2026-09-01&end=2026-09-30&exclude=<id>,<id>
 Authorization: Bearer <token>
 ```
 
-Расходы и доходы по **всем** аккаунтам, в которых состоит пользователь, в `user.currencyCode`. Привязка к пользователю: заголовок `X-Account-Id` не нужен. `start` / `end` - `YYYY-MM-DD`, длина периода ограничена. `exclude` - список id аккаунтов через запятую, которые нужно исключить (фильтр поверх членства, а не белый список). Аккаунты с шифрованием tier-2 перечисляются, но не суммируются. Категории объединяются по отображаемому названию; запланированные расходы, суммы по разделённым счетам и переводы между включёнными аккаунтами не учитываются. Подробнее: `docs/wiki/features/all-accounts-analytics.md`.
+Расходы и доходы по **всем** аккаунтам, в которых состоит пользователь, в `user.currencyCode`. Привязка к пользователю: заголовок `X-Account-Id` не нужен. `start` / `end` - `YYYY-MM-DD`, период - не длиннее 1096 дней (иначе `400`). `exclude` - список id аккаунтов через запятую, которые нужно исключить (фильтр поверх членства, а не белый список). Аккаунты с шифрованием tier-2 перечисляются, но не суммируются. Категории объединяются по отображаемому названию; запланированные расходы, суммы по разделённым счетам и переводы между включёнными аккаунтами не учитываются. Подробнее: `docs/wiki/features/all-accounts-analytics.md`.
 
 **Ответ** `200 OK` - `AllAccountsAnalyticsResponse` (`packages/shared-types/src/dto/all-accounts.ts`): `currencyCode`, `start`, `end`, `groupId`, `fxApproximate`, `computedAt`, `totals`, `accounts[]`, `months[]`, `expenseCategories[]`, `incomeCategories[]`.
 
@@ -3549,20 +4763,20 @@ Content-Type: application/json
 { "format": "pdf", "startDate": "2026-09-01", "endDate": "2026-09-30", "exclude": [], "groupId": "<group-uuid>" }
 ```
 
-Один PDF / Excel / CSV по всем аккаунтам пользователя или по одной группе (`groupId`, тариф **Pro** - иначе `403 TIER_REQUIRED`). Необязательные поля: `includeIncomes`, `includeExpenses`, `locale`, `exclude`. В файле есть столбцы «Аккаунт» и «Примечание» и подытог по каждому аккаунту; строки с примечанием выводятся, но в итоги не входят. Отчёт сохраняется с `accountId = null`, принадлежит пользователю и удаляется через 7 дней; скачивание - `GET /reports/:id/download`. `400`, если не осталось аккаунтов для включения.
+Один PDF / Excel / CSV по всем аккаунтам пользователя или по одной группе (`groupId`, тариф **Pro** - иначе `403 TIER_REQUIRED`). `format` - `pdf`, `excel` или `csv`. Необязательные поля: `includeIncomes`, `includeExpenses`, `locale`, `exclude`. В файле есть столбцы «Аккаунт» и «Примечание» и подытог по каждому аккаунту; строки с примечанием выводятся, но в итоги не входят. Отчёт сохраняется с `accountId = null`, принадлежит пользователю и удаляется через 7 дней; скачивание - `GET /reports/:id/download`. `400`, если не осталось аккаунтов для включения.
 
-**Ответ** `200 OK`: `{ "reportId", "status": "completed", "downloadUrl", "fileName", "fileSize" }`.
+**Ответ** `201 Created`: `{ "reportId", "status": "completed", "downloadUrl", "fileName", "fileSize" }`.
 
 ### Группы аккаунтов (Pro)
 
-Все маршруты требуют тариф **pro** и привязаны к пользователю (без `X-Account-Id`). Не более 20 групп на пользователя.
+Все маршруты требуют тариф **pro** и привязаны к пользователю (без `X-Account-Id`). Не более 20 групп на пользователя (`400 GROUP_LIMIT`). Чужая группа - `404`.
 
 | Метод | Путь | Описание |
 |---|---|---|
 | `GET` | `/account-groups` | Список групп пользователя: `[{ id, name, accountIds }]` |
 | `POST` | `/account-groups` | Создать. Тело `{ "name": "Аренда", "accountIds": ["<uuid>"] }` (имя 1-100 символов, 1-100 id, пользователь должен состоять в каждом аккаунте) |
 | `PATCH` | `/account-groups/:id` | Заменить имя и аккаунты (то же тело) |
-| `DELETE` | `/account-groups/:id` | Удалить только группу; аккаунты и данные не затрагиваются |
+| `DELETE` | `/account-groups/:id` | `204`. Удалить только группу; аккаунты и данные не затрагиваются |
 | `GET` | `/account-groups/:id/analytics?start=&end=` | Аналитика по всем счетам, ограниченная аккаунтами группы (с повторной фильтрацией по текущему членству) |
 
 ### Детализация экономии (скидки / залоги)
@@ -3587,9 +4801,77 @@ X-Account-Id: <account-uuid>
   "totalsByCurrency": { "PLN": 184.20 },
   "baseCurrency": "PLN",
   "fxConverted": false,
-  "fxApproximate": false
+  "fxApproximate": false,
+  "unconvertedCount": 0,
+  "truncated": false,
+  "period": { "startDate": "2026-01-01", "endDate": "2026-09-30" }
 }
 ```
+
+### Нарисовать график из чата
+
+```http
+POST /charts/adhoc/image
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{
+  "measure": "expense",
+  "subject": "Продукты",
+  "subjectKind": "category",
+  "groupBy": "month",
+  "form": "bar",
+  "period": "this_year"
+}
+```
+
+Рисует картинкой график, который ассистент предложил через `draw_chart`. В теле только описание графика; цифры сервер считает сам. Маршрут только читает, поэтому доступен и viewer. См. `docs/wiki/features/adhoc-charts.md`.
+
+**Параметры тела запроса**
+| Параметр | Тип | Описание |
+|----------|-----|----------|
+| `measure` | string | `expense` или `income` |
+| `subject` | string | Название проекта, категории, тега, продавца или товара (опционально, до 80 символов); без него берётся всё |
+| `subjectKind` | string | `auto`, `project`, `category`, `tag`, `merchant`, `text` |
+| `groupBy` | string | `category`, `subcategory`, `merchant`, `day`, `week`, `month` |
+| `form` | string | `pie`, `bar`, `line` |
+| `period` | string | `this_week`, `this_month`, `last_month`, `last_3_months`, `this_year`, `all_time`, `custom` |
+| `startDate`, `endDate` | string | `YYYY-MM-DD`, для `custom` |
+
+**Ответ** `200 OK` — `image/png`, `Cache-Control: no-store`.
+
+**Ошибки:**
+- `403 TIER_REQUIRED` — на бесплатном тарифе доступны только расходы всего аккаунта или одной категории, по категориям или подкатегориям, за эту неделю или этот месяц
+- `422` — `{ "refusal": "needs_clarification", "names": [...] }`, если название подходит нескольким объектам, или `{ "refusal" }` со значением `no_data`, `encrypted_full`, `encrypted_names`, `invalid_period` или `rate_limited` (10 новых картинок за 10 минут на пользователя)
+
+### Графики по расписанию
+
+Графики, которые Telegram-бот присылает по расписанию. Только JWT, без `X-Account-Id`: расписания принадлежат пользователю. Создаются только в боте командой `/chartdigest <график> <weekly|monthly>`, маршрута для создания нет. Не более 5 на пользователя, по одному на тип графика. См. `docs/wiki/features/scheduled-chart-digest.md`.
+
+```http
+GET /users/me/chart-digests
+DELETE /users/me/chart-digests/:id
+Authorization: Bearer <token>
+```
+
+**Ответ** `200 OK` (`GET`)
+```json
+[
+  {
+    "id": "uuid",
+    "channel": "telegram",
+    "chartType": "by_category",
+    "period": "last_month",
+    "cadence": "monthly",
+    "day": 1,
+    "hour": 8,
+    "lastSentAt": "2026-09-01T06:10:00.000Z"
+  }
+]
+```
+
+Еженедельный график приходит в понедельник за период `this_week`, ежемесячный — 1-го числа за `last_month`; оба в 08:00 по часовому поясу пользователя. `lastSentAt` равен `null` до первой успешной отправки. `DELETE` возвращает `{ "success": true }` или `404`, если расписание принадлежит не вызывающему.
 
 ---
 
@@ -3608,11 +4890,13 @@ Content-Type: multipart/form-data
 file=<wise-statement.csv>
 ```
 
-Максимальный размер файла: 5 МБ. Парсится через `papaparse`, удаляется BOM, каждая строка классифицируется как `expense` / `income` / `fx`, строки конвертации валют объединяются в пары по совпадению `Payment Reference + Date + противоположный знак`, комиссия `Total fees` сворачивается в абсолютную сумму, и выполняется дедупликация путём проверки `externalRef = 'wise:<TransferWise ID>'` по существующим строкам `Expense`/`Income`/`CurrencyExchange` в аккаунте.
+Максимальный размер файла: 5 МБ. Парсится через `papaparse`, удаляется BOM, каждая строка классифицируется как `expense` / `income` / `fx`, строки конвертации валют объединяются в пары по совпадению `Payment Reference + Date + противоположный знак`, комиссия `Total fees` сворачивается в абсолютную сумму, и выполняется дедупликация путём проверки `externalRef = 'wise:<TransferWise ID>'` по существующим строкам `Expense`/`Income`/`CurrencyExchange` в аккаунте. Без файла — `400`.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
+  "status": "parsed",
+  "detectedBankId": "wise",
   "totalRows": 124,
   "importable": 118,
   "skipped": 6,
@@ -3626,7 +4910,6 @@ file=<wise-statement.csv>
       "description": "Reserved.com Gdansk",
       "merchant": "Reserved.com Gdansk",
       "externalRef": "wise:5478821093",
-      "suggestedCategoryName": null,
       "alreadyImported": false
     },
     {
@@ -3648,6 +4931,8 @@ file=<wise-statement.csv>
 }
 ```
 
+`suggestedCategoryName` есть только у строк, для которых предложена категория. У строк могут быть и необязательные поля из раздела **Предпросмотр загрузки банковской выписки**.
+
 ### Подтверждение выбранных строк
 
 ```http
@@ -3661,14 +4946,15 @@ Content-Type: application/json
 }
 ```
 
-Все вставки оборачиваются в одну `prisma.$transaction`. Строки с `alreadyImported: true` отбрасываются на сервере. Каждая созданная запись получает `source: 'import'` (на `Expense`) и `externalRef`. Нарушения уникальности ключа (`P2002`) проглатываются для каждой строки.
+Закрыто для viewer. Маршрут оставлен для установленных версий приложения ниже 1.59.0; более новые подтверждают выписку Wise через `POST /import/bank/commit` с `bankId: "wise"`. Все вставки оборачиваются в одну `prisma.$transaction`. Строки с `alreadyImported: true` отбрасываются на сервере. Каждая созданная запись получает `source: 'import'` (на `Expense`) и `externalRef`. Создаётся `ImportBatch`, чтобы импорт можно было откатить.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "createdExpenses": 96,
   "createdIncomes": 19,
-  "createdExchanges": 3
+  "createdExchanges": 3,
+  "batchId": "batch-uuid"
 }
 ```
 
@@ -3676,9 +4962,21 @@ Content-Type: application/json
 
 ## Импорт из банка
 
-Массовое создание транзакций из банковской выписки (CSV или PDF). Все эндпоинты требуют `X-Account-Id` и защищены `JwtAuthGuard + AccountContextGuard`.
+Массовое создание транзакций из банковской выписки (CSV, XLSX, OFX или PDF). Все эндпоинты требуют `X-Account-Id` и защищены `JwtAuthGuard + AccountContextGuard`.
 
-Поддерживаемые банки: `mbank`, `pko`, `ing`, `millennium`, `pekao`, `erste` (PDF), `alior` (PDF), а также универсальный резервный вариант с маппингом колонок `universal`. Кодировка CSV (UTF-8 / Windows-1250) определяется автоматически. PDF-выписки (определяются по заголовку `%PDF`) пропускают обработку заголовков/маппинга/отпечатка CSV, и их текст извлекается перед парсингом.
+Поддерживаемые значения `bankId`:
+
+| Группа | Id |
+|---|---|
+| Польша | `mbank`, `pko`, `ing`, `millennium`, `pekao`, `erste` (PDF), `alior` (PDF) |
+| Германия | `sparkasse`, `volksbank`, `dkb`, `ing-de`, `comdirect`, `commerzbank`, `n26` |
+| Украина | `privatbank` (XLSX/CSV), `monobank` |
+| Бразилия | `nubank` |
+| Международные | `revolut`; `wise` — только при подтверждении (для предпросмотра есть отдельный маршрут, см. **Импорт**) |
+| Другие приложения для бюджета | `monefy`, `wallet`, `moneymanager` |
+| Без привязки к банку | `ofx` (любой файл OFX), `universal` (маппинг колонок), `ai` (PDF любого банка, читает модель) |
+
+Кодировка CSV (UTF-8, Windows-1250, Windows-1251) определяется автоматически. PDF-выписки (определяются по заголовку `%PDF`) пропускают обработку заголовков/маппинга/отпечатка CSV, и их текст извлекается перед парсингом. Подробности: `docs/wiki/features/bank-statement-import.md`.
 
 ### Предпросмотр загрузки банковской выписки
 
@@ -3688,10 +4986,10 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 Content-Type: multipart/form-data
 
-file=<statement.csv | statement.pdf>
+file=<statement.csv | .xlsx | .ofx | .pdf>
 ```
 
-Максимальный размер файла: 5 МБ. Парсер выбирается в следующем порядке: `mappingId` → `bankId` → сохранённый отпечаток заголовка → автоопределение. FX-строки (одна дата, противоположный знак, разная валюта) объединяются в одну строку `fx`. Каждая строка получает детерминированный `externalRef` (`bank:<bankId>:<isoDate>:<signedAmountCents>:<sha256(normalizedDesc).slice(0,8)>`). Выполняются два слоя дедупликации: (1) точное совпадение `externalRef` (повторный импорт того же файла); (2) совпадение по содержимому `(date, signedAmountCents, currency)` со всеми Expense/Income аккаунта независимо от источника. Совпавшие строки возвращаются с `alreadyImported: true` (автоматически снимаются в интерфейсе).
+Максимальный размер файла: 5 МБ, не более 20 запросов/мин. Переданный в запросе `mapping` важнее всего остального; без него парсер выбирается в следующем порядке: `mappingId` → `bankId` → сохранённый отпечаток заголовка → автоопределение → AI (только с согласия аккаунта). Если указанный парсер не прочитал ни одной строки, включается определение. FX-строки (одна дата, противоположный знак, разная валюта) объединяются в одну строку `fx` (`externalRef` `bank:<bankId>:fx:<date>:<from>:<to>`). Каждая строка получает детерминированный `externalRef` (`bank:<bankId>:<isoDate>:<signedAmountCents>:<sha256(normalizedDesc).slice(0,8)>`); одинаковая строка, повторённая в том же файле, получает суффикс `#2`, `#3`. Выполняются два слоя дедупликации: (1) точное совпадение `externalRef` (повторный импорт того же файла); (2) совпадение по содержимому `(date, signedAmountCents, currency)` со всеми Expense/Income аккаунта независимо от источника. Совпавшие строки возвращаются с `alreadyImported: true` (автоматически снимаются в интерфейсе).
 
 **Параметры запроса**
 | Параметр | Тип | Описание |
@@ -3703,13 +5001,14 @@ file=<statement.csv | statement.pdf>
 **Поля тела (multipart)**
 | Поле | Тип | Описание |
 |------|-----|----------|
-| `file` | file | Файл выписки (CSV или PDF) |
+| `file` | file | Файл выписки (CSV, XLSX, OFX или PDF) |
+| `password` | string | Пароль защищённого PDF, до 128 символов (опционально) |
 | `mapping` | string | Встроенный JSON `ColumnMapping` для универсального парсера (опционально) |
 | `delimiter` | string | Переопределение разделителя CSV (опционально) |
 | `amountFormat` | string | `polish` или `standard` (опционально) |
 | `dateFormat` | string | `auto`, `DD.MM.YYYY`, `DD-MM-YYYY` или `YYYY-MM-DD` (опционально) |
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "status": "parsed",
@@ -3718,7 +5017,7 @@ file=<statement.csv | statement.pdf>
   "importable": 118,
   "skipped": 6,
   "parseErrors": 0,
-  "headerFingerprint": "a1b2c3d4",
+  "headerFingerprint": "<sha-256 hex>",
   "rows": [
     {
       "idx": 0,
@@ -3736,6 +5035,16 @@ file=<statement.csv | statement.pdf>
 }
 ```
 
+Значения `status`:
+- `parsed` — `rows` можно проверять
+- `needs_mapping` — колонки нужно сопоставить вручную; приходят `headers` и `sampleRows`
+- `needs_picker` — банк не распознан; приходит `supportedBanks`
+- `needs_ai_consent` — файл может прочитать AI, если аккаунт согласится (см. **Дать согласие на AI-импорт**)
+
+В зависимости от файла в ответе бывают ещё `accounts`, `transferSuggestions`, `balanceCheck`, `currencyAssumed`, `extractionWarning`, `droppedPages`, `aiInferred`, `aiMapping`, `aiBankLabel`, `delimiter`, `amountFormat` и `dateFormat`. Необязательные поля строк: `matchedExpenseId`, `possibleMerge`, `mergeCandidateIds`, `skipReason` (`card_bill_payment`, `savings_movement`), `paymentMethod`, `paymentCard`, `suggestedAccountId`, `categorySuggestions`, `duplicateAccountIds`. Типы: `packages/shared-types/src/dto/import.ts`.
+
+**Ошибки** `400`: `PARSE_FAILED`, `ENCODING_UNKNOWN`, `PDF_PASSWORD_REQUIRED`, `PDF_PASSWORD_INCORRECT`.
+
 ### Подтверждение выбранных строк
 
 ```http
@@ -3747,25 +5056,31 @@ Content-Type: application/json
 {
   "rows": [ /* ImportRow[] — только строки, которые оставил пользователь */ ],
   "bankId": "mbank",
-  "headerFingerprint": "a1b2c3d4",
+  "headerFingerprint": "<sha-256 hex>",
+  "mapping": { "date": "Data", "amount": "Kwota", "description": "Opis" },
   "saveMapping": { "name": "Моя выписка mBank" }
 }
 ```
 
-Все вставки записываются в одну `prisma.$transaction` с `source: 'import'` и детерминированным `externalRef`. Строки с `alreadyImported: true` отбрасываются на сервере; нарушения уникальности ключа подсчитываются как `skippedDuplicates`. В той же транзакции создаётся `ImportBatch`, чтобы импорт можно было откатить позже (см. **Партии импорта**). Опциональное поле `saveMapping` сохраняет маппинг колонок (по ключу `headerFingerprint`) для автоматического применения при будущих импортах.
+Закрыто для viewer. Все вставки записываются в одну `prisma.$transaction` с `source: 'import'` и детерминированным `externalRef`. Строки с `alreadyImported: true` отбрасываются на сервере; строки, чей `externalRef` уже есть в аккаунте или повторяется в запросе, пропускаются и считаются в `skippedDuplicates`. В той же транзакции создаётся `ImportBatch`, чтобы импорт можно было откатить позже (см. **Партии импорта**). Опциональное поле `saveMapping` сохраняет маппинг колонок (по ключу `headerFingerprint`) для автоматического применения при будущих импортах; оно работает только вместе с `mapping` и `headerFingerprint`.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "createdExpenses": 96,
   "createdIncomes": 19,
   "createdExchanges": 3,
+  "createdTransfers": 0,
+  "skippedTransferPairs": 0,
+  "checkedExpenses": 0,
   "skippedDuplicates": 6,
   "parseErrors": 0,
   "savedMappingId": "mapping-uuid",
   "batchId": "batch-uuid"
 }
 ```
+
+Другие необязательные поля тела: `importGroupId` (связывает партии одной выписки, разделённой между аккаунтами), `transferPairs` (`[{ "rowIdx", "counterpartId" }]` — строки, которые оказались переводами между своими аккаунтами), `markCleared` и `confirmedExpenseIds` (отметить уже записанные расходы как сверенные с выпиской), а также `delimiter`, `encoding`, `amountFormat`, `dateFormat` для сохраняемого маппинга. У строки может быть `categoryId`. Если ничего не вставлено, `batchId` отсутствует.
 
 ### Список сохранённых маппингов
 
@@ -3787,7 +5102,7 @@ Content-Type: application/json
 
 {
   "name": "Моя банковская выписка",
-  "headerFingerprint": "a1b2c3d4",
+  "headerFingerprint": "<sha-256 hex>",
   "bankId": "universal",
   "mapping": { "date": "Data", "amount": "Kwota", "description": "Opis" },
   "delimiter": ";",
@@ -3796,6 +5111,8 @@ Content-Type: application/json
   "dateFormat": "DD.MM.YYYY"
 }
 ```
+
+Закрыто для viewer. Значения по умолчанию: `bankId` — `universal`, `delimiter` — `;`, `encoding` — `utf-8`, `amountFormat` — `polish`, `dateFormat` — `auto`.
 
 **Ответ** `201 Created` — сохранённый маппинг.
 
@@ -3807,7 +5124,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+Закрыто для viewer. **Ответ** `204 No Content`; `404`, если такого маппинга в аккаунте нет.
 
 ### Запросить новый банк
 
@@ -3820,16 +5137,18 @@ X-Account-Id: <account-uuid>
 Content-Type: multipart/form-data
 
 file=<example-statement.csv | example-statement.pdf>   (опционально)
-bankName=Revolut
+bankName=Example Bank
 notes=CSV-экспорт из мобильного приложения
 ```
 
 Максимальный размер файла: 5 МБ.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 { "ok": true }
 ```
+
+`ok` равен `false`, если сообщение доставить не удалось.
 
 ### Дать согласие на AI-импорт
 
@@ -3839,7 +5158,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer, ограничение 20 запросов/мин. Записывает однократное согласие аккаунта на отправку фрагментов выписки AI-провайдеру, когда ни один банковский парсер не распознал файл. Предпросмотр согласие не выдаёт: поток такой — предпросмотр → `needs_ai_consent` → пользователь соглашается → этот вызов → снова предпросмотр. См. `docs/wiki/features/ai-statement-import.md`.
+Закрыто для viewer, ограничение 20 запросов/мин. Записывает однократное согласие аккаунта на отправку фрагментов выписки AI-провайдеру, когда ни один банковский парсер не распознал файл. Предпросмотр согласие не выдаёт: поток такой — предпросмотр → `needs_ai_consent` → пользователь соглашается → этот вызов → снова предпросмотр. Возвращает `{ "ok": true }` (`201`); `400 E2EE_UNSUPPORTED` в аккаунте tier-2. См. `docs/wiki/features/ai-statement-import.md`.
 
 ---
 
@@ -3863,7 +5182,7 @@ X-Account-Id: <account-uuid>
   "batches": [
     {
       "id": "batch-uuid",
-      "source": "bank",
+      "source": "bank:mbank",
       "importedAt": "2026-05-20T14:00:00Z",
       "rowCount": 118,
       "status": "committed",
@@ -3873,9 +5192,45 @@ X-Account-Id: <account-uuid>
 }
 ```
 
+`source` — `wise` или `bank:<bankId>`; `status` — `committed` или `rolled_back`. Тот, кто импортировал выписку, разделённую между аккаунтами, видит ещё `linkedAccountNames` — другие аккаунты, куда она попала.
+
+### Получить отчёт по импорту
+
+```http
+GET /import/batches/:id/report
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Что импортированная выписка говорит о деньгах пользователя, в его валюте. `404`, если партии нет в этом аккаунте. Если импортировано меньше 10 расходов или аккаунт tier-2, `hasEnoughData` равно `false`, а списки пусты.
+
+**Ответ** `200 OK` — `ImportReportResponse` (`packages/shared-types/src/dto/import.ts`):
+```json
+{
+  "batchId": "batch-uuid",
+  "baseCurrency": "PLN",
+  "fxApproximate": false,
+  "hasEnoughData": true,
+  "periodStart": "2026-07-01",
+  "periodEnd": "2026-09-30",
+  "monthsCovered": 3,
+  "expenseCount": 118,
+  "totalSpent": 9420.50,
+  "totalIncome": 21000.00,
+  "monthlyAverageSpend": 3140.17,
+  "categories": [ { "categoryId": "uuid", "name": "Продукты", "color": "#2ECC71", "amount": 2810.40, "percentage": 29.8 } ],
+  "topMerchants": [ { "name": "Biedronka", "visits": 31, "amount": 1645.20 } ],
+  "subscriptions": [ { "name": "Netflix", "amount": 43.00, "currencyCode": "PLN", "billingCycle": "monthly", "charges": 3, "lastDate": "2026-09-14", "nextRenewalDate": "2026-10-14", "categoryId": "uuid" } ],
+  "duplicates": [ { "payee": "Orlen", "amount": 250.00, "currencyCode": "PLN", "date": "2026-08-03", "expenseIds": ["uuid", "uuid"] } ],
+  "budgetSuggestions": [ { "categoryId": "uuid", "name": "Продукты", "monthlyAmount": 950 } ]
+}
+```
+
+Не более 6 категорий и по 5 записей в `topMerchants`, `duplicates` и `budgetSuggestions`.
+
 ### Откатить партию импорта
 
-Мягко удаляет (`isDeleted: true`) каждую транзакцию, созданную партией, и очищает их `externalRef`, чтобы тот же файл можно было повторно импортировать без проблем, затем помечает партию как `rolled_back`.
+Закрыто для viewer. Мягко удаляет (`isDeleted: true`) каждую транзакцию, созданную партией, и очищает их `externalRef`, чтобы тот же файл можно было повторно импортировать без проблем, затем помечает партию как `rolled_back`. Переводы между своими аккаунтами, созданные импортом, удаляются, а заменённые ими записи возвращаются. Если выписка была разделена между аккаунтами, откатываются и остальные её партии, созданные вызывающим; `rolledBack` — общее число.
 
 ```http
 DELETE /import/batches/:id
@@ -3924,7 +5279,7 @@ Content-Type: application/json
 
 ### Сгенерировать код привязки WhatsApp
 
-Защищён JWT (также требует `X-Account-Id`). Генерирует 6-значный шестнадцатеричный код привязки, который пользователь отправляет боту через `wa.me` deep-link, чтобы подключить свой номер WhatsApp.
+Защищён JWT (также требует `X-Account-Id`). Генерирует код привязки из 8 символов (заглавные латинские буквы и цифры, без похожих друг на друга 0, O, 1, I, L), который пользователь отправляет боту через `wa.me` deep-link, чтобы подключить свой номер WhatsApp. Код действует 10 минут, новый отменяет предыдущий. Из одного чата можно попробовать 5 кодов за 15 минут. Коды Telegram и Slack устроены так же.
 
 ```http
 POST /users/me/whatsapp-link-code
@@ -3932,10 +5287,10 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
-  "code": "a1b2c3",
+  "code": "K7MP2XQ9",
   "expiresAt": "2026-05-20T14:10:00Z",
   "waPhoneNumber": "+15551234567"
 }
@@ -4043,63 +5398,61 @@ Content-Type: application/json
   "changes": [
     {
       "entityType": "expense",
+      "entityId": "client-uuid",
       "operation": "create",
-      "clientId": "client-uuid",
-      "data": {
+      "accountId": "account-uuid",
+      "clientVersion": 1,
+      "payload": {
         "categoryId": "uuid",
         "amount": 150.00,
+        "currencyCode": "RUB",
         "description": "Кофе",
-        "date": "2024-01-15T10:00:00Z"
-      },
-      "clientVersion": 1
+        "date": "2026-09-15T10:00:00Z"
+      }
     },
     {
       "entityType": "expense",
+      "entityId": "client-uuid-2",
       "operation": "update",
-      "serverId": "server-uuid",
-      "data": {
-        "amount": 200.00
-      },
-      "clientVersion": 2
+      "accountId": "account-uuid",
+      "clientVersion": 2,
+      "payload": { "amount": 200.00 }
     },
     {
       "entityType": "expense",
+      "entityId": "client-uuid-3",
       "operation": "delete",
-      "serverId": "server-uuid",
-      "clientVersion": 3
+      "accountId": "account-uuid",
+      "clientVersion": 3,
+      "payload": {}
     }
   ]
 }
 ```
 
-**Ответ** `200 OK`
+Закрыто для viewer. `entityId` — id, который записи дало устройство; у зашифрованной записи есть ещё `encryptedPayload` и `encryptionKeyVersion`. Состав `payload` для каждого типа описан в `packages/shared-types/src/dto/sync.ts`.
+
+Допустимые значения `entityType`: `expense`, `expense_item`, `income`, `tag`, `child`, `expense_child`, `project`, `portfolio_holding`, `investment_transaction`, `shopping_list`, `shopping_list_item`, `tripExpenseShare` и связи `expense_tag`, `income_tag`, `project_expense`, `project_income`, `expense_category_split`. Изменения `budget` и `category` всегда возвращаются с `error`: они записываются через `/budgets` и `/categories`.
+
+**Ответ** `201 Created`
 ```json
 {
-  "processed": [
-    {
-      "clientId": "client-uuid",
-      "serverId": "new-server-uuid",
-      "serverVersion": 1,
-      "status": "created"
-    }
+  "results": [
+    { "entityId": "client-uuid", "status": "success", "serverId": "server-uuid", "serverVersion": 1 },
+    { "entityId": "client-uuid-2", "status": "conflict", "serverVersion": 4, "serverData": { } },
+    { "entityId": "client-uuid-3", "status": "error", "error": "Entity not found" }
   ],
-  "conflicts": [
-    {
-      "serverId": "server-uuid",
-      "clientVersion": 2,
-      "serverVersion": 4,
-      "serverData": { },
-      "resolution": "server_wins"
-    }
-  ],
-  "serverTime": "2024-01-15T10:30:00Z"
+  "serverTimestamp": "2026-09-15T10:30:00.000Z",
+  "summary": { "success": 1, "conflicts": 1, "errors": 1 }
 }
 ```
+
+Результаты идут в порядке изменений, и ошибка в одном не останавливает остальные. Для `expense`, `expense_item` и `income` несовпадение `clientVersion` с сохранённой версией — это `conflict`: ничего не записывается, а в `serverData` приходит запись сервера. См. `docs/wiki/features/offline-first-sync.md`.
 
 ### Получение изменений
 
 ```http
-GET /sync/pull
+GET /sync/pull?since=2026-09-15T10:00:00Z
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
@@ -4107,37 +5460,40 @@ X-Account-Id: <account-uuid>
 **Параметры запроса**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| `since` | ISO 8601 | Время последней синхронизации |
+| `since` | ISO 8601 | Время последней синхронизации (опционально; без него приходит всё) |
 
 **Ответ** `200 OK`
 ```json
 {
-  "expenses": [
+  "changes": [
     {
-      "id": "uuid",
-      "clientId": "client-uuid",
-      "operation": "upsert",
+      "entityType": "expense",
+      "entityId": "server-uuid",
+      "operation": "update",
       "data": { },
-      "syncVersion": 2,
-      "updatedAt": "2024-01-15T10:30:00Z"
+      "version": 2,
+      "timestamp": "2026-09-15T10:30:00.000Z"
+    },
+    {
+      "entityType": "expense",
+      "entityId": "server-uuid-2",
+      "operation": "delete",
+      "data": { },
+      "version": 3,
+      "timestamp": "2026-09-15T10:31:00.000Z"
     }
   ],
-  "categories": [],
-  "budgets": [],
-  "deletedIds": {
-    "expenses": ["uuid1", "uuid2"],
-    "categories": [],
-    "budgets": ["uuid3"]
-  },
-  "serverTime": "2024-01-15T10:30:00Z"
+  "serverTimestamp": "2026-09-15T10:35:00.000Z"
 }
 ```
+
+`operation` — `update` для новых и изменённых записей и `delete` для удалённых. Возвращаются типы: `expense`, `expense_item`, `budget`, `category`, `income`, `tag`, `project`, `expense_tag`, `project_expense`, `expense_category_split`, `portfolio_holding`, `investment_transaction`, `shopping_list`, `shopping_list_item`, `child`, `expense_child`. Изображение чека не передаётся никогда.
 
 ---
 
 ## Геймификация
 
-Все эндпоинты геймификации требуют заголовок `X-Account-Id`.
+Все эндпоинты геймификации требуют заголовок `X-Account-Id`. Подробности: `docs/wiki/features/gamification.md`.
 
 ### Получить профиль геймификации
 
@@ -4155,9 +5511,9 @@ X-Account-Id: <account-uuid>
   "levelProgress": 85,
   "currentStreak": 3,
   "longestStreak": 5,
+  "lastActivityDate": "2026-02-10T00:00:00.000Z",
   "achievements": [
     {
-      "id": "uuid",
       "achievementId": "first_expense",
       "progress": 100,
       "isCompleted": true,
@@ -4166,15 +5522,14 @@ X-Account-Id: <account-uuid>
   ],
   "recentBadges": [
     {
-      "id": "uuid",
       "achievementId": "first_expense",
-      "progress": 100,
-      "isCompleted": true,
       "unlockedAt": "2026-02-10T12:00:00Z"
     }
   ]
 }
 ```
+
+В `recentBadges` до 5 последних открытых достижений.
 
 ### Проверить достижения
 
@@ -4186,19 +5541,17 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
-  "newAchievements": ["first_expense", "streak_3"],
+  "newlyUnlocked": [
+    { "achievementId": "first_expense", "unlockedAt": "2026-02-10T12:00:00.000Z" }
+  ],
   "updatedProgress": [
     { "achievementId": "expenses_10", "progress": 30 }
   ],
-  "streak": {
-    "currentStreak": 3,
-    "longestStreak": 5
-  },
-  "totalXp": 85,
-  "level": 1
+  "streakUpdated": true,
+  "currentStreak": 3
 }
 ```
 
@@ -4206,10 +5559,12 @@ X-Account-Id: <account-uuid>
 
 ### Получить определения достижений
 
-Возвращает все доступные определения достижений. Аутентификация не требуется.
+Возвращает все доступные определения достижений. `threshold` отсутствует там, где не применяется; `titleKey` и `descriptionKey` — ключи переводов приложения.
 
 ```http
 GET /gamification/definitions
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
 ```
 
 **Ответ** `200 OK`
@@ -4217,17 +5572,18 @@ GET /gamification/definitions
 [
   {
     "id": "first_expense",
-    "i18nKey": "firstExpense",
     "category": "milestone",
     "icon": "🌟",
     "rarity": "common",
     "threshold": 1,
-    "xpReward": 10
+    "xpReward": 10,
+    "titleKey": "gamification.achievements.firstExpense.title",
+    "descriptionKey": "gamification.achievements.firstExpense.description"
   }
 ]
 ```
 
-**Категории достижений:** `budget`, `tracking`, `streak`, `milestone`, `savings`
+**Категории достижений:** `budget`, `tracking`, `streak`, `milestone`, `savings`, `social`
 
 **Уровни редкости:** `common` (обычный), `rare` (редкий), `epic` (эпический), `legendary` (легендарный)
 
@@ -4237,7 +5593,9 @@ GET /gamification/definitions
 
 ## Инвестиции
 
-Отслеживание инвестиционного портфеля с актуальными ценами через Twelve Data API. Требуется заголовок `X-Account-Id`. Требуется аккаунт типа **investment** (`type: 'investment'`).
+Отслеживание инвестиционного портфеля с ценами из Twelve Data API и Yahoo Finance в качестве запасного источника. Все эндпоинты требуют JWT + заголовок `X-Account-Id`. Приложение показывает этот раздел только в аккаунте типа **investment** (`type: 'investment'`); сам API тип аккаунта не проверяет. Вся запись закрыта для viewer; `POST /investments/analytics` открыт, так как только читает данные.
+
+Позиции и транзакции возвращаются как строки базы данных, поэтому десятичные поля (`quantity`, `averageCostBasis`, `totalInvested`, `pricePerUnit`, `totalAmount`, `fee`, `currentPrice`) приходят **строками**; сводка и аналитика возвращают числа. Любой id (`:id`, `holdingId`) может быть серверным id или `localId` клиента, который сервер хранит и возвращает как `clientId`.
 
 ### Поиск активов
 
@@ -4249,7 +5607,7 @@ X-Account-Id: <account-uuid>
 
 **Параметры запроса**
 | Параметр | Тип | Описание |
-|----------|-----|----------|
+|-----------|------|-------------|
 | `q` | string | Поисковый запрос (символ или название компании) |
 
 **Ответ** `200 OK`
@@ -4260,17 +5618,21 @@ X-Account-Id: <account-uuid>
     "name": "Apple Inc",
     "type": "stock",
     "exchange": "NASDAQ",
-    "currency": "USD"
+    "currency": "USD",
+    "isRecommended": true
   },
   {
     "symbol": "AAPL.MX",
     "name": "Apple Inc",
     "type": "stock",
     "exchange": "BMV",
-    "currency": "MXN"
+    "currency": "MXN",
+    "isRecommended": false
   }
 ]
 ```
+
+До 20 результатов, лучшее совпадение первым; `isRecommended: true` только у первого. Массив пуст при пустом запросе, если не задан `TWELVE_DATA_API_KEY` или если поставщик данных недоступен.
 
 ### Список позиций
 
@@ -4285,8 +5647,9 @@ X-Account-Id: <account-uuid>
 [
   {
     "id": "uuid",
-    "localId": "client-uuid",
+    "clientId": "client-uuid",
     "accountId": "account-uuid",
+    "userId": "user-uuid",
     "assetId": "asset-uuid",
     "asset": {
       "id": "asset-uuid",
@@ -4294,19 +5657,24 @@ X-Account-Id: <account-uuid>
       "name": "Apple Inc",
       "type": "stock",
       "exchange": "NASDAQ",
-      "currentPrice": 178.50,
+      "currentPrice": "178.5",
       "priceCurrency": "USD",
-      "lastPriceUpdate": "2026-02-14T16:00:00Z"
+      "logoUrl": null,
+      "lastPriceUpdate": "2026-02-14T16:00:00.000Z"
     },
-    "quantity": 10,
-    "averageCostBasis": 165.25,
-    "totalInvested": 1652.50,
+    "quantity": "10",
+    "averageCostBasis": "165.25",
+    "totalInvested": "1652.5",
     "notes": "Долгосрочная позиция",
+    "isDeleted": false,
     "syncVersion": 1,
-    "createdAt": "2026-01-15T10:00:00Z"
+    "createdAt": "2026-01-15T10:00:00.000Z",
+    "updatedAt": "2026-01-15T10:00:00.000Z"
   }
 ]
 ```
+
+Сначала новые. В строках есть также `encryptedPayload` и `encryptionKeyVersion`.
 
 ### Создать позицию
 
@@ -4327,26 +5695,14 @@ Content-Type: application/json
 }
 ```
 
+`localId` должен быть UUID; `assetExchange`, `assetCurrency` (по умолчанию `USD`) и `notes` необязательны.
+
 **Значения assetType**: `stock` (акции), `crypto` (криптовалюта), `etf` (фонд), `bond` (облигации), `commodity` (товар)
 
-**Ответ** `201 Created`
-```json
-{
-  "id": "uuid",
-  "localId": "client-uuid",
-  "assetId": "asset-uuid",
-  "asset": {
-    "symbol": "AAPL",
-    "name": "Apple Inc",
-    "type": "stock",
-    "currentPrice": 178.50
-  },
-  "quantity": 0,
-  "averageCostBasis": 0,
-  "totalInvested": 0,
-  "syncVersion": 1
-}
-```
+**Ответ** `201 Created` — позиция в том же виде, что в списке, с нулевыми `quantity`, `averageCostBasis` и `totalInvested`.
+
+**Ошибки:**
+- `400 Bad Request` — в аккаунте уже есть позиция по этому активу (удалённая позиция вместо этого восстанавливается)
 
 ### Удалить позицию
 
@@ -4356,9 +5712,9 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — `{ "success": true }`; `404`, если позиции нет в этом аккаунте.
 
-**Примечание:** При удалении позиции также удаляются все связанные транзакции.
+**Примечание:** При удалении позиции также удаляются все связанные транзакции. Удаление мягкое.
 
 ### Список транзакций
 
@@ -4378,20 +5734,24 @@ X-Account-Id: <account-uuid>
 [
   {
     "id": "uuid",
-    "localId": "client-uuid",
+    "accountId": "account-uuid",
+    "userId": "user-uuid",
+    "clientId": "client-uuid",
     "holdingId": "holding-uuid",
     "type": "buy",
-    "quantity": 10,
-    "pricePerUnit": 165.25,
-    "totalAmount": 1652.50,
-    "fee": 0,
-    "date": "2026-01-15",
+    "quantity": "10",
+    "pricePerUnit": "165.25",
+    "totalAmount": "1652.5",
+    "fee": "0",
+    "date": "2026-01-15T00:00:00.000Z",
     "notes": "Первая покупка",
     "syncVersion": 1,
-    "createdAt": "2026-01-15T10:00:00Z"
+    "createdAt": "2026-01-15T10:00:00.000Z"
   }
 ]
 ```
+
+Сначала последние по дате. `totalAmount` учитывает комиссию: у покупки она прибавляется, у продажи вычитается.
 
 ### Создать транзакцию
 
@@ -4415,7 +5775,13 @@ Content-Type: application/json
 
 **Значения type**: `buy` (покупка), `sell` (продажа)
 
-**Ответ** `201 Created`
+`localId` должен быть UUID; `quantity` и `pricePerUnit` — больше нуля; `fee` (по умолчанию `0`) и `notes` необязательны. Повтор с тем же `localId` возвращает уже существующую транзакцию.
+
+**Ответ** `201 Created` — строка транзакции.
+
+**Ошибки:**
+- `400 Bad Request` — продажа больше, чем есть в позиции
+- `404 Not Found` — позиция не найдена в этом аккаунте
 
 **Примечание:** При создании транзакции автоматически обновляются поля `quantity`, `averageCostBasis` и `totalInvested` позиции.
 
@@ -4434,7 +5800,9 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `200 OK`
+Все поля необязательны: `quantity`, `pricePerUnit`, `fee`, `date`, `notes`. Тип и позицию изменить нельзя.
+
+**Ответ** `200 OK` — обновлённая строка транзакции; итоги позиции пересчитываются.
 
 ### Удалить транзакцию
 
@@ -4444,7 +5812,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — `{ "success": true }`. Удаление мягкое; итоги позиции пересчитываются.
 
 ### Получить сводку по портфелю
 
@@ -4459,37 +5827,42 @@ X-Account-Id: <account-uuid>
 **Ответ** `200 OK`
 ```json
 {
-  "totalValue": 5325.00,
-  "totalInvested": 4980.00,
-  "totalPnL": 345.00,
-  "totalPnLPercent": 6.93,
-  "dayChange": 52.50,
-  "dayChangePercent": 0.99,
-  "holdings": [
-    {
-      "holdingId": "uuid",
-      "assetId": "asset-uuid",
-      "symbol": "AAPL",
-      "name": "Apple Inc",
-      "assetType": "stock",
-      "quantity": 10,
-      "averageCostBasis": 165.25,
-      "currentPrice": 178.50,
-      "marketValue": 1785.00,
-      "totalInvested": 1652.50,
-      "pnl": 132.50,
-      "pnlPercent": 8.02,
-      "dayChange": 15.00,
-      "dayChangePercent": 0.85,
-      "allocationPercent": 33.52
-    }
-  ]
+  "summary": {
+    "totalValue": 1785.00,
+    "totalInvested": 1652.50,
+    "totalPnL": 132.50,
+    "totalPnLPercent": 8.02,
+    "dayChange": 0,
+    "dayChangePercent": 0,
+    "holdings": [
+      {
+        "holdingId": "uuid",
+        "assetId": "asset-uuid",
+        "symbol": "AAPL",
+        "name": "Apple Inc",
+        "assetType": "stock",
+        "quantity": 10,
+        "averageCostBasis": 165.25,
+        "currentPrice": 178.50,
+        "marketValue": 1785.00,
+        "totalInvested": 1652.50,
+        "pnl": 132.50,
+        "pnlPercent": 8.02,
+        "dayChange": 0,
+        "dayChangePercent": 0,
+        "allocationPercent": 100
+      }
+    ]
+  },
+  "lastPriceUpdate": "2026-02-14T16:00:00.000Z"
 }
 ```
 
+**Ограничения:** поля дневного изменения всегда равны `0` (цена предыдущего закрытия не запрашивается). Итоги складывают рыночные стоимости как есть, без конвертации валют, поэтому портфель с ценами в разных валютах даёт смешанную сумму.
+
 ### Получить аналитику портфеля
 
-Возвращает исторические данные о производительности с опциональным сравнением с бенчмарком.
+Возвращает историю стоимости портфеля с опциональным сравнением с бенчмарком, распределение по типам активов и лидеров роста и падения.
 
 ```http
 POST /investments/analytics
@@ -4505,25 +5878,29 @@ Content-Type: application/json
 
 **Параметры тела**
 | Параметр | Тип | Описание |
-|----------|-----|----------|
-| `period` | string | `week`, `month`, `quarter`, `year`, `all` |
-| `benchmark` | string | Символ бенчмарка (опционально): `SPY`, `QQQ`, `DIA`, `IWM` |
+|-----------|------|-------------|
+| `period` | string | Обязательно: `week`, `month`, `quarter`, `year`, `all` (около 5 лет) |
+| `benchmark` | string | Символ бенчмарка (опционально), любой известный поставщику цен, например `SPY`, `QQQ` |
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
-  "dates": ["2026-01-15", "2026-01-16", "2026-01-17"],
-  "values": [4980.00, 5050.00, 5325.00],
-  "investedValues": [4980.00, 4980.00, 4980.00],
-  "benchmarkValues": [0, 0.45, 1.23],
-  "benchmarkName": "SPY"
+  "performance": {
+    "dates": ["2026-01-15", "2026-01-16", "2026-01-17"],
+    "values": [1652.50, 1701.00, 1785.00],
+    "investedValues": [1652.50, 1652.50, 1652.50],
+    "benchmarkValues": [0, 0.45, 1.23],
+    "benchmarkName": "SPY"
+  },
+  "allocation": [
+    { "assetType": "stock", "value": 1785.00, "percentage": 100 }
+  ],
+  "topGainers": [{ "symbol": "AAPL", "pnlPercent": 8.02 }],
+  "topLosers": []
 }
 ```
 
-**Расчёт доходности:**
-```
-Доходность % = ((Конечная стоимость - Начальная стоимость) / Начальная стоимость) × 100
-```
+Для каждой прошлой даты берутся сегодняшние количества и вложенная сумма: прошлые транзакции не воспроизводятся. В `topGainers` и `topLosers` — до 5 записей. Без бенчмарка или данных по нему полей `benchmarkValues` и `benchmarkName` нет.
 
 **Значения бенчмарка:** Нормализованные проценты относительно первого дня (benchmarkValues[0] = 0, последующие значения = накопленное изменение в %).
 
@@ -4537,26 +5914,22 @@ X-Account-Id: <account-uuid>
 
 **Параметры запроса**
 | Параметр | Тип | Описание |
-|----------|-----|----------|
+|-----------|------|-------------|
 | `days` | number | Количество дней (по умолчанию: 30) |
 
-**Ответ** `200 OK`
+**Ответ** `200 OK` — цены закрытия, сначала старые
 ```json
-[
-  {
-    "date": "2026-01-15",
-    "openPrice": 175.50,
-    "closePrice": 178.50,
-    "highPrice": 179.20,
-    "lowPrice": 174.80,
-    "volume": 45230000
-  }
-]
+{
+  "dates": ["2026-01-15", "2026-01-16"],
+  "prices": [178.50, 179.10]
+}
 ```
+
+Если поставщики цен ничего не вернули, используется сохранённая история (`asset_price_history`). `404`, если позиции нет в этом аккаунте.
 
 ### Обновить цены
 
-Принудительно обновить цены для всех позиций в портфеле.
+Обновить сохранённые цены всех позиций в портфеле.
 
 ```http
 POST /investments/refresh-prices
@@ -4564,16 +5937,9 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK`
-```json
-{
-  "refreshed": 5,
-  "failed": 0,
-  "message": "Цены успешно обновлены"
-}
-```
+**Ответ** `201 Created` — `{ "success": true }`
 
-**Примечание:** Цены автоматически обновляются каждые 15 минут для активных портфелей. Используйте этот эндпоинт для принудительного немедленного обновления.
+**Примечание:** Обновления по расписанию нет: цены запрашиваются при чтении сводки или вызове этого эндпоинта. Полученная цена хранится в памяти 5 минут, исторический ряд — 24 часа, поэтому обновление в этот промежуток вернёт цену из кэша.
 
 ### ИИ-инсайты портфеля
 
@@ -4588,7 +5954,7 @@ X-Account-Id: <account-uuid>
 **Параметры запроса**
 | Параметр | Тип | Описание |
 |----------|-----|----------|
-| language | string | Код языка (en, ru, ua, de, es, fr, pl, be) |
+| `language` | string | Код языка (`en`, `ru`, `ua`, `de`, `es`, `fr`, `pl`, `pt`, `br`, `be`); любое другое значение даёт английский |
 
 **Ответ** `200 OK`
 ```json
@@ -4619,27 +5985,30 @@ X-Account-Id: <account-uuid>
 ```
 
 **Типы инсайтов:**
-| Тип | Описание | Триггеры серьёзности |
-|-----|----------|---------------------|
-| `concentration_risk` | Один актив доминирует в портфеле | Критический: >40%, Предупреждение: >25% |
-| `sector_imbalance` | Портфель сильно смещён в один тип активов | Критический: >70%, Предупреждение: >50% |
-| `underperformer` | Актив значительно отстаёт от бенчмарка | Критический: <-30%, Предупреждение: <-15% |
-| `overperformer` | Актив значительно опережает бенчмарк | Инфо: >+20% |
-| `benchmark_deviation` | Портфель отклоняется от бенчмарка | Критический: >25%, Предупреждение: >15% |
-| `diversification_gap` | Отсутствуют типы активов | Критический: <2 типов, Предупреждение: <3 типов |
-| `cost_basis_alert` | Высокие нереализованные прибыли/убытки | Критический: >50% или <-30% |
-| `fee_impact` | Комиссии съедают доходность | Критический: >5%, Предупреждение: >2% |
+| Тип | Описание |
+|------|-------------|
+| `concentration_risk` | Один актив доминирует в портфеле |
+| `sector_imbalance` | Портфель сильно смещён в один тип активов |
+| `underperformer` | Актив с большим убытком |
+| `overperformer` | Актив с большой прибылью |
+| `benchmark_deviation` | Доходность портфеля отличается от доходности SPY за месяц |
+| `diversification_gap` | Отсутствуют типы активов |
+| `cost_basis_alert` | Высокие нереализованные прибыли/убытки |
+| `fee_impact` | Комиссии съедают доходность |
+
+Тип и `severity` (`info`, `warning`, `critical`) выбирает модель. Её ориентиры: critical — один актив больше 40%, позиция упала более чем на 30%, один тип активов больше 70%; warning — соответственно 25–40%, 15–30% и 50–70%; остальное — info.
 
 **Примечания:**
-- Инсайты кэшируются на 24 часа
-- Стоимость: 2.5 ИИ-кредита за запрос
+- До 5 инсайтов, кэш на аккаунт на 24 часа; язык текста в кэше не меняется от параметра `language`
+- Генерация стоит 2.5 ИИ-кредита, умноженных на коэффициент выбранной пользователем модели; ответ из кэша и пустой портфель бесплатны
+- `insights` — пустой массив, если портфель пуст или генерация не удалась
 - Доступно на всех тарифах подписки
 
 ---
 
 ## Отчёты
 
-Все эндпоинты отчётов требуют JWT аутентификацию и заголовок `X-Account-Id`.
+Все эндпоинты отчётов требуют JWT аутентификацию и заголовок `X-Account-Id`. Для viewer они не закрыты: отчёт принадлежит создавшему его пользователю, и никто другой не увидит его в списке, не скачает и не удалит.
 
 ### Сгенерировать отчёт
 
@@ -4658,7 +6027,8 @@ Content-Type: application/json
   "projectIds": ["project-uuid-1"],
   "currencyCode": "USD",
   "includeExpenses": true,
-  "includeIncomes": true
+  "includeIncomes": true,
+  "locale": "ru"
 }
 ```
 
@@ -4670,7 +6040,7 @@ Content-Type: application/json
   "reportId": "uuid",
   "status": "completed",
   "downloadUrl": "/reports/uuid/download",
-  "fileName": "report-2025-01-01-2025-01-31.pdf",
+  "fileName": "report_2025-01-01_2025-01-31.pdf",
   "fileSize": 102400
 }
 ```
@@ -4678,7 +6048,11 @@ Content-Type: application/json
 **Примечания:**
 - Все форматы (CSV, PDF, Excel) доступны на всех тарифах подписки
 - Аккаунты с `encryptionTier >= 2` получат ответ `403 Forbidden`
-- `categoryIds`, `tagIds`, `projectIds`, `currencyCode`, `includeExpenses` и `includeIncomes` — опциональные фильтры
+- `categoryIds`, `tagIds`, `projectIds`, `currencyCode`, `includeExpenses` и `includeIncomes` — опциональные фильтры; `includeExpenses` и `includeIncomes` по умолчанию `true`
+- `currencyCode` оставляет только записи в этой валюте. Итоги считаются в `user.currencyCode` вызывающего; сумма без известного курса в них не входит
+- `locale` (необязательно) задаёт язык PDF
+- Файлы Excel имеют расширение `.xlsx`
+- Доли, которые должны вернуть при разделении чека, показаны в списке, но не входят в итоги
 
 ### Список отчётов
 
@@ -4696,7 +6070,7 @@ X-Account-Id: <account-uuid>
       "id": "uuid",
       "format": "pdf",
       "status": "completed",
-      "fileName": "report-2025-01-01-2025-01-31.pdf",
+      "fileName": "report_2025-01-01_2025-01-31.pdf",
       "fileSize": 102400,
       "createdAt": "2025-02-01T08:00:00Z",
       "expiresAt": "2025-02-08T08:00:00Z"
@@ -4706,8 +6080,8 @@ X-Account-Id: <account-uuid>
 ```
 
 **Примечания:**
-- Возвращает последние 20 отчётов
-- Отчёты истекают через 7 дней
+- Возвращает последние 20 отчётов пользователя по этому аккаунту вместе с его сводными отчётами по всем аккаунтам
+- Отчёты истекают через 7 дней и удаляются ежедневным cron (03:00 UTC)
 
 ### Скачать отчёт
 
@@ -4726,7 +6100,7 @@ X-Account-Id: <account-uuid>
 | `pdf` | `application/pdf` |
 | `excel` | `application/vnd.openxmlformats-officedocument.spreadsheetml.sheet` |
 
-Ответ включает заголовок `Content-Disposition: attachment; filename="<fileName>"`.
+Ответ включает заголовок `Content-Disposition: attachment; filename="<fileName>"`. Для неизвестного или истёкшего отчёта — `404`.
 
 ### Ежемесячный дайджест
 
@@ -4736,38 +6110,45 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+`month` обязателен, в виде `YYYY-MM` (иначе `400`).
+
 **Ответ** `200 OK`
 ```json
 {
   "digest": {
-    "periodLabel": "Январь 2025",
-    "totalIncome": 200000.00,
-    "totalExpenses": 128000.00,
+    "cacheVersion": 2,
+    "periodLabel": "2025-01",
+    "currencyCode": "USD",
+    "totalIncome": 5000.00,
+    "totalExpenses": 3200.00,
     "savingsRate": 36.0,
     "topCategories": [
       {
         "categoryId": "uuid",
-        "name": "Продукты",
-        "amount": 34000.00,
-        "percentage": 26.56
+        "name": "Аренда",
+        "amount": 1200.00,
+        "percentage": 37.50
       },
       {
         "categoryId": "uuid",
-        "name": "Аренда",
-        "amount": 48000.00,
-        "percentage": 37.50
+        "name": "Продукты",
+        "amount": 850.00,
+        "percentage": 26.56
       }
     ],
     "incomeChange": 5.2,
-    "expenseChange": -3.1
+    "expenseChange": -3.1,
+    "fxApproximate": false
   },
-  "generatedAt": "2025-02-01T08:00:00Z"
+  "generatedAt": "2025-02-01T08:00:00.000Z"
 }
 ```
 
 **Примечания:**
-- Доступно на всех тарифах подписки
-- Результаты кэшируются на 7 дней
+- Доступно на всех тарифах подписки; `403` для аккаунта с `encryptionTier >= 2`
+- Календарный месяц в `user.currencyCode` вызывающего; до 5 главных категорий. Запланированные расходы и доли к возврату при разделении чека не учитываются
+- `fxApproximate: true` означает, что сумма без известного курса не учтена
+- Закрытый месяц кэшируется на 7 дней; текущий месяц и результат с `fxApproximate` — на 10 минут
 
 ### Получить настройки отчётов
 
@@ -4812,8 +6193,10 @@ Content-Type: application/json
 
 **Примечания:**
 - `weeklyEmailDay` принимает значения `0` (воскресенье) — `6` (суббота)
-- `weeklyEmailEnabled` доступно на всех тарифах подписки
-- `monthlyDigestEnabled` доступно на всех тарифах подписки
+- Все поля необязательны. Настройки относятся к пользователю, а не к аккаунту, и сохраняются на любом тарифе
+- Еженедельное письмо (ежедневный cron в 08:00 UTC, отправка в день `weeklyEmailDay`) получают только пользователи **Business**
+- Письмо с месячным дайджестом (ежедневный cron в 09:00 UTC, отправка в день, когда у аккаунта начинается новый месяц) получают только пользователи **Pro** и **Business**
+- Оба отправляют по одному письму на аккаунт и пропускают аккаунты с `encryptionTier >= 2`
 
 ### Удалить отчёт
 
@@ -4823,6 +6206,8 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+**Ответ** `200 OK` — `{ "success": true }`; `404` для неизвестного отчёта.
+
 ### Отправить еженедельный отчёт сейчас
 
 ```http
@@ -4831,13 +6216,13 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Немедленно запускает еженедельный отчёт по e-mail для пользователя. **Ответ** `200 OK` — `{ "success": true }`.
+Немедленно отправляет еженедельный отчёт по e-mail по всем аккаунтам пользователя. **Ответ** `201 Created` — `{ "success": true }`, в том числе когда ничего не отправлено, потому что письмо выключено или у пользователя не Business.
 
 ---
 
 ## Резервное копирование
 
-Все эндпоинты резервного копирования требуют JWT аутентификацию и заголовок `X-Account-Id`.
+Все эндпоинты `/backups` требуют JWT аутентификацию и заголовок `X-Account-Id`. Для viewer закрыто только восстановление. См. `docs/wiki/features/account-backups.md`.
 
 ### Экспорт резервной копии
 
@@ -4847,13 +6232,16 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK` — JSON-файл резервной копии со всеми данными аккаунта.
+**Ответ** `201 Created` — JSON-файл резервной копии аккаунта в виде вложения. Заголовки `X-Backup-Filename` и `X-Backup-Id` содержат имя файла и id записи в истории.
 ```json
 {
-  "version": "1.0",
-  "exportedAt": "2025-02-15T12:00:00Z",
+  "version": 1,
+  "appVersion": "1.0.0",
+  "exportedAt": "2025-02-15T12:00:00.000Z",
   "accountId": "account-uuid",
+  "fileName": "backup_1a2b3c4d_2025-02-15.json",
   "encrypted": false,
+  "encryptionTier": 0,
   "entityCounts": {
     "expenses": 245,
     "incomes": 24,
@@ -4861,9 +6249,9 @@ X-Account-Id: <account-uuid>
     "categories": 18,
     "tags": 12,
     "projects": 3,
-    "wallets": 2,
-    "transfers": 8,
-    "currencyExchanges": 4
+    "walletBalances": 2,
+    "currencyExchanges": 4,
+    "children": 1
   },
   "data": {
     "expenses": [],
@@ -4872,16 +6260,18 @@ X-Account-Id: <account-uuid>
     "categories": [],
     "tags": [],
     "projects": [],
-    "wallets": [],
-    "transfers": [],
-    "currencyExchanges": []
+    "walletBalances": [],
+    "currencyExchanges": [],
+    "children": []
   }
 }
 ```
 
 **Примечания:**
 - Доступно на всех тарифах
-- Массивы `data` содержат полные записи каждого типа сущностей
+- Массивы `data` содержат неудалённые записи каждого типа; у расходов есть позиции, теги, разделение по категориям, проекты и привязки к детям
+- Не входят: фото чеков, приватные расходы других участников, чеки, пришедшие по e-mail
+- Файл больше 50 МБ отклоняется с `400`
 
 ### Восстановление из резервной копии
 
@@ -4892,33 +6282,34 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "data": "{\"version\":\"1.0\",\"exportedAt\":\"2025-02-15T12:00:00Z\",...}",
+  "data": "{\"version\":1,\"exportedAt\":\"2025-02-15T12:00:00.000Z\",...}",
   "overwrite": false
 }
 ```
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "restoredCounts": {
-    "expenses": 245,
+    "expenses": 240,
     "incomes": 24,
-    "budgets": 5,
-    "categories": 18,
-    "tags": 12,
-    "projects": 3,
-    "wallets": 2,
-    "transfers": 8,
-    "currencyExchanges": 4
+    "categories": 2
+  },
+  "skippedCounts": {
+    "expenses": 5,
+    "incomes": 0,
+    "categories": 16
   },
   "errors": []
 }
 ```
 
 **Примечания:**
-- `data` — JSON-строка ранее экспортированной резервной копии
-- При `overwrite: true` существующие данные аккаунта полностью заменяются; при `false` данные из копии объединяются с существующими записями
-- Массив `errors` содержит ошибки на уровне отдельных сущностей, возникшие при восстановлении
+- Закрыто для viewer (403). Оба поля обязательны
+- `data` — JSON-строка ранее экспортированной резервной копии; неверный JSON, более новая `version` или отсутствие поля `data` дают `400`
+- Запись, которая уже есть в аккаунте (сопоставляется по клиентскому id, а категории, теги и дети — по имени), при `overwrite: false` пропускается, при `true` обновляется. Записи, которых нет в копии, никогда не удаляются
+- В счётчиках есть ключи только для типов записей, присутствующих в копии
+- Восстановление выполняется целиком или не выполняется вовсе: при ошибке в любой записи всё откатывается, оба счётчика пусты, а `errors` перечисляет ошибки
 
 ### История резервных копий
 
@@ -4928,12 +6319,14 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
+Последние 20 экспортов этого аккаунта, сделанных самим пользователем.
+
 **Ответ** `200 OK`
 ```json
 [
   {
     "id": "uuid",
-    "version": "1.0",
+    "version": 1,
     "entityCounts": {
       "expenses": 245,
       "incomes": 24,
@@ -4941,16 +6334,49 @@ X-Account-Id: <account-uuid>
       "categories": 18,
       "tags": 12,
       "projects": 3,
-      "wallets": 2,
-      "transfers": 8,
-      "currencyExchanges": 4
+      "walletBalances": 2,
+      "currencyExchanges": 4,
+      "children": 1
     },
     "encrypted": false,
     "fileSize": 524288,
-    "createdAt": "2025-02-15T12:00:00Z"
+    "createdAt": "2025-02-15T12:00:00.000Z"
   }
 ]
 ```
+
+#### Удалить запись истории
+
+```http
+DELETE /backups/history/:id
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Удаляет запись об экспорте, файл которого так и не сохранили. Действует только на собственную запись пользователя, созданную за последний час; остальные не меняются. **Ответ** `200 OK` — `{ "success": true }` в обоих случаях.
+
+### Состояние резервных копий
+
+```http
+GET /backups/status
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+Нужен для напоминания о резервной копии. **Ответ** `200 OK`:
+```json
+{
+  "lastBackupAt": "2025-02-15T12:00:00.000Z",
+  "transactionCount": 269,
+  "encryptionTier": 0
+}
+```
+
+`lastBackupAt` — последний экспорт этого аккаунта пользователем или `null`. `transactionCount` не включает запланированные расходы.
+
+Чтобы выгрузить всё, что сервер хранит о пользователе во всех аккаунтах, используйте [Выгрузить все мои данные](#выгрузить-все-мои-данные).
+
+---
 
 ## Подписки и оплата
 
@@ -4963,7 +6389,7 @@ GET /subscriptions/plans
 Authorization: Bearer <token>
 ```
 
-Цены в `user.currencyCode`. **Ответ** — `PlansResponse`: `{ "currency", "symbol", "plans": [ { "tier": "pro", "name", "monthly": { "amount", "display", "priceEnvKey" }, "yearly": { ... }, "monthlyEquivalent", "features": [] } ] }`.
+Цены в `user.currencyCode` или в USD, если для этой валюты нет прайса или не настроены цены в Stripe. **Ответ** — `PlansResponse`: `{ "currency", "symbol", "plans": [ { "tier": "pro", "name", "monthly": { "amount", "display", "priceEnvKey" }, "yearly": { ... }, "monthlyEquivalent", "features": [] } ] }`.
 
 ### Текущая подписка
 
@@ -4972,7 +6398,7 @@ GET /subscriptions/current
 Authorization: Bearer <token>
 ```
 
-**Ответ** — `{ "id", "tier", "status", "currentPeriodStart", "currentPeriodEnd", "cancelAtPeriodEnd", "trialStart", "trialEnd" }`. Строка создаётся при первом чтении.
+**Ответ** — `{ "id", "tier", "status", "currentPeriodStart", "currentPeriodEnd", "cancelAtPeriodEnd", "trialStart", "trialEnd" }`. Строка создаётся при первом чтении (`free`, `active`); незаданных дат в ответе нет.
 
 ### Использование
 
@@ -4981,7 +6407,7 @@ GET /subscriptions/usage
 Authorization: Bearer <token>
 ```
 
-**Ответ** — `{ "tier", "aiRequestsUsed", "aiRequestsLimit", "resetAt", "percentUsed", "isTrialing", "bonusAiRequests" }`.
+**Ответ** — `{ "tier", "aiRequestsUsed", "aiRequestsLimit", "resetAt", "percentUsed", "isTrialing", "bonusAiRequests" }`. `aiRequestsLimit` включает бонусные запросы и равен `-1`, если лимита нет.
 
 ### Создать сессию оплаты
 
@@ -4990,10 +6416,12 @@ POST /subscriptions/checkout
 Authorization: Bearer <token>
 Content-Type: application/json
 
-{ "priceId": "price_...", "successUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/success", "cancelUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/cancel" }
+{ "priceId": "STRIPE_PRO_MONTHLY_PRICE_ID_PLN", "successUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/success", "cancelUrl": "https://api.ai-budget.pl/api/v1/subscriptions/redirect?target=budget://subscription/cancel" }
 ```
 
-**Ответ** — `{ "sessionId", "url" }`.
+`priceId` — это `priceEnvKey` из [списка тарифов](#список-тарифов), а не id цены в Stripe; принимаются только ключи, предложенные для валюты пользователя, и ключи USD. Подписка начинается с 7-дневного пробного периода.
+
+**Ответ** `201 Created` — `{ "sessionId", "url" }`. `400`, если ключ не предлагался, цена не настроена или подписка уже активна (тогда нужен портал).
 
 ### Создать сессию портала оплаты
 
@@ -5005,7 +6433,7 @@ Content-Type: application/json
 { "returnUrl": "https://..." }
 ```
 
-**Ответ** — `{ "url" }`.
+**Ответ** `201 Created` — `{ "url" }`.
 
 ### Редирект после оплаты
 
@@ -5022,7 +6450,7 @@ POST /webhooks/stripe
 Stripe-Signature: t=...,v1=...
 ```
 
-Без префикса `/api/v1`. Проверяется по сырому телу (`400` при отсутствующей или неверной подписи). Обрабатывает `checkout.session.completed`, `customer.subscription.created/updated/deleted`, `invoice.paid`, `invoice.payment_succeeded` и `invoice.payment_failed`; остальные события игнорируются. **Ответ** — `{ "received": true }`.
+Без префикса `/api/v1`. Проверяется по сырому телу (`400` при отсутствующей или неверной подписи). Обрабатывает `checkout.session.completed`, `customer.subscription.created/updated/deleted`, `invoice.paid`, `invoice.payment_succeeded` и `invoice.payment_failed`; остальные события игнорируются. **Ответ** `201 Created` — `{ "received": true }`. Что меняет каждое событие: `docs/wiki/features/stripe-subscription-lifecycle.md`.
 
 ---
 
@@ -5047,11 +6475,85 @@ DELETE /user-subscriptions/:id
   "nextRenewalDate": "2026-10-05",
   "categoryId": "uuid",
   "notes": "Семейный тариф",
-  "detectedFrom": "anomaly"
+  "detectedFrom": "Netflix"
 }
 ```
 
-`billingCycle`: `weekly`, `monthly`, `quarterly`, `yearly`. `PATCH` принимает те же поля плюс `isActive`; `categoryId: null` очищает категорию. Ежедневный cron записывает каждое продление как расход и сдвигает `nextRenewalDate` в одной транзакции.
+`categoryId`, `notes` и `detectedFrom` (продавец, по которому предложили подписку) необязательны, как и поля полиса `policyType`, `policyNumber`, `policyRenewalDate` и `vehicleId` (см. ниже). `billingCycle`: `weekly`, `monthly`, `quarterly`, `yearly`. `PATCH` принимает те же поля, кроме `detectedFrom`, плюс `isActive` и `cancelledAt`; `categoryId: null` очищает категорию. При `isActive: false` проставляется `cancelledAt` (по умолчанию сегодня); при повторном включении дата очищается, а прошедшая `nextRenewalDate` сдвигается вперёд.
+
+`GET` возвращает сначала активные подписки, затем по `nextRenewalDate`. Кроме сохранённых полей у каждой есть `monthlyEquivalent`, `daysUntilRenewal` и `renewalDate` (следующее продление полиса или `null`).
+
+Ежедневный cron (08:00 UTC) записывает каждое наступившее продление как расход и сдвигает `nextRenewalDate` в одной транзакции, по одному периоду за запуск. Другой (09:00 UTC) напоминает участникам за 3 дня до продления.
+
+### Страховые полисы
+
+Полис — это подписка с `policyType`: `home`, `health`, `life`, `travel`, `pet`, `car`, `other`. `vehicleId` принимается только у полиса `car` и должен быть автомобилем этого аккаунта (иначе `400`). Cron (09:15 UTC) напоминает участникам за 30 и за 7 дней до продления полиса. См. `docs/wiki/features/insurance-policies.md`.
+
+| Метод | Путь | Описание |
+|---|---|---|
+| `GET` | `/user-subscriptions/insurance-summary` | Стоимость активных полисов за год в `user.currencyCode` и её доля в доходе за последние 12 месяцев |
+| `GET` | `/user-subscriptions/:id/record` | Файлы, страховые случаи и итоги по одному полису (`PolicyRecord`) |
+| `POST` | `/user-subscriptions/:id/documents` | Прикрепить файл: `{ "name", "mimeType", "dataBase64" }` |
+| `GET` | `/user-subscriptions/:id/documents/:docId` | Один файл с содержимым в `dataBase64` |
+| `DELETE` | `/user-subscriptions/:id/documents/:docId` | Удалить файл — `{ "success": true }` |
+| `POST` | `/user-subscriptions/:id/claims` | Добавить страховой случай: `{ "date", "amount", "status", "note", "incomeId" }` |
+| `PATCH` | `/user-subscriptions/:id/claims/:claimId` | Изменить страховой случай; все поля необязательны |
+| `DELETE` | `/user-subscriptions/:id/claims/:claimId` | Удалить страховой случай — `{ "success": true }` |
+
+Запись закрыта для viewer. Ответ сводки:
+```json
+{
+  "currencyCode": "PLN",
+  "yearlyTotal": 3240.00,
+  "policyCount": 3,
+  "excludedCount": 0,
+  "incomeLast12Months": 96000.00,
+  "incomeShare": 3.4,
+  "fxApproximate": false
+}
+```
+
+- `excludedCount` — число полисов без известного курса. `incomeShare` — процент или `null`, если дохода нет или часть его не удалось пересчитать
+- **Файлы:** PDF, JPEG, PNG или WebP, до 5 МБ каждый и до 5 на полис (`409` `documents_limit`). Коды `400`: `document_name`, `document_mime`, `document_empty`, `document_size`, а также `not_a_policy` для подписки без `policyType`. Аккаунт с шифрованием (`encryptionTier >= 1`) файлов не принимает (`409` `documents_encrypted`)
+- **Страховые случаи:** `date` и `amount` (от 0.01) обязательны; валюта берётся у полиса. `status`: `sent` (по умолчанию), `paid`, `rejected`. `note` — до 500 символов, в аккаунте с шифрованием отклоняется (`409` `claim_note_encrypted`). `incomeId` связывает выплату; он сохраняется только при `paid`, должен быть доходом этого аккаунта, не долгом (`400` `unknown_income`), и один доход может закрыть только один случай (`409` `claim_income_used`)
+
+---
+
+## Детали использования
+
+#### Получить детали использования
+
+```
+GET /subscriptions/usage/details?month=3&year=2026
+```
+
+Возвращает детальную разбивку использования AI за конкретный месяц.
+
+**Параметры запроса:**
+
+| Параметр | Тип | Обязательный | Описание |
+|---|---|---|---|
+| `month` | number | Нет | Месяц (1-12), по умолчанию текущий |
+| `year` | number | Нет | Год, по умолчанию текущий |
+
+**Ответ:**
+```json
+{
+  "month": 3,
+  "year": 2026,
+  "totalCost": 24.5,
+  "totalRequests": 15,
+  "summary": [
+    { "feature": "chat", "count": 8, "totalCost": 8.0 },
+    { "feature": "story", "count": 2, "totalCost": 6.0 }
+  ],
+  "logs": [
+    { "id": "uuid", "feature": "chat", "cost": 1.0, "date": "2026-03-15T10:30:00.000Z" }
+  ]
+}
+```
+
+Пример сокращён: `totalCost` и `totalRequests` считаются по всем строкам `logs`. `summary` отсортирован по стоимости. Возврат — строка с отрицательным `cost`.
 
 ---
 
@@ -5100,8 +6602,8 @@ Authorization: Bearer <access_token>
 `nextMilestone` равен `null`, когда все рубежи достигнуты.
 
 Рубежи:
-- 5 квалифицированных рефералов → `free_pro_month` (промокод Stripe приходит по e-mail)
-- 10 квалифицированных рефералов → `ambassador_badge`
+- 5 квалифицированных рефералов → `free_pro_month` (промокод Stripe приходит по e-mail; нужен `STRIPE_REFERRAL_COUPON_ID`, иначе ничего не отправляется)
+- 10 квалифицированных рефералов → `ambassador_badge` (только имя `reward` в этом ответе; сервер ничего за него не начисляет)
 
 ### Список рефералов
 
@@ -5126,13 +6628,15 @@ Authorization: Bearer <access_token>
 **Статусы рефералов:**
 | Статус | Описание |
 |---|---|
-| `pending` | Зарегистрирован, ждёт 7 дней + подтверждения активности |
+| `pending` | Зарегистрирован, ждёт 7 дней + подтверждения активности (аккаунт активен и синхронизировался за последние 7 дней) |
 | `qualified` | Активность подтверждена, пригласившему начислено +30 AI-запросов |
 | `expired` | Прошло 30 дней без квалификации |
 
+Ежедневный cron (03:00 UTC) переводит ожидающие рефералы в один из двух других статусов.
+
 ### Реферальный код при регистрации
 
-Реферальный код применяется при регистрации через необязательное поле `referralCode`:
+Реферальный код применяется при регистрации через необязательное поле `referralCode` (4–10 заглавных латинских букв и цифр, иначе `400`). Регистрация через `POST /auth/google` тоже его принимает:
 
 ```http
 POST /auth/register
@@ -5148,44 +6652,9 @@ Content-Type: application/json
 
 При валидном коде:
 - создаётся запись реферала со статусом `pending`
-- пробный период приглашённого продлевается на 7 дней (всего 14 дней)
 - пригласивший получает push-уведомление
 
----
-
-## Детали использования
-
-#### Получить детали использования
-
-```
-GET /subscriptions/usage/details?month=3&year=2026
-```
-
-Возвращает детальную разбивку использования AI за конкретный месяц.
-
-**Параметры запроса:**
-
-| Параметр | Тип | Обязательный | Описание |
-|---|---|---|---|
-| `month` | number | Нет | Месяц (1-12), по умолчанию текущий |
-| `year` | number | Нет | Год, по умолчанию текущий |
-
-**Ответ:**
-```json
-{
-  "month": 3,
-  "year": 2026,
-  "totalCost": 24.5,
-  "totalRequests": 15,
-  "summary": [
-    { "feature": "chat", "count": 8, "totalCost": 8.0 },
-    { "feature": "story", "count": 2, "totalCost": 6.0 }
-  ],
-  "logs": [
-    { "id": "uuid", "feature": "chat", "cost": 1.0, "date": "2026-03-15T10:30:00Z" }
-  ]
-}
-```
+Неизвестный код игнорируется: регистрация всё равно проходит.
 
 ---
 
@@ -5196,15 +6665,16 @@ GET /subscriptions/usage/details?month=3&year=2026
 **Типы оповещений:**
 | Тип | Описание |
 |-----|----------|
-| `category_spike` | Сумма по категории за текущий календарный месяц (в разрезе валюты) на ≥30% выше среднего за предыдущие ≥2 месяца |
+| `category_spike` | Сумма по категории за текущий календарный месяц (в разрезе валюты) на ≥30% выше среднего за три предыдущих месяца (расходы должны быть хотя бы в двух из них) |
 | `price_increase` | Отслеживаемая подписка или серия `recurringId` списывает **более чем на 10%** больше прежнего (та же валюта) |
-| `duplicate_charge` | Тот же плательщик (мерчант, либо описание, если мерчанта нет) + сумма + валюта в пределах **±1 календарного дня** (пары из одного импорта исключены) |
+| `duplicate_charge` | Тот же плательщик (мерчант, либо описание, если мерчанта нет) + сумма + валюта в пределах **±1 календарного дня** (пары из одного импорта исключены). Скан чека и банковское уведомление или внесённый вручную расход за ту же покупку сопоставляются по получателю менее строго, и оповещение предлагает объединение |
 | `recurring_suggestion` | 3+ списания одинаковой суммы у неотслеживаемого мерчанта с регулярным интервалом (месяц 25–35 д / неделя 6–8 д) — возможная неотслеживаемая подписка |
-| `price_overcharge` | Позиция чека стоит дороже собственной медианной цены пользователя за этот товар в этом магазине (ABA-373, проверка цен по чеку). **Только в ленте — никогда не отправляется push** (`skipPush: true`); записывается только при `RECEIPT_CHECK_ALERTS_ENABLED=true` (см. [ARCHITECTURE.md](./ARCHITECTURE.md#проверка-цен-по-чеку)) |
+| `possible_merge` | Тот же получатель в пределах ±1 календарного дня, но в **другой валюте** — возможно, одна покупка записана дважды |
+| `price_overcharge` | Позиция чека стоит дороже собственной медианной цены пользователя за этот товар в этом магазине ([проверка цен по чеку](./ARCHITECTURE.md#проверка-цен-по-чеку)). **Только в ленте — никогда не отправляется push** (`skipPush: true`); записывается только при `RECEIPT_CHECK_ALERTS_ENABLED=true` |
 
-**Генерация:** Оповещения создаются **fire-and-forget** при создании расхода (ручной/голосовой/OCR и все боты, плюс синхронизация мобильного) и после коммита импорта (bank/Wise). Дедупликация через детерминированный `dedupKey` (`@@unique([accountId, dedupKey])`).
+**Генерация:** Оповещения создаются **fire-and-forget** при создании расхода (ручной/голосовой/OCR и все боты, плюс синхронизация мобильного) и после коммита импорта (bank/Wise). Дедупликация через детерминированный `dedupKey` (`@@unique([accountId, dedupKey])`), поэтому одно событие не создаёт повторных строк. При импорте не проверяются `duplicate_charge`, `possible_merge` и `price_overcharge`. По приватному расходу оповещений нет, а удаление расхода скрывает оповещения о нём. См. `docs/wiki/features/anomaly-alerts.md`.
 
-**Push-уведомления:** отправляются с типом `spending_anomaly`, управляются настройкой `anomalyAlerts` (`GET/PATCH /users/me/notification-preferences`), ограничены 3 пушами на аккаунт в сутки. Исключение — `price_overcharge`: он записывается в ленту, но никогда не отправляется push, поскольку уведомление, пришедшее уже после того, как пользователь ушёл из магазина, бесполезно.
+**Push-уведомления:** отправляются с типом `spending_anomaly`, управляются настройкой `anomalyAlerts` (`GET/PATCH /users/me/notification-preferences`), ограничены 3 пушами на аккаунт в календарные сутки (UTC). Их получает пользователь, записавший расход. Исключение — `price_overcharge`: он записывается в ленту, но никогда не отправляется push, поскольку уведомление, пришедшее уже после того, как пользователь ушёл из магазина, бесполезно.
 
 ### Список оповещений
 
@@ -5251,9 +6721,12 @@ X-Account-Id: <account-uuid>
 |-----|--------------|
 | `category_spike` | `categoryId`, `categoryName`, `percent` |
 | `price_increase` | `merchant`, `oldAmount`, `newAmount`, `currencyCode`, `percent` |
-| `duplicate_charge` | `merchant`, `amount`, `currencyCode`, `otherExpenseId` |
+| `duplicate_charge` | `merchant`, `amount`, `currencyCode`, `otherExpenseId`, `suggestMerge` (`true`, только когда предлагается объединение) |
 | `recurring_suggestion` | `merchant`, `amount`, `currencyCode`, `cycle` (`monthly` \| `weekly`) |
+| `possible_merge` | `expenseId`, `otherExpenseId`, `merchant`, `currencyA`, `amountA`, `currencyB`, `amountB` |
 | `price_overcharge` | `merchant`, `currencyCode`, `totalAmount` (строка, сумма всех `findings` этого чека), `findings` (`ReceiptCheckFinding[]`, см. [Сканирование чека](#сканирование-чека)) |
+
+Суммы в `params` — строки с двумя знаками после запятой.
 
 ### Сводка проверки цен
 
@@ -5292,7 +6765,7 @@ X-Account-Id: <account-uuid>
 
 **Ответ** `200 OK`
 ```json
-{ "updated": 3 }
+{ "success": true, "updated": 3 }
 ```
 
 ### Отметить одно оповещение прочитанным
@@ -5307,14 +6780,10 @@ X-Account-Id: <account-uuid>
 
 **Ответ** `200 OK`
 ```json
-{
-  "id": "uuid",
-  "readAt": "2026-06-10T15:00:00Z"
-}
+{ "success": true, "updated": 1 }
 ```
 
-**Ошибки:**
-- `404 Not Found` — Оповещение не найдено в данном аккаунте
+`updated` равно `0`, если оповещение неизвестно или уже прочитано; ответа `404` нет.
 
 ### Скрыть оповещение
 
@@ -5326,10 +6795,19 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
+**Ответ** `200 OK` — `{ "success": true, "updated": 1 }` (для неизвестного оповещения `updated` равно `0`)
 
-**Ошибки:**
-- `404 Not Found` — Оповещение не найдено в данном аккаунте
+### «Для меня это нормально»
+
+Скрывает оповещение и отключает дальнейшие оповещения того же типа по тому же предмету: категории для `category_spike`, продавцу для остальных типов.
+
+| Метод | Путь | Описание |
+|---|---|---|
+| `POST` | `/alerts/:id/normal` | Отключить и скрыть. `201` `{ "success": true }`; `404` для неизвестного оповещения, `400`, если в нём нет ни продавца, ни категории |
+| `GET` | `/alerts/suppressions` | Отключённые предметы, сначала новые: `[{ "id", "accountId", "type", "subjectKey", "label", "createdByUserId", "createdAt" }]` |
+| `DELETE` | `/alerts/suppressions/:id` | Включить снова — `{ "success": true }`; `404` если не найдено |
+
+`POST` и `DELETE` закрыты для viewer.
 
 ### Настройки уведомлений
 
@@ -5343,15 +6821,31 @@ Authorization: Bearer <token>
 **Ответ** `200 OK`
 ```json
 {
+  "nudgesPausedUntil": null,
   "budgetAlerts": true,
-  "sharedActivity": true,
+  "sharedAccountActivity": true,
   "debtReminders": true,
   "recurringExpenses": true,
   "subscriptionRenewals": true,
   "anomalyAlerts": true,
-  "trackingGap": true
+  "trackingGap": true,
+  "purchaseRequests": true,
+  "tripSettleUp": true,
+  "shoppingReminders": true,
+  "shoppingDeals": true,
+  "inflationShield": true,
+  "monthlyWrapped": true,
+  "monthEndCloseout": true,
+  "groupActivity": true,
+  "groupReminders": true,
+  "leafletPromos": true,
+  "quietHoursEnabled": false,
+  "quietHoursStart": 1320,
+  "quietHoursEnd": 480
 }
 ```
+
+`quietHoursStart` и `quietHoursEnd` — минуты от начала суток (0–1439).
 
 ```http
 PATCH /users/me/notification-preferences
@@ -5371,39 +6865,57 @@ Content-Type: application/json
 
 ## История цен
 
-Персональный индекс инфляции — отслеживает изменение цен на отдельные товарные позиции из чеков OCR с течением времени; рассчитывается как индекс Ласпейреса. Все эндпоинты требуют `Authorization: Bearer <token>` + заголовок `X-Account-Id`. Ограничений по тарифному плану нет — доступно на бесплатном тарифе.
+Персональный индекс инфляции — отслеживает изменение цен на отдельные товарные позиции из чеков OCR с течением времени; рассчитывается как индекс Ласпейреса. См. `docs/wiki/features/personal-inflation-index.md`. Все эндпоинты требуют `Authorization: Bearer <token>` + заголовок `X-Account-Id`. Ограничений по тарифному плану нет — доступно на бесплатном тарифе.
 
 ### Получить индекс инфляции
 
 Возвращает индекс цен Ласпейреса по отслеживаемым товарам аккаунта за запрошенный период. Кешируется в Redis под ключом `ph:{accountId}:{period}` с TTL 300 секунд.
 
 ```http
-GET /price-history?period=3m
+GET /price-history?period=6m
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
 **Параметры запроса**
 | Параметр | Тип | По умолчанию | Описание |
-|----------|-----|-------------|----------|
-| `period` | `3m` \| `6m` \| `12m` | `3m` | Окно сравнения |
+|-----------|------|---------|-------------|
+| `period` | `3m` \| `6m` \| `12m` \| `all` | `6m` | Всё окно; его ранняя часть сравнивается с поздней. Неизвестное значение означает `6m` |
 
-**Ответ** `200 OK`
+**Ответ** `200 OK` (пример сокращён)
 ```json
 {
-  "period": "3m",
-  "indexValue": 1.087,
-  "inflationPercent": 8.7,
-  "baseDate": "2026-04-01",
-  "currentDate": "2026-07-01",
+  "inflationIndex": 8.7,
+  "period": "6m",
   "productCount": 24,
-  "fxApproximate": false
+  "currency": "PLN",
+  "products": [
+    {
+      "rawName": "MLEKO 1L ŁACIATE",
+      "canonicalName": "Молоко 1L",
+      "priceChangePct": 8.7,
+      "currentAvgPrice": 3.49,
+      "baseAvgPrice": 3.21,
+      "currency": "PLN",
+      "purchaseCount": 9,
+      "stores": [
+        { "merchantName": "Biedronka", "latestPrice": 3.39, "latestDate": "2026-06-20", "perUnit": { "price": 3.39, "unit": "l" } }
+      ],
+      "pricePoints": [
+        { "itemId": "item-uuid", "date": "2026-06-20", "price": 3.39, "paidPrice": 2.99, "merchant": "Biedronka", "perUnit": { "price": 3.39, "unit": "l" } }
+      ]
+    }
+  ]
 }
 ```
 
+- `inflationIndex` — процент или `null`, если товаров, купленных в обеих частях окна, меньше 3. Товары, купленные только в одной части, не учитываются
+- Используются только покупки в самой частой валюте аккаунта; конвертации нет
+- Цены — за единицу, до скидки на позицию. `paidPrice` есть, если на позицию была скидка, `perUnit` — если известен размер упаковки, `sizeVariants` — если покупались разные размеры товара
+
 ### Список товаров
 
-Возвращает список уникальных канонических товаров, отслеживаемых в аккаунте, с последними ценами по магазинам.
+Возвращает список уникальных канонических товаров, отслеживаемых в аккаунте, начиная с самых частых.
 
 ```http
 GET /price-history/products
@@ -5413,27 +6925,22 @@ X-Account-Id: <account-uuid>
 
 **Ответ** `200 OK`
 ```json
-{
-  "products": [
-    {
-      "canonicalName": "Молоко 1Л",
-      "rawName": "MLEKO 1L ŁACIATE",
-      "latestPrice": 3.49,
-      "currencyCode": "PLN",
-      "latestDate": "2026-06-28",
-      "storeCount": 2,
-      "storeLatestPrices": [
-        { "store": "Biedronka", "price": 3.39, "date": "2026-06-20" },
-        { "store": "Żabka",     "price": 3.49, "date": "2026-06-28" }
-      ]
-    }
-  ]
-}
+[
+  {
+    "rawName": "MLEKO 1L ŁACIATE",
+    "rawNames": ["MLEKO 1L ŁACIATE", "Mleko Łaciate 1L"],
+    "canonicalName": "Молоко 1L",
+    "purchaseCount": 9,
+    "lastSeen": "2026-06-28"
+  }
+]
 ```
+
+`rawNames` — все имена, объединённые в этот товар; игнорируемых товаров в списке нет.
 
 ### Создать/обновить псевдоним товара
 
-Сопоставляет необработанное имя товара из OCR с каноническим именем (создаёт или обновляет запись в `product_aliases`). **Роль viewer заблокирована** (403).
+Сопоставляет исходное имя товара с каноническим именем (создаёт или обновляет запись в `product_aliases`). **Роль viewer заблокирована** (403).
 
 ```http
 PATCH /price-history/products/alias
@@ -5443,21 +6950,11 @@ Content-Type: application/json
 
 {
   "rawName": "MLEKO 1L ŁACIATE",
-  "canonicalName": "Молоко 1Л"
+  "canonicalName": "Молоко 1L"
 }
 ```
 
-**Ответ** `200 OK`
-```json
-{
-  "id": "uuid",
-  "accountId": "account-uuid",
-  "rawName": "MLEKO 1L ŁACIATE",
-  "canonicalName": "Молоко 1Л",
-  "createdAt": "2026-07-01T09:00:00Z",
-  "updatedAt": "2026-07-01T09:00:00Z"
-}
-```
+**Ответ** `200 OK`, пустое тело.
 
 ### Удалить псевдоним товара
 
@@ -5469,14 +6966,11 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `204 No Content`
-
-**Ошибки:**
-- `404 Not Found` — Псевдоним не найден в данном аккаунте
+**Ответ** `200 OK`, пустое тело, в том числе когда такого псевдонима не было.
 
 ### Объединить варианты товара
 
-Переименовывает все строки `ExpenseItem` и псевдонимы товаров с указанным исходным каноническим именем в целевое каноническое имя, объединяя историю цен. **Роль viewer заблокирована** (403).
+Связывает несколько исходных имён с одним каноническим, записывая псевдоним для каждого; сами позиции чеков не меняются. **Роль viewer заблокирована** (403).
 
 ```http
 POST /price-history/products/merge
@@ -5485,15 +6979,14 @@ X-Account-Id: <account-uuid>
 Content-Type: application/json
 
 {
-  "sourceCanonicalName": "Молоко 1Л",
-  "targetCanonicalName": "Цельное молоко 1Л"
+  "rawNames": ["MLEKO 1L ŁACIATE", "Mleko Łaciate 1L"],
+  "canonicalName": "Молоко 1L"
 }
 ```
 
-**Ответ** `200 OK`
-```json
-{ "mergedItems": 14, "mergedAliases": 3 }
-```
+В `rawNames` — от 1 до 50 имён.
+
+**Ответ** `201 Created`, пустое тело.
 
 **DTO** (`packages/shared-types/src/dto/price-history.ts`): `PriceHistoryResponse`, `PriceHistoryProduct`, `StoreLatestPrice`, `ProductListItem`, `UpsertAliasDto`, `MergeProductsDto`.
 
@@ -5507,6 +7000,8 @@ X-Account-Id: <account-uuid>
 
 Полная история покупок одного продукта, без ограничения базовым/текущим окном индекса инфляции.
 
+**Ответ** `200 OK` — один `PriceHistoryProduct`, как в массиве `products` индекса инфляции.
+
 ### Игнорировать продукт
 
 ```http
@@ -5515,7 +7010,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer. Прекращает отслеживание сырого имени из OCR (например, пакета или строки залога).
+Закрыто для viewer. Прекращает отслеживание сырого имени из OCR (например, пакета или строки залога). **Ответ** `201 Created`, пустое тело. Чтобы снова отслеживать товар, [удалите псевдоним](#удалить-псевдоним-товара).
 
 ### Удалить ценовую точку
 
@@ -5525,7 +7020,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer. Исключает цену одной позиции чека из отслеживания.
+Закрыто для viewer. Исключает цену одной позиции чека из отслеживания, очищая её каноническое имя. **Ответ** `200 OK`, пустое тело.
 
 ### Переанализировать названия продуктов с AI
 
@@ -5535,27 +7030,29 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer. Заново генерирует канонические имена для однословных или отсутствующих записей; пользовательский псевдоним никогда не перезаписывается. См. `docs/wiki/features/personal-inflation-index.md`.
+Закрыто для viewer. Заново генерирует канонические имена для однословных или отсутствующих записей; пользовательский псевдоним никогда не перезаписывается. За один вызов — не более 500 разных описаний. **Ответ** `201 Created` — `{ "updatedCount": 14 }`. См. `docs/wiki/features/personal-inflation-index.md`.
 
-### Цены сообщества (Pro)
+### Цены сообщества
 
 ```http
-GET /price-history/community?product=milk&region=PL-14&period=1w
+GET /price-history/community?product=Milk%201L&region=PL-14&period=1w
 GET /price-history/community/products?q=mil
-GET /price-history/community/map?product=milk&region=PL-14&period=4w
+GET /price-history/community/map?product=Milk%201L&region=PL-14&period=4w
 Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Pro** и дополнительно за флагом `COMMUNITY_PRICE_READ_ENABLED`, который по умолчанию **выключен** — в продакшене эта поверхность скрыта. `period` — `1w` (по умолчанию) или `4w`. Краудсорсинговые k-анонимизированные цены из позиций чеков всех аккаунтов; таблица наблюдений не хранит ни аккаунт, ни пользователя, ни координаты. См. `docs/wiki/features/community-prices.md`.
+Доступно на всех тарифах. Для чтения оба флага — `COMMUNITY_PRICE_READ_ENABLED` и `COMMUNITY_CORRELATION_ENABLED` — должны быть `true` (каждый по умолчанию выключен), иначе ответы пустые. Ограничение — 60 запросов в минуту на пользователя, общее для трёх маршрутов. `period` — `1w` (по умолчанию) или `4w`; `product` — точное имя товара из поиска; `region` необязателен; в `q` нужно не менее 2 символов. Это k-анонимизированные цены из сканов чеков всех участвующих аккаунтов; таблица наблюдений не хранит ни аккаунт, ни пользователя, ни координаты покупателя.
+
+**Ответ** `200 OK`: `CommunityPriceResponse` (`product`, `region`, `currency`, `period`, `weekLabel`, `stores[]`), `CommunityProductSearchItem[]` (`canonicalName`, `regionsAvailable`) и `CommunityPriceMapPoint[]` (`merchantName`, `lat`, `lng`, `medianPrice`, `currencyCode`, `receiptCount`, `isCheapest`). См. `docs/wiki/features/community-prices.md`.
 
 ---
 
 ## Список покупок
 
-Общие offline-first списки покупок, а также подсказки о повторной покупке/скидках и Pro-функция сравнения корзины «где дешевле», построенные на корпусе истории цен по чекам (ABA-330). Все эндпоинты требуют JWT + заголовок `X-Account-Id` (`JwtAuthGuard + AccountContextGuard`).
+Общие offline-first списки покупок, а также подсказки о повторной покупке/скидках и Pro-функция сравнения корзины «где дешевле», построенные на корпусе истории цен по чекам. См. `docs/wiki/features/shopping-list.md`. Все эндпоинты требуют JWT + заголовок `X-Account-Id` (`JwtAuthGuard + AccountContextGuard`).
 
-Списки и позиции адресуются по **серверному PK или локальному `clientId`** мобильного клиента (разрешается через `OR: [{ id }, { clientId }]`), поэтому offline-first клиенты могут работать со строками, созданными до синхронизации. Запись позиций коллаборативна — она **не** защищена `ViewerBlockGuard` (наблюдатели могут отмечать/добавлять позиции); только `DELETE /shopping-list/:id` требует роль editor или owner.
+Списки и позиции адресуются по **серверному PK или локальному `clientId`** мобильного клиента (разрешается через `OR: [{ id }, { clientId }]`), поэтому offline-first клиенты могут работать со строками, созданными до синхронизации. Запись позиций коллаборативна — она **не** защищена `ViewerBlockGuard` (наблюдатели могут отмечать/добавлять позиции); роль editor или owner нужна только для `DELETE /shopping-list/:id`, удаления шаблона и гостевой ссылки. Для неизвестного списка, позиции или шаблона ответ `404`, кроме очистки отмеченных позиций.
 
 ### Список списков
 
@@ -5565,7 +7062,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Возвращает все неудалённые списки аккаунта, каждый с его неудалёнными `items`. Список по умолчанию лениво создаётся, когда у аккаунта нет неархивированного списка; **архивированные списки включаются** (чтобы архивацию с другого устройства можно было отличить от удаления).
+Возвращает все неудалённые списки аккаунта, каждый с его неудалёнными `items`. Список по умолчанию лениво создаётся, когда у аккаунта нет ни одного списка, даже архивного; **архивированные списки включаются** (чтобы архивацию с другого устройства можно было отличить от удаления).
 
 **Ответ** `200 OK`
 ```json
@@ -5579,6 +7076,7 @@ X-Account-Id: <account-uuid>
     "isArchived": false,
     "sortOrder": 0,
     "createdByUserId": "user-uuid",
+    "budgetCap": 200.00,
     "items": [
       {
         "id": "item-uuid",
@@ -5587,6 +7085,7 @@ X-Account-Id: <account-uuid>
         "canonicalName": "Milk 1L",
         "rawLabel": "Milk",
         "quantity": 1,
+        "unitPrice": 3.49,
         "note": null,
         "isChecked": false,
         "addedByUserId": "user-uuid",
@@ -5596,6 +7095,8 @@ X-Account-Id: <account-uuid>
   }
 ]
 ```
+
+`unitPrice` и `budgetCap` (предел расходов на поход) указаны в валюте аккаунта; `null`, если не заданы.
 
 ### Создать список
 
@@ -5620,10 +7121,10 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 Content-Type: application/json
 
-{ "name": "Weekly Groceries", "isArchived": false, "sortOrder": 1 }
+{ "name": "Weekly Groceries", "isArchived": false, "sortOrder": 1, "budgetCap": 200 }
 ```
 
-`:id` может быть серверным PK или локальным `clientId`. Все поля тела опциональны.
+`:id` может быть серверным PK или локальным `clientId`. Все поля тела опциональны; `budgetCap: null` убирает предел. **Ответ** `200 OK` — обновлённый список.
 
 ### Удалить список
 
@@ -5633,7 +7134,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Мягко удаляет список и его позиции. **Роль viewer заблокирована** (403, `ViewerBlockGuard`).
+Мягко удаляет список и его позиции. **Роль viewer заблокирована** (403, `ViewerBlockGuard`). **Ответ** `200 OK`, пустое тело.
 
 ### Добавить позицию
 
@@ -5648,11 +7149,12 @@ Content-Type: application/json
   "rawLabel": "Milk",
   "canonicalName": "Milk 1L",
   "quantity": 1,
+  "unitPrice": 3.49,
   "note": "2% only"
 }
 ```
 
-`:id` = PK списка или `clientId`. Идемпотентно по `clientId` позиции (восстанавливает мягко удалённую строку). Коллаборативно — **не** блокируется для viewer.
+`:id` = PK списка или `clientId`. `clientId` и `rawLabel` обязательны; `quantity` по умолчанию `1`. Идемпотентно по `clientId` позиции (восстанавливает мягко удалённую строку). Коллаборативно — **не** блокируется для viewer.
 
 **Ответ** `201 Created` — созданная позиция.
 
@@ -5664,10 +7166,10 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 Content-Type: application/json
 
-{ "isChecked": true, "quantity": 2, "rawLabel": "Milk", "note": null, "sortOrder": 3 }
+{ "isChecked": true, "quantity": 2, "unitPrice": 3.49, "rawLabel": "Milk", "note": null, "sortOrder": 3 }
 ```
 
-`:itemId` = PK позиции или `clientId`. Все поля тела опциональны. Коллаборативно — **не** блокируется для viewer.
+`:itemId` = PK позиции или `clientId`. Все поля тела опциональны; `unitPrice: null` убирает цену. **Ответ** `200 OK` — обновлённая позиция. Коллаборативно — **не** блокируется для viewer.
 
 ### Удалить позицию
 
@@ -5677,7 +7179,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Мягко удаляет позицию. Коллаборативно — **не** блокируется для viewer.
+Мягко удаляет позицию. **Ответ** `200 OK`, пустое тело. Коллаборативно — **не** блокируется для viewer.
 
 ### Очистить отмеченные позиции
 
@@ -5687,9 +7189,9 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Мягко удаляет все отмеченные позиции списка.
+Мягко удаляет все отмеченные позиции списка; для неизвестного списка — `cleared: 0`.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 { "cleared": 3 }
 ```
@@ -5725,7 +7227,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Бесплатно.** Показывает недавние падения цен — `detectDeals` отмечает магазин, чья недавняя цена за единицу товара на ≥15% ниже 90-дневного среднего по этому товару (в окне 14 дней), исключая товары, уже находящиеся в каком-либо списке.
+**Бесплатно.** Показывает недавние падения цен — `detectDeals` отмечает магазин, чья последняя цена за единицу товара за последние 14 дней на ≥15% ниже 90-дневного среднего по этому товару (нужно не менее 3 покупок), исключая товары, уже находящиеся в каком-либо списке.
 
 **Ответ** `200 OK`
 ```json
@@ -5739,6 +7241,21 @@ X-Account-Id: <account-uuid>
     "currency": "PLN"
   }
 ]
+```
+
+### Подсказка цены
+
+```http
+GET /shopping-list/price-hint?name=Milk%201L
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+```
+
+**Бесплатно.** Последняя цена за единицу товара по чеку, чтобы заранее заполнить цену позиции. `name` (обязательно, до 200 символов) — каноническое имя товара; псевдонимы учитываются. Берутся только чеки в валюте аккаунта, позиции со сквозным шифрованием пропускаются.
+
+**Ответ** `200 OK`; если такой покупки нет — пустое тело
+```json
+{ "unitPrice": 3.49, "merchant": "Biedronka", "date": "2026-06-28" }
 ```
 
 ### Сравнение корзины (Pro)
@@ -5759,7 +7276,7 @@ Content-Type: application/json
 }
 ```
 
-**Только для Pro** (`SubscriptionTierGuard` + `@RequireTier('pro')`; Business также проходит). Оценивает стоимость корзины в каждом магазине, по которому у аккаунта есть чеки — `computeBasket` берёт последнюю цену за единицу товара в каждом магазине, выставляет бейдж «самый дешёвый» с учётом покрытия (полное покрытие, иначе лучший магазин с покрытием ≥80%) и помечает устаревшие цены. `lat`/`lng` опциональны; когда переданы (и не `0,0`), каждый магазин получает `distanceKm` и флаг `nearby` через формулу гаверсинусов, где координаты магазина берутся из самого недавнего гео-помеченного расхода по этому продавцу.
+**Только для Pro** (`SubscriptionTierGuard` + `@RequireTier('pro')`; Business также проходит). Оценивает стоимость корзины в каждом магазине, по которому у аккаунта есть чеки — `computeBasket` берёт последнюю цену за единицу товара в каждом магазине, выставляет бейдж «самый дешёвый» с учётом покрытия (полное покрытие, иначе лучший магазин с покрытием ≥80%) и помечает устаревшие цены (старше 90 дней). Используется только самая частая валюта этих товаров. `lat`/`lng` опциональны; когда переданы (и не `0,0`), каждый магазин получает `distanceKm` и флаг `nearby` через формулу гаверсинусов (`nearby` — в пределах 5 км), где координаты магазина берутся из самого недавнего гео-помеченного расхода по этому продавцу.
 
 **Параметры тела**
 | Поле | Тип | Описание |
@@ -5768,14 +7285,14 @@ Content-Type: application/json
 | `lat` | number | Опционально. Широта точки (−90…90) для расстояния до магазинов |
 | `lng` | number | Опционально. Долгота точки (−180…180) для расстояния до магазинов |
 
-**Ответ** `200 OK`
+**Ответ** `201 Created`
 ```json
 {
   "currency": "PLN",
   "stores": [
     {
       "merchantName": "Biedronka",
-      "estimatedTotal": 41.37,
+      "estimatedTotal": 25.77,
       "coveredItems": 2,
       "totalItems": 2,
       "missingItems": [],
@@ -5788,13 +7305,14 @@ Content-Type: application/json
     }
   ],
   "perItemCheapest": [
-    { "canonicalName": "Milk 1L", "cheapestStore": "Biedronka", "price": 3.39 }
+    { "canonicalName": "Milk 1L", "cheapestStore": "Biedronka", "price": 3.39 },
+    { "canonicalName": "Coffee 500g", "cheapestStore": "Biedronka", "price": 18.99 }
   ],
   "missingEverywhere": []
 }
 ```
 
-**DTO** (`packages/shared-types/src/dto/shopping-list.ts`, `.../price-history.ts`): `ShoppingList`, `ShoppingListItem`, `CreateShoppingListDto`, `UpdateShoppingListDto`, `CreateShoppingListItemDto`, `UpdateShoppingListItemDto`, `RestockSuggestion`, `DealSuggestion`, `BasketCompareRequestDto`, `BasketCompareResponse`.
+**DTO** (`packages/shared-types/src/dto/shopping-list.ts`, `.../price-history.ts`): `ShoppingList`, `ShoppingListItem`, `CreateShoppingListDto`, `UpdateShoppingListDto`, `CreateShoppingListItemDto`, `UpdateShoppingListItemDto`, `RestockSuggestion`, `DealSuggestion`, `ShoppingItemPriceHint`, `BasketCompareRequestDto`, `BasketCompareResponse`.
 
 ### Шаблоны («мои еженедельные покупки»)
 
@@ -5811,7 +7329,7 @@ Content-Type: application/json
 
 { "name": "Еженедельные покупки", "items": [ { "rawLabel": "Молоко", "canonicalName": "milk" }, { "rawLabel": "Хлеб" } ] }
 ```
-`name` — до 60 символов, от 1 до 200 позиций.
+`name` — до 60 символов, от 1 до 200 позиций, каждый `rawLabel` — до 120 символов. Не более 20 шаблонов на аккаунт (`400`). **Ответ** `201 Created` — шаблон.
 
 ```http
 POST /shopping-list/templates/:templateId/apply
@@ -5819,7 +7337,7 @@ Content-Type: application/json
 
 { "listId": "uuid" }
 ```
-**Ответ** — `{ "listId", "listName", "addedLabels": [], "skippedLabels": [] }` (позиции, уже присутствующие в списке, пропускаются).
+**Ответ** `201 Created` — `{ "listId", "listName", "addedLabels": [], "skippedLabels": [] }` (позиции, уже присутствующие в списке, пропускаются).
 
 ```http
 PATCH /shopping-list/templates/:templateId
@@ -5827,10 +7345,12 @@ Content-Type: application/json
 
 { "name": "Закупка в субботу" }
 ```
+**Ответ** `200 OK` — шаблон; изменить можно только имя.
 
 ```http
 DELETE /shopping-list/templates/:templateId
 ```
+**Ответ** `200 OK`, пустое тело.
 
 ### Гостевая ссылка на список
 
@@ -5841,7 +7361,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Закрыто для viewer. `POST` возвращает `{ "token", "url" }` (идемпотентно — возвращается существующая ссылка); `DELETE` отзывает её.
+Закрыто для viewer. `POST` возвращает `201 Created` — `{ "token", "url" }` (идемпотентно — возвращается существующая ссылка); `DELETE` отзывает её (`200 OK`, пустое тело).
 
 ### Гостевая страница списка — без аутентификации
 
@@ -5850,7 +7370,7 @@ GET /sl/:token
 POST /sl/:token/items/:itemId/toggle
 ```
 
-Без префикса `/api/v1` (шаблон `sl/(.*)`). Страница — HTML, отрисованный на сервере (`Cache-Control: no-store`), с названием списка и его текущими позициями — без сумм и имён участников; ограничение 20 запросов/мин с IP. `toggle` (30/мин) переключает отметку одной позиции — id позиции проверяется в рамках списка этого токена — и перенаправляет `303` обратно на страницу (Post/Redirect/Get). Неизвестный, отозванный, заархивированный или удалённый список отдаёт одинаковую страницу «не найдено».
+Без префикса `/api/v1` (шаблон `sl/(.*)`). Страница — HTML, отрисованный на сервере (`Cache-Control: no-store`), с названием списка, его текущими позициями и, если заданы, их ценами и итогом в валюте аккаунта — без предела расходов и имён участников; ограничение 20 запросов/мин с IP. `toggle` (30/мин) переключает отметку одной позиции — id позиции проверяется в рамках списка этого токена — и перенаправляет `303` обратно на страницу (Post/Redirect/Get). Неизвестный, отозванный, заархивированный или удалённый список, а также список из заархивированного аккаунта, отдаёт одинаковую страницу «не найдено».
 
 ---
 
@@ -5858,7 +7378,7 @@ POST /sl/:token/items/:itemId/toggle
 
 Позволяет плательщику общего счёта разделить его между людьми, у которых нет приложения. Каждый участник получает публичную неаутентифицированную ссылку (`https://ai-budget.pl/s/<token>` — как только на VPS появится nginx-блок для гостевых ссылок, см. `docs/ops/receipt-split-rollout.md`; до этого — `https://api.ai-budget.pl/s/<token>`), показывающую только его собственную долю и платёжную deep-ссылку. Плательщик видит статус каждого участника (`sent` → `opened` → `claimed` → `settled`) и подтверждает получение денег, что закрывает долг тем же путём, что и обычный ручной возврат.
 
-Четыре эндпоинта ниже предназначены для плательщика и требуют JWT + `X-Account-Id` (`JwtAuthGuard + AccountContextGuard`, на уровне класса) плюс `ViewerBlockGuard` + `TripArchivedGuard` на каждом маршруте, **включая чтение** — наблюдатель (viewer) не может увидеть разделение точно так же, как не может его создать. Два гостевых эндпоинта далее — **неаутентифицированные**: без заголовка `Authorization`, без `X-Account-Id` — единственная такая поверхность в приложении.
+Эндпоинты ниже предназначены для плательщика и требуют JWT + `X-Account-Id` (`JwtAuthGuard + AccountContextGuard`, на уровне класса) плюс `ViewerBlockGuard` + `TripArchivedGuard` на каждом маршруте, **включая чтение** — наблюдатель (viewer) не может увидеть разделение точно так же, как не может его создать. Гостевые эндпоинты далее — **неаутентифицированные**: без заголовка `Authorization`, без `X-Account-Id`. Для личного (приватного) расхода каждый маршрут плательщика отвечает `400 EXPENSE_PRIVATE`.
 
 ### Создать разделение
 
@@ -5877,11 +7397,11 @@ Content-Type: application/json
 }
 ```
 
-`:id` — серверный PK расхода или локальный `clientId` мобильного клиента. `mode: "items"` назначает позиции чека участникам (любая неназначенная позиция остаётся плательщику; позиция, выбранная несколькими участниками, делится между ними; необязательная карта `itemShareBp` у участника — `{ "<itemId>": 6000 }` = 60%, в базисных пунктах — задаёт явную долю позиции, остаток остаётся плательщику); `mode: "equal"` делит весь счёт поровну между плательщиком и всеми участниками (`itemIds` в этом режиме игнорируется). От 1 до 20 участников, имя каждого — от 1 до 60 символов, обрезается по пробелам. **Идемпотентно**: повторный вызов для расхода, у которого уже есть живое разделение, возвращает это существующее разделение вместо создания второго набора токенов/строк. Отклоняется с `400` для полностью зашифрованного (E2EE, tier-2) аккаунта — сервер не может прочитать зашифрованные позиции чека, чтобы отрисовать гостевую страницу.
+`:id` — серверный PK расхода или локальный `clientId` мобильного клиента. `mode: "items"` назначает позиции чека участникам (любая неназначенная позиция остаётся плательщику; позиция, выбранная несколькими участниками, делится между ними; необязательная карта `itemShareBp` у участника — `{ "<itemId>": 6000 }` = 60%, в базисных пунктах — задаёт явную долю позиции, остаток остаётся плательщику); `mode: "equal"` делит весь счёт поровну между плательщиком и всеми участниками (`itemIds` в этом режиме игнорируется). От 1 до 20 участников, имя каждого — от 1 до 60 символов, обрезается по пробелам. Явные доли одной позиции в сумме не могут превышать 100%, и у каждого участника должна получиться положительная сумма (`400`). **Идемпотентно**: повторный вызов для расхода, у которого уже есть живое разделение, возвращает это существующее разделение вместо создания второго набора токенов/строк. Отклоняется с `400` для полностью зашифрованного (E2EE, tier-2) аккаунта — сервер не может прочитать зашифрованные позиции чека, чтобы отрисовать гостевую страницу.
 
 Записывает одну строку `receipt_split_participants` и один расход `isDebt: true, isSplitReceivable: true` на каждого участника (дебиторская задолженность) рядом с исходным расходом-чеком (реальным оттоком денег) — всё в одной транзакции.
 
-**Ответ** `200 OK`
+**Ответ** `201 Created` (и тогда, когда возвращается существующее разделение)
 ```json
 {
   "expenseId": "expense-uuid",
@@ -5936,7 +7456,10 @@ X-Account-Id: <account-uuid>
   "amount": 28.90,
   "currencyCode": "PLN",
   "status": "settled",
-  "url": "https://api.ai-budget.pl/s/3f9a2b7c1e4d5a6b7c8d9e0f1a2b3c4d?lang=en"
+  "url": "https://api.ai-budget.pl/s/3f9a2b7c1e4d5a6b7c8d9e0f1a2b3c4d?lang=en",
+  "flags": [],
+  "itemIds": ["item-uuid-1"],
+  "itemShareBp": {}
 }
 ```
 
@@ -5973,7 +7496,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-Отмечает одну из открытых претензий гостя (см. **Гость отмечает позицию**) как разобранную.
+Отмечает одну из открытых претензий гостя (см. **Гость отмечает позицию**) как разобранную. Возвращает `{ "success": true }`; `404`, если претензии нет или она уже закрыта.
 
 ### Переназначить позицию
 
@@ -5986,7 +7509,7 @@ Content-Type: application/json
 { "participantIds": ["participant-uuid-1", "participant-uuid-2"] }
 ```
 
-Переназначает претендентов ОДНОЙ позиции среди **существующих** участников разделения (никогда не добавляет и не удаляет людей и не трогает другие позиции; до 20 id, пустой список оставляет позицию плательщику) и автоматически закрывает все открытые претензии по этой позиции. `400`, как только кто-то из участников отметил или подтвердил оплату — тогда разделение нужно отменить и создать заново. Возвращает обновлённое состояние разделения.
+Переназначает претендентов ОДНОЙ позиции среди **существующих** участников разделения (никогда не добавляет и не удаляет людей и не трогает другие позиции; до 20 id, пустой список оставляет позицию плательщику) и автоматически закрывает все открытые претензии по этой позиции. `400`, как только кто-то из участников отметил или подтвердил оплату — тогда разделение нужно отменить и создать заново. Также `400` для разделения в режиме `equal` и если у участника ничего не осталось бы. Возвращает обновлённое состояние разделения.
 
 ### Гостевая страница — без аутентификации
 
@@ -5994,7 +7517,7 @@ Content-Type: application/json
 GET /s/:token
 ```
 
-Без заголовка `Authorization`, без `X-Account-Id` — этот маршрут полностью исключён из префикса `/api/v1` (см. `main.ts`). Отрисовывает серверную HTML-страницу (`Content-Type: text/html; charset=utf-8`, `Cache-Control: no-store`), показывающую только имя и сумму этого конкретного участника, назначенные позиции (если есть), имя плательщика и **по одному блоку оплаты на каждый способ**, который есть у плательщика — резолвится заново при каждом запросе (никогда не кэшируется с момента создания ссылки, поэтому настройка или изменение способов оплаты уже после отправки ссылки всё равно обновляет её): сначала список `paymentMethods` плательщика (см. **Заменить способы оплаты** выше), и только если он пуст — устаревшая одиночная пара `paymentMethod`/`paymentHandle`, и только если не задана и она — его платёжные данные уровня `AccountMember` в trip wallet для того аккаунта, к которому относится чек. Каждый разрешённый способ отрисовывается как кнопка оплаты (`revolut`, `paypal`), блок инструкций BLIK, либо не отрисовывается вовсе (`cash`, `other`); если ни один способ не разрешился — выводится обычная строка «нет платёжной информации». Неизвестный, истёкший и отменённый токен отдают **идентичную** страницу «ссылка не найдена или истекла» — тот же код статуса, то же тело, та же длина — так что ни гость, ни атакующий, перебирающий токены, не может отличить «никогда не существовало» от «раньше существовало». Первый просмотр отмечает у участника `openedAt`. Язык страницы определяется по `?lang=` (устанавливается сервером в `user.language` самого плательщика при построении ссылки), затем по `Accept-Language`, затем по умолчанию на английский — независимо от 9-языковой системы i18n приложения.
+Без заголовка `Authorization`, без `X-Account-Id` — этот маршрут полностью исключён из префикса `/api/v1` (см. `global-prefix-exclusions.ts`). Отрисовывает серверную HTML-страницу (`Content-Type: text/html; charset=utf-8`, `Cache-Control: no-store`), показывающую только имя и сумму этого конкретного участника, назначенные позиции (если есть), имя плательщика и **по одному блоку оплаты на каждый способ**, который есть у плательщика — резолвится заново при каждом запросе (никогда не кэшируется с момента создания ссылки, поэтому настройка или изменение способов оплаты уже после отправки ссылки всё равно обновляет её): сначала список `paymentMethods` плательщика (см. **Заменить способы оплаты** выше), и только если он пуст — устаревшая одиночная пара `paymentMethod`/`paymentHandle`, и только если не задана и она — его платёжные данные уровня `AccountMember` в trip wallet для того аккаунта, к которому относится чек. Каждый разрешённый способ отрисовывается как кнопка оплаты (`revolut`, `paypal`) либо как блок инструкций с реквизитом плательщика (`blik`, `cash`, `other`); если ни один способ не разрешился — выводится обычная строка «нет платёжной информации». Неизвестный, истёкший и отменённый токен отдают **идентичную** страницу «ссылка не найдена или истекла» — тот же код статуса, то же тело, та же длина — так что ни гость, ни атакующий, перебирающий токены, не может отличить «никогда не существовало» от «раньше существовало». Первый просмотр отмечает у участника `openedAt`. Язык страницы определяется по `?lang=` (устанавливается сервером в `user.language` самого плательщика при построении ссылки), затем по `Accept-Language`, затем по умолчанию на английский — по собственной таблице переводов страницы, независимо от i18n приложения.
 
 **Ограничение частоты**: 20 запросов / 60 с (по IP, трекер по умолчанию `ThrottlerGuard`).
 
@@ -6010,7 +7533,7 @@ POST /s/:token/paid
 
 **Ограничение частоты**: 10 запросов / 60 с (по IP).
 
-**Ответ** `200 OK` — HTML (та же гостевая страница).
+**Ответ** `201 Created` — HTML (та же гостевая страница).
 
 ### Гость смотрит скан чека — без аутентификации
 
@@ -6029,7 +7552,7 @@ Content-Type: application/x-www-form-urlencoded
 itemId=<item-uuid>&note=I+did+not+have+this
 ```
 
-Ограничение 10/мин. Сообщает, что одна позиция (или, без `itemId`, вся доля) указана неверно; `note` — до 500 символов. `itemId` ограничивается собственными позициями гостя — любое другое значение превращается в претензию ко всей доле. Не больше одной открытой претензии на участника и позицию (повтор обновляет заметку и не уведомляет повторно). Не зависит от оплаты. Заново отрисовывает гостевую страницу.
+Ограничение 10/мин. Сообщает, что одна позиция (или, без `itemId`, вся доля) указана неверно; `note` — до 500 символов. `itemId` ограничивается собственными позициями гостя — любое другое значение превращается в претензию ко всей доле. Не больше одной открытой претензии на участника и позицию (повтор обновляет заметку и не уведомляет повторно). Не зависит от оплаты. Заново отрисовывает гостевую страницу (`201`).
 
 ### Групповая QR-ссылка — без аутентификации
 
@@ -6056,7 +7579,58 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 ```
 
-**Ответ** `200 OK` — `DebtSummaryResponse` (`packages/shared-types/src/dto/debt.ts`): `{ "lent": DebtSummary[], "borrowed": DebtSummary[], "totals": { "totalLent", "totalBorrowed", "totalLentRemaining", "totalBorrowedRemaining", "currencyCode" } }`.
+**Ответ** `200 OK` — `DebtSummaryResponse` (`packages/shared-types/src/dto/debt.ts`): `{ "lent": DebtSummary[], "borrowed": DebtSummary[], "totals": { "totalLent", "totalBorrowed", "totalLentRemaining", "totalBorrowedRemaining", "currencyCode" } }`. Итоги складывают суммы как есть, без пересчёта, а `currencyCode` — это валюта первого долга (`USD`, если долгов нет), поэтому при долгах в разных валютах опирайтесь на списки.
+
+### Напоминания о долгах
+
+```http
+GET /debts/follow-ups
+PUT /debts/:debtId/follow-up
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "snoozedUntil": "2027-01-15", "muted": false }
+```
+
+Настройки напоминаний по отдельным долгам. `GET` возвращает `DebtFollowUp[]` — `{ debtId, clientId, snoozedUntil: "YYYY-MM-DD" | null, muted }`, только для долгов, у которых настройки сохранены. `PUT` закрыт для viewer; оба поля необязательны, `snoozedUntil` — позже сегодняшнего дня и не дальше 365 дней (`400`), `null` очищает его. `:debtId` — серверный PK или `clientId` расхода или дохода, который является долгом; иначе `404`. См. `docs/wiki/features/debt-reminders.md`.
+
+---
+
+## Кредиты
+
+Банковские кредиты аккаунта: условия, изменения ставки и досрочные платежи. График считает устройство; сервер хранит условия и находит записанные платежи. См. `docs/wiki/features/bank-loans.md`.
+
+JWT + контекст аккаунта; запись закрыта для viewer.
+
+| Метод | Путь | Назначение |
+|-------|------|------------|
+| `GET` | `/loans` | Кредиты аккаунта, сначала новые. У каждого есть `payments`: записанные расходы (не больше 700) начиная с `startDate`, в валюте кредита, у которых продавец или описание содержит `matchText`; запланированные расходы, долги и привязанные досрочные платежи не входят |
+| `POST` | `/loans` | Создать (тело ниже). `201` |
+| `PATCH` | `/loans/:id` | Те же поля, все необязательны. Список заменяет сохранённый; `null` очищает `matchText` или остаток |
+| `DELETE` | `/loans/:id` | Удалить окончательно. `204` |
+| `GET` | `/loans/:id/overpayment-candidates?date=2027-01-10&amount=5000` | До 5 записанных расходов, похожих на досрочный платёж, `{ id, date, amount, title }`: та же сумма и валюта, в пределах 7 дней, ещё не привязанные. Приватный расход другого участника не показывается |
+
+```http
+POST /loans
+Content-Type: application/json
+
+{
+  "name": "Mortgage",
+  "principal": 400000,
+  "currencyCode": "PLN",
+  "annualRate": 7.2,
+  "termMonths": 300,
+  "startDate": "2024-05-01",
+  "paymentDay": 10,
+  "rateType": "variable",
+  "rateChanges": [{ "date": "2025-05-10", "annualRate": 6.4, "keep": "term" }],
+  "overpayments": [{ "date": "2026-02-10", "amount": 5000, "keep": "term" }],
+  "matchText": "Bank mortgage"
+}
+```
+
+Обязательные поля: `name` (до 200 символов), `principal` (от 0.01 до 999 999 999 999), `currencyCode`, `annualRate` (0–100), `termMonths` (1–600), `startDate`, `paymentDay` (1–31). Необязательные: `rateType` — `fixed` (по умолчанию) или `variable`; `rateChanges` (до 100, по одному на дату); `overpayments` (до 100, в каждом можно указать `expenseId`); `matchText` (до 100 символов); `balanceOverride` и `balanceAsOf` — только вместе. `keep` — что остаётся прежним после изменения: срок (`term`) или платёж (`instalment`). Изменение ставки или досрочный платёж раньше `startDate` дают `400`.
 
 ---
 
@@ -6070,7 +7644,7 @@ GET /purchase-requests/pending-count
 GET /purchase-requests/:id
 ```
 
-`status`: `PENDING`, `APPROVED`, `REJECTED`, `PURCHASED`, `EXPIRED`.
+`status`: `PENDING`, `APPROVED`, `REJECTED`, `PURCHASED`, `EXPIRED` (последний сейчас нигде не выставляется). `pending-count` отвечает просто числом.
 
 ```http
 POST /purchase-requests
@@ -6078,7 +7652,7 @@ Content-Type: application/json
 
 { "title": "Новая коляска", "amount": 1200, "currency": "PLN", "description": "...", "categoryId": "uuid", "merchant": "...", "imageUrl": "https://...", "expiresAt": "2026-10-10T00:00:00Z" }
 ```
-Закрыто для viewer. Правило согласования аккаунта копируется в запрос при создании.
+Закрыто для viewer. Правило согласования аккаунта копируется в запрос при создании. До 200 символов в `title` и `merchant`, до 1000 в `description`.
 
 ```http
 POST /purchase-requests/:id/vote
@@ -6086,7 +7660,7 @@ Content-Type: application/json
 
 { "vote": "APPROVE", "comment": "Берём" }
 ```
-`vote`: `APPROVE`, `REJECT`, `ABSTAIN`.
+`vote`: `APPROVE`, `REJECT`, `ABSTAIN`; `comment` до 500 символов. Голосовать можно только по запросу в статусе `PENDING` (`400`).
 
 ```http
 PATCH /purchase-requests/:id
@@ -6096,7 +7670,7 @@ DELETE /purchase-requests/:id
 PATCH /purchase-requests/settings/approval-rule
 ```
 
-`PATCH /:id` (title, amount, currency, description, merchant, imageUrl), `convert` (создаёт запланированный расход — он никогда не считается тратой) и `mark-purchased` закрыты для viewer. `DELETE` отменяет запрос; это может только автор или владелец аккаунта (иначе `403`). `approval-rule` закрыт для viewer и принимает `{ "rule": "MAJORITY" | "UNANIMOUS" | "OWNER_ONLY" }`.
+`PATCH /:id` (title, amount, currency, description, merchant, imageUrl), `convert` и `mark-purchased` закрыты для viewer. `PATCH /:id` работает с запросом в статусе `PENDING`, менять его может автор или владелец аккаунта. `convert` требует запрос в статусе `APPROVED`, который ещё не превращали в расход; создаёт запланированный расход (он никогда не считается тратой) и возвращает `{ expenseId }`. `mark-purchased` требует уже превращённый запрос и делает запланированный расход настоящим. `DELETE` переводит запрос `PENDING` в `REJECTED`, а в любом другом статусе удаляет его; это может только автор или владелец аккаунта (иначе `403`). `approval-rule` доступен только владельцу аккаунта (иначе `403`) и принимает `{ "rule": "MAJORITY" | "UNANIMOUS" | "OWNER_ONLY" }`.
 
 ---
 
@@ -6107,7 +7681,7 @@ PATCH /purchase-requests/settings/approval-rule
 ```http
 GET /family-feed?limit=100
 ```
-`limit` ограничивается диапазоном 1–100. **Ответ** — `FeedGroup[]` (`packages/shared-types/src/entities/family-feed.ts`): активность по расходам/доходам, сгруппированная по участнику и дню, плюс события запросов на покупку, с реакциями.
+`limit` ограничивается диапазоном 1–100. **Ответ** — `FeedGroup[]` (`packages/shared-types/src/entities/family-feed.ts`): активность по расходам/доходам, сгруппированная по участнику и дню, плюс события запросов на покупку, с реакциями. `include=ownership` добавляет события о смене владельца аккаунта. В личных аккаунтах ничего не записывается. События старше `familyFeedRetentionDays` (по умолчанию 5 дней) удаляет ночной крон (03:00).
 
 ```http
 POST /family-feed/:eventId/react
@@ -6115,13 +7689,13 @@ Content-Type: application/json
 
 { "emoji": "👍" }
 ```
-`emoji` должен входить в разрешённый набор (`ALLOWED_EMOJIS`). `DELETE /family-feed/:eventId/react` удаляет реакцию пользователя (`204`).
+`emoji` — один из 👍 ❤️ 😮 😂 🔥 😬 (`ALLOWED_EMOJIS`). `DELETE /family-feed/:eventId/react` удаляет реакцию пользователя (`204`).
 
 ---
 
 ## Шифрование
 
-Управление ключами сквозного шифрования. Все маршруты защищены JWT; маршруты уровня аккаунта используют ещё и контекст аккаунта, а `enable`, `grant-key`, `pending-grants` и `rotate-key` требуют роли `owner` (`AccountRoleGuard`). Полный протокол и тела запросов: [ENCRYPTION.md](ENCRYPTION.md).
+Управление ключами сквозного шифрования. Все маршруты защищены JWT и не используют `X-Account-Id`: сервис проверяет, что вызывающий состоит в аккаунте из пути, а `enable`, `grant-key`, `pending-grants` и `rotate-key` доступны только его владельцу (иначе `403`). Полный протокол и тела запросов: [ENCRYPTION.md](ENCRYPTION.md).
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
@@ -6142,7 +7716,7 @@ Content-Type: application/json
 
 ## Телеметрия
 
-Собственные события использования продукта — **только из веб-сборки**. См. `docs/wiki/features/web-telemetry.md`.
+Собственные события использования продукта и отчёты о сбоях из веб-версии и мобильных приложений. См. `docs/wiki/features/web-telemetry.md`.
 
 ```http
 POST /telemetry/events
@@ -6154,12 +7728,22 @@ Content-Type: application/json
   "sessionId": "random-session-id",
   "events": [
     { "name": "screen_view", "screen": "/(tabs)/expenses", "ts": 1790000000000 },
-    { "name": "action", "screen": "/expense/new", "props": { "flow": "add_expense", "status": "completed" } }
+    { "name": "action", "screen": "/expense/new", "props": { "flow": "expense_manual", "status": "completed" } }
   ]
 }
 ```
 
-JWT, ограничение 30 запросов/мин. `name`: `session_start`, `screen_view`, `action`; `screen` — **шаблон** маршрута, а не подставленный путь. Валидацию проходит не более 200 событий в запросе, сохраняется не более 40 за пакет. **Ответ** `204 No Content` независимо от того, сколько событий прошло проверку — клиент никогда не повторяет запрос.
+JWT, ограничение 30 запросов/мин. `platform`: `web`, `android`, `ios` (всё остальное сохраняется как `unknown`). `name`: `session_start`, `screen_view`, `action`; `screen` — **шаблон** маршрута, а не подставленный путь. Известные `props` — `flow`, `status` (`started`, `completed`, `failed`, `abandoned`), `formFactor`, `display`, `reason` и `ms`; остальные отбрасываются. `ts` не используется: время ставит сервер. События хранятся 90 дней. Валидацию проходит не более 200 событий в запросе, сохраняется не более 40 за пакет. **Ответ** `204 No Content` независимо от того, сколько событий прошло проверку — клиент никогда не повторяет запрос.
+
+```http
+POST /telemetry/client-errors
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "platform": "android", "appVersion": "1.25.0", "message": "Cannot read property 'id' of undefined", "fatal": true, "stack": "...", "route": "/expense/new", "locale": "pl" }
+```
+
+Сбой или необработанная ошибка в приложении. JWT, ограничение 10 запросов/мин. Обязательные поля: `platform`, `appVersion` (до 64 символов), `message` (до 2000), `fatal`; необязательные: `stack` и `componentStack` (до 16000 каждое), `route`, `locale`. Токены и адреса e-mail маскируются до сохранения; в служебный канал уходит одно сообщение на каждую отдельную ошибку за 24 часа; строки хранятся 90 дней. **Ответ** `204 No Content`. См. `docs/wiki/features/client-error-reporting.md`.
 
 ---
 
@@ -6182,9 +7766,10 @@ CRUD для администратора — в `/admin/app-versions` (см. [А
 ```http
 GET /health
 GET /health/ai
+GET /health/telegram-bot
 ```
 
-Публичные. `/health` выполняет `SELECT 1` и возвращает `{ "status": "ok", "db": "ok", "uptimeSeconds", "timestamp" }` либо `503` со `status: "degraded"`; его опрашивают Docker `HEALTHCHECK`, шаг проверки деплоя и `uptime-check.yml`. Таблиц приложения он не касается, поэтому отсутствующая миграция здесь не видна. `/health/ai` проверяет ключ OpenAI — `{ "status": "ok", "openai": "ok", "timestamp" }`, `503`, если ключ не задан или вызов провайдера не удался.
+Публичные. `/health` выполняет `SELECT 1` и возвращает `{ "status": "ok", "db": "ok", "uptimeSeconds", "timestamp" }` либо `503` со `status: "degraded"`; его опрашивают Docker `HEALTHCHECK`, шаг проверки деплоя и `uptime-check.yml`. Таблиц приложения он не касается, поэтому отсутствующая миграция здесь не видна. `/health/ai` проверяет ключ OpenAI — `{ "status": "ok", "openai": "ok", "timestamp" }`, `503`, если ключ не задан или вызов провайдера не удался. `/health/telegram-bot` показывает связь бота-ассистента с Telegram — `{ "status": "ok" | "down" | "unconfigured", "downSeconds", "timestamp" }`, `503` при любом статусе, кроме `ok`.
 
 ---
 
@@ -6197,7 +7782,7 @@ GET /health/ai
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/support/thread` | Переписка вызывающего: `{ id, autoTranslate, userUnreadCount, messages, hasMore }`; параметры `before`, `limit` (1-100, по умолчанию 50) листают назад |
-| `POST` | `/support/messages` | Отправить сообщение: `{ "body": "...", "context": { "appVersion", "platform", "locale", ... } }`. `body` до 4000 символов; `context` допускает только `appVersion`, `buildSha`, `platform` (`android`/`ios`/`web`), `osVersion`, `locale`, `tier`, `accountType`, `fromRoute` (лишние ключи дают 400). Лимит 10 сообщений за 24 ч |
+| `POST` | `/support/messages` | Отправить сообщение: `{ "body": "...", "context": { "appVersion", "platform", "locale", ... } }`. `body` до 4000 символов; `context` допускает только `appVersion`, `buildSha`, `platform` (`android`/`ios`/`web`), `osVersion`, `locale`, `tier`, `accountType`, `fromRoute` (лишние ключи дают 400). `appVersion`, `platform` и `locale` обязательны. Лимит 10 сообщений за 24 ч (`429`) |
 | `POST` | `/support/thread/read` | Отметить ответы разработчика прочитанными. `204` |
 | `PATCH` | `/support/thread` | `{ "autoTranslate": true \| false }` |
 
@@ -6206,9 +7791,9 @@ GET /health/ai
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/admin/support/unread-count` | Число переписок с непрочитанными сообщениями пользователей |
-| `GET` | `/admin/support/threads` | Список; параметр `filter` = `open`, `closed` или `muted` |
+| `GET` | `/admin/support/threads` | Список; параметр `filter` = `open` (по умолчанию), `closed` или `muted` |
 | `GET` | `/admin/support/threads/:id` | Переписка с сообщениями |
-| `POST` | `/admin/support/threads/:id/reply` | `{ "body": "..." }` - переводит, сохраняет и отправляет пуш пользователю |
+| `POST` | `/admin/support/threads/:id/reply` | `{ "body": "..." }` - переводит, сохраняет и отправляет пуш пользователю. `409 user_inactive` для деактивированного пользователя |
 | `PATCH` | `/admin/support/threads/:id` | `{ "status": "open" \| "closed", "muted": boolean }` |
 | `POST` | `/admin/support/messages/:id/translate` | Перевести одно сообщение по запросу |
 
@@ -6216,7 +7801,7 @@ GET /health/ai
 поддержки, аутентификация заголовком `X-Telegram-Bot-Api-Secret-Token` (`SUPPORT_TELEGRAM_WEBHOOK_SECRET`).
 Ответ маршрутизируется только по `reply_to_message`. Рунбук: `docs/ops/support-bot.md`.
 
-**Письма о непрочитанных ответах (ABA-857).** Непрочитанный ответ разработчика отправляется письмом один раз на пачку непрочитанного: сразу, если у пользователя нет push-токена, иначе почасовым кроном через 12 часов. В каждом письме есть ссылка отписки, действующая только на письма поддержки:
+**Письма о непрочитанных ответах.** Непрочитанный ответ разработчика отправляется письмом один раз на пачку непрочитанного: сразу, если у пользователя нет push-токена, иначе почасовым кроном через 12 часов. В каждом письме есть ссылка отписки, действующая только на письма поддержки:
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
@@ -6238,7 +7823,7 @@ GET /health/ai
 
 ### Поток авторизации
 
-PKCE S256 обязателен для любого клиента, конфиденциального или публичного. Scopes: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`.
+PKCE S256 обязателен для любого клиента, конфиденциального или публичного. Scopes: `expenses:read`, `expenses:write`, `receipts:read`, `categories:read`, `incomes:read`, `incomes:write`, `budgets:read`, `budgets:write`, `analytics:read`, `debts:read`, `shopping:read`, `shopping:write`, `goals:read`.
 
 1. Приложение отправляет пользователя на страницу согласия `https://app.ai-budget.pl/authorize?response_type=code&client_id&redirect_uri&scope&state&code_challenge&code_challenge_method=S256` (необязательный `resource` — см. [MCP-коннектор](#mcp-коннектор)).
 2. Страница обращается к бэкенду согласия (ниже) с JWT пользователя. «Разрешить» возвращает redirect URL с одноразовым `code` (Redis, 10 мин); «Отклонить» — `redirect_uri?error=access_denied&state=…`.
@@ -6248,8 +7833,8 @@ PKCE S256 обязателен для любого клиента, конфид�
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `GET` | `/oauth/authorize/preview` | Query — параметры OAuth-запроса (`client_id`, `redirect_uri`, `scope`, `code_challenge`, `code_challenge_method`, `response_type`, `state`, `resource`). Возвращает приложение (название, логотип, сайт, отметку о проверке, имя разработчика), понятные описания scopes и аккаунты пользователя с причиной недоступности для каждого (viewer, шифрование уровня ≥ 2) и флагом `connected`. Неизвестный клиент или незарегистрированный `redirect_uri` — это ошибка, а не редирект |
-| `POST` | `/oauth/authorize/approve` | Те же поля OAuth плюс `decision` (`allow`/`deny`) и `account_ids` (≤ 50; одиночный `account_id` из первой фазы по-прежнему принимается). Создаёт или обновляет единственный активный грант на пару «клиент × пользователь» (повторное согласие заменяет набор аккаунтов) и возвращает redirect URL. Лимит 20 в минуту |
+| `GET` | `/oauth/authorize/preview` | Query — параметры OAuth-запроса (`client_id`, `redirect_uri`, `scope`, `code_challenge`, `code_challenge_method`, `response_type`, `state`, `resource`). Возвращает приложение (название, логотип, сайт, отметку о проверке, имя разработчика), понятные описания scopes и аккаунты пользователя с причиной недоступности для каждого (viewer, шифрование уровня ≥ 2), флагом `readOnly` (шифрование уровня 1) и флагом `connected`. Для ассистента, который зарегистрировался сам (`registeredByAssistant`), возвращает ещё `redirectHost`, `writeOptional` (он запросил scopes на запись, и страница предлагает выбор) и `writeConnected` (у текущего подключения они уже есть). Неизвестный клиент или незарегистрированный `redirect_uri` — это ошибка, а не редирект |
+| `POST` | `/oauth/authorize/approve` | Те же поля OAuth плюс `decision` (`allow`/`deny`) и `account_ids` (≤ 50; принимается и одиночный `account_id`). `allow_write` (boolean) важен для клиента, который зарегистрировался сам: без `true` он не получает scopes на запись. Создаёт или обновляет единственный активный грант на пару «клиент × пользователь» (повторное согласие заменяет набор аккаунтов) и возвращает `{ redirectTo }`. Лимит 20 в минуту |
 
 ### Эндпоинт токенов
 
@@ -6260,7 +7845,7 @@ Content-Type: application/x-www-form-urlencoded
 grant_type=authorization_code&code=aba_ac_...&redirect_uri=https://app.example.com/cb&code_verifier=...&client_id=aba_ci_...
 ```
 
-Публичный по замыслу (без JWT). Аутентификация клиента — HTTP Basic или `client_id`/`client_secret` в теле; публичный клиент передаёт только `client_id` (защищает его один PKCE). Принимаются и form-urlencoded, и JSON. `grant_type` — `authorization_code` или `refresh_token` (необязательные подмножество `scope` и `resource`).
+Публичный по замыслу (без JWT). Аутентификация клиента — HTTP Basic или `client_id`/`client_secret` в теле; публичный клиент передаёт только `client_id` (защищает его один PKCE). Принимаются и form-urlencoded, и JSON. `grant_type` — `authorization_code` или `refresh_token` (необязательный `resource`; необязательный `scope` обязан быть подмножеством выданных, но новый токен сохраняет их все).
 
 **Ответ** `200 OK` (`Cache-Control: no-store`)
 ```json
@@ -6275,7 +7860,7 @@ grant_type=authorization_code&code=aba_ac_...&redirect_uri=https://app.example.c
 }
 ```
 
-Access-токен живёт 1 ч, refresh-токен — 90 дней; `account_id` есть в ответе, только если в подключении ровно один аккаунт. Refresh **ротирует** оба токена; повторное использование уже ротированного refresh-токена отзывает весь грант. Ошибки — в формате RFC 6749 `{ "error", "error_description" }` (`invalid_grant`, `invalid_client`, `unsupported_grant_type`, `invalid_scope`, `invalid_target`, `slow_down` с `Retry-After: 60` и т. д.). Лимит 30 в минуту на клиента; у публичного клиента считаются только запросы с его собственным действующим кодом или refresh-токеном.
+Access-токен живёт 1 ч, refresh-токен — 90 дней; `account_id` есть в ответе, только если в подключении ровно один аккаунт. Refresh **ротирует** оба токена; повторное использование уже ротированного refresh-токена отзывает весь грант. Ошибки — в формате RFC 6749 `{ "error", "error_description" }` (`invalid_grant`, `invalid_client`, `unsupported_grant_type`, `invalid_scope`, `invalid_target`, `slow_down` — `429` с `Retry-After: 60`, `temporarily_unavailable` — `503` и т. д.). Лимит 30 в минуту на клиента; у публичного клиента считаются только запросы с его собственным действующим кодом или refresh-токеном.
 
 `POST /oauth/revoke` — RFC 7009, та же аутентификация клиента, в теле `token` (`token_type_hint` принимается и игнорируется). Отзывает весь грант; `200`.
 
@@ -6298,13 +7883,30 @@ Bearer-токен (`Authorization: Bearer aba_at_...`), никогда не JWT.
 | `GET` | `/public/v1/incomes` | `incomes:read` | Список: `date_from`, `date_to`, `category_id`, `project_id`, `search`, `limit`, `cursor` |
 | `GET` | `/public/v1/incomes/changes` | `incomes:read` | Инкрементальная лента той же формы, что у расходов (`income` вместо `expense`) |
 | `GET` | `/public/v1/incomes/:id` | `incomes:read` | Один доход |
-| `POST` / `PATCH` / `DELETE` | `/public/v1/incomes[/:id]` | `incomes:write` | Создание (`Idempotency-Key`), обновление, мягкое удаление. Доход, связанный с переводом (`is_transfer`), только для чтения (`422`) |
+| `POST` | `/public/v1/incomes` | `incomes:write` | Создать. `Idempotency-Key` — как у расходов |
+| `PATCH` | `/public/v1/incomes/:id` | `incomes:write` | Частичное обновление. Доход, связанный с переводом (`is_transfer`), только для чтения (`422`) |
+| `DELETE` | `/public/v1/incomes/:id` | `incomes:write` | Мягкое удаление, `204`; `422` для дохода, связанного с переводом |
 | `GET` | `/public/v1/budgets` | `budgets:read` | Бюджеты с распределением по категориям и `progress` текущего периода (`period_start`, `period_end`, `limit`, `spent`, `remaining`, `percent_used`, `projected_total`) |
 | `GET` | `/public/v1/budgets/:id` | `budgets:read` | Один бюджет |
-| `POST` / `PATCH` / `DELETE` | `/public/v1/budgets[/:id]` | `budgets:write` | Создание (`Idempotency-Key`), обновление, удаление. `period` ∈ `daily`/`weekly`/`monthly`/`yearly`/`custom`; `allocations` (≤ 100) заменяют прежний набор; повтор категории — `422` |
+| `POST` | `/public/v1/budgets` | `budgets:write` | Создать. `Idempotency-Key` — как у расходов. `period` ∈ `daily`/`weekly`/`monthly`/`yearly`/`custom`; `allocations` ≤ 100; повтор категории — `422` |
+| `PATCH` | `/public/v1/budgets/:id` | `budgets:write` | Частичное обновление; `allocations` заменяют прежний набор |
+| `DELETE` | `/public/v1/budgets/:id` | `budgets:write` | Удалить, `204` |
 | `GET` | `/public/v1/analytics/summary` | `analytics:read` | `from`, `to` (≤ 366 дней), `currency` → `total_income`, `total_expenses`, `net`, `transaction_count` |
 | `GET` | `/public/v1/analytics/by-category` | `analytics:read` | Тот же диапазон, `type` — `expense` (по умолчанию) / `income` → `data: [{ category_id, category_name, amount, share }]` |
 | `GET` | `/public/v1/analytics/monthly` | `analytics:read` | Не больше 24 календарных месяцев → `data: [{ month, income, expenses, net }]`, каждый месяц присутствует |
+| `GET` | `/public/v1/receipt-items` | `expenses:read` | Строки чеков по товару: `search` (обязателен, 2–100 символов, до 8 вариантов через `\|`), `date_from`, `date_to`, `limit` (1–200, по умолчанию 50), `cursor` → `{ data, next_cursor, has_more, totals, totals_truncated }`. Итоги считаются не больше чем по 5 000 строк |
+| `GET` | `/public/v1/products` | `expenses:read` | Купленные товары, `search` необязателен → `{ data: [{ product, purchase_count, last_bought }], total }`, не больше 200 |
+| `GET` | `/public/v1/products/price-history` | `expenses:read` | `product` (обязателен, из списка выше) → `{ product, currency, purchase_count, stores, price_points, price_points_truncated }`, последние 200 точек; `404` для неизвестного товара |
+| `GET` | `/public/v1/tags` | `expenses:read` | Теги аккаунта, не больше 200 |
+| `GET` | `/public/v1/projects` | `expenses:read` | Проекты аккаунта, не больше 200; `include_archived` |
+| `GET` | `/public/v1/debts` | `debts:read` | Долги и сколько осталось вернуть: `include_paid` → `{ data, totals, encrypted_fields, total }` |
+| `GET` | `/public/v1/savings-goals` | `goals:read` | Цели накоплений; `include_closed` |
+| `GET` | `/public/v1/shopping-lists` | `shopping:read` | Списки покупок; `include_archived` |
+| `GET` | `/public/v1/shopping-lists/default` | `shopping:read` | Список, в который попадают позиции, если список не назван |
+| `GET` | `/public/v1/shopping-lists/:id` | `shopping:read` | Один список с позициями: не больше 200, `items_total`, `items_truncated` |
+| `POST` | `/public/v1/shopping-lists/items` | `shopping:write` | Добавить 1–50 позиций: `{ "list_id"?, "items": [{ "label", "quantity"?, "unit_price"?, "note"? }] }`; `Idempotency-Key` необязателен. Без `list_id` берётся первый активный список, а если его нет — создаётся → `200` со списком |
+| `PATCH` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Изменить `checked`, `label`, `quantity`, `unit_price`, `note`; пустое тело — `400` |
+| `DELETE` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Убрать позицию, `204` |
 
 Тело создания расхода (суммы — десятичные **строки**):
 
@@ -6325,15 +7927,15 @@ Bearer-токен (`Authorization: Bearer aba_at_...`), никогда не JWT.
 }
 ```
 
-Обязательны только `amount` и `date`. Ограничения: описание 500 символов, продавец 120, заметки 2 000, название места 200, тегов 50, позиций 500. Суммы аналитики пересчитываются в `currency` (по умолчанию — валюта отображения того, кто выдал доступ); строка без известного курса не учитывается, и в ответе стоит `fx_approximate: true`.
+Обязательны только `amount` и `date`. Ограничения: описание 500 символов, продавец 120, заметки 2 000, название места 200, тегов 50, позиций 500. Суммы аналитики пересчитываются в `currency` (по умолчанию — валюта отображения того, кто выдал доступ); `fx_converted` показывает, что пересчёт был; строка без известного курса не учитывается, и в ответе стоит `fx_approximate: true`.
 
 Что важно знать:
-- **Шифрование.** Аккаунты уровня ≥ 2 дают `403 account_encrypted`. Уровень 1 — только чтение (запись и фильтры `merchant`/`search` дают `403 account_encrypted`), а каждое текстовое поле уровня 1 приходит как `null` и перечислено в `encrypted_fields` записи.
+- **Шифрование.** Аккаунты уровня ≥ 2 дают `403 account_encrypted`. Уровень 1 — только чтение (запись и фильтры `merchant`/`search` дают `403 account_encrypted`), а каждое текстовое поле уровня 1 приходит как `null` и перечислено в `encrypted_fields` записи. `receipt-items` и `products` для любого зашифрованного аккаунта дают `403 account_encrypted`.
 - **Запись** (`@PublicWrite()`) также запрещена viewer'у (`403 viewer_read_only`) и в архивной поездке (`403 trip_archived`) и идёт через сервисы самого приложения. Записи, созданные приложением, несут `created_by_app` и `source: "api"`.
 - **`Idempotency-Key`** действует в пределах приложения и аккаунта; ключ, совпавший с записью другого происхождения, с id другой записи или с удалённой записью, даёт `409 idempotency_key_conflict`.
 - **Запланированные расходы не видны**; долги и доли разделённых чеков показываются с флагами `is_debt` / `is_split_receivable`. Зеркальные записи групп не дают менять `amount`, `currency` и `date` (`422`).
 - **Лента изменений** листается по `(updated_at, id)` с отставанием 10 секунд по часам БД; удалённая запись или ставшая запланированной приходит как `type: "delete"`.
-- **Ошибки** — `{ "error": { "code", "message", "details"? } }` со стабильным `code` (`invalid_token`, `grant_inactive`, `insufficient_scope`, `account_required`, `account_not_granted`, `account_encrypted`, `validation_failed`, `invalid_cursor`, `idempotency_key_conflict`, `rate_limited`, `not_found` и др.). Некорректный запрос — `400 validation_failed`; `422` значит, что запрос разобран, но выполнить его нельзя.
+- **Ошибки** — `{ "error": { "code", "message", "details"? } }` со стабильным `code` (`invalid_token`, `grant_inactive`, `insufficient_scope`, `account_required`, `account_not_granted`, `account_encrypted`, `validation_failed`, `invalid_cursor`, `idempotency_key_conflict`, `rate_limited`, `not_found`, `viewer_read_only`, `trip_archived`, `conflict`, `forbidden`, `unavailable` и др.). Некорректный запрос — `400 validation_failed`; `422` значит, что запрос разобран, но выполнить его нельзя.
 
 ### Приложения разработчика и подключённые приложения
 
@@ -6342,9 +7944,9 @@ Bearer-токен (`Authorization: Bearer aba_at_...`), никогда не JWT.
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/developer/apps` | Собственные приложения вызывающего: `{ apps }` (только зарегистрированные вручную) |
-| `POST` | `/developer/apps` | Регистрация: `name` (1–60, без управляющих символов; не может совпадать с «AI Budget»/«AI Budżet»/«MiCode» или начинаться с них → `app_name_reserved`), `description` (≤ 500), `homepageUrl` (https, обязателен), `logoUrl`, `privacyPolicyUrl`, `redirectUris` (1–10; https или `http://localhost`/`127.0.0.1`/`[::1]`), `isConfidential` (по умолчанию `true`). Возвращает `{ app, clientSecret? }` — секрет (`aba_cs_…`) показывается один раз. Лимит 20 в минуту |
+| `POST` | `/developer/apps` | Регистрация: `name` (1–60, без управляющих символов; не может совпадать с «AI Budget»/«AIBudget»/«AI Budżet»/«MiCode» или начинаться с них → `app_name_reserved`), `description` (≤ 500), `homepageUrl` (https, обязателен), `logoUrl`, `privacyPolicyUrl`, `redirectUris` (1–10; https или `http://localhost`/`127.0.0.1`/`[::1]`), `isConfidential` (по умолчанию `true`). Возвращает `{ app, clientSecret? }` — секрет (`aba_cs_…`) показывается один раз. Не больше 10 приложений на пользователя (`app_limit_reached`). Лимит 20 в минуту |
 | `PATCH` | `/developer/apps/:id` | Изменение тех же полей (кроме `isConfidential`). Лимит 20 в минуту |
-| `POST` | `/developer/apps/:id/rotate-secret` | Новый секрет клиента `{ clientSecret }`. Лимит 20 в минуту |
+| `POST` | `/developer/apps/:id/rotate-secret` | Новый секрет клиента `{ clientSecret }`; `400` для публичного клиента. Лимит 20 в минуту |
 | `DELETE` | `/developer/apps/:id` | Мягкое удаление, `204`: отзывает все гранты приложения (`client_deleted`) и удаляет их токены. Лимит 20 в минуту |
 | `GET` | `/connected-apps` | По строке на подключение (грант) с его аккаунтами; совладелец видит только те выданные аккаунты, где он сам owner или editor |
 | `DELETE` | `/connected-apps/:grantId` | Отключить, `204`. Выдавший доступ отзывает грант целиком; совладелец убирает только свои аккаунты |
@@ -6361,13 +7963,13 @@ Bearer-токен (`Authorization: Bearer aba_at_...`), никогда не JWT.
 
 ## MCP-коннектор
 
-Эндпоинт [Model Context Protocol](https://modelcontextprotocol.io) только для чтения: пользователь добавляет `https://api.ai-budget.pl/mcp` как собственный коннектор в Claude, ChatGPT и других ассистентах. Работает через тот же сервер OAuth, что и [публичный API](#публичный-api-и-oauth). См. `docs/wiki/features/mcp-connector.md`; ранбук — `docs/ops/mcp.md`.
+Эндпоинт [Model Context Protocol](https://modelcontextprotocol.io): читает данные, а если пользователь разрешил изменения на странице согласия — ещё добавляет и меняет записи. Пользователь добавляет `https://api.ai-budget.pl/mcp` как собственный коннектор в Claude, ChatGPT и других ассистентах. Работает через тот же сервер OAuth, что и [публичный API](#публичный-api-и-oauth). См. `docs/wiki/features/mcp-connector.md`; ранбук — `docs/ops/mcp.md`.
 
 Все маршруты ниже отвечают `404`, если **оба** флага `PUBLIC_API_ENABLED` и `MCP_ENABLED` не равны в точности `true`; они обслуживаются без префикса `/api/v1`, с публичным CORS и не входят в опубликованный документ OpenAPI.
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `GET` | `/.well-known/oauth-authorization-server` | Метаданные RFC 8414: `issuer` (`OAUTH_ISSUER`), `authorization_endpoint` (`OAUTH_AUTHORIZE_URL`, страница согласия), эндпоинты токенов, отзыва и регистрации, пять scopes на чтение, `code` + S256, методы аутентификации `none`/`client_secret_basic`/`client_secret_post` |
+| `GET` | `/.well-known/oauth-authorization-server` | Метаданные RFC 8414: `issuer` (`OAUTH_ISSUER`), `authorization_endpoint` (`OAUTH_AUTHORIZE_URL`, страница согласия), эндпоинты токенов, отзыва и регистрации, scopes, доступные самостоятельно зарегистрированному клиенту (см. ниже), `code` + S256, методы аутентификации `none`/`client_secret_basic`/`client_secret_post` |
 | `GET` | `/.well-known/oauth-protected-resource` | Метаданные RFC 9728: `resource` (`MCP_RESOURCE_URL`), `authorization_servers`, `scopes_supported`, `bearer_methods_supported: ["header"]` |
 | `GET` | `/.well-known/oauth-protected-resource/mcp` | Тот же документ, вариант с суффиксом пути |
 | `POST` | `/oauth/register` | Динамическая регистрация клиента по RFC 7591 (публичный маршрут, без JWT) |
@@ -6387,13 +7989,17 @@ Content-Type: application/json
 }
 ```
 
-**Ответ** `201 Created` — `{ client_id, client_id_issued_at, client_name, redirect_uris, grant_types, response_types: ["code"], token_endpoint_auth_method: "none", scope }`. Всегда публичный клиент без владельца (`source = mcp_dcr`); `grant_types` по умолчанию оба и обязательно включают `authorization_code`; `scope` необязателен (неизвестные scopes и scopes не на чтение отбрасываются, если ничего не осталось — выдаются пять scopes на чтение). `client_name` обязателен, не длиннее 80 символов и не может содержать название продукта (с учётом похожих символов; завершающая метка `(…)` не проверяется, если перед ней что-то есть). Redirect URI: от 1 до 5, `https://` или loopback `http://localhost|127.0.0.1|[::1]`, без собственных схем и пробелов. Ошибки — `400 { error: "invalid_client_metadata" | "invalid_redirect_uri", error_description }`. Лимиты: 10 в час на IP клиента (IPv6 — на /64) и 300 в час глобально, `429` с `Retry-After` (сбой Redis — тоже 429); тело ≤ 16 КБ.
+**Ответ** `201 Created` — `{ client_id, client_id_issued_at, client_name, redirect_uris, grant_types, response_types: ["code"], token_endpoint_auth_method, scope }`. У клиента нет владельца (`source = mcp_dcr`). `token_endpoint_auth_method` — `none` (по умолчанию, публичный клиент), `client_secret_basic` или `client_secret_post`; последние два делают клиента конфиденциальным и добавляют в ответ `client_secret` и `client_secret_expires_at: 0`. `client_uri` и `logo_uri` (https) необязательны; `grant_types` по умолчанию оба и обязательно включают `authorization_code`; `scope` необязателен (неизвестные и недоступные scopes отбрасываются, если ничего не осталось — выдаётся весь доступный набор). `client_name` обязателен, не длиннее 80 символов и не может содержать название продукта (с учётом похожих символов; завершающая метка `(…)` не проверяется, если перед ней что-то есть). Redirect URI: от 1 до 5, `https://` или loopback `http://localhost|127.0.0.1|[::1]`, без собственных схем и пробелов. Ошибки — `400 { error: "invalid_client_metadata" | "invalid_redirect_uri", error_description }`. Лимиты: 10 в час на IP клиента (IPv6 — на /64) и 300 в час глобально, `429` с `Retry-After` (сбой Redis — тоже 429); тело ≤ 16 КБ.
 
 ### Вызов `/mcp`
 
-Без действующего токена `/mcp` отвечает `401` с `WWW-Authenticate: Bearer resource_metadata="<issuer>/.well-known/oauth-protected-resource/mcp"`. Токен подходит, только если выдан для `resource=MCP_RESOURCE_URL` (передайте `resource` и при авторизации, и при получении токена); токен без resource годится только для `/public/v1`, и наоборот. Самостоятельно зарегистрированный клиент обязан передавать `resource` и может получить только `expenses:read`, `categories:read`, `incomes:read`, `budgets:read`, `analytics:read` (они же выдаются, если `scope` не указан); `receipts:read` и любой `*:write` дают `invalid_scope`.
+Без действующего токена `/mcp` отвечает `401` с `WWW-Authenticate: Bearer resource_metadata="<issuer>/.well-known/oauth-protected-resource/mcp"` (и `error="invalid_token"`, если токен был передан). Токен подходит, только если выдан для `resource=MCP_RESOURCE_URL` (передайте `resource` и при авторизации, и при получении токена); токен без resource годится только для `/public/v1`, и наоборот. Самостоятельно зарегистрированный клиент обязан передавать `resource` и может получить только `expenses:read`, `categories:read`, `incomes:read`, `budgets:read`, `analytics:read`, `debts:read`, `shopping:read`, `goals:read`, `expenses:write`, `incomes:write`, `shopping:write` (они же запрашиваются, если `scope` не указан); `receipts:read` и `budgets:write` дают `invalid_scope`. Scopes на запись выдаются, только если пользователь разрешил изменения на странице согласия.
 
-Инструменты (все только для чтения): `list_accounts`, `list_expenses`, `get_expense`, `list_incomes`, `get_income`, `list_categories`, `list_budgets`, `get_budget`, `get_spending_summary` (`from`, `to`, `group_by` = `total`/`category`/`month`). Все инструменты, кроме `list_accounts`, принимают `account_id`, если в подключении несколько аккаунтов; инструменты-списки принимают `limit` (1–200, по умолчанию 50) и `cursor`.
+Инструменты чтения: `list_accounts`, `list_expenses`, `get_expense`, `list_incomes`, `get_income`, `list_categories`, `list_budgets`, `get_budget`, `get_spending_summary` (`from`, `to`, `group_by` = `total`/`category`/`month`), `search_receipt_items`, `list_products`, `get_product_price_history`, `list_tags`, `list_projects`, `get_debt_summary`, `list_shopping_lists`, `get_shopping_list`, `list_savings_goals`.
+
+Инструменты записи: `create_expense`, `update_expense`, `delete_expense`, `create_income`, `update_income`, `delete_income`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_item`. Инструменты создания и добавления принимают необязательный `idempotency_key`. Запись отклоняется в зашифрованном аккаунте, в архивном аккаунте (`forbidden`) и в архивной поездке (`trip_archived`) и ограничена: 60 изменений и 20 удалений на подключение за 10 минут.
+
+Все инструменты, кроме `list_accounts`, принимают `account_id`, если в подключении несколько аккаунтов. Инструмент-список возвращает не больше 200 строк; расходы, доходы и строки чеков листаются через `limit` (по умолчанию 50) и `cursor`.
 
 Ограничения: тело ≤ 128 КБ; пакет JSON-RPC (тело-массив) — `400` / `-32600`. Каждый вызов инструмента расходует одну единицу того же лимита на грант и на клиента, что и REST; `initialize` и `tools/list` не учитываются.
 
@@ -6428,8 +8034,8 @@ Content-Type: application/json
 | `POST` | `/groups/:groupId/members` | участник, активна | `{ displayName }` — добавить участника-заглушку (гостя) → `GroupMember` |
 | `PATCH` | `/groups/:groupId/members/:memberId` | участник, активна | `{ displayName?, paymentMethod?, paymentHandle? }` — переименовать (сам участник или владелец); платёжные реквизиты меняет только сам участник |
 | `DELETE` | `/groups/:groupId/members/:memberId` | участник, активна | Удалить (себя, а владелец — любого). `OWNER_CANNOT_LEAVE`, `NONZERO_BALANCE`, `MEMBER_HAS_OPEN_CLAIMS`. `204` |
-| `POST` | `/groups/:groupId/members/:memberId/reset-claim` | владелец, активна, лимит 10/мин | Освободить занятое гостем имя (вместе с его реквизитами) без смены ссылки; для участников с аккаунтом запрещено |
-| `POST` | `/groups/:groupId/members/:memberId/merge` | участник, активна, лимит 10/мин | `{ intoMemberId }` — слить две записи участников; остаётся всегда запись с аккаунтом |
+| `POST` | `/groups/:groupId/members/:memberId/reset-claim` | владелец, активна, лимит 10/мин | Освободить занятое гостем имя (вместе с его реквизитами) без смены ссылки; для участников с аккаунтом запрещено (`404`); `409 NOT_CLAIMED`, если имя никем не занято |
+| `POST` | `/groups/:groupId/members/:memberId/merge` | участник, активна, лимит 10/мин | `{ intoMemberId }` — слить две записи участников. Запись с аккаунтом остаётся всегда; из двух гостей остаётся `intoMemberId`; два участника с аккаунтом — `409 BOTH_APP_USERS` |
 
 ### Расходы, позиции, расчёты
 
@@ -6439,7 +8045,7 @@ Content-Type: application/json
 | `PATCH` | `/groups/:groupId/expenses/:expenseId` | участник, активна | Изменить; только автор, плательщик или владелец |
 | `DELETE` | `/groups/:groupId/expenses/:expenseId` | участник, активна | Удалить; только автор, плательщик или владелец → `GroupDetail` |
 | `GET` | `/groups/:groupId/expenses/:expenseId/items` | участник | Позиции и их разбор в постатейном расходе: `GroupExpenseItemsView` |
-| `PUT` | `/groups/:groupId/expenses/:expenseId/claims/me` | участник, активна, лимит 30/мин | `{ itemIds }` — свои позиции (любой действующий участник, пока открыто 7-дневное окно) |
+| `PUT` | `/groups/:groupId/expenses/:expenseId/claims/me` | участник, активна, лимит 30/мин | `{ itemIds }` — свои позиции (любой действующий участник, пока открыто 7-дневное окно, позже — только плательщик, автор или владелец: `409 CLAIMS_CLOSED`). Больше 10 изменений на участника и чек за час — `429 CLAIMS_BUSY` |
 | `PUT` | `/groups/:groupId/expenses/:expenseId/claims` | участник, активна, лимит 30/мин | `{ claims: [{ memberId, itemIds, shareBp? }] }` (1-50) — позиции любого участника; плательщик, автор или владелец |
 | `POST` | `/groups/:groupId/expenses/:expenseId/claims/close` | участник, активна, лимит 10/мин | `{ reopen? }` — закрыть или снова открыть разбор; плательщик, автор или владелец |
 | `POST` | `/groups/:groupId/settlements` | участник, активна | Записать платёж (см. ниже) |
@@ -6463,7 +8069,7 @@ Content-Type: application/json
 }
 ```
 
-`clientRequestId` (8-64 символа, не может начинаться с `bot:`) делает создание идемпотентным. `splitType`: `equal`, `exact`, `percentage`, `shares` (у доли есть `value`, если тип этого требует). **Постатейный** расход вместо `splitType`/`shares` передаёт `items: [{ name, totalPrice, lineDiscount? }]` (1-100) и необязательный `discountAmount`; участники разбирают позиции 7 дней, а всё неразобранное остаётся за плательщиком. Сумма в валюте, отличной от валюты группы, конвертируется **один раз, при записи** (`amount` всегда хранится в валюте группы); `fxRate` — необязательный ручной курс, не дальше чем в 3 раза от курса провайдера (`FX_RATE_IMPLAUSIBLE`). Если курс неизвестен — `400 FX_RATE_UNAVAILABLE`, ничего не записывается.
+`clientRequestId` (8-64 символа, не может начинаться с `bot:`) делает создание идемпотентным. `splitType`: `equal`, `exact`, `percentage`, `shares` (у доли есть `value`, если тип этого требует). **Постатейный** расход вместо `splitType`/`shares` передаёт `items: [{ name, totalPrice, lineDiscount? }]` (1-100) и необязательный `discountAmount`; участники разбирают позиции 7 дней, а всё неразобранное остаётся за плательщиком. Сумма в валюте, отличной от валюты группы, конвертируется **один раз, при записи** (`amount` всегда хранится в валюте группы); `fxRate` — необязательный ручной курс, не дальше чем в 3 раза от курса провайдера (`FX_RATE_IMPLAUSIBLE`). Если курс неизвестен, а `fxRate` не передан — `400 FX_RATE_UNAVAILABLE`, ничего не записывается.
 
 ```http
 POST /groups/:groupId/settlements
@@ -6481,7 +8087,7 @@ Content-Type: application/json
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/groups/:groupId/budget-mirror` | `GroupBudgetMirrorView` (`status`: `off` / `active` / `paused`, с причиной паузы) |
-| `PUT` | `/groups/:groupId/budget-mirror` | `{ accountId, categoryId? }` — включить или сменить аккаунт |
+| `PUT` | `/groups/:groupId/budget-mirror` | `{ accountId, categoryId? }` — включить или сменить аккаунт. Учёт идёт с 1-го числа текущего месяца. Общий аккаунт может выбрать только его владелец (`403 MIRROR_ACCOUNT_SHARED_NEEDS_OWNER`) |
 | `DELETE` | `/groups/:groupId/budget-mirror` | Выключить: строки долей и все пометки связей снимаются одной транзакцией. `204` |
 | `GET` | `/groups/:groupId/budget-links` | `GroupBudgetLinksView`: связанные движения, предложения, личные записи |
 | `POST` | `/groups/:groupId/budget-links` | `{ kind: "payer_expense" \| "settlement_out" \| "settlement_in", groupExpenseId?, settlementId?, expenseId?, incomeId? }` — связать движение по группе с личной записью |
@@ -6500,7 +8106,7 @@ Content-Type: application/json
 | `POST` | `/g/:token/join` | 5/мин | Выбрать имя или вступить новым гостем; ставит cookie и один раз показывает код восстановления |
 | `POST` | `/g/:token/restore` | 5/мин | Восстановить себя на другом устройстве; код передаётся в теле, никогда в URL |
 | `POST` | `/g/:token/expenses` | 10/мин | Добавить расход (поровну или точными суммами) |
-| `POST` | `/g/:token/expenses/:expenseId/delete` | 10/мин | Удалить расход |
+| `POST` | `/g/:token/expenses/:expenseId/delete` | 10/мин | Удалить расход, который добавил сам гость |
 | `POST` | `/g/:token/expenses/:expenseId/claims` | 10/мин | Отметить свои позиции в открытом постатейном расходе |
 | `POST` | `/g/:token/settle` | 10/мин | Записать платёж |
 | `POST` | `/g/:token/settlements/:settlementId/void` | 10/мин | Аннулировать платёж (кто записал или получатель) |
@@ -6508,7 +8114,7 @@ Content-Type: application/json
 | `POST` | `/g/:token/link` | 5/мин | Выпустить одноразовый код (10 мин) и передать его в приложение или веб-приложение, которое гасит его через `POST /groups/link-guest` |
 | `POST` | `/g/:token/forget` | 10/мин | «Это не я»: стереть cookie и привязку этого участника |
 
-Ссылки, которые выдаёт API, строятся от `GROUP_SHARE_BASE_URL` (с 2026-10-13 это `https://ai-budget.pl` — nginx отвечает 302 на страницу API), иначе от `APP_PUBLIC_URL`, иначе от `https://api.ai-budget.pl`. Ранбук: `docs/ops/group-short-link.md`.
+Ссылки, которые выдаёт API, строятся от `GROUP_SHARE_BASE_URL` (в продакшене это `https://ai-budget.pl` — nginx отвечает 302 на страницу API), иначе от `APP_PUBLIC_URL`, иначе от `https://api.ai-budget.pl`. Ранбук: `docs/ops/group-short-link.md`.
 
 ---
 
@@ -6555,7 +8161,7 @@ JWT + `X-Account-Id` (`JwtAuthGuard + AccountContextGuard`).
 ]
 ```
 
-Вместо id в `categoryId` возвращаются названия категорий. В аккаунтах с одним участником и для зашифрованных записей ничего не сохраняется; в аккаунте с шифрованием уровня 1 и выше `description` и `merchant` в разницу не попадают.
+Вместо id в `categoryId` возвращаются названия категорий. В аккаунтах с одним участником и для зашифрованных записей ничего не сохраняется; в аккаунте с шифрованием уровня 1 и выше `description` и `merchant` в разницу не попадают. Для приватного расхода другого участника список пуст.
 
 ---
 
@@ -6580,7 +8186,7 @@ Authorization: Bearer <token>
     { "month": "2025-12", "cash": 11000, "investments": 7600, "owedToMe": 0, "debts": 1500, "net": 17100, "approximate": false }
   ],
   "accounts": [
-    { "id": "account-uuid", "name": "Personal", "type": "personal", "included": true, "encrypted": false, "net": 18000 }
+    { "id": "account-uuid", "name": "Personal", "type": "personal", "included": true, "encrypted": false, "archived": false, "net": 18000 }
   ],
   "fxApproximate": false,
   "computedAt": "2026-11-28T09:00:00.000Z"
@@ -6599,14 +8205,16 @@ Authorization: Bearer <token>
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `GET` | `/vehicles` | Активные автомобили аккаунта, от старых к новым |
+| `GET` | `/vehicles` | Автомобили аккаунта, от старых к новым, включая архивные (`archivedAt`), каждый со своими привязанными `insurancePolicies` |
 | `POST` | `/vehicles` | Создать: `{ "name": "Golf", "fuelType": "diesel" }`. `name` до 60 символов; `fuelType` — `petrol` (по умолчанию), `diesel`, `lpg`, `electric`, `hybrid`, `other` |
-| `PATCH` | `/vehicles/:id` | Изменить `name`, `fuelType`, даты продления `nextInsuranceDate`, `nextInspectionDate`, `nextServiceDate` (`YYYY-MM-DD`), `nextServiceOdometer`, `serviceIntervalKm` (≥ 1), `lastServiceKm`. `null` очищает поле. Отправляйте только изменённые поля: повторно присланный `nextServiceOdometer` заново взводит уже отправленное напоминание по пробегу |
+| `PATCH` | `/vehicles/:id` | Изменить `name`, `fuelType`, даты продления `nextInsuranceDate`, `nextInspectionDate`, `nextServiceDate` (`YYYY-MM-DD`), `nextServiceOdometer`, `serviceIntervalKm` (≥ 1), `lastServiceKm`. `null` очищает поле. Отправляйте только изменённые поля: повторно присланный `nextServiceOdometer`, `serviceIntervalKm` или `lastServiceKm` заново взводит уже отправленное напоминание по пробегу |
 | `DELETE` | `/vehicles/:id` | Мягкое удаление. `{ "success": true }` |
+| `POST` | `/vehicles/:id/archive` | В архив (продан): `{ "soldAt"?, "salePrice"?, "saleCurrencyCode"? }`, валюта по умолчанию — валюта пользователя. История остаётся, правила категорий перестают действовать |
+| `POST` | `/vehicles/:id/restore` | Вернуть из архива; правила снова действуют. Возвращает автомобиль с `rulesApplied` |
 | `POST` | `/vehicles/:id/move` | `{ "targetAccountId": "uuid" }` — в другой аккаунт, где вызывающий владелец или редактор. `409 VEHICLE_IN_USE`, пока у машины есть заправка или расход на живом расходе; правила категорий не переносятся |
-| `GET` | `/vehicles/:id/stats` | л/100 км (метод полного бака), стоимость километра и 100 км, последняя цена литра, ряд по интервалам, `ownership` (последние 12 календарных месяцев по видам, среднее в месяц, км, стоимость км), `latestOdometerKm`, `serviceForecast` |
-| `GET` | `/vehicles/:id/history?months=12` | Экран автомобиля за один период: `months` — `3`, `6`, `12` (по умолчанию), `24` или `0` (всё время), иное — `400`. Каждый месяц окна по видам, итог, `perMonth`, км, отрезки расхода топлива, заканчивающиеся в окне, все заправки и расходы от новых к старым, а также `latestOdometerKm` и `serviceForecast` |
-| `GET` | `/vehicles/:id/fuel-logs` | Заправки на живых расходах, от большего пробега к меньшему |
+| `GET` | `/vehicles/:id/stats` | л/100 км (метод полного бака), стоимость километра и 100 км, последняя цена литра, ряд по интервалам, `ownership` (последние 12 календарных месяцев по видам, среднее в месяц, км, стоимость км; взносы по привязанным страховым полисам входят в `insurance`), `latestOdometerKm`, `serviceForecast` |
+| `GET` | `/vehicles/:id/history?months=12` | Экран автомобиля за один период: `months` — `3`, `6`, `12` (по умолчанию), `24` или `0` (всё время), иное — `400`. Каждый месяц окна по видам, итог, `perMonth`, км, отрезки расхода топлива, заканчивающиеся в окне, все заправки и расходы от новых к старым, а также `latestOdometerKm`, `serviceForecast` и `lifetime` (`{ total, salePrice, netCost }`) |
+| `GET` | `/vehicles/:id/fuel-logs` | Заправки на живых расходах, сначала с самой поздней датой расхода, при равной дате — с большим пробегом |
 | `PUT` | `/vehicles/:id/fuel-logs/:expenseId` | Записать или заменить заправку на расходе: `{ "liters": 42.5, "odometerKm": 123456, "isFullTank": true }`. `isFullTank` по умолчанию `true`. Удаляет `VehicleCost` этого расхода, если он был |
 | `GET` | `/vehicles/fuel-logs/:expenseId` | `{ "fuelLog": ..., "cost": { vehicleId, kind, source } }` для расхода; отсутствующее — `null`, никогда не 404 |
 | `DELETE` | `/vehicles/fuel-logs/:expenseId` | Убрать заправку с расхода |
@@ -6615,7 +8223,7 @@ Authorization: Bearer <token>
 | `POST` | `/vehicles/:id/costs/bulk` | `{ "expenseIds": [...], "kind": "parking" }` (до 500 id). Расходы с заправкой пропускаются. Ответ `{ assigned, skipped, notFound }` |
 | `DELETE` | `/vehicles/costs/:expenseId` | Снять расход на машину с расхода. Строка остаётся «надгробием» с `kind: "none"`, чтобы правило категории не вернуло её |
 | `GET` | `/vehicles/:id/category-rules` | `{ "rules": [{ categoryId, kind, ids }] }`; в `ids` — PK и `clientId`, чтобы телефон сопоставил свои локальные id категорий |
-| `PUT` | `/vehicles/:id/category-rules` | Заменить правила: `{ "rules": [{ "categoryId": "...", "kind": "insurance" }] }` (до 30). Категория должна быть живой категорией расходов аккаунта или глобальной; хранится как PK и применяется сразу. Ответ — правила и `{ attributed, released }` |
+| `PUT` | `/vehicles/:id/category-rules` | Заменить правила: `{ "rules": [{ "categoryId": "...", "kind": "insurance" }] }` (до 30). Категория должна быть живой категорией расходов аккаунта или глобальной; хранится как PK и применяется сразу. Ответ — правила и `{ attributed, released }`. `400 ARCHIVED` для архивного автомобиля |
 
 `/vehicles/fuel-logs/:expenseId` и `/vehicles/costs/:expenseId` намеренно объявлены раньше маршрутов с `:id`.
 
@@ -6629,10 +8237,12 @@ JWT + контекст аккаунта; все изменяющие запро�
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `GET` | `/pets` | Активные питомцы аккаунта |
-| `POST` | `/pets` | Создать: `{ "name": "Yoka", "species": "dog", "birthday": "2022-04-01", "nextVaccinationDate": "...", "nextParasiteTreatmentDate": "...", "categoryRules": [...] }`. `name` до 60 символов; `species` — `dog`, `cat` или `other` |
-| `PATCH` | `/pets/:id` | Те же поля; `null` очищает дату. `categoryRules` (`[{ categoryId, kind }]`, до 30) заменяет правила и сразу их применяет |
+| `GET` | `/pets` | Питомцы аккаунта, от старых к новым, включая архивных (`archivedAt`) |
+| `POST` | `/pets` | Создать: `{ "name": "Yoka", "species": "dog", "birthday": "2022-04-01", "nextVaccinationDate": "...", "nextParasiteTreatmentDate": "...", "categoryRules": [...] }`. `name` до 60 символов; `species` — `dog` (по умолчанию), `cat` или `other` |
+| `PATCH` | `/pets/:id` | Те же поля; `null` очищает дату. `categoryRules` (`[{ categoryId, kind }]`, до 30) заменяет правила и сразу их применяет; `400 ARCHIVED` для архивного питомца |
 | `DELETE` | `/pets/:id` | Мягкое удаление; строки, созданные его правилами, освобождаются. `{ "success": true }` |
+| `POST` | `/pets/:id/archive` | В архив: история остаётся, правила и напоминания прекращаются |
+| `POST` | `/pets/:id/restore` | Вернуть из архива; правила снова действуют. Возвращает питомца с `rulesApplied` |
 | `GET` | `/pets/:id/history?months=12` | Расходы по календарным месяцам и видам, итог, среднее в месяц, `yearTotal` (текущий год, не зависит от периода). `months`: `3`, `6`, `12` (по умолчанию), `24`, `0` — всё время; иное — `400` |
 | `GET` | `/pets/:id/costs` | Расходы питомца |
 | `PUT` | `/pets/:id/costs/:expenseId` | `{ "kind": "vet" }` — `food`, `vet`, `grooming`, `supplies`, `insurance`, `other` |
@@ -6641,7 +8251,7 @@ JWT + контекст аккаунта; все изменяющие запро�
 | `DELETE` | `/pets/costs/:expenseId` | Снять расход на питомца с расхода. Если категорию расхода забирает правило живого питомца, остаётся «надгробие» `kind: "none"`, чтобы правило не вернуло строку; иначе строка удаляется. Повторное удаление «надгробия» — `404` |
 | `GET` | `/pets/:id/category-rules` | `{ "rules": [{ categoryId, kind, ids }] }` (`ids` = PK + `clientId`). Правила записываются через `POST`/`PATCH /pets/:id` |
 
-Ответы `POST`/`PATCH` содержат `rulesApplied: { attributed, released }`. Ежедневный крон (08:15 UTC) присылает пуш за 14 и за 2 дня до даты прививки и обработки от паразитов — под переключателем уведомлений `subscription_renewal`.
+Ответы `POST`/`PATCH` содержат `rulesApplied: { attributed, released }`, если был передан `categoryRules`. Ежедневный крон (08:15 UTC) присылает пуш за 14 и за 2 дня до даты прививки и обработки от паразитов — под переключателем уведомлений `subscription_renewal`.
 
 ---
 
@@ -6654,9 +8264,9 @@ JWT + контекст аккаунта. Наблюдатели читают (и
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/children?includeArchived=true` | Дети аккаунта; архивные — только с `includeArchived=true` |
-| `POST` | `/children` | `{ "name": "Ola", "color": "#FF8800", "clientId": "..." }`. `name` до 40 символов, `color` — `#RRGGBB`. Идемпотентен по `clientId`; на зашифрованном аккаунте сервер хранит `enc:<clientId>` и никогда — имя открытым текстом |
+| `POST` | `/children` | `{ "name": "Ola", "color": "#FF8800", "clientId": "..." }`. `name` до 40 символов, `color` — `#RRGGBB`. Идемпотентен по `clientId`. Имя сохраняется как прислано, поэтому на зашифрованном аккаунте ребёнка создают через `/sync`: он хранит шифртекст, а вместо имени — `enc:<clientId>` |
 | `PATCH` | `/children/:id` | `name`, `color`, `archived: true \| false`. `409` при повторяющемся имени |
-| `DELETE` | `/children/:id` | Мягкое удаление, только если на ребёнка ничего не отнесено; иначе `409 CHILD_IN_USE` (нужно архивировать) |
+| `DELETE` | `/children/:id` | Мягкое удаление, только если на ребёнка ничего не отнесено и не привязано детское пособие; иначе `409 CHILD_IN_USE` (нужно архивировать) |
 | `POST` | `/children/:id/move` | `{ "targetAccountId", "name" }`, а для зашифрованного аккаунта-получателя — `{ "targetAccountId", "encryptedPayload", "encryptionKeyVersion" }` (иначе `400 ENCRYPTION_REQUIRED`). Только ребёнок без отнесённых расходов (`409 CHILD_IN_USE`), только в аккаунт, который вызывающий может редактировать; `409 NAME_TAKEN` при совпадении имени. Правила по товарам сбрасываются |
 | `GET` | `/children/:id/categories` | `{ categoryIds, matchIds }` — категории ребёнка; `matchIds` добавляет их `clientId` |
 | `PUT` | `/children/:id/categories` | `{ "categoryIds": [...] }` (до 50, живые категории расходов аккаунта или глобальные). Заменяет их и сразу относит подходящие расходы; ответ `{ categoryIds, matchIds, attributed, released }` |
@@ -6678,31 +8288,34 @@ JWT + контекст аккаунта; изменения закрыты дл�
 | Метод | Путь | Назначение |
 |-------|------|------------|
 | `GET` | `/utilities/summary?property=Flat` | По каждому виду: месяцы с потреблением, стоимостью (в `currencyCode` пользователя) и ценой за единицу; `yearOverYear`, когда вид охватывает 12+ месяцев; `priceNudge`, когда цена за единицу в последнем месяце больше чем на 10% выше средней за предыдущие (до трёх) месяцы — нужно хотя бы два месяца с ценой. Плюс `properties` (все метки объектов) и `fxApproximate`. `property` фильтрует по метке. Запланированные и удалённые расходы не учитываются |
-| `GET` | `/utilities/costs?property=Flat` | Стоимость каждой услуги за последние 12 месяцев по месяцу оплаты, в `currencyCode` пользователя; потребление не нужно |
-| `PUT` | `/utilities/bill-service` | `{ "expenseId": "…", "service": "rent" }`. Указывает, за какую услугу счёт; действует и на другие счета этого продавца. `service`: услуга плана, `none` (не счёт) или `null` (снова определять по названию). У каждого месяца в `/utilities/costs` есть `bills`; расходы с `none` лежат в `ignored` |
+| `GET` | `/utilities/costs?property=Flat` | Стоимость каждой услуги за последние 12 месяцев по месяцу оплаты, в `currencyCode` пользователя; потребление не нужно. → `{ currencyCode, fxApproximate, total, services: [{ service, total, months: [{ month, amount, bills }] }], ignored }` |
+| `PUT` | `/utilities/bill-service` | `{ "expenseId": "…", "service": "rent" }`. Указывает, за какую услугу счёт; действует и на другие счета этого продавца, кроме случая, когда расход приватный или зашифрован. `service`: услуга плана, `none` (не счёт) или `null` (снова определять по названию). У каждого месяца в `/utilities/costs` есть `bills`; расходы с `none` лежат в `ignored` |
 | `GET` | `/utilities/readings/:expenseId` | Показание расхода или `null` |
 | `POST` | `/utilities/read-document` | `{ "expenseId": "…", "documentId": "…" }` для прикреплённого документа, `{ "expenseId": "…", "receipt": true }` для сохранённого с расходом чека (все его фото) или `{ "name", "mimeType", "dataBase64" }` (PDF, JPEG, PNG, WebP, до 5 МБ). Читает счёт или график платежей с помощью ИИ и ничего не сохраняет: `type` (`bill`, `payment_plan`, `other`), `kind`, период, `consumption`, `unit`, показания счётчика, `fixedCost` с налогом, `bill` (поставщик, тариф, конец договора, все начисления) и `payments`. Расходует один запрос ИИ. `400`/`502` `document_unreadable`, `409` `documents_encrypted` для зашифрованного счёта |
-| `PUT` | `/utilities/readings/:expenseId` | `{ "kind": "electricity", "consumption": 212.4, "unit": "kwh", "propertyLabel": "Flat" }`. `kind`: `electricity`, `gas`, `water`, `heating`; `unit`: `kwh`, `m3`, `gj`; `propertyLabel` до 60 символов. Сохраняет `unitPrice` = сумма / потребление в валюте самого расхода. Необязательные данные счёта: `periodStart`, `periodEnd`, `meterFrom`, `meterTo`, `fixedCost` (платежи с налогом, не зависящие от потребления) и `bill`; отсутствующее поле сохраняет прежнее значение, `null` очищает. При заданном `fixedCost` `unitPrice` = (сумма − fixedCost) / потребление |
+| `PUT` | `/utilities/readings/:expenseId` | `{ "kind": "electricity", "consumption": 212.4, "unit": "kwh", "propertyLabel": "Flat" }`. `kind`: `electricity`, `gas`, `water`, `heating`; `unit`: `kwh`, `m3`, `gj`; `propertyLabel` до 60 символов. Сохраняет `unitPrice` = сумма / потребление в валюте самого расхода. Необязательные данные счёта: `periodStart`, `periodEnd`, `meterFrom`, `meterTo`, `fixedCost` (платежи с налогом, не зависящие от потребления) и `bill`; отсутствующее поле счёта сохраняет прежнее значение, `null` очищает, а отсутствующий `propertyLabel` стирает метку. Период задаётся обеими датами (`400 invalid_period`), `fixedCost` должен быть меньше суммы (`400 fixed_cost_too_large`). Показание относится к месяцу середины периода, а без периода — к месяцу расхода. При заданном `fixedCost` `unitPrice` = (сумма − fixedCost) / потребление |
 | `DELETE` | `/utilities/readings/:expenseId` | Удалить показание. `{ "success": true }` |
 
 ### Планы оплат
 
 Покупки в рассрочку и авансовые платежи за услуги для дома. Подробнее: `docs/wiki/features/installment-plans.md`.
 
+JWT + контекст аккаунта; запись закрыта для наблюдателей. План бывает `active`, `completed` или `cancelled`. `service` — `electricity`, `gas`, `water`, `heating`, `internet`, `phone`, `waste`, `rent`, `insurance` или `other`.
+
 | Метод | Путь | Описание |
 |-------|------|----------|
 | `GET` | `/installments` | Планы с платежами (`?status=active`) |
-| `POST` | `/installments` | Равные части (`totalAmount`, `paymentCount`, `intervalUnit`, `firstDueDate`) или таблица: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. Строка с `"paid": true` не создаёт расход |
+| `POST` | `/installments` | Равные части (`totalAmount`, `paymentCount` 2–120, `intervalUnit` `week`/`month`, `intervalCount` 1–12, `firstDueDate`) или таблица до 120 строк: `{ "name": "Gas", "currencyCode": "PLN", "service": "gas", "payments": [{ "dueDate": "2027-01-01", "amount": 691 }] }`. Строка с `"paid": true` не создаёт расход |
 | `POST` | `/installments/:id/payments/:paymentId/pay` | `{ "date": "2027-01-01" }` создаёт расход; `{ "expenseId": "…" }` привязывает уже записанный |
-| `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` снова делает платёж неоплаченным |
+| `POST` | `/installments/:id/payments/:paymentId/undo` | `{ "removeExpense": false }` снова делает неоплаченным последний оплаченный платёж; досрочное погашение отменяется целиком, а привязанный расход никогда не удаляется |
 | `GET` | `/installments/:id/matches` | Записанные расходы, похожие на платежи плана: та же валюта, сумма в пределах 1 единицы или 1%, от 15 дней до срока и до 31 дня после. `repeats` — повторяющийся расход. `likely` — подходит и название или категория |
 | `POST` | `/installments/:id/link` | `{ "links": [{ "paymentId": "…", "expenseId": "…" }] }` привязывает их; неоплаченный платёж становится оплаченным, расход не создаётся |
 | `GET` | `/installments/:id` | Один план |
-| `GET` | `/installments/by-expense/:expenseId` | План, который оплачивает расход |
+| `GET` | `/installments/by-expense/:expenseId` | План, который оплачивает расход: `{ payment: { planId, paymentId, planName, seq, paymentCount, payoffCount } \| null }` |
 | `GET` | `/installments/committed?from=2027-01-01&to=2027-01-31` | Неоплаченные суммы по валютам за период; `&scope=purchases` исключает домашние услуги |
-| `GET` | `/installments/:id/payoff-candidates?amount=500&date=2027-01-10` | Записанные расходы, похожие на досрочное погашение |
+| `GET` | `/installments/:id/payoff-candidates?amount=500&date=2027-01-10` | До 5 записанных расходов, похожих на досрочное погашение: та же сумма и валюта, в пределах 7 дней |
 | `POST` | `/installments/:id/payoff` | `{ "amount": 500, "date": "2027-01-10" }` или `expenseId`, чтобы привязать записанный расход. Погашает остаток плана одним расходом |
-| `PATCH` / `DELETE` | `/installments/:id` | Изменить неоплаченные платежи / отменить план |
+| `PATCH` | `/installments/:id` | Изменить `name`, `categoryId`, `service` (только если он у плана есть) и неоплаченные платежи: `{ "payments": [{ "id", "amount", "dueDate" }] }`, даты по порядку |
+| `DELETE` | `/installments/:id` | Отменить план: неоплаченные платежи становятся `skipped`. `204` |
 
 ---
 
@@ -6766,7 +8379,7 @@ JWT + контекст аккаунта; изменения закрыты дл�
   "amount": 600,
   "currencyCode": "PLN",
   "spent": 412.3,
-  "percentUsed": 68.72
+  "percentUsed": 68.71666666666667
 }
 ```
 
@@ -6784,7 +8397,7 @@ Gazetka match: пользователь присылает скриншоты и
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `POST` | `/leaflets` | Начать газетку: `{ "source": "share" \| "picker" \| "upload" \| "pdf", "platform"?: "android" \| "web" \| "ios" \| null }` → `{ id }`. Личная газетка живёт 7 дней (или до дня после её `validTo`) |
+| `POST` | `/leaflets` | Начать газетку: `{ "source": "share" \| "picker" \| "upload" \| "pdf", "platform"?: "android" \| "web" \| "ios" \| null }` → `201` `{ id }`. Личная газетка живёт 7 дней (или до дня после её `validTo`) |
 | `GET` | `/leaflets/budget` | Месячный лимит страниц: `{ used, limit, resetAt }` |
 | `GET` | `/leaflets` | Активные личные газетки аккаунта (`LeafletResult[]`) |
 | `GET` | `/leaflets/:id` | Одна газетка с совпадениями (`LeafletResult`) |
@@ -6820,7 +8433,7 @@ Gazetka match: пользователь присылает скриншоты и
 }
 ```
 
-`status` — `reading`, `done` или `failed`; газетка в `reading` без прогресса 30 минут отдаётся как `failed`. `LeafletPageResult` — это `{ page, readable, matches, unmatchedCount }`.
+`status` — `reading`, `done` или `failed`; газетка в `reading` без прогресса 30 минут отдаётся как `failed`. Страница, которую не удалось прочитать, не списывается. `LeafletPageResult` — это `{ page, readable, matches, unmatchedCount }`.
 
 **Ограничения и ошибки**
 
@@ -6838,18 +8451,18 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `POST` | `/admin/leaflets` | Загрузка multipart, поле `files`: изображения PNG/JPEG/WebP или ровно один PDF, до `LEAFLET_ADMIN_MAX_PAGES` (60) страниц и `LEAFLET_ADMIN_MAX_MB` (50) МБ → `202` `{ id }`; распознаётся в фоне |
+| `POST` | `/admin/leaflets` | Загрузка multipart, поле `files`: изображения PNG/JPEG/WebP или ровно один PDF, до `LEAFLET_ADMIN_MAX_PAGES` (60) страниц и `LEAFLET_ADMIN_MAX_MB` (50) МБ (`413 LEAFLET_TOO_LARGE`) → `202` `{ id }`; распознаётся в фоне |
 | `GET` | `/admin/leaflets` | Список (`AdminLeafletSummary[]`) |
-| `GET` | `/admin/leaflets/stats` | Использование личных газеток и общих пушей без учёта `ADMIN_EMAILS`; параметр `days` (по умолчанию 30) |
+| `GET` | `/admin/leaflets/stats` | Использование личных газеток и общих пушей без учёта `ADMIN_EMAILS`; параметр `days` (1–365, по умолчанию 30) |
 | `GET` | `/admin/leaflets/:id` | Газетка с позициями (`AdminLeafletDetail`) |
 | `GET` | `/admin/leaflets/:id/recipients` | Сколько пользователей получит пуш: `{ users }` |
-| `PATCH` | `/admin/leaflets/:id` | `{ chain?, validFrom?, validTo? }` (`YYYY-MM-DD`, допускается null) |
+| `PATCH` | `/admin/leaflets/:id` | `{ chain?, validFrom?, validTo? }` (`YYYY-MM-DD`, допускается null). `400 INVALID_CHAIN` |
 | `PATCH` | `/admin/leaflets/:id/items/:itemId` | `{ name?, canonicalName?, promoPrice?, regularPrice?, condition? }` |
 | `DELETE` | `/admin/leaflets/:id/items/:itemId` | Удалить позицию. `204` |
 | `POST` | `/admin/leaflets/:id/publish` | Опубликовать: записывает строки общих акций, которые сразу считаются подтверждёнными → `AdminLeafletDetail` + `promosWritten` |
-| `POST` | `/admin/leaflets/:id/unpublish` | Отозвать акции газетки |
+| `POST` | `/admin/leaflets/:id/unpublish` | Отозвать акции газетки. `409 NOT_PUBLISHED` |
 
-Опубликованная газетка доступна только для чтения (`409 LEAFLET_PUBLISHED`): снимите с публикации, отредактируйте и опубликуйте снова. Публикация газетки, которая ещё распознаётся, даёт `409 LEAFLET_READING`.
+Опубликованная газетка доступна только для чтения (`409 LEAFLET_PUBLISHED`): снимите с публикации, отредактируйте и опубликуйте снова. Публикация газетки, которая ещё распознаётся, даёт `409 LEAFLET_READING`. Для публикации нужны сеть, обе даты (срок не истёк) и хотя бы одна позиция, иначе `400` (`CHAIN_REQUIRED`, `VALIDITY_REQUIRED`, `VALIDITY_INVALID`, `VALIDITY_ENDED`, `NO_ITEMS`).
 
 **Общие акции.** Работают за флагом `COMMUNITY_PROMOS_ENABLED` (по умолчанию **выключен**): пока он выключен, ничего не собирается, не подтверждается и не рассылается. Акция подтверждается, когда её прислали `COMMUNITY_PROMO_K` (по умолчанию 3) разных участников, из них не меньше `COMMUNITY_PROMO_MIN_TRUSTED` (по умолчанию 2) доверенных; строки админа подтверждают акцию сами по себе. Ежедневный крон (09:00) рассылает действующие сегодня акции пользователям с включённым `notifyLeafletPromos`, которые покупали в этой сети за последние 90 дней, — не больше одного пуша в день на пользователя.
 
@@ -6859,7 +8472,7 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `POST` | `/admin/community-prices/rescan` | Запустить фоновое повторное распознавание недавних сохранённых фото чеков пользователей, давших согласие, чтобы они попали в общую карту: `{ "emails"?: string[] (до 50), "dryRun"?: boolean }` → `{ started, alreadyRunning?, candidates }`. Два запуска одновременно не допускаются |
+| `POST` | `/admin/community-prices/rescan` | Запустить фоновое повторное распознавание сохранённых за последние 14 дней фото чеков пользователей, давших согласие, чтобы они попали в общую карту: `{ "emails"?: string[] (до 50), "dryRun"?: boolean }` → `{ started, alreadyRunning?, candidates }`. Два запуска одновременно не допускаются |
 | `GET` | `/admin/community-prices/rescan` | Отчёт о последнем запуске: `{ startedAt, finishedAt, dryRun, candidates, outcomes, perUser }` или `null` |
 
 ---
@@ -6881,13 +8494,13 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 | `PATCH` | `/inbound-mail/address` | Сменить целевой аккаунт: `{ "targetAccountId": "uuid" }` (нужна роль владельца/редактора в нём) |
 | `POST` | `/inbound-mail/address/rotate` | Выдать новый токен; старый перестаёт работать сразу |
 | `DELETE` | `/inbound-mail/address` | Отключить адрес. `204` |
-| `GET` | `/inbound-receipts` | Входящие; параметр `status` = `pending` (по умолчанию) или `handled` (`duplicate`, `not_a_receipt`, `quota_exceeded`, `unsupported`, `failed`) |
+| `GET` | `/inbound-receipts` | Входящие; параметр `status` = `pending` (по умолчанию) или `handled` (`duplicate`, `not_a_receipt`, `quota_exceeded`, `unsupported`, `failed`). До 200 элементов |
 | `GET` | `/inbound-receipts/count` | `{ pending }` |
 | `GET` | `/inbound-receipts/:id` | Подробности: поля списка плюс `extraction`, `possibleDuplicate` (пересчитывается при чтении), `hasDocument`, `documentMimeType`, `expenseId`, `senderVerified` |
-| `GET` | `/inbound-receipts/:id/document` | Байты сохранённого документа (inline, `no-store`, CSP с песочницей) |
+| `GET` | `/inbound-receipts/:id/document` | Байты сохранённого документа (inline, `no-store`, CSP с песочницей). `410`, если документ больше не хранится |
 | `POST` | `/inbound-receipts/:id/confirm` | `{ "expenseId": "<id или clientId>" }` — привязать расход, созданный приложением из этого элемента. `204`. `409`, если элемент не на подтверждении или расход уже привязан к другому чеку |
 | `POST` | `/inbound-receipts/:id/dismiss` | Отклонить; документ удаляется. `204` |
-| `POST` | `/inbound-receipts/:id/retry` | Повторить обработку элемента в `quota_exceeded` или `failed`; списывается как одно сканирование чека (`AiUsageGuard`) → подробности |
+| `POST` | `/inbound-receipts/:id/retry` | Повторить обработку элемента в `quota_exceeded` или `failed`; списывается как одно сканирование чека (`AiUsageGuard`) → подробности. `409` в любом другом статусе, `410`, если документ больше не хранится |
 
 Шифрование уровня 2 не поддерживается: создание адреса или перенаправление на такой аккаунт даёт `400 E2EE_UNSUPPORTED`.
 
@@ -6904,7 +8517,7 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 
 ## Почта
 
-Публичная отписка от онбординговых писем без аутентификации (ABA-738); ограничение — 20 запросов в минуту. Вариант для писем поддержки описан в разделе [Поддержка](#поддержка-написать-разработчику).
+Публичная отписка от онбординговых писем без аутентификации; ограничение — 20 запросов в минуту. Вариант для писем поддержки описан в разделе [Поддержка](#поддержка-написать-разработчику).
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
@@ -6918,35 +8531,38 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 
 | Метод | Путь | Назначение |
 |-------|------|------------|
-| `GET` | `/admin/dashboard` | KPI-карточки, графики, начальные данные живой ленты |
-| `GET` | `/admin/metrics/investor` | Метрики для инвесторов (MRR, отток, когорты; кэш в Redis) |
-| `GET` | `/admin/users` | Пользователи с пагинацией (`page`, `limit`, `search`, `tier`, `billing`, `isActive`, `sortBy` = `name`/`email`/`createdAt`/`lastSyncAt`, `order`) |
+| `GET` | `/admin/dashboard` | KPI-карточки, графики, начальные данные живой ленты; `startDate`, `endDate` |
+| `GET` | `/admin/metrics/investor` | Метрики для инвесторов (MRR, отток, когорты; кэш в Redis): `months` (1–24, по умолчанию 6), `weeks` (1–26, по умолчанию 12), `activationDays` (1–30, по умолчанию 3) |
+| `GET` | `/admin/metrics/activation` | Активация по недельным когортам регистрации: `weeks` (4–104, по умолчанию 26), `includeInternal`; кэш на 10 минут |
+| `GET` | `/admin/groups/metrics` | Использование общих групп: `days` (1–365, по умолчанию 30) |
+| `GET` | `/admin/chat-feedback` | Оценки ответов AI-чата: `days` (1–365, по умолчанию 30) → `{ days, totals, byTool, byReason, recent }`, `recent` — до 50 последних отрицательных |
+| `GET` | `/admin/users` | Пользователи с пагинацией (`page`, `limit` (по умолчанию 20, максимум 100), `search`, `tier`, `billing`, `isActive`, `sortBy` = `name`/`email`/`createdAt`/`lastSyncAt`, `order`) |
 | `GET` | `/admin/users/:id` | Карточка пользователя |
-| `PATCH` | `/admin/users/:id` | Обновить пользователя |
-| `PATCH` | `/admin/users/:id/subscription` | Сменить тариф (подарок — без Stripe id) |
-| `PATCH` | `/admin/users/:id/ai-limit` | Задать индивидуальный месячный лимит AI |
-| `DELETE` | `/admin/users/:id` | Деактивировать или удалить |
-| `POST` | `/admin/notifications/push` | Push одному пользователю |
-| `POST` | `/admin/notifications/email` | E-mail одному пользователю |
-| `POST` | `/admin/notifications/broadcast` | Push/e-mail отфильтрованной аудитории |
-| `GET` | `/admin/notifications/history` | История доставки |
+| `PATCH` | `/admin/users/:id` | Обновить пользователя: `{ isActive?, language? }` |
+| `PATCH` | `/admin/users/:id/subscription` | Сменить тариф: `{ tier }` (подарок — без Stripe id) |
+| `PATCH` | `/admin/users/:id/ai-limit` | Задать индивидуальный месячный лимит AI: `{ customAiLimit }`, `null` — по тарифу |
+| `DELETE` | `/admin/users/:id` | Деактивировать; `?permanent=true` удаляет окончательно. Свой собственный аккаунт нельзя (`400`) |
+| `POST` | `/admin/notifications/push` | Push указанным пользователям: `{ userIds, title, body }` |
+| `POST` | `/admin/notifications/email` | E-mail указанным пользователям: `{ userIds, subject, html }` |
+| `POST` | `/admin/notifications/broadcast` | Push/e-mail отфильтрованной аудитории: `{ type, title?, subject?, body, html?, filters: { tier, isActive, language, activeWithinDays } }` |
+| `GET` | `/admin/notifications/history` | История доставки: `page`, `limit`, `userId` |
 | `POST` | `/admin/notifications/schedule` | Запланировать уведомление |
 | `GET` | `/admin/notifications/scheduled` | Запланированные уведомления |
 | `DELETE` | `/admin/notifications/scheduled/:id` | Отменить запланированное уведомление |
 | `GET` | `/admin/analytics/overview` | Обзор аналитики |
-| `GET` | `/admin/analytics/ai-usage` | Тренды использования и стоимости AI |
+| `GET` | `/admin/analytics/ai-usage` | Тренды использования и стоимости AI: `startDate`, `endDate` |
 | `GET` | `/admin/analytics/subscriptions` | Статистика подписок |
-| `GET` | `/admin/analytics/acquisition` | Разбивка привлечения по источникам |
-| `GET` | `/admin/telemetry/funnel?days=30` | Воронка веб-телеметрии (`flows`, `screens`, `lastScreens`) |
-| `GET` | `/admin/audit-log` | Журнал действий администраторов |
-| `GET` / `PATCH` | `/admin/config` | Настройки времени выполнения |
+| `GET` | `/admin/analytics/acquisition` | Разбивка привлечения по источникам: `days` (1–365, по умолчанию 30) |
+| `GET` | `/admin/telemetry/funnel?days=30` | Воронка телеметрии (`flows`, `screens`, `lastScreens`): `days` (1–90, по умолчанию 30), `includeInternal`, `formFactor`, `platform` |
+| `GET` | `/admin/audit-log` | Журнал действий администраторов: `page`, `limit`, `action`, `adminId`, `targetType` |
+| `GET` / `PATCH` | `/admin/config` | Настройки времени выполнения; `PATCH` принимает `{ key, value }` |
 | `GET` | `/admin/system/health` | Состояние системы |
 | `GET` | `/admin/referrals/stats` | Статистика рефералов |
-| `GET` | `/admin/referrals` | Список рефералов |
+| `GET` | `/admin/referrals` | Список рефералов: `status`, `page`, `limit` |
 | `GET` / `POST` | `/admin/app-versions` | Список / публикация версий приложения (`platform`, `latestVersion`, `minSupportedVersion`, `releaseNotes`, `storeUrl`, `publishedAt`) |
 | `PATCH` / `DELETE` | `/admin/app-versions/:id` | Изменить / удалить релиз |
 
-События в реальном времени приходят через Socket.io namespace `/admin` (`new_user`, `ai_request`, `error`, `subscription_change`).
+События в реальном времени приходят через Socket.io namespace `/admin`: `admin:stats` (каждые 30 секунд), `admin:new-user`, `admin:ai-request`, `admin:subscription-change`, `admin:error`, `admin:support-message`, `admin:support-unread`. Клиент передаёт JWT в `handshake.auth.token`; всех, кого нет в `ADMIN_EMAILS`, сервер отключает.
 
 ## Ответы с ошибками
 
@@ -6955,16 +8571,12 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 ```json
 {
   "statusCode": 400,
-  "message": "Ошибка валидации",
-  "error": "Bad Request",
-  "details": [
-    {
-      "field": "amount",
-      "message": "Сумма должна быть положительным числом"
-    }
-  ]
+  "message": ["amount must be a positive number"],
+  "error": "Bad Request"
 }
 ```
+
+`message` — массив строк, если тело не прошло валидацию, иначе строка. Неизвестное поле в теле — тоже ошибка валидации. Многие отказы содержат ещё и стабильный `code`, на который можно опираться, например `{ "code": "GROUP_ARCHIVED", "message": "..." }`; коды указаны у своих маршрутов. У публичного API и OAuth свои форматы (см. [Публичный API и OAuth](#публичный-api-и-oauth)).
 
 ### Коды статусов
 
@@ -6974,13 +8586,18 @@ JWT + `AdminGuard`. Админские газетки не привязаны к
 | `401` | Unauthorized — неверный или истёкший токен |
 | `403` | Forbidden — недостаточно прав или неверная роль аккаунта |
 | `404` | Not Found — ресурс не найден |
-| `409` | Conflict — несоответствие версий синхронизации |
-| `422` | Unprocessable Entity — ошибка валидации |
+| `409` | Conflict — запрос противоречит текущему состоянию (дубликат, используется, уже изменено) |
+| `410` | Gone — код или документ больше недоступен |
+| `413` | Payload Too Large — файл больше допустимого |
+| `422` | Unprocessable Entity — запрос корректен, но выполнить его нельзя |
 | `429` | Too Many Requests — превышен лимит запросов |
 | `500` | Internal Server Error — внутренняя ошибка сервера |
+| `503` | Service Unavailable — недоступна база, Redis или внешний провайдер |
 
 ### Лимиты запросов
 
-- Эндпоинты аутентификации: 10 запросов/минуту
-- AI эндпоинты: 30 запросов/минуту
-- Остальные эндпоинты: 100 запросов/минуту
+Единого лимита на весь API нет. Если у маршрута есть свой лимит, он указан в его разделе; остальное ограничивает прокси.
+
+- Вход: 10 попыток на e-mail и 50 на IP-адрес за 15 минут, счётчик в Redis. См. `docs/wiki/auth.md`.
+- Маршруты AI: месячный лимит тарифа (`AiUsageGuard`), а не поминутный.
+- Всё на `api.ai-budget.pl`: nginx пропускает 30 запросов в секунду с одного IP-адреса со всплеском до 60. См. `docs/ops/api-rate-limit.md`.

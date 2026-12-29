@@ -4,61 +4,74 @@ AI-powered personal finance management application with voice input, receipt sca
 
 ## Overview
 
-AI Budget Assistant is a cross-platform mobile application that helps users track expenses, manage budgets, and gain insights into their spending habits using artificial intelligence.
+AI Budget Assistant is a cross-platform application (Android, iOS and web) that helps users track expenses, manage budgets, and gain insights into their spending habits using artificial intelligence.
 
 ### Key Features
 
+**Recording money**
+
 - **Expense Tracking** - Manual entry, voice input, and receipt scanning
-- **Income Tracking** - Record income with categories, multi-currency support, per-currency dashboard totals
-- **Expense Items** - Itemized receipts with line items (quantity, unit price)
-- **AI-Powered Categorization** - Automatic expense categorization using GPT-4
-- **Voice Input** - Transcribe expenses using Whisper API
-- **Receipt Scanning** - Extract data from receipts using GPT-4 Vision
-- **Budget Management** - Set and track budgets with threshold alerts
-- **Multi-Account Support** - Personal, business, and shared accounts with role-based access (owner/editor/viewer)
-- **Wallet & Currency Exchange** - Multi-currency wallet balances and exchange rate tracking
-- **Net Profit Widget** - Home screen line chart showing monthly net profit (income − expenses) for the last 6 months with color-coded trend
-- **Net Capital Widget** - Home screen card showing total net worth across all wallet currencies, converted to base currency, with per-currency breakdown
-- **Calendar Widget** - Monthly calendar grid with income/expense dots per day, summary totals, and drill-down to full calendar screen with categories, wallets, and transactions tabs
+- **Income Tracking** - Income with categories and multi-currency support
+- **Expense Items** - Itemized receipts with line items (quantity, unit price) and discounts
+- **AI-Powered Categorization** - Automatic categories for new expenses, and a learned rule per merchant
+- **Bank Import** - Statements as CSV, spreadsheet or PDF, and Wise; on Android also bank notifications
+- **Expense Splits** - One expense across several categories with amounts and percentages
+- **Tags** - Color-coded labels for expenses and incomes, with AI suggestions
+- **Projects** - Group expenses and incomes with a budget, dates, and analytics
+
+**Planning**
+
+- **Budget Management** - Budgets with threshold alerts
+- **Savings Goals** - Goals with a contribution log and an AI plan
+- **Utilities, Subscriptions, Loans, Debts and Payment Plans** - Recurring and long-term obligations in one place
+- **Wallet & Currency Exchange** - Multi-currency balances and exchange rate tracking
+- **Smart Shopping List** - Shared lists with restock and price suggestions from your own receipts
+
+**Understanding money**
+
+- **Analytics** - Spending trends and breakdowns by category, tag, and project
+- **Interactive Charts** - Drill-down from year to individual transactions
+- **Dashboard Widgets** - Net profit chart (3, 6 or 12 months), net capital across wallet currencies, and a calendar with income and expense marks
 - **Smart Insights** - Spending anomaly detection and budget exhaustion predictions
-- **Push Notifications** - Budget alerts and spending anomaly notifications (Expo Push)
-- **Tags** - Flexible tagging system for expenses and incomes with color-coded labels, AI-powered tag suggestions
-- **Projects** - Group expenses and incomes into projects with budgets, date ranges, and per-project analytics
-- **Expense Splits** - Split a single expense across multiple categories with amounts and percentages, AI-powered split suggestions
-- **AI Chat Assistant** - Get personalized financial advice and execute actions via natural language commands (create expenses/budgets, query data)
-- **Analytics** - Visual spending trends, category breakdowns, tag breakdowns, and project breakdowns
-- **Shared Accounts** - Invite members via invite codes, track shared activity
-- **Interactive Charts** - Drill-down from year to individual transactions with animated bar, line, and donut charts
-- **AI Insights** - GPT-4 analyzes spending patterns and generates visual insight cards with actionable recommendations (Pro)
-- **Spending Story** - AI-generated narrative dashboards summarizing your financial period with interactive blocks (Pro)
-- **Home Screen Widgets** - Android widgets in 3 sizes showing spending totals, weekly charts, and budget progress
-- **Investment Portfolio** - Track stocks, ETFs, crypto, bonds, and commodities with real-time prices from Twelve Data API
-- **Portfolio Analytics** - Performance charts with benchmark comparison (SPY, QQQ, DIA, IWM), allocation breakdown, top gainers/losers
-- **Investment Transactions** - Record buy/sell transactions with price per unit, fees, and notes
-- **Export & Reports** - PDF/Excel/CSV report generation, monthly digests, encrypted backups, email reports (weekly/monthly)
-- **Gamification** - Achievements, daily streaks, XP/levels, and virtual badges to encourage consistent tracking habits
-- **AI Model Selection** - Choose between Fast (gpt-6-luna, ×0.75 cost), Balanced (gpt-6-luna, ×1 cost), and Quality (gpt-6-sol, ×1.5 cost) models globally across all AI features
-- **Subscription Tiers** - Free, Pro, and Business tiers with configurable AI usage limits; model choice scales quota consumption
-- **Admin Dashboard** - System stats, subscription breakdown, per-user AI usage monitoring, and communications center with notification history (delivery stats, recipient details, type filters)
-- **Telegram Bot** - Interact with your budget via Telegram: text, voice (Whisper), photo receipts (OCR), AI chat, and quick expense/income/category commands
-- **WhatsApp Bot** - Same features as the Telegram bot over WhatsApp Business Cloud API, with Redis-backed state and Block-Kit-style interactive buttons
-- **Slack Bot** - Same features available in Slack DMs via webhook-only integration (Events API + Block Kit buttons), secured by HMAC-SHA256 signature verification
-- **Offline-First** - Full functionality without internet connection
-- **Cross-Platform** - iOS, Android, and Web support
+- **AI Insights** - Insight cards with recommendations (Pro)
+- **Spending Story** - AI-written summary of a financial period (Pro)
+- **AI Chat Assistant** - Answers about your finances and actions by natural language commands
+- **Investment Portfolio** - Stocks, ETFs, crypto, bonds, and commodities with prices from Twelve Data, buy/sell records, and comparison with SPY, QQQ, DIA, and IWM
+- **Export & Reports** - PDF/Excel/CSV reports, monthly digests, account backups, and weekly or monthly reports by e-mail
+
+**Together**
+
+- **Accounts** - Personal, business, shared, investment, and trip accounts with roles (owner/editor/viewer) and invitations
+- **Expense Groups and Receipt Split** - Share costs with people who do not have the app, through a guest link
+- **Telegram, WhatsApp, and Slack Bots** - Text, voice, receipt photos, AI chat, and quick commands in a messenger
+
+**Platform**
+
+- **Home Screen Widgets** - Android widgets with today's spending, the week, and budgets, and a widget with quick-add buttons ([details](./WIDGETS.md))
+- **Push Notifications** - Budget alerts, anomalies, and reminders (Expo Push)
+- **Gamification** - Achievements, daily streaks, and XP levels
+- **AI Model Selection** - Fast (`gpt-6-luna`, ×0.75 cost), Balanced (`gpt-6-luna`, ×1), or Quality (`gpt-6-sol`, ×1.5) for the chat, categorization, goal plans, and insights
+- **Subscription Tiers** - Free, Pro, and Business with their own AI usage limits; the model choice changes how fast the limit is used
+- **End-to-End Encryption** - Optional encryption of text fields on the device; read its [limits](./ENCRYPTION.md#current-limitations) first
+- **Offline-First** - On Android and iOS records are saved on the device and sent when the connection is back; AI features and the web version need the internet
+- **Public API and MCP Connector** - Access for developers and AI assistants with the user's consent
+- **Admin Dashboard** - System statistics, subscriptions, AI usage per user, and a communications center with delivery history
+
+The full list of user-facing features is `apps/mobile/src/features/catalog/featureRegistry.ts`; how each one works is described in the [project wiki](../wiki/index.md).
 
 ## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
 | Mobile | React Native 0.81 / Expo 54 (iOS, Android, web) |
+| Admin Dashboard | Next.js 16 / React 19 |
 | State Management | Zustand |
-| Data Fetching | TanStack React Query |
-| Local Database | SQLite + Drizzle ORM |
+| Local Database | SQLite + Drizzle ORM (Android and iOS) |
 | Backend | NestJS 10 |
 | Database | PostgreSQL + Prisma |
 | Cache | Redis |
 | Authentication | JWT + Passport |
-| AI/ML | OpenAI (gpt-6-luna / gpt-6-sol, Whisper) |
+| AI/ML | OpenAI (`gpt-6-luna` / `gpt-6-sol`, `gpt-transcribe` for voice) |
 | Market Data | Twelve Data API |
 | Charts | react-native-gifted-charts |
 | Widgets | react-native-android-widget |
@@ -71,39 +84,29 @@ AI Budget Assistant is a cross-platform mobile application that helps users trac
 ai-budget-assistant/
 ├── apps/
 │   ├── api/                 # NestJS backend
-│   │   ├── prisma/          # Database schema
+│   │   ├── prisma/          # Database schema and migrations
 │   │   └── src/
 │   │       └── modules/     # Feature modules
-│   └── mobile/              # Expo React Native app
-│       ├── app/             # Screens (Expo Router)
-│       └── src/
-│           ├── components/  # UI components
-│           │   ├── interactive-charts/ # Drill-down charts
-│           │   ├── insights/    # AI insight cards
-│           │   ├── story/       # Story block components
-│           │   ├── gamification/ # Achievement badges, streaks, levels
-│           │   ├── widgets/     # Dashboard widgets (NetProfitWidget, NetCapitalWidget, CalendarWidget)
-│           │   ├── goals/       # Savings goal cards
-│           │   ├── charts/      # Android home screen widgets
-│           │   ├── TagPicker.tsx   # Tag selection component
-│           │   ├── TagChip.tsx     # Tag display chip
-│           │   ├── ProjectPicker.tsx # Project assignment
-│           │   └── SplitEditor.tsx  # Expense split editor
-│           ├── db/          # SQLite schema
-│           ├── services/    # API client
-│           ├── stores/      # Zustand stores
-│           │   ├── insightsStore.ts
-│           │   ├── gamificationStore.ts
-│           │   ├── investmentStore.ts
-│           │   ├── reportStore.ts
-│           │   ├── tagStore.ts
-│           │   ├── projectStore.ts
-│           │   └── categoryStore.ts
-│           └── features/    # Feature hooks
-│               └── analytics/
+│   ├── mobile/              # Expo React Native app (Android, iOS, web)
+│   │   ├── app/             # Screens (Expo Router)
+│   │   ├── android/         # Native Android project
+│   │   └── src/
+│   │       ├── components/  # UI components, one folder per area
+│   │       ├── db/          # SQLite schema and repositories
+│   │       ├── features/    # Feature logic and hooks
+│   │       ├── help/        # In-app help (generated from user_docs/)
+│   │       ├── i18n/        # Translations
+│   │       ├── services/    # API client, sync, encryption
+│   │       ├── stores/      # Zustand stores
+│   │       └── widgets/     # Android home screen widgets
+│   ├── admin/               # Next.js admin dashboard
+│   └── inbound-mail/        # SMTP receiver for e-receipts
 ├── packages/
 │   ├── shared-types/        # TypeScript definitions
 │   └── shared-utils/        # Validation & utilities
+├── docker/                  # Dockerfiles and nginx snippets
+├── scripts/                 # Deploy, backup and maintenance scripts
+├── user_docs/               # Source of the help center
 └── docs/                    # Documentation
 ```
 
@@ -111,9 +114,15 @@ ai-budget-assistant/
 
 - [Architecture](./ARCHITECTURE.md) - System design and data flow
 - [API Reference](./API.md) - Backend API endpoints
-- [Setup Guide](./SETUP.md) - Installation and configuration
+- [Setup Guide](./SETUP.md) - Installation, configuration, and deployment
+- [Encryption](./ENCRYPTION.md) - What end-to-end encryption protects and what it does not
+- [Widgets](./WIDGETS.md) - Android home screen widgets
+- [Project wiki](../wiki/index.md) - One page per feature, with the rules that must not break
+- `docs/ops/` - Operations runbooks
 
 ## Quick Start
+
+Create the environment files and the database first: [Setup Guide](./SETUP.md).
 
 ```bash
 # Install dependencies
@@ -131,9 +140,9 @@ npm run build
 - Node.js >= 20.0.0
 - npm >= 10.0.0
 - PostgreSQL 14+
-- Redis (optional)
+- Redis 6.2+
 - OpenAI API key
 
 ## License
 
-MIT
+Proprietary, all rights reserved. See [LICENSE](../../LICENSE).

@@ -9,7 +9,7 @@ The app ships four Android home screen widgets built with [`react-native-android
 | Budget – Today | `BudgetWidgetSmall` | 110×40 dp | every 30 min |
 | Budget – Week | `BudgetWidgetMedium` | 250×110 dp | every 30 min |
 | Budget – Overview | `BudgetWidgetLarge` | 250×180 dp | every 30 min |
-| Budget – Quick Add | `QuickActionWidget` | 250×60 dp | static (0) |
+| Budget – Quick Add | `QuickActionWidget` | 250×60 dp | never (0) |
 
 ---
 
@@ -25,7 +25,7 @@ apps/mobile/
 │   ├── widgetTaskHandler.tsx        # Routes Android events to components
 │   └── index.ts                     # Re-exports all widgets
 ├── src/services/
-│   └── widgetData.ts                # Data bridge (SQLite → widget format)
+│   └── widgetData.ts                # Data bridge (Zustand stores → secure storage → widget)
 │
 ├── android/app/src/main/
 │   ├── java/com/budget/assistant/widget/
@@ -41,6 +41,7 @@ apps/mobile/
 │   ├── res/values/strings.xml       # Widget description strings
 │   └── AndroidManifest.xml          # <receiver> entries for each widget
 │
+├── index.js                         # registerWidgetTaskHandler(widgetTaskHandler)
 └── app.json                         # Plugin config (widgets array)
 ```
 
@@ -48,40 +49,42 @@ apps/mobile/
 
 ## Widget Components
 
-All widgets are React components rendered via `react-native-android-widget`'s `FlexWidget` / `TextWidget` primitives (no standard RN views — widgets run outside the JS thread in a RemoteViews context).
+All widgets are React components rendered via `react-native-android-widget`'s `FlexWidget` / `TextWidget` / `ImageWidget` primitives. Standard React Native views do not work here: Android draws a widget outside the app.
 
 ### Data Widgets (Small / Medium / Large)
 
-Data is loaded asynchronously inside `widgetTaskHandler.tsx` via `WidgetDataService`:
+The widgets never query the database. While the app is running, `refreshWidgetData()` (`src/services/widgetData.ts`, called from `expenseStore`) calculates the figures from the Zustand stores, saves them already formatted in `expo-secure-store` under the key `widget_data`, and asks Android to redraw the three data widgets. `widgetTaskHandler.tsx` only reads that saved copy, so the 30-minute update repeats the figures of the last refresh in the app. Without saved data the widget asks to open the app.
+
+The figures are in the account's main currency, and amounts are shown even when the app hides them (privacy mode).
 
 ```typescript
 // widgetTaskHandler.tsx (simplified)
 case 'WIDGET_ADDED':
 case 'WIDGET_UPDATE':
 case 'WIDGET_RESIZED': {
-  // Quick Add skips data loading
+  const data = await WidgetDataService.getWidgetData();
+  // Quick Add needs only the translated button labels
   if (widgetName === WIDGET_NAMES.QUICK_ACTION) {
-    props.renderWidget(<QuickActionWidget />);
+    props.renderWidget(<QuickActionWidget labels={data?.labels} />);
     break;
   }
-  const data = await WidgetDataService.getWidgetData();
   // ... render appropriate widget
 }
 ```
 
 ### Quick Add Widget
 
-`QuickActionWidget` is a **static widget** — it renders three deep-link buttons with no data loading:
+`QuickActionWidget` is a **static widget**: three deep-link buttons, each an icon from `assets/widget-icons/` with a label. The labels come from the saved data in the app language, with English as the fallback. Simplified:
 
 ```tsx
-<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget:///expense/voice' }}>
-  🎤 Voice
+<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget://expense/voice' }}>
+  <ImageWidget image={require('@/../assets/widget-icons/voice_input.png')} /> {labels.voice}
 </FlexWidget>
-<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget:///expense/receipt' }}>
-  📷 Scan
+<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget://expense/receipt' }}>
+  <ImageWidget image={require('@/../assets/widget-icons/scan_receipt.png')} /> {labels.scan}
 </FlexWidget>
-<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget:///expense/new' }}>
-  ✏️ Add
+<FlexWidget clickAction="OPEN_URI" clickActionData={{ uri: 'budget://expense/new' }}>
+  <ImageWidget image={require('@/../assets/widget-icons/add_expense.png')} /> {labels.add}
 </FlexWidget>
 ```
 
@@ -95,14 +98,14 @@ Widget deep links:
 
 | Button | URI | Opens |
 |--------|-----|-------|
-| Voice | `budget:///expense/voice` | `app/expense/voice.tsx` |
-| Scan | `budget:///expense/receipt` | `app/expense/receipt.tsx` |
-| Add | `budget:///expense/new` | `app/expense/new.tsx` |
+| Voice | `budget://expense/voice` | `app/expense/voice.tsx` |
+| Scan | `budget://expense/receipt` | `app/expense/receipt.tsx` |
+| Add | `budget://expense/new` | `app/expense/new.tsx` |
 
 Test via adb:
 ```bash
 adb shell am start -a android.intent.action.VIEW \
-  -d "budget:///expense/voice" com.budget.assistant
+  -d "budget://expense/voice" com.budget.assistant
 ```
 
 ---
@@ -130,8 +133,6 @@ public class QuickActionWidget extends RNWidgetProvider {}
     android:resizeMode="none"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/rn_widget"
-    android:configure="com.budget.assistant.WidgetConfigurationActivity"
-    android:widgetFeatures="reconfigurable"
     android:widgetCategory="home_screen"
     android:description="@string/widget_quickactionwidget_description"
     android:previewImage="@drawable/quickactionwidget_preview" />
@@ -163,7 +164,6 @@ public class QuickActionWidget extends RNWidgetProvider {}
   "description": "Quick buttons to add expenses by voice, scan, or manually",
   "previewImage": "./assets/widget-quickaction-preview.png",
   "resizeMode": "none",
-  "widgetFeatures": "reconfigurable",
   "updatePeriodMillis": 0,
   "taskHandlerName": "BUDGET_WIDGET_TASK_HANDLER"
 }
@@ -193,8 +193,9 @@ const WIDGET_NAMES = {
 - [ ] Add `<receiver>` to `AndroidManifest.xml`
 - [ ] Add string to `res/values/strings.xml`
 - [ ] Add entry to `app.json` widgets array
-- [ ] Add preview image to `assets/`
-- [ ] Run `npx expo prebuild --clean && npx expo run:android`
+- [ ] Add preview image to `assets/` and to `res/drawable*`
+- [ ] If the widget shows data, extend `src/services/widgetData.ts` and its list of widgets to redraw
+- [ ] Run `npx expo run:android`
 
 ---
 
@@ -203,12 +204,11 @@ const WIDGET_NAMES = {
 ```bash
 # Native rebuild required after manifest changes
 cd apps/mobile
-npx expo prebuild --clean
 npx expo run:android
 
 # Test widget deep links
 adb shell am start -a android.intent.action.VIEW \
-  -d "budget:///expense/voice" com.budget.assistant
+  -d "budget://expense/voice" com.budget.assistant
 ```
 
-> **Note**: Widget changes require a full native rebuild. Hot reload does not apply to widget components.
+> **Note**: The Android project is committed and edited by hand. Do not run `npx expo prebuild --clean`: it regenerates the project and deletes the custom native code (see `docs/wiki/features/mobile-native-constraints.md`). An entry in `app.json` alone changes nothing — make the same change in the manifest, the XML and the Java class.

@@ -113,8 +113,8 @@ warning only.
 
 **`contributorKey` never leaves the server.**
 
-**The read routes are free (no tier guard), throttled 60/min per user, and behind `COMMUNITY_PRICE_READ_ENABLED`, which
-defaults **OFF** — the surface stays dark pending anti-Sybil validation.
+**The read routes are free (no tier guard), throttled 60/min per user, and need both `COMMUNITY_PRICE_READ_ENABLED`
+and `COMMUNITY_CORRELATION_ENABLED`**, which default OFF in code; production sets both.
 
 **Only attested scans contribute.** A client-supplied merchant, canonicalName or `source` must not
 reach the corpus.
@@ -145,10 +145,8 @@ Carried: only an image scan or a scanned PDF may attest (never plain text, a tex
 
 - The receipt that triggers the offer does not contribute: contribution happens once, at creation,
   before the user has consented. Receipts confirmed in the bots do not trigger the offer.
-- **These measures raise the Sybil cost; they do not solve it.** The remaining go-live checklist —
-  validate and enable correlation, decide on signup-velocity collection, optionally add DP noise —
-  is in `docs/superpowers/community-price-antisybil.md`, and it is what keeps reads off for real
-  users.
+- **These measures raise the Sybil cost; they do not solve it.** Signup-velocity checks and DP noise are
+  not built (`docs/superpowers/community-price-antisybil.md`).
 - The receipt-price-check fallback is wired (`getStoreBaselines`) but only runs with the read flag on.
 - No per-litre/kg normalization: `canonicalName` keeps pack size, so matching is exact-only.
 - Merchant normalization is PL-biased, which fragments non-PL stores.

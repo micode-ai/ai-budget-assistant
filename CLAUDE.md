@@ -180,7 +180,7 @@ See `.env.example`:
 - `SLACK_OAUTH_REDIRECT_URL` — must match exactly what is registered under OAuth & Permissions → Redirect URLs in the Slack App dashboard (prod value: `https://api.ai-budget.pl/slack/oauth/callback`).
 - `SLACK_TOKEN_ENC_KEY` — 32-byte (256-bit) random hex key for AES-256-GCM encryption of `SlackInstallation.accessToken` at rest; generate with `openssl rand -hex 32`; rotation requires re-encrypting existing rows.
 - `PUBLIC_API_ENABLED` — default off; gates `/public/*`, `/oauth/token|revoke`, authorize, developer and connected-apps routes and docs; see `docs/wiki/features/public-api.md`.
-- `MCP_ENABLED` — read-only MCP endpoint for AI assistants (`/mcp`, `/oauth/register`, the `.well-known` documents). Default OFF and it also needs `PUBLIC_API_ENABLED=true`; both must be exactly `true` or those routes 404. See `docs/wiki/features/mcp-connector.md`.
+- `MCP_ENABLED` — MCP endpoint for AI assistants, read-only unless the user allows changes (`/mcp`, `/oauth/register`, the `.well-known` documents). Default OFF and it also needs `PUBLIC_API_ENABLED=true`; both must be exactly `true` or those routes 404. See `docs/wiki/features/mcp-connector.md`.
 - `MCP_RESOURCE_URL` — the MCP resource identifier a token must be bound to (default `https://api.ai-budget.pl/mcp`); see `docs/wiki/features/mcp-connector.md`.
 - `OAUTH_ISSUER` — the issuer in the OAuth metadata documents (default `https://api.ai-budget.pl`); see `docs/wiki/features/mcp-connector.md`.
 - `OAUTH_AUTHORIZE_URL` — the consent-page URL advertised as the authorization endpoint (default `https://app.ai-budget.pl/authorize`); see `docs/wiki/features/mcp-connector.md`.
