@@ -5359,6 +5359,16 @@ You can also **ask the AI assistant** to add items: open the **Chat** tab and sa
 
 Each item on the list has a checkbox, an editable quantity stepper, and a delete icon. Checked items sink to the bottom of the list. Use **Clear checked** (top-right of the screen) to remove everything you've ticked off in one tap.
 
+## Link and Photo
+
+Want the exact lamp, not just any lamp? Attach the shop page or a picture to the item.
+
+- Tap **+ Price** (or the price) under an item, or open **Add item**, to get to the item's card.
+- **Link** — paste the address of the product page. The shop's name appears under the item; a tap opens the page. If you paste an address together with the name when adding an item, the app moves it to the link by itself.
+- **Photo** — take one with the camera or pick one from the gallery. A small picture appears next to the item; tap it to see it large. One photo per item.
+
+Everyone in the account sees the link and the photo, and so does anyone you gave the list link to (they can only look). Without internet both are saved on your phone and sent when you are back online. In an account with encryption only the link is available: a photo could not be encrypted.
+
 ## Prices and Totals
 
 Want to know how much the trip will cost before you get to the checkout? Give items a price.
@@ -6039,7 +6049,7 @@ When an app has several accounts, it tells us which one each request is about �
 - **See who owes whom: names, amounts and repayments** — the app can read the debts you recorded: who lent or borrowed, the amounts, repayments and due dates.
 - **See your shopping lists** — the app can read your shopping lists and their items.
 - **See your savings goals and progress** — the app can read your goals with the target, the amount saved and the deadline.
-- **Add, tick off, change and remove shopping-list items** — offered only to an AI assistant, under the **Allow changes** switch.
+- **Create shopping lists; add, tick off, change and remove their items** — offered only to an AI assistant, under the **Allow changes** switch.
 
 Every connected app can also see the name, type and currency of the accounts you ticked, and your name. It never gets your e-mail address, and it can never see an account you did not tick.
 
@@ -6084,7 +6094,7 @@ By default an assistant has **read-only** access: it can read expenses with the 
 
 If you connected an assistant before December 2026, it does not see debts, shopping lists and savings goals yet. Connect it again in the assistant (in Claude: remove the connector and add it again) and allow the new permissions.
 
-**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
+**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It can also create a shopping list and give an item a link and a photo; the photo has to be a public web address of an image, a picture from the chat cannot be passed. It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
 
 To cut an assistant off, open **Settings → Connected apps** and tap **Disconnect** next to it. It loses access at once.
 

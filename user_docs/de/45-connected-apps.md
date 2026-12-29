@@ -31,7 +31,7 @@ Hat eine App mehrere Konten, teilt sie uns bei jeder Anfrage mit, um welches es 
 - **Sehen, wer wem etwas schuldet: Namen, Beträge und Rückzahlungen** — die App kann deine erfassten Schulden lesen: wer wem Geld geliehen hat, Beträge, Rückzahlungen und Fälligkeiten.
 - **Deine Einkaufslisten sehen** — die App kann deine Einkaufslisten und ihre Einträge lesen.
 - **Deine Sparziele und den Fortschritt sehen** — die App kann deine Ziele mit Zielbetrag, gespartem Betrag und Frist lesen.
-- **Einträge auf Einkaufslisten hinzufügen, abhaken, ändern und entfernen** — wird nur einem KI-Assistenten angeboten, unter dem Schalter **Änderungen erlauben**.
+- **Einkaufslisten anlegen; Einträge hinzufügen, abhaken, ändern und entfernen** — wird nur einem KI-Assistenten angeboten, unter dem Schalter **Änderungen erlauben**.
 
 Jede verbundene App sieht außerdem Namen, Typ und Währung der Konten, die du angehakt hast, sowie deinen Namen. Deine E-Mail-Adresse bekommt sie nie, und ein Konto, das du nicht angehakt hast, sieht sie nicht.
 
@@ -76,7 +76,7 @@ Standardmäßig hat ein Assistent **nur Lesezugriff**: Er kann Ausgaben mit den 
 
 Wenn du einen Assistenten vor Dezember 2026 verbunden hast, sieht er Schulden, Einkaufslisten und Sparziele noch nicht. Verbinde ihn im Assistenten erneut (in Claude: Connector entfernen und wieder hinzufügen) und erlaube die neuen Berechtigungen.
 
-**Änderungen erlauben.** Auf der Verbindungsseite gibt es den Schalter **Änderungen erlauben**, standardmäßig aus. Ist er an, kann der Assistent auch Ausgaben und Einnahmen hinzufügen, ändern und löschen sowie Einträge auf Einkaufslisten hinzufügen, abhaken und entfernen — etwa „trag 23,50 bei Lidl für Lebensmittel ein“ oder „setz Milch und Brot auf die Liste“. Vor jeder Änderung fragt er dich, und was er hinzufügt, zeigt **Hinzugefügt über** mit seinem Namen. Budgets kann er nicht ändern, und Konten mit Textverschlüsselung bleiben schreibgeschützt. Um die Erlaubnis zurückzunehmen, verbinde den Assistenten erneut mit ausgeschaltetem Schalter.
+**Änderungen erlauben.** Auf der Verbindungsseite gibt es den Schalter **Änderungen erlauben**, standardmäßig aus. Ist er an, kann der Assistent auch Ausgaben und Einnahmen hinzufügen, ändern und löschen sowie Einträge auf Einkaufslisten hinzufügen, abhaken und entfernen — etwa „trag 23,50 bei Lidl für Lebensmittel ein“ oder „setz Milch und Brot auf die Liste“. Er kann auch eine Einkaufsliste anlegen und einem Eintrag einen Link und ein Foto geben; das Foto muss eine öffentliche Webadresse eines Bildes sein, ein Bild aus dem Chat lässt sich nicht übergeben. Vor jeder Änderung fragt er dich, und was er hinzufügt, zeigt **Hinzugefügt über** mit seinem Namen. Budgets kann er nicht ändern, und Konten mit Textverschlüsselung bleiben schreibgeschützt. Um die Erlaubnis zurückzunehmen, verbinde den Assistenten erneut mit ausgeschaltetem Schalter.
 
 Um einen Assistenten zu trennen, öffne **Einstellungen → Verbundene Apps** und tippe daneben auf **Trennen**. Er verliert den Zugriff sofort.
 

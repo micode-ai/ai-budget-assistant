@@ -8,6 +8,10 @@ export interface ShoppingListItem {
   /** Price per unit the user typed in, in the account's currency. null = not priced. */
   unitPrice: number | null;
   note: string | null;
+  /** http(s) page of the product. */
+  linkUrl: string | null;
+  /** Id of the item's photo, new on every replace; null = no photo. The image has its own endpoint. */
+  photoKey: string | null;
   isChecked: boolean;
   addedByUserId: string;
   sortOrder: number;
@@ -46,6 +50,20 @@ export interface CreateShoppingListItemDto {
   quantity?: number;
   unitPrice?: number | null;
   note?: string;
+  linkUrl?: string | null;
+}
+
+export interface UploadShoppingItemPhotoDto {
+  /** Client-made uuid that becomes the item's `photoKey`. */
+  photoKey: string;
+  /** JPEG, PNG or WebP, no data-URL prefix. */
+  imageBase64: string;
+}
+
+export interface ShoppingItemPhotoResponse {
+  photoKey: string;
+  mimeType: string;
+  imageBase64: string;
 }
 
 export interface UpdateShoppingListItemDto {
@@ -55,6 +73,8 @@ export interface UpdateShoppingListItemDto {
   unitPrice?: number | null;
   rawLabel?: string;
   note?: string | null;
+  /** null clears the link. */
+  linkUrl?: string | null;
   sortOrder?: number;
 }
 

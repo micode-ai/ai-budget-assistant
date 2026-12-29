@@ -358,6 +358,12 @@ export const shoppingListItems = sqliteTable('shopping_list_items', {
   quantity: real('quantity').default(1),
   unitPrice: real('unit_price'),
   note: text('note'),
+  linkUrl: text('link_url'),
+  photoKey: text('photo_key'),
+  // The photo (or its removal) is not on the server yet.
+  photoPending: integer('photo_pending', { mode: 'boolean' }).default(false),
+  // The link was edited here and is not on the server yet.
+  linkPending: integer('link_pending', { mode: 'boolean' }).default(false),
   isChecked: integer('is_checked', { mode: 'boolean' }).default(false),
   addedByUserId: text('added_by_user_id'),
   sortOrder: integer('sort_order').default(0),

@@ -1,5 +1,6 @@
 import type { SyncChange } from '@budget/shared-types';
 import { SyncHandlerContext, SyncResult } from '../sync-types';
+import { purgeDeletedItemPhotos } from '../../shopping-list/shopping-list.util';
 
 export async function processShoppingListItemChange(
   ctx: SyncHandlerContext,
@@ -15,6 +16,10 @@ export async function processShoppingListItemChange(
       where: { accountId, OR: [{ id: payload.shoppingListId }, { clientId: payload.shoppingListId }] },
     });
     if (!list) return { entityId: change.entityId, status: 'error', error: 'Parent list not found' };
+    const existing = await ctx.prisma.shoppingListItem.findUnique({
+      where: { accountId_clientId: { accountId, clientId: cid } },
+      select: { isDeleted: true },
+    });
     const item = await ctx.prisma.shoppingListItem.upsert({
       where: { accountId_clientId: { accountId, clientId: cid } },
       create: {
@@ -27,6 +32,8 @@ export async function processShoppingListItemChange(
         canonicalName: payload.canonicalName ?? null, rawLabel: payload.rawLabel,
         quantity: payload.quantity ?? 1, note: payload.note ?? null,
         isChecked: payload.isChecked ?? false, sortOrder: payload.sortOrder ?? 0, isDeleted: false,
+        // A deleted item's photo is gone, so a revived one must not point at it.
+        ...(existing?.isDeleted ? { photoKey: null } : {}),
       },
     });
     return { entityId: change.entityId, status: 'success', serverId: item.id, serverVersion: item.syncVersion };
@@ -46,6 +53,7 @@ export async function processShoppingListItemChange(
   }
   if (change.operation === 'delete') {
     await ctx.prisma.shoppingListItem.updateMany({ where: { accountId, OR: [{ id: change.entityId }, { clientId: cid }] }, data: { isDeleted: true, syncVersion: { increment: 1 } } });
+    await purgeDeletedItemPhotos(ctx.prisma, accountId);
     return { entityId: change.entityId, status: 'success' };
   }
   return { entityId: change.entityId, status: 'error', error: 'Unknown operation' };

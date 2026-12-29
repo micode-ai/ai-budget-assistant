@@ -7148,11 +7148,12 @@ Content-Type: application/json
   "canonicalName": "Milk 1L",
   "quantity": 1,
   "unitPrice": 3.49,
-  "note": "2% only"
+  "note": "2% only",
+  "linkUrl": "https://shop.example/milk"
 }
 ```
 
-`:id` = list PK or `clientId`. `clientId` and `rawLabel` are required; `quantity` defaults to `1`. Idempotent on the item `clientId` (revives a soft-deleted row). Collaborative — **not** viewer-blocked.
+`"linkUrl"` (http/https, at most 2048 characters) is the product page. `:id` = list PK or `clientId`. `clientId` and `rawLabel` are required; `quantity` defaults to `1`. Idempotent on the item `clientId` (revives a soft-deleted row). Collaborative — **not** viewer-blocked.
 
 **Response** `201 Created` — the created item.
 
@@ -7164,7 +7165,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 Content-Type: application/json
 
-{ "isChecked": true, "quantity": 2, "unitPrice": 3.49, "rawLabel": "Milk", "note": null, "sortOrder": 3 }
+{ "isChecked": true, "quantity": 2, "unitPrice": 3.49, "rawLabel": "Milk", "note": null, "linkUrl": null, "sortOrder": 3 }
 ```
 
 `:itemId` = item PK or `clientId`. All body fields optional; `unitPrice: null` clears the price. **Response** `200 OK` — the updated item. Collaborative — **not** viewer-blocked.
@@ -7178,6 +7179,21 @@ X-Account-Id: <account-uuid>
 ```
 
 Soft-deletes the item. **Response** `200 OK`, empty body. Collaborative — **not** viewer-blocked.
+
+### Item Photo
+
+```http
+POST /shopping-list/items/:itemId/photo
+GET /shopping-list/items/:itemId/photo
+DELETE /shopping-list/items/:itemId/photo
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "photoKey": "client-uuid", "imageBase64": "<JPEG, PNG or WebP, at most 1.5 MB>" }
+```
+
+One photo per item; the item carries only its `photoKey`, which changes with the picture, so a client caches by it. `POST` sets or replaces it and answers `{ "photoKey" }`; `GET` answers `{ "photoKey", "mimeType", "imageBase64" }` or `404`; `DELETE` removes it. `400 photo_format` / `photo_size` for a file that is not such an image or is too large; `409 photo_encrypted` in an account with encryption. Deleting the item deletes the photo. Collaborative — **not** viewer-blocked.
 
 ### Clear Checked Items
 
@@ -7365,10 +7381,11 @@ Viewer-blocked. `POST` returns `201 Created` — `{ "token", "url" }` (idempoten
 
 ```http
 GET /sl/:token
+GET /sl/:token/items/:itemId/photo
 POST /sl/:token/items/:itemId/toggle
 ```
 
-Excluded from `/api/v1` (the `sl/(.*)` wildcard). The page is server-rendered HTML (`Cache-Control: no-store`) showing the list name, its live items, and their prices with a total when set, in the account's currency — no budget cap, no member names; throttled 20/min per IP. `toggle` (30/min) flips one item's checked state — the item id is re-scoped to the token's list — and redirects `303` back to the page (Post/Redirect/Get). An unknown, revoked, archived or deleted list, or one in an archived account, renders the same not-found page.
+Excluded from `/api/v1` (the `sl/(.*)` wildcard). The page is server-rendered HTML (`Cache-Control: no-store`) showing the list name, its live items, and their prices with a total when set, in the account's currency — no budget cap, no member names; throttled 20/min per IP. An item shows its shop link and, through `GET /sl/:token/items/:itemId/photo` (200/min), its photo. `toggle` (30/min) flips one item's checked state — the item id is re-scoped to the token's list — and redirects `303` back to the page (Post/Redirect/Get). An unknown, revoked, archived or deleted list, or one in an archived account, renders the same not-found page.
 
 ---
 
@@ -7903,9 +7920,12 @@ Bearer token (`Authorization: Bearer aba_at_...`), never a JWT. A connection can
 | `GET` | `/public/v1/shopping-lists` | `shopping:read` | Shopping lists; `include_archived` |
 | `GET` | `/public/v1/shopping-lists/default` | `shopping:read` | The list items go to when none is named |
 | `GET` | `/public/v1/shopping-lists/:id` | `shopping:read` | One list with its items: at most 200, `items_total`, `items_truncated` |
-| `POST` | `/public/v1/shopping-lists/items` | `shopping:write` | Add 1–50 items: `{ "list_id"?, "items": [{ "label", "quantity"?, "unit_price"?, "note"? }] }`; `Idempotency-Key` optional. Without `list_id` the first active list is used, created if there is none → `200` with the list |
-| `PATCH` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Change `checked`, `label`, `quantity`, `unit_price`, `note`; an empty body is `400` |
+| `POST` | `/public/v1/shopping-lists` | `shopping:write` | Create an empty list: `{ "name" }` (1–60 characters); `Idempotency-Key` optional → `200` with the list |
+| `POST` | `/public/v1/shopping-lists/items` | `shopping:write` | Add 1–50 items: `{ "list_id"?, "items": [{ "label", "quantity"?, "unit_price"?, "note"?, "link"?, "photo_url"? }] }`; `Idempotency-Key` optional. Without `list_id` the first active list is used, created if there is none → `200` with the list |
+| `PATCH` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Change `checked`, `label`, `quantity`, `unit_price`, `note`, `link`, `photo_url`; an empty body is `400` |
 | `DELETE` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Remove an item, `204` |
+
+A shopping item answers `link` and `has_photo`. `photo_url` is a direct public `https` address of a JPEG, PNG or WebP of at most 1.5 MB; the server downloads it once and keeps a copy (port 443 and public addresses only). When adding, at most 10 photos per call are taken and an item whose photo cannot be used is added without it; the MCP tool names those in `photos_failed`. When changing, such an address is `400 validation_failed` and nothing changes; `null` removes the photo.
 
 Expense create body (amounts are decimal **strings**):
 
@@ -7996,7 +8016,7 @@ Without a valid token `/mcp` answers `401` with `WWW-Authenticate: Bearer resour
 
 Read tools: `list_accounts`, `list_expenses`, `get_expense`, `list_incomes`, `get_income`, `list_categories`, `list_budgets`, `get_budget`, `get_spending_summary` (`from`, `to`, `group_by` = `total`/`category`/`month`), `search_receipt_items`, `list_products`, `get_product_price_history`, `list_tags`, `list_projects`, `get_debt_summary`, `list_shopping_lists`, `get_shopping_list`, `list_savings_goals`.
 
-Write tools: `create_expense`, `update_expense`, `delete_expense`, `create_income`, `update_income`, `delete_income`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_item`. The create and add tools take an optional `idempotency_key`. Writes are refused on an encrypted account, an archived account (`forbidden`) and an archived trip (`trip_archived`), and are limited to 60 changes and 20 deletions per connection in 10 minutes.
+Write tools: `create_expense`, `update_expense`, `delete_expense`, `create_income`, `update_income`, `delete_income`, `create_shopping_list`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_item`. The create and add tools take an optional `idempotency_key`. Writes are refused on an encrypted account, an archived account (`forbidden`) and an archived trip (`trip_archived`), and are limited to 60 changes and 20 deletions per connection in 10 minutes.
 
 Every tool except `list_accounts` takes `account_id` when the connection holds several accounts. A list tool returns at most 200 rows; expenses, incomes and receipt items page with `limit` (default 50) and `cursor`.
 

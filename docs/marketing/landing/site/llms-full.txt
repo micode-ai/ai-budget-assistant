@@ -3926,10 +3926,9 @@ Tap the circle on an expense to tick it as matched with your bank. The bar above
 7. Select a **Category** from the chips:
    - Food & Dining, Groceries, Transport, Shopping, Entertainment, Health & Fitness, Bills & Utilities, Education, Travel, Coffee & Drinks, Subscriptions, Clothing, Personal Care
    - Tap **All…** (first in the row) for the full list, search, and **New category**
-8. Search and select **Tags** (e.g., #tea, #beer, #supermarket) — optional
-9. Select **Add to Project** (e.g., "Vacation") — optional
-10. Tap **Split Expense** to divide the expense across multiple categories — optional
-11. Tap **Save Expense**
+8. Under **Concerns** choose whom or what the cost is for: a child, a pet, a car or a project — optional
+9. Under **Add** open what else you need: **Paid by**, **Tags**, **Tip**, **Location**, **Consumption**, **Repeat**, **Split Expense** or **Lend money** — optional
+10. Tap **Save Expense**
 
 ### Categories
 
@@ -4078,6 +4077,10 @@ Tap any expense to view its full details:
 - **Delete** — remove the expense (with confirmation)
 - **Move to another account** — for an expense recorded on the wrong account. If that shop is almost always recorded on another of your accounts, the app suggests it by itself — right after you save and on the expense screen: tap **Move**, or ✕ if it belongs where it is (the app then stops asking about that shop on this account)
 
+### Editing an expense
+
+Tap **Edit** to open the form. **Concerns** shows in one place whom or what the cost is for: a child, a pet, a car or a project. Tap a name to choose it; for a pet or a car the kind of cost opens below. Under **Add** you will find what this expense does not have yet: location, consumption, repeat, documents. Nothing is stored until you tap **Save**, and **Cancel** undoes your changes. Documents are the exception: a file is uploaded as soon as you pick it. The pet, car and consumption need an internet connection; if they could not be saved, the app tells you and the form stays open.
+
 ## Income Details
 
 Tap any income entry to view details:
@@ -4144,7 +4147,7 @@ When you pay at a restaurant, enter the bill as the amount, then fill the option
 
 ## Recording how you paid
 
-Under the amount, pick **Cash**, **Card**, **Transfer** or **Other** in the **Paid by** row; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
+Under **Add**, tap **Paid by** and pick **Cash**, **Card**, **Transfer** or **Other**; for a card you can type its name (for example Visa 1234). Tap the chosen chip again to clear it. The method shows on the expense, and Analytics gets a **By payment method** row once at least one expense is tagged.
 
 **Filled in for you.** A scanned receipt fills **Paid by** from what it prints (cash, card, BLIK) and, when the terminal slip shows a masked card number, the card (for example •1234); check it before saving. A bank-statement import and an auto-captured bank notification tag card payments as **Card** and transfers and BLIK as **Transfer**. Cash withdrawals and anything unclear stay blank, and a method you picked yourself is never replaced.
 
@@ -4854,6 +4857,8 @@ When the account has a vehicle, the **Vehicles** card shows what each one cost o
 The Analytics tab lists your subscriptions, recurring expenses, instalment payments and borrowed debts for the current month, sorted by due date, with the total still to pay. A bill ticks itself when you book a payment with the same name and a similar amount (within about a quarter), including payments captured from bank notifications and imports. If a payment only looks similar, the row says so but stays unpaid. Overdue bills are highlighted; tap a row to open it.
 
 A recurring expense is different: its bill ticks off as soon as a payment with the same name arrives, whatever the amount, because water, electricity or gas change every month. While it is unpaid, **Record** next to it opens the expense form with last time's amount.
+
+If a payment of a payment plan is already in your expenses, the row shows that expense and a **Link** button. Tap it to tie them together. When the expense also repeats every month, the app offers to stop the repeat, so the bill is not counted twice.
 
 ## Essential vs flexible
 
@@ -5943,7 +5948,15 @@ See whether a utility bill went up because you used more or because the price ro
 
 **Adding a reading.** Open a utility bill expense — electricity, gas, water or heating. Under the details tap **Add consumption (kWh, m³, GJ)**, pick the kind, enter the consumption from the bill and its unit, and optionally a **Property** (for example "Flat" or "Cottage") if you pay bills for more than one place. The app works out the price per unit from the expense amount. To change or remove a reading, open the expense again. A newly added expense must sync first; if it has not yet, the app asks you to try again in a moment. Viewers of a shared account see readings but cannot add them.
 
+**Filling it in from the bill.** Tap **Fill in from the bill** and choose a document already attached to the expense, or pick a PDF or photo. AI reads the consumption, the period, the meter readings, the fixed charges and every line of the bill, and puts them in the form; check them before you save. It uses one AI request, the file goes to the AI only when you tap, and your name and address are not kept with the reading. After saving, the expense shows the tariff, the contract end date and **What the bill is made of**. You can then ask the AI chat things like "why did my electricity bill go up?" or "how much is one kWh?". The period decides which month the bill belongs to, and fixed charges are left out of the unit price. In accounts with encryption, documents cannot be read. If the expense was made from a scanned receipt, **Saved receipt** reads that file, so you do not pick it again.
+
 **What the screen shows.** For each kind: the price per unit month by month, and the consumption. When the latest month's unit price is more than 10% above the average of the three months before it, a note says so. Once a kind has a year of readings, each month is compared with the same month last year — both the price and the consumption. With several properties, pick one at the top or see them all together. Costs are shown in your display currency; a bill in a currency whose exchange rate is unknown is left out of the cost, and the screen says so. Planned expenses are not counted.
+
+**Payment plans.** If a supplier (gas, electricity, internet, rent, insurance…) gave you a table of payments, tap **Add plan** at the top of this screen. Fill it from a photo or PDF (one AI request) or set equal monthly payments, then change any date or amount. Ticked rows are already paid and add no expense. You pay the supplier yourself; the app reminds you 3 days before, on the day, and 1 and 7 days after the date if the payment is still not marked. Tap **I paid the next one** to record the expense, or link one that is already in your list. Unpaid payments count in the budget projection, Safe to spend and the 30-day forecast. If the same bill already repeats as an expense, the form offers to stop the repeat.
+
+**Bills by service.** The top card shows what each service cost over the last 12 months: gas, electricity, water, internet and the rest. Tap a service to see its months. Advance payments and bills without a consumption count too; bills in the **Bills & Utilities** category with no known service are under **Other**. The same card is in **Analytics**. The service is read from the supplier or the description, in any category. Open a service to see the bills behind it. Tap a bill to choose another service or **Not a bill**: the choice also applies to that supplier's other bills.
+
+**Expenses you already recorded.** If a plan's payment is already in your expenses, the plan shows it under **Already recorded expenses**. Tick the right ones and tap **Link selected**: the payment becomes paid and no second expense is created.
 
 ## Data & Reports
 
@@ -6409,7 +6422,7 @@ Allocation % = (Asset Value / Total Portfolio Value) x 100
 ## End-to-End Encryption
 URL: https://ai-budget.pl/help/en/encryption/
 
-> Protect your financial data with end-to-end encryption (E2EE). All sensitive information is encrypted on your device before being sent to the server — no one except you (and your shared account members) can read it.
+> Protect your financial data with end-to-end encryption (E2EE). The fields listed below are encrypted on your device before being sent to the server — no one except you (and your shared account members) can read them.
 
 ## Overview
 
@@ -6443,7 +6456,7 @@ To unlock:
 3. Enter your encryption passphrase
 4. Your data becomes readable again
 
-On the phone, a new or renamed tag or project made on an encrypted account is kept on the device until encryption is unlocked, and is sent after that. It is never uploaded as readable text.
+While encryption is locked, nothing readable is sent from an encrypted account. When you save a change, the app asks for your encryption passphrase. If you choose **Not now**, the change stays only on this device. On the web, do not close the page before you unlock.
 
 ## What Gets Encrypted
 
@@ -6455,7 +6468,7 @@ Encryption works in two tiers:
 |---|---|
 | Expense descriptions and notes | Yes |
 | Location names | Yes |
-| Receipt data | Yes |
+| Receipt items and photos | No |
 | Category names | Yes |
 | Tag names | Yes |
 | Project names and descriptions | Yes |
@@ -6467,6 +6480,8 @@ Encryption works in two tiers:
 For names that are required (categories, tags, projects, budgets) the server receives a code instead. Anything the server writes itself, such as reports or bot replies, shows that code in place of the name.
 
 ### Tier 2 — Full Encryption (opt-in)
+
+Tier 2 cannot be switched on in the app yet.
 
 Everything in Tier 1, plus:
 
@@ -6483,10 +6498,12 @@ Everything in Tier 1, plus:
 If you forget your passphrase but have your Recovery Key:
 
 1. Open **Settings** > **Security**
-2. Tap **Recover**
+2. Tap **Forgot your passphrase?**
 3. Enter your Recovery Key
 4. Set a new passphrase
 5. A new Recovery Key is generated — save it again
+
+If your Recovery Key was issued by an app version before 1.64, it does not work. Unlock encryption, open **Settings** > **Security** and tap **Create a new recovery key**.
 
 ## Resetting Encryption
 
@@ -6504,8 +6521,8 @@ When encryption is enabled for a shared account:
 
 - The **account owner** must grant encryption keys to each member
 - New members can see metadata (amounts, dates, categories) but **cannot read encrypted text fields** until the owner grants access
-- Key granting happens when the owner opens the app and approves pending members
-- When a member is **removed** from a shared account, keys are rotated for security — the removed member can no longer decrypt new data
+- Each member sets up encryption in their own app first. The key is then passed on automatically the next time the owner unlocks encryption
+- A member who is **removed** loses access to the account. The key itself is not changed
 
 ## Impact on App Features
 
@@ -8671,6 +8688,16 @@ You can also **ask the AI assistant** to add items: open the **Chat** tab and sa
 
 Each item on the list has a checkbox, an editable quantity stepper, and a delete icon. Checked items sink to the bottom of the list. Use **Clear checked** (top-right of the screen) to remove everything you've ticked off in one tap.
 
+## Link and Photo
+
+Want the exact lamp, not just any lamp? Attach the shop page or a picture to the item.
+
+- Tap **+ Price** (or the price) under an item, or open **Add item**, to get to the item's card.
+- **Link** — paste the address of the product page. The shop's name appears under the item; a tap opens the page. If you paste an address together with the name when adding an item, the app moves it to the link by itself.
+- **Photo** — take one with the camera or pick one from the gallery. A small picture appears next to the item; tap it to see it large. One photo per item.
+
+Everyone in the account sees the link and the photo, and so does anyone you gave the list link to (they can only look). Without internet both are saved on your phone and sent when you are back online. In an account with encryption only the link is available: a photo could not be encrypted.
+
 ## Prices and Totals
 
 Want to know how much the trip will cost before you get to the checkout? Give items a price.
@@ -9323,7 +9350,7 @@ When an app has several accounts, it tells us which one each request is about �
 - **See who owes whom: names, amounts and repayments** — the app can read the debts you recorded: who lent or borrowed, the amounts, repayments and due dates.
 - **See your shopping lists** — the app can read your shopping lists and their items.
 - **See your savings goals and progress** — the app can read your goals with the target, the amount saved and the deadline.
-- **Add, tick off, change and remove shopping-list items** — offered only to an AI assistant, under the **Allow changes** switch.
+- **Create shopping lists; add, tick off, change and remove their items** — offered only to an AI assistant, under the **Allow changes** switch.
 
 Every connected app can also see the name, type and currency of the accounts you ticked, and your name. It never gets your e-mail address, and it can never see an account you did not tick.
 
@@ -9368,7 +9395,7 @@ By default an assistant has **read-only** access: it can read expenses with the 
 
 If you connected an assistant before December 2026, it does not see debts, shopping lists and savings goals yet. Connect it again in the assistant (in Claude: remove the connector and add it again) and allow the new permissions.
 
-**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
+**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It can also create a shopping list and give an item a link and a photo; the photo has to be a public web address of an image, a picture from the chat cannot be passed. It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
 
 To cut an assistant off, open **Settings → Connected apps** and tap **Disconnect** next to it. It loses access at once.
 

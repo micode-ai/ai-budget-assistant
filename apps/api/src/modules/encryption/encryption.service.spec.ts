@@ -230,6 +230,8 @@ describe('EncryptionService.enableAccountEncryption — inbound e-receipt hook',
       inboundMailAddress: { updateMany: jest.fn().mockResolvedValue({ count: 1 }) },
       inboundReceipt: { deleteMany: jest.fn().mockResolvedValue({ count: 2 }) },
       budget: { updateMany: jest.fn().mockResolvedValue({ count: 0 }) },
+      shoppingListItemPhoto: { deleteMany: jest.fn() },
+      shoppingListItem: { updateMany: jest.fn() },
       budgetPeriodOverride: {
         deleteMany: jest.fn().mockResolvedValue({ count: 0 }),
         updateMany: jest.fn().mockResolvedValue({ count: 0 }),
@@ -261,6 +263,9 @@ describe('EncryptionService.enableAccountEncryption — inbound e-receipt hook',
       data: { note: null },
     });
     expect(tx.budgetPeriodOverride.deleteMany).not.toHaveBeenCalled();
+    // Shopping item photos cannot be encrypted, so none may stay from tier 1 up.
+    expect(tx.shoppingListItemPhoto.deleteMany).toHaveBeenCalledWith({ where: { item: { accountId: 'acc-1' } } });
+    expect(tx.shoppingListItem.updateMany.mock.calls[0][0].data).toEqual({ photoKey: null, syncVersion: { increment: 1 } });
 
     await service.enableAccountEncryption('acc-1', 'u1', dto(2));
     expect(tx.budgetPeriodOverride.deleteMany).toHaveBeenCalledWith({ where: { budget: { accountId: 'acc-1' } } });

@@ -57,6 +57,16 @@ You can also **ask the AI assistant** to add items: open the **Chat** tab and sa
 
 Each item on the list has a checkbox, an editable quantity stepper, and a delete icon. Checked items sink to the bottom of the list. Use **Clear checked** (top-right of the screen) to remove everything you've ticked off in one tap.
 
+## Link and Photo
+
+Want the exact lamp, not just any lamp? Attach the shop page or a picture to the item.
+
+- Tap **+ Price** (or the price) under an item, or open **Add item**, to get to the item's card.
+- **Link** — paste the address of the product page. The shop's name appears under the item; a tap opens the page. If you paste an address together with the name when adding an item, the app moves it to the link by itself.
+- **Photo** — take one with the camera or pick one from the gallery. A small picture appears next to the item; tap it to see it large. One photo per item.
+
+Everyone in the account sees the link and the photo, and so does anyone you gave the list link to (they can only look). Without internet both are saved on your phone and sent when you are back online. In an account with encryption only the link is available: a photo could not be encrypted.
+
 ## Prices and Totals
 
 Want to know how much the trip will cost before you get to the checkout? Give items a price.

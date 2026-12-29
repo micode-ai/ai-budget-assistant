@@ -3824,10 +3824,9 @@ Tik op het rondje bij een uitgave om die af te vinken als afgestemd met je bank.
 7. Selecteer een **Categorie** uit de chips:
    - Eten & Uit eten, Boodschappen, Vervoer, Winkelen, Entertainment, Gezondheid & Fitness, Rekeningen & Nutsvoorzieningen, Onderwijs, Reizen, Koffie & Drankjes, Abonnementen, Kleding, Persoonlijke verzorging
    - Tik op **Alle…** (vooraan in de rij) voor de volledige lijst met zoeken en **Nieuwe categorie**
-8. Zoek en selecteer **Tags** (bijv. #thee, #bier, #supermarkt) — optioneel
-9. Selecteer **Aan project toevoegen** (bijv. "Vakantie") — optioneel
-10. Tik op **Uitgave splitsen** om de uitgave over meerdere categorieën te verdelen — optioneel
-11. Tik op **Uitgave opslaan**
+8. Kies onder **Betreft** voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project — optioneel
+9. Open onder **Toevoegen** wat je nog meer nodig hebt: **Betaald met**, **Tags**, **Fooi**, **Locatie**, **Verbruik**, **Herhalen**, **Uitgave splitsen** of **Geld uitlenen** — optioneel
+10. Tik op **Uitgave opslaan**
 
 ### Categorieën
 
@@ -3976,6 +3975,10 @@ Tik op een uitgave om de volledige details te bekijken:
 - **Verwijderen** — de uitgave verwijderen (met bevestiging)
 - **Naar een andere rekening verplaatsen** — voor een uitgave op de verkeerde rekening. Staat die winkel bijna altijd op een andere rekening van je, dan stelt de app die zelf voor — direct na het opslaan en op het uitgavescherm: tik op **Verplaatsen**, of op ✕ als hij goed staat (dan vraagt de app het niet meer voor die winkel op deze rekening)
 
+### Een uitgave bewerken
+
+Tik op **Bewerken** om het formulier te openen. **Betreft** laat op één plek zien voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project. Tik op een naam om die te kiezen; bij een huisdier of auto opent het soort kosten eronder. Onder **Toevoegen** staat wat de uitgave nog niet heeft: locatie, verbruik, herhaling, documenten. Er wordt pas iets opgeslagen als je op **Opslaan** tikt, en **Annuleren** maakt je wijzigingen ongedaan. Documenten zijn de uitzondering: een bestand wordt meteen na het kiezen geüpload. Voor huisdier, auto en verbruik is internet nodig; als ze niet konden worden opgeslagen, meldt de app dat en blijft het formulier open.
+
 ## Inkomstendetails
 
 Tik op een inkomstenpost om de details te bekijken:
@@ -4042,7 +4045,7 @@ Als je in een restaurant betaalt, voer de rekening in als bedrag en vul dan het 
 
 ## Vastleggen hoe je betaalde
 
-Kies onder het bedrag in de rij **Betaald met** **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
+Tik onder **Toevoegen** op **Betaald met** en kies **Contant**, **Kaart**, **Overboeking** of **Overig**; bij een kaart kun je de naam typen (bijv. Visa 1234). Tik nogmaals op de keuze om die te wissen. De methode staat bij de uitgave en Analyse toont **Per betaalmethode** zodra minstens één uitgave is gemarkeerd.
 
 **Wordt voor je ingevuld.** Een gescande bon vult **Betaald met** in met wat erop staat (contant, kaart, BLIK) en, als het pinbonnetje een gemaskeerd kaartnummer toont, ook de kaart (bijvoorbeeld •1234); controleer het vóór het opslaan. Een afschriftimport en automatisch vastgelegde bankmeldingen markeren kaartbetalingen als **Kaart** en overboekingen, incasso's en BLIK als **Overboeking**. Geldopnames en alles wat onduidelijk is blijven leeg, en een methode die je zelf koos wordt nooit vervangen.
 
@@ -4752,6 +4755,8 @@ Heeft de rekening een voertuig, dan toont de kaart **Voertuigen** wat elk de afg
 Het tabblad Analyse toont je abonnementen, terugkerende uitgaven, termijnbetalingen en geleende schulden van de huidige maand op vervaldatum, met het bedrag dat nog betaald moet worden. Een rekening vinkt zichzelf af wanneer je een betaling boekt met dezelfde naam en een vergelijkbaar bedrag (binnen ongeveer een kwart), ook uit bankmeldingen en imports. Lijkt een betaling alleen maar op een rekening, dan staat dat bij de rij, maar blijft ze openstaan. Te late rekeningen zijn gemarkeerd; tik op een rij om te openen.
 
 Een terugkerende uitgave werkt anders: de rekening wordt afgevinkt zodra er een betaling met dezelfde naam binnenkomt, ongeacht het bedrag, want water, stroom of gas kosten elke maand iets anders. Zolang die openstaat, opent **Vastleggen** ernaast het uitgavenformulier met het vorige bedrag.
+
+Staat een betaling uit een betaalschema al bij je uitgaven, dan toont de regel die uitgave en de knop **Koppelen**. Tik erop om ze te verbinden. Herhaalt de uitgave zich ook elke maand, dan stelt de app voor de herhaling te stoppen, zodat de rekening niet dubbel telt.
 
 ## Noodzakelijk en flexibel
 
@@ -5826,7 +5831,15 @@ Zie of een energierekening hoger werd doordat je meer verbruikte of doordat de p
 
 **Een meting toevoegen.** Open een uitgave voor energie of water — elektriciteit, gas, water of verwarming. Tik onder de details op **Verbruik toevoegen (kWh, m³, GJ)**, kies het soort, vul het verbruik van de rekening en de eenheid in, en eventueel een **Woning** (bijvoorbeeld "Appartement" of "Zomerhuisje") als je rekeningen voor meer dan één plek betaalt. De app berekent de prijs per eenheid uit het bedrag van de uitgave. Om een meting te wijzigen of te verwijderen, open je de uitgave opnieuw. Een net toegevoegde uitgave moet eerst gesynchroniseerd zijn; is dat nog niet gebeurd, dan vraagt de app je het zo meteen opnieuw te proberen. Kijkers van een gedeeld account zien de metingen, maar kunnen ze niet toevoegen.
 
+**Invullen vanaf de rekening.** Tik op **Invullen vanaf de rekening** en kies een document dat al bij de uitgave zit, of een pdf of foto. AI leest het verbruik, de periode, de meterstanden, de vaste kosten en elke regel van de rekening en zet ze in het formulier; controleer ze voordat je opslaat. Dit gebruikt één AI-verzoek, het bestand gaat pas naar de AI als je tikt, en je naam en adres worden niet bij de meting bewaard. Na het opslaan toont de uitgave het tarief, de einddatum van het contract en **Waaruit de rekening bestaat**. Daarna kun je de AI-chat bijvoorbeeld vragen: "waarom is mijn energierekening hoger?" of "wat kost een kWh?". De periode bepaalt bij welke maand de rekening hoort, en vaste kosten tellen niet mee in de eenheidsprijs. In accounts met versleuteling kunnen documenten niet worden gelezen. Komt de uitgave van een gescande bon, dan leest **Opgeslagen bon** dat bestand en hoef je het niet opnieuw te kiezen.
+
 **Wat het scherm laat zien.** Per soort: de prijs per eenheid maand na maand, en het verbruik. Ligt de eenheidsprijs van de laatste maand meer dan 10% boven het gemiddelde van de drie maanden ervoor, dan meldt een notitie dat. Zodra een soort een jaar aan metingen heeft, wordt elke maand vergeleken met dezelfde maand vorig jaar — zowel de prijs als het verbruik. Met meerdere woningen kies je er bovenaan één of bekijk je ze allemaal samen. Kosten staan in je weergavevaluta; een rekening in een valuta met een onbekende wisselkoers telt niet mee in de kosten, en het scherm zegt dat. Geplande uitgaven tellen niet mee.
+
+**Betaalschema's.** Heeft een leverancier (gas, stroom, internet, huur, verzekering…) je een tabel met betalingen gegeven, tik dan boven aan dit scherm op **Schema toevoegen**. Vul het in vanuit een foto of pdf (één AI-verzoek) of stel gelijke maandbetalingen in en pas daarna elke datum en elk bedrag aan. Aangevinkte regels zijn al betaald en maken geen uitgave aan. Je betaalt de leverancier zelf; de app herinnert je 3 dagen vooraf, op de dag zelf en 1 en 7 dagen erna als de betaling nog niet gemarkeerd is. Tik op **Volgende is betaald** om de uitgave vast te leggen, of koppel er een die al in je lijst staat. Open betalingen tellen mee in de budgetprognose, in wat je vandaag kunt uitgeven en in de prognose voor 30 dagen. Herhaalt dezelfde rekening zich al als uitgave, dan biedt het formulier aan de herhaling te stoppen.
+
+**Rekeningen per dienst.** De bovenste kaart laat zien wat elke dienst de laatste 12 maanden kostte: gas, stroom, water, internet en de rest. Tik op een dienst om de maanden te zien. Voorschotten en rekeningen zonder verbruik tellen ook mee; rekeningen uit de categorie **Rekeningen & nutsvoorzieningen** zonder bekende dienst staan onder **Overig**. Dezelfde kaart staat in **Analyse**. De dienst wordt herkend aan de leverancier of de omschrijving, in elke categorie. Open een dienst om de rekeningen zelf te zien. Tik op een rekening om een andere dienst of **Geen rekening** te kiezen: dat geldt ook voor andere rekeningen van die leverancier.
+
+**Al vastgelegde uitgaven.** Staat een betaling uit het schema al bij je uitgaven, dan toont het schema die onder **Al vastgelegde uitgaven**. Vink de juiste aan en tik op **Selectie koppelen**: de betaling is dan betaald en er komt geen tweede uitgave bij.
 
 ## Gegevens & Rapporten
 
@@ -6288,7 +6301,7 @@ Allocatie % = (Activawaarde / Totale portefeuillewaarde) x 100
 ## End-to-end-versleuteling
 URL: https://ai-budget.pl/help/nl/encryption/
 
-> Bescherm je financiële gegevens met end-to-end-versleuteling (E2EE). Alle gevoelige informatie wordt op je apparaat versleuteld voordat deze naar de server wordt gestuurd — niemand behalve jij (en de leden van je gedeelde accounts) kan deze lezen.
+> Bescherm je financiële gegevens met end-to-end-versleuteling (E2EE). De hieronder genoemde velden worden op je apparaat versleuteld voordat ze naar de server gaan — niemand behalve jij (en de leden van je gedeelde rekening) kan ze lezen.
 
 ## Overzicht
 
@@ -6322,7 +6335,7 @@ Om te ontgrendelen:
 3. Voer je versleutelingswachtwoordzin in
 4. Je gegevens worden weer leesbaar
 
-Op de telefoon blijft een nieuwe of hernoemde tag of een nieuw of hernoemd project van een versleuteld account op het apparaat tot de versleuteling is ontgrendeld, en wordt daarna verzonden. Het wordt nooit als leesbare tekst geüpload.
+Zolang de versleuteling vergrendeld is, stuurt een versleutelde rekening niets leesbaars. Bij het opslaan van een wijziging vraagt de app om je wachtwoordzin. Kies je **Niet nu**, dan blijft de wijziging alleen op dit apparaat. Sluit in de browser de pagina niet voordat je hebt ontgrendeld.
 
 ## Wat wordt versleuteld
 
@@ -6334,7 +6347,7 @@ Versleuteling werkt in twee niveaus:
 |---|---|
 | Uitgavenbeschrijvingen en notities | Ja |
 | Locatienamen | Ja |
-| Bongegevens | Ja |
+| Bonregels en bonfoto's | Nee |
 | Categorienamen | Ja |
 | Tagnamen | Ja |
 | Projectnamen en -beschrijvingen | Ja |
@@ -6346,6 +6359,8 @@ Versleuteling werkt in twee niveaus:
 Voor verplichte namen (categorieën, tags, projecten, budgetten) ontvangt de server in plaats daarvan een code. Wat de server zelf opstelt, zoals rapporten of antwoorden van bots, toont die code in plaats van de naam.
 
 ### Niveau 2 — Volledige versleuteling (opt-in)
+
+Niveau 2 kan nog niet in de app worden ingeschakeld.
 
 Alles uit Niveau 1, plus:
 
@@ -6362,10 +6377,12 @@ Alles uit Niveau 1, plus:
 Als je je wachtwoordzin vergeet maar je Herstelsleutel hebt:
 
 1. Open **Instellingen** > **Beveiliging**
-2. Tik op **Herstellen**
+2. Tik op **Wachtwoordzin vergeten?**
 3. Voer je Herstelsleutel in
 4. Stel een nieuwe wachtwoordzin in
 5. Er wordt een nieuwe Herstelsleutel gegenereerd — bewaar deze opnieuw
+
+Een herstelsleutel uit een app-versie vóór 1.64 werkt niet. Ontgrendel de versleuteling, open **Instellingen** > **Beveiliging** en tik op **Nieuwe herstelsleutel maken**.
 
 ## Versleuteling opnieuw instellen
 
@@ -6383,8 +6400,8 @@ Wanneer versleuteling is ingeschakeld voor een gedeeld account:
 
 - De **accounteigenaar** moet versleutelingssleutels aan elk lid verlenen
 - Nieuwe leden kunnen metadata zien (bedragen, datums, categorieën) maar **kunnen versleutelde tekstvelden niet lezen** totdat de eigenaar toegang verleent
-- Het verlenen van sleutels gebeurt wanneer de eigenaar de app opent en openstaande leden goedkeurt
-- Wanneer een lid uit een gedeeld account wordt **verwijderd**, worden de sleutels om veiligheidsredenen geroteerd — het verwijderde lid kan nieuwe gegevens niet meer ontsleutelen
+- Elk lid stelt eerst de versleuteling in de eigen app in. Daarna wordt de sleutel automatisch doorgegeven zodra de eigenaar de versleuteling ontgrendelt
+- Een **verwijderd** lid verliest de toegang tot de rekening. De sleutel zelf verandert niet
 
 ## Impact op app-functies
 
@@ -8541,6 +8558,16 @@ Tik op **Artikel toevoegen** om het toevoegvenster te openen. Je kunt een artike
 
 Je kunt ook de **AI-assistent** vragen om artikelen toe te voegen: open het tabblad **Chat** en zeg iets als "voeg melk en brood toe aan mijn boodschappenlijst." De artikelen worden meteen aan je actieve lijst toegevoegd — zonder bevestiging.
 
+## Link en foto
+
+Moet het precies die lamp zijn en niet zomaar een? Voeg de winkelpagina of een foto toe aan het artikel.
+
+- Tik op **+ Prijs** (of op de prijs) onder een artikel, of open **Artikel toevoegen**, om bij de kaart van het artikel te komen.
+- **Link** — plak het adres van de productpagina. Onder het artikel verschijnt de naam van de winkel; een tik opent de pagina. Plak je bij het toevoegen een adres samen met de naam, dan zet de app het zelf in de link.
+- **Foto** — maak er een met de camera of kies er een uit de galerij. Naast het artikel verschijnt een kleine afbeelding; tik erop om hem groot te zien. Eén foto per artikel.
+
+Iedereen in het account ziet de link en de foto, net als wie jij de link naar de lijst hebt gegeven (die kan alleen kijken). Zonder internet worden beide op je telefoon bewaard en verstuurd zodra je weer online bent. In een account met versleuteling is er alleen de link: een foto zou niet versleuteld kunnen worden.
+
 ## Prijzen en totalen
 
 Wil je al vóór de kassa weten wat de boodschappen kosten? Geef artikelen een prijs.
@@ -9195,7 +9222,7 @@ Heeft een app meerdere rekeningen, dan geeft hij bij elk verzoek zelf aan om wel
 - **Zien wie wie wat schuldig is: namen, bedragen en terugbetalingen** — de app kan de schulden lezen die je hebt vastgelegd: wie aan wie leende, de bedragen, terugbetalingen en vervaldatums.
 - **Je boodschappenlijsten zien** — de app kan je boodschappenlijsten en de artikelen erop lezen.
 - **Je spaardoelen en de voortgang zien** — de app kan je doelen lezen met het doelbedrag, het gespaarde bedrag en de deadline.
-- **Artikelen op boodschappenlijsten toevoegen, afvinken, wijzigen en verwijderen** — alleen aangeboden aan een AI-assistent, onder de schakelaar **Wijzigingen toestaan**.
+- **Boodschappenlijsten maken; artikelen erop toevoegen, afvinken, wijzigen en verwijderen** — alleen aangeboden aan een AI-assistent, onder de schakelaar **Wijzigingen toestaan**.
 
 Elke gekoppelde app ziet ook de naam, het type en de valuta van de rekeningen die je hebt aangevinkt, en jouw naam. Je e-mailadres krijgt hij nooit, en een rekening die je niet hebt aangevinkt ziet hij niet.
 
@@ -9240,7 +9267,7 @@ Standaard heeft een assistent **alleen leestoegang**: hij kan uitgaven lezen met
 
 Heb je een assistent vóór december 2026 gekoppeld, dan ziet hij schulden, boodschappenlijsten en spaardoelen nog niet. Koppel hem opnieuw in de assistent (in Claude: verwijder de connector en voeg hem opnieuw toe) en sta de nieuwe rechten toe.
 
-**Wijzigingen toestaan.** Op de koppelpagina staat de schakelaar **Wijzigingen toestaan**, standaard uit. Staat hij aan, dan kan de assistent ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen, en artikelen op boodschappenlijsten toevoegen, afvinken en verwijderen — bijvoorbeeld "voeg 23,50 bij Lidl toe voor boodschappen" of "zet melk en brood op de lijst". Hij vraagt het je vóór elke wijziging, en wat hij toevoegt toont **Toegevoegd via** met zijn naam. Budgetten kan hij niet wijzigen, en accounts met tekstversleuteling blijven alleen-lezen. Om de toestemming in te trekken, koppel je de assistent opnieuw met de schakelaar uit.
+**Wijzigingen toestaan.** Op de koppelpagina staat de schakelaar **Wijzigingen toestaan**, standaard uit. Staat hij aan, dan kan de assistent ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen, en artikelen op boodschappenlijsten toevoegen, afvinken en verwijderen — bijvoorbeeld "voeg 23,50 bij Lidl toe voor boodschappen" of "zet melk en brood op de lijst". Hij kan ook een boodschappenlijst maken en een artikel een link en een foto geven; de foto moet een openbaar webadres van een afbeelding zijn, een afbeelding uit de chat kan niet worden doorgegeven. Hij vraagt het je vóór elke wijziging, en wat hij toevoegt toont **Toegevoegd via** met zijn naam. Budgetten kan hij niet wijzigen, en accounts met tekstversleuteling blijven alleen-lezen. Om de toestemming in te trekken, koppel je de assistent opnieuw met de schakelaar uit.
 
 Om een assistent los te koppelen open je **Instellingen → Gekoppelde apps** en tik je ernaast op **Ontkoppelen**. Hij verliest direct de toegang.
 

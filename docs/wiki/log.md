@@ -736,3 +736,4 @@ Newest last within each section.
 - 2026-12-29 ABA-1097: the text size setting did nothing on phones, because native `Text` has no `render` to wrap; it now replaces the export — `features/text-size-setting.md`.
 - 2026-12-29 ABA-1098: long settings rows wrap, and the scroll wrappers add the system bottom inset for every settings screen — `features/settings-desktop-shell.md`.
 - 2026-12-29 ABA-1099: desktop transactions — saved views, payment filter and checked counter share one row — `features/saved-transaction-views.md`.
+- 2026-12-29 ABA-1100: a shopping item can carry a link and one photo (app, guest page, public API, MCP), and lists can be created through the API and MCP; server downloads of user addresses go through `fetchPublicFile` — `features/shopping-list.md`, `features/mcp-connector.md`.

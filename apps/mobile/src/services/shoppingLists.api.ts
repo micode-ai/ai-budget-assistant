@@ -6,6 +6,8 @@ import type {
   UpdateShoppingListDto,
   CreateShoppingListItemDto,
   UpdateShoppingListItemDto,
+  UploadShoppingItemPhotoDto,
+  ShoppingItemPhotoResponse,
   BasketCompareResponse,
   BasketCompareItem,
   RestockSuggestion,
@@ -54,6 +56,21 @@ export const shoppingListsApi = {
       method: 'PATCH',
       body: JSON.stringify(dto),
     });
+  },
+
+  getItemPhoto(itemId: string) {
+    return httpClient.request<ShoppingItemPhotoResponse>(`/shopping-list/items/${itemId}/photo`);
+  },
+
+  setItemPhoto(itemId: string, dto: UploadShoppingItemPhotoDto) {
+    return httpClient.request<{ photoKey: string }>(`/shopping-list/items/${itemId}/photo`, {
+      method: 'POST',
+      body: JSON.stringify(dto),
+    });
+  },
+
+  deleteItemPhoto(itemId: string) {
+    return httpClient.request<void>(`/shopping-list/items/${itemId}/photo`, { method: 'DELETE' });
   },
 
   /** Last receipt price for a product, or undefined/null when there is none. */

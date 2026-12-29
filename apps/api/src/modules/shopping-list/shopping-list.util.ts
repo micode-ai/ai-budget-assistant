@@ -18,6 +18,17 @@ export async function resolveShoppingList(
   });
 }
 
+/**
+ * Drops the photos of every deleted item of the account. Called after each path that
+ * soft-deletes items, so none of them has to know which rows had a photo.
+ */
+export async function purgeDeletedItemPhotos(
+  prisma: Pick<PrismaService, 'shoppingListItemPhoto'>,
+  accountId: string,
+): Promise<void> {
+  await prisma.shoppingListItemPhoto.deleteMany({ where: { item: { accountId, isDeleted: true } } });
+}
+
 // Same base + env var as ReceiptSplitService.buildGuestUrl
 // (modules/receipt-split/receipt-split.service.ts) — deliberately not
 // imported from there, since the two guest surfaces are unrelated features

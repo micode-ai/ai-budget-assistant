@@ -69,7 +69,7 @@ describe('MCP tools', () => {
   let incomeWriter: { create: jest.Mock; update: jest.Mock; remove: jest.Mock };
   let writeHits: Map<string, number>;
   let cache: { incrementWindowWithTtl: jest.Mock };
-  let shopping: { addItem: jest.Mock; updateItem: jest.Mock; deleteItem: jest.Mock; resolveOrCreateDefaultForAdd: jest.Mock };
+  let shopping: { addItem: jest.Mock; updateItem: jest.Mock; deleteItem: jest.Mock; resolveOrCreateDefaultForAdd: jest.Mock; createList: jest.Mock };
   let logs: string[];
 
   beforeEach(async () => {
@@ -104,6 +104,7 @@ describe('MCP tools', () => {
       updateItem: jest.fn(async () => ({ id: 'it-1', rawLabel: 'Mleko', quantity: 2, unitPrice: null, note: null, isChecked: true })),
       deleteItem: jest.fn(async () => undefined),
       resolveOrCreateDefaultForAdd: jest.fn(async () => ({ id: 'list-default' })),
+      createList: jest.fn(async () => ({ id: 'list-new' })),
     };
     const ctx: McpServerContext = {
       bearer: BEARER,
@@ -117,6 +118,7 @@ describe('MCP tools', () => {
       expenseWriter: expenseWriter as never,
       incomeWriter: incomeWriter as never,
       shopping: shopping as never,
+      shoppingPhotos: { set: jest.fn(), remove: jest.fn() } as never,
       cache: cache as never,
     };
     const server = createMcpServer(ctx);
@@ -162,23 +164,24 @@ describe('MCP tools', () => {
         'create_income',
         'update_income',
         'delete_income',
+        'create_shopping_list',
         'add_shopping_items',
         'update_shopping_item',
         'remove_shopping_item',
       ].sort(),
     );
     expect([...MCP_TOOL_NAMES].sort()).toEqual(tools.map((t) => t.name).sort());
-    const writes = ['create_expense', 'update_expense', 'create_income', 'update_income', 'add_shopping_items', 'update_shopping_item'];
+    const writes = ['create_expense', 'update_expense', 'create_income', 'update_income', 'create_shopping_list', 'add_shopping_items', 'update_shopping_item'];
     const deletes = ['delete_expense', 'delete_income', 'remove_shopping_item'];
     for (const t of tools) {
       const isWrite = writes.includes(t.name) || deletes.includes(t.name);
       expect(t.annotations?.readOnlyHint).toBe(!isWrite);
       // An update overwrites with no revision trail: destructive like a delete; a create is not.
-      expect(t.annotations?.destructiveHint).toBe(isWrite && !['create_expense', 'create_income', 'add_shopping_items'].includes(t.name));
+      expect(t.annotations?.destructiveHint).toBe(isWrite && !['create_expense', 'create_income', 'create_shopping_list', 'add_shopping_items'].includes(t.name));
       if (isWrite) expect(t.description).toMatch(/go-ahead/);
       else expect(t.description).toMatch(/read-only/i);
     }
-    for (const n of ['create_expense', 'create_income', 'add_shopping_items']) {
+    for (const n of ['create_expense', 'create_income', 'create_shopping_list', 'add_shopping_items']) {
       expect(tools.find((t) => t.name === n)!.annotations?.idempotentHint).toBe(false);
     }
     const accountCurrency = ['list_expenses', 'get_expense', 'list_incomes', 'get_income', 'list_categories', 'list_budgets', 'get_budget', 'get_spending_summary'];
@@ -189,11 +192,11 @@ describe('MCP tools', () => {
     }
   });
 
-  it('no receipt-image or budget-write tool exists', async () => {
+  it('no receipt-image or budget-write tool exists; only shopping items take a photo address', async () => {
     const { tools } = await client.listTools();
     for (const t of tools) {
       expect(t.name).not.toMatch(/image|photo|download/i);
-      expect(JSON.stringify(t.inputSchema)).not.toMatch(/image|photo/i);
+      if (!['add_shopping_items', 'update_shopping_item'].includes(t.name)) expect(JSON.stringify(t.inputSchema)).not.toMatch(/image|photo/i);
     }
     expect(tools.some((t) => /^(create|update|delete)_budget/.test(t.name))).toBe(false);
   });
@@ -204,6 +207,7 @@ describe('MCP tools', () => {
     ['delete_expense', { id: EXP_ID }, ['expenses:write']],
     ['create_income', { amount: '1.00', date: '2026-12-01' }, ['incomes:write']],
     ['delete_income', { id: EXP_ID }, ['incomes:write']],
+    ['create_shopping_list', { name: 'Dom' }, ['shopping:write']],
     ['add_shopping_items', { items: [{ label: 'Mleko' }] }, ['shopping:write']],
     ['update_shopping_item', { item_id: EXP_ID, checked: true }, ['shopping:write']],
     ['remove_shopping_item', { item_id: EXP_ID }, ['shopping:write']],
@@ -212,7 +216,7 @@ describe('MCP tools', () => {
     const r = await call(name as string, { account_id: ACC2, ...(args as object) });
     expect(authorize).toHaveBeenCalledWith(BEARER, expect.objectContaining({ requiredScopes: scopes, accountId: ACC2, resource: RESOURCE }));
     expect(text(r)).toMatch(/^insufficient_scope: /);
-    for (const m of [expenseWriter.create, expenseWriter.update, expenseWriter.remove, incomeWriter.create, incomeWriter.remove, shopping.addItem, shopping.updateItem, shopping.deleteItem]) {
+    for (const m of [expenseWriter.create, expenseWriter.update, expenseWriter.remove, incomeWriter.create, incomeWriter.remove, shopping.createList, shopping.addItem, shopping.updateItem, shopping.deleteItem]) {
       expect(m).not.toHaveBeenCalled();
     }
   });
@@ -346,9 +350,23 @@ describe('MCP tools', () => {
     expect(ids[0]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/);
   });
 
+  it('create_shopping_list creates it as the grantor and answers its id; a link that is not http is refused', async () => {
+    (prisma as any).shoppingList = { findFirst: jest.fn(async () => ({ id: 'list-new', name: 'Urodziny', isDefault: false, isArchived: false, budgetCap: null })) };
+    (prisma as any).shoppingListItem = { findMany: jest.fn(async () => []) };
+    const r = await call('create_shopping_list', { name: '  Urodziny ' });
+    expect(shopping.createList).toHaveBeenCalledWith('acc-1', 'user-1', { clientId: expect.any(String), name: 'Urodziny' });
+    expect(r.structuredContent).toMatchObject({ id: 'list-new', name: 'Urodziny', items: [] });
+
+    // The app's own API refuses the last two, so the phone could never sync such an item.
+    for (const link of ['javascript:alert(1)', 'http://nas/x', 'https://a<b.pl']) {
+      expect((await call('add_shopping_items', { items: [{ label: 'x', link }] })).isError).toBe(true);
+    }
+    expect(shopping.addItem).not.toHaveBeenCalled();
+  });
+
   it('update_shopping_item maps the fields and answers the item', async () => {
     const r = await call('update_shopping_item', { item_id: EXP_ID, checked: true, unit_price: null });
-    expect(shopping.updateItem).toHaveBeenCalledWith('acc-1', EXP_ID, { isChecked: true, rawLabel: undefined, quantity: undefined, unitPrice: null, note: undefined });
+    expect(shopping.updateItem).toHaveBeenCalledWith('acc-1', EXP_ID, { isChecked: true, rawLabel: undefined, quantity: undefined, unitPrice: null, note: undefined, linkUrl: undefined });
     expect(r.structuredContent).toMatchObject({ id: 'it-1', checked: true });
   });
 

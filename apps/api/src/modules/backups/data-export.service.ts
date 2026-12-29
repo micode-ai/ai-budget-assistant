@@ -161,6 +161,7 @@ export class DataExportService {
       if (includeReceipts && !incomplete) {
         let used = await this.addAttachments(zip, folder, account.id, authorOnly, attachmentBytes);
         if (!used.incomplete) used = await this.addIncomeFiles(zip, folder, account.id, userId, used.bytes);
+        if (!used.incomplete) used = await this.addShoppingPhotos(zip, folder, account.id, authorOnly, used.bytes);
         attachmentBytes = used.bytes;
         incomplete = used.incomplete;
       }
@@ -313,6 +314,30 @@ export class DataExportService {
       if (!doc) continue;
       bytes += sizeBytes;
       await zip.addFile(`${folder}/policies/${id.slice(0, 8)}_${safeName(doc.name, 'attachment')}`, doc.data, doc.createdAt);
+    }
+    return { bytes, incomplete: false };
+  }
+
+  private async addShoppingPhotos(
+    zip: ZipStreamWriter,
+    folder: string,
+    accountId: string,
+    authorOnly: string | undefined,
+    startBytes: number,
+  ): Promise<{ bytes: number; incomplete: boolean }> {
+    const rows = await this.prisma.shoppingListItem.findMany({
+      where: { accountId, isDeleted: false, photoKey: { not: null }, ...(authorOnly ? { addedByUserId: authorOnly } : {}) },
+      select: { id: true, rawLabel: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    let bytes = startBytes;
+    for (const { id, rawLabel } of rows) {
+      const photo = await this.prisma.shoppingListItemPhoto.findUnique({ where: { itemId: id } });
+      if (!photo) continue;
+      if (bytes + photo.data.length > DATA_EXPORT_MAX_ATTACHMENT_BYTES) return { bytes, incomplete: true };
+      bytes += photo.data.length;
+      const ext = photo.mimeType === 'image/jpeg' ? 'jpg' : photo.mimeType.slice('image/'.length);
+      await zip.addFile(`${folder}/shopping/${id.slice(0, 8)}_${safeName(rawLabel, 'item')}.${ext}`, photo.data, photo.createdAt);
     }
     return { bytes, incomplete: false };
   }

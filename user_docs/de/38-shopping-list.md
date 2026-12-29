@@ -55,6 +55,16 @@ Tippe auf **Artikel hinzufügen**, um das Hinzufügen-Menü zu öffnen. Du kanns
 
 Du kannst auch den **KI-Assistenten** bitten, Artikel hinzuzufügen: Öffne den Tab **Chat** und sage etwa „Füge Milch und Brot zu meiner Einkaufsliste hinzu." Die Artikel werden sofort zu deiner aktiven Liste hinzugefügt — ohne Bestätigung.
 
+## Link und Foto
+
+Es soll genau diese Lampe sein und nicht irgendeine? Hänge die Shopseite oder ein Bild an den Artikel.
+
+- Tippe unter einem Artikel auf **+ Preis** (oder auf den Preis) oder öffne **Artikel hinzufügen**, um zur Karte des Artikels zu kommen.
+- **Link** — füge die Adresse der Produktseite ein. Unter dem Artikel erscheint der Name des Shops; ein Tipp öffnet die Seite. Fügst du beim Hinzufügen eine Adresse zusammen mit dem Namen ein, legt die App sie selbst als Link ab.
+- **Foto** — mit der Kamera aufnehmen oder aus der Galerie wählen. Neben dem Artikel erscheint ein kleines Bild; tippe darauf, um es groß zu sehen. Ein Foto pro Artikel.
+
+Link und Foto sehen alle im Konto und alle, denen du den Link zur Liste gegeben hast (sie können nur schauen). Ohne Internet wird beides auf dem Handy gespeichert und gesendet, sobald du wieder online bist. In einem Konto mit Verschlüsselung gibt es nur den Link: Ein Foto könnte nicht verschlüsselt werden.
+
 ## Preise und Summen
 
 Du möchtest schon vor der Kasse wissen, was der Einkauf kostet? Gib den Artikeln einen Preis.

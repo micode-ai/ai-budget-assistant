@@ -31,7 +31,7 @@ When an app has several accounts, it tells us which one each request is about �
 - **See who owes whom: names, amounts and repayments** — the app can read the debts you recorded: who lent or borrowed, the amounts, repayments and due dates.
 - **See your shopping lists** — the app can read your shopping lists and their items.
 - **See your savings goals and progress** — the app can read your goals with the target, the amount saved and the deadline.
-- **Add, tick off, change and remove shopping-list items** — offered only to an AI assistant, under the **Allow changes** switch.
+- **Create shopping lists; add, tick off, change and remove their items** — offered only to an AI assistant, under the **Allow changes** switch.
 
 Every connected app can also see the name, type and currency of the accounts you ticked, and your name. It never gets your e-mail address, and it can never see an account you did not tick.
 
@@ -76,7 +76,7 @@ By default an assistant has **read-only** access: it can read expenses with the 
 
 If you connected an assistant before December 2026, it does not see debts, shopping lists and savings goals yet. Connect it again in the assistant (in Claude: remove the connector and add it again) and allow the new permissions.
 
-**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
+**Allowing changes.** The connection page has an **Allow changes** switch, off by default. With it on, the assistant can also add, change and delete expenses and income, and add, tick off and remove shopping-list items — for example "add 23.50 at Lidl for groceries" or "put milk and bread on the list". It can also create a shopping list and give an item a link and a photo; the photo has to be a public web address of an image, a picture from the chat cannot be passed. It asks you before each change, and what it adds shows **Added via** and its name. It cannot change budgets, and text-encrypted accounts stay read-only. To take the permission back, connect the assistant again with the switch off.
 
 To cut an assistant off, open **Settings → Connected apps** and tap **Disconnect** next to it. It loses access at once.
 

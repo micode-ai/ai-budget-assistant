@@ -5,7 +5,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { predictRestock } from './restock-predictor';
 import { detectDeals, DealRow } from './deal-detector';
 import { normalizeProductName } from '../merchant-rules/product-rules.service';
-import { resolveShoppingList, buildGuestListUrl } from './shopping-list.util';
+import { resolveShoppingList, buildGuestListUrl, purgeDeletedItemPhotos } from './shopping-list.util';
 import type {
   ShoppingList, ShoppingListItem,
   CreateShoppingListDto, UpdateShoppingListDto,
@@ -26,7 +26,7 @@ function toItem(row: any): ShoppingListItem {
     canonicalName: row.canonicalName ?? null, rawLabel: row.rawLabel,
     quantity: Number(row.quantity),
     unitPrice: row.unitPrice == null ? null : Number(row.unitPrice),
-    note: row.note ?? null,
+    note: row.note ?? null, linkUrl: row.linkUrl ?? null, photoKey: row.photoKey ?? null,
     isChecked: row.isChecked, addedByUserId: row.addedByUserId, sortOrder: row.sortOrder,
   };
 }
@@ -133,6 +133,7 @@ export class ShoppingListService {
       this.prisma.shoppingList.update({ where: { id: list.id }, data: { isDeleted: true, syncVersion: { increment: 1 } } }),
       this.prisma.shoppingListItem.updateMany({ where: { accountId, shoppingListId: list.id, isDeleted: false }, data: { isDeleted: true, syncVersion: { increment: 1 } } }),
     ]);
+    await purgeDeletedItemPhotos(this.prisma, accountId);
   }
 
   /**
@@ -173,7 +174,7 @@ export class ShoppingListService {
     const existing = await this.prisma.shoppingListItem.findUnique({ where: { accountId_clientId: { accountId, clientId: dto.clientId } } });
     if (existing) {
       if (existing.isDeleted) {
-        const revived = await this.prisma.shoppingListItem.update({ where: { id: existing.id }, data: { isDeleted: false, syncVersion: { increment: 1 } } });
+        const revived = await this.prisma.shoppingListItem.update({ where: { id: existing.id }, data: { isDeleted: false, photoKey: null, syncVersion: { increment: 1 } } });
         return toItem(revived);
       }
       return toItem(existing);
@@ -184,7 +185,7 @@ export class ShoppingListService {
           accountId, shoppingListId: list.id, clientId: dto.clientId,
           canonicalName: dto.canonicalName ?? null, rawLabel: dto.rawLabel,
           quantity: dto.quantity ?? 1, unitPrice: dto.unitPrice ?? null,
-          note: dto.note ?? null, addedByUserId: userId,
+          note: dto.note ?? null, linkUrl: dto.linkUrl ?? null, addedByUserId: userId,
         },
       });
       return toItem(created);
@@ -291,6 +292,7 @@ export class ShoppingListService {
       removedLabels.push(name);
     }
 
+    if (removedLabels.length > 0) await purgeDeletedItemPhotos(this.prisma, accountId);
     return { removedLabels, notFoundLabels };
   }
 
@@ -419,7 +421,7 @@ export class ShoppingListService {
       where: { id: item.id },
       data: {
         isChecked: dto.isChecked, quantity: dto.quantity, unitPrice: dto.unitPrice, rawLabel: dto.rawLabel,
-        note: dto.note, sortOrder: dto.sortOrder, syncVersion: { increment: 1 },
+        note: dto.note, linkUrl: dto.linkUrl, sortOrder: dto.sortOrder, syncVersion: { increment: 1 },
       },
     });
     return toItem(updated);
@@ -429,6 +431,7 @@ export class ShoppingListService {
     const item = await this.resolveItem(accountId, itemId);
     if (!item) throw new NotFoundException('Item not found');
     await this.prisma.shoppingListItem.update({ where: { id: item.id }, data: { isDeleted: true, syncVersion: { increment: 1 } } });
+    await purgeDeletedItemPhotos(this.prisma, accountId);
   }
 
   async clearChecked(accountId: string, listId: string): Promise<{ cleared: number }> {
@@ -438,6 +441,7 @@ export class ShoppingListService {
       where: { accountId, shoppingListId: list.id, isChecked: true, isDeleted: false },
       data: { isDeleted: true, syncVersion: { increment: 1 } },
     });
+    if (res.count > 0) await purgeDeletedItemPhotos(this.prisma, accountId);
     return { cleared: res.count };
   }
 

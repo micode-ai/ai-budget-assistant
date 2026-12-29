@@ -5282,10 +5282,9 @@ Dotknij kółka przy wydatku, aby oznaczyć go jako zgodny z bankiem. Pasek nad 
 7. Wybierz **Kategorie** z dostepnych elementow:
    - Jedzenie i restauracje, Artykuly spozywcze, Transport, Zakupy, Rozrywka, Zdrowie i fitness, Rachunki i media, Edukacja, Podroze, Kawa i napoje, Subskrypcje, Odziez, Higiena osobista
    - Dotknij **Wszystkie…** (na początku rzędu), aby otworzyć pełną listę z wyszukiwarką i przyciskiem **Nowa kategoria**
-8. Wyszukaj i wybierz **Tagi** (np. #herbata, #piwo, #supermarket) — opcjonalnie
-9. Wybierz **Dodaj do projektu** (np. "Wakacje") — opcjonalnie
-10. Dotknij **Podziel wydatek**, aby rozdzielic wydatek miedzy wiele kategorii — opcjonalnie
-11. Dotknij **Zapisz wydatek**
+8. W bloku **Dotyczy** wybierz, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu — opcjonalnie
+9. W części **Dodaj** otwórz to, czego jeszcze potrzebujesz: **Zapłacono**, **Tagi**, **Napiwek**, **Lokalizacja**, **Zużycie**, **Powtarzaj**, **Podziel wydatek** lub **Pożycz komuś** — opcjonalnie
+10. Dotknij **Zapisz wydatek**
 
 ### Kategorie
 
@@ -5434,6 +5433,10 @@ Dotknij dowolny wydatek, aby zobaczyc jego pelne szczegoly:
 - **Usun** — usun wydatek (z potwierdzeniem)
 - **Przenieś na inne konto** — gdy wydatek trafił na złe konto. Jeśli ten sklep prawie zawsze jest zapisywany na innym Twoim koncie, aplikacja sama je zaproponuje — zaraz po zapisaniu i na ekranie wydatku: dotknij **Przenieś** albo ✕, jeśli wszystko się zgadza (wtedy aplikacja przestanie pytać o ten sklep na tym koncie)
 
+### Edycja wydatku
+
+Dotknij **Edytuj**, aby otworzyć formularz. Blok **Dotyczy** pokazuje w jednym miejscu, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu. Dotknij nazwy, aby ją wybrać; przy zwierzęciu i samochodzie poniżej otworzy się rodzaj kosztu. W części **Dodaj** znajdziesz to, czego wydatek jeszcze nie ma: lokalizację, zużycie, powtarzanie, dokumenty. Zmiany zapisują się dopiero po dotknięciu **Zapisz**, a **Anuluj** je cofa. Wyjątkiem są dokumenty: plik jest wysyłany od razu po wybraniu. Zwierzę, samochód i zużycie wymagają internetu; jeśli nie uda się ich zapisać, aplikacja o tym powie, a formularz pozostanie otwarty.
+
 ## Szczegoly przychodu
 
 Dotknij dowolny wpis przychodu, aby zobaczyc szczegoly:
@@ -5500,7 +5503,7 @@ Płacąc w restauracji, wpisz rachunek jako kwotę, a następnie wypełnij opcjo
 
 ## Sposób płatności
 
-Pod kwotą wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne** w wierszu **Zapłacono**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
+W części **Dodaj** dotknij **Zapłacono** i wybierz **Gotówka**, **Karta**, **Przelew** lub **Inne**; dla karty możesz wpisać jej nazwę (np. Visa 1234). Ponowne dotknięcie czipa czyści wybór. Sposób widać przy wydatku, a w Analityce pojawia się wiersz **Wg sposobu płatności**, gdy oznaczono choć jeden wydatek.
 
 **Uzupełnia się samo.** Zeskanowany paragon wypełnia **Zapłacono** tym, co na nim wydrukowano (gotówka, karta, BLIK), a gdy wydruk z terminala pokazuje zamaskowany numer karty — także kartę (np. •1234); sprawdź przed zapisaniem. Import wyciągu i automatycznie przechwycone powiadomienia banku oznaczają płatności kartą jako **Karta**, a przelewy i BLIK jako **Przelew**. Wypłaty z bankomatu i wszystko niejasne zostają puste, a sposobu wybranego przez Ciebie nic nie nadpisuje.
 
@@ -6210,6 +6213,8 @@ Gdy konto ma pojazd, karta **Pojazdy** pokazuje, ile każdy kosztował w ostatni
 Karta Analityka wyświetla subskrypcje, wydatki cykliczne, raty i pożyczone długi z bieżącego miesiąca według terminu, wraz z kwotą, która jeszcze została do zapłaty. Rachunek odhacza się sam, gdy zaksięgujesz płatność o tej samej nazwie i podobnej kwocie (w granicach około jednej czwartej), także z powiadomień bankowych i importów. Jeśli płatność tylko wygląda podobnie, wiersz to zaznacza, ale pozostaje niezapłacony. Rachunki po terminie są wyróżnione; dotknij wiersza, aby go otworzyć.
 
 Wydatek cykliczny działa inaczej: jego rachunek odhacza się, gdy tylko pojawi się płatność o tej samej nazwie, na dowolną kwotę — woda, prąd czy gaz co miesiąc kosztują inaczej. Dopóki nie jest opłacony, przycisk **Zapisz** obok otwiera formularz wydatku z poprzednią kwotą.
+
+Jeśli płatność z planu jest już w wydatkach, wiersz pokazuje ten wydatek i przycisk **Powiąż**. Stuknij go, żeby je połączyć. Gdy wydatek dodatkowo powtarza się co miesiąc, aplikacja zaproponuje zatrzymanie powtarzania, żeby rachunek nie policzył się podwójnie.
 
 ## Niezbędne i elastyczne
 
@@ -7275,7 +7280,15 @@ Sprawdź, czy rachunek za media wzrósł, bo zużyłeś więcej, czy dlatego, ż
 
 **Dodawanie odczytu.** Otwórz wydatek za media — prąd, gaz, wodę lub ogrzewanie. Pod szczegółami stuknij **Dodaj zużycie (kWh, m³, GJ)**, wybierz rodzaj, wpisz zużycie z rachunku i jego jednostkę, a jeśli płacisz rachunki za więcej niż jedno miejsce — opcjonalnie **Lokal** (np. „Mieszkanie” lub „Domek”). Aplikacja sama wylicza cenę za jednostkę z kwoty wydatku. Aby zmienić lub usunąć odczyt, otwórz wydatek ponownie. Nowo dodany wydatek musi się najpierw zsynchronizować; jeśli jeszcze tego nie zrobił, aplikacja poprosi, by spróbować za chwilę. Osoby z dostępem tylko do podglądu konta współdzielonego widzą odczyty, ale nie mogą ich dodawać.
 
+**Uzupełnianie z rachunku.** Stuknij **Uzupełnij z rachunku** i wybierz dokument dołączony już do wydatku albo wskaż PDF lub zdjęcie. AI odczyta zużycie, okres, stan licznika, opłaty stałe i każdą pozycję rachunku i wstawi je do formularza; sprawdź je przed zapisaniem. Zużywa to jedno zapytanie AI, plik trafia do AI dopiero po stuknięciu, a imię, nazwisko i adres nie są zapisywane z odczytem. Po zapisaniu wydatek pokazuje taryfę, datę końca umowy i sekcję **Z czego składa się rachunek**. Możesz też zapytać czat AI, np. „dlaczego rachunek za prąd wzrósł?” albo „ile kosztuje kWh?”. Okres decyduje, do którego miesiąca należy rachunek, a opłaty stałe nie są wliczane do ceny jednostkowej. Na kontach z szyfrowaniem dokumentów nie można odczytać. Jeśli wydatek powstał ze zeskanowanego paragonu, **Zapisany paragon** odczyta ten plik i nie trzeba wybierać go ponownie.
+
 **Co pokazuje ekran.** Dla każdego rodzaju: cenę za jednostkę miesiąc po miesiącu oraz zużycie. Gdy cena jednostkowa z ostatniego miesiąca jest o ponad 10% wyższa od średniej z trzech poprzednich miesięcy, pojawia się o tym informacja. Gdy rodzaj ma odczyty z całego roku, każdy miesiąc jest porównywany z tym samym miesiącem rok wcześniej — zarówno cena, jak i zużycie. Przy kilku lokalach wybierz jeden u góry albo zobacz wszystkie razem. Koszty są podane w Twojej walucie wyświetlania; rachunek w walucie o nieznanym kursie jest pomijany w kosztach, o czym ekran informuje. Wydatki planowane nie są liczone.
+
+**Plany płatności.** Jeśli dostawca (gaz, prąd, internet, czynsz, ubezpieczenie…) dał Ci tabelę wpłat, stuknij **Dodaj plan** u góry tego ekranu. Wypełnij go ze zdjęcia lub PDF (jedno zapytanie AI) albo ustaw równe wpłaty co miesiąc, a potem zmień dowolną datę i kwotę. Zaznaczone wiersze są już opłacone i nie tworzą wydatku. Dostawcy płacisz samodzielnie; aplikacja przypomni 3 dni wcześniej, w dniu płatności oraz 1 i 7 dni po terminie, jeśli płatność nie jest oznaczona. Stuknij **Następna płatność opłacona**, aby zapisać wydatek, albo powiąż ten, który już masz na liście. Nieopłacone wpłaty liczą się w prognozie budżetu, w kwocie do bezpiecznego wydania i w prognozie na 30 dni. Jeśli ten rachunek już powtarza się jako wydatek, formularz zaproponuje zatrzymanie powtarzania.
+
+**Rachunki według usług.** Górna karta pokazuje, ile kosztowała każda usługa w ostatnich 12 miesiącach: gaz, prąd, woda, internet i reszta. Stuknij usługę, żeby zobaczyć miesiące. Przedpłaty i rachunki bez zużycia też się liczą; rachunki z kategorii **Rachunki i media**, dla których usługa nie jest znana, trafiają do **Inne**. Ta sama karta jest w **Analityce**. Usługa jest rozpoznawana po sprzedawcy lub opisie, w każdej kategorii. Otwórz usługę, żeby zobaczyć same rachunki. Stuknij rachunek, żeby wybrać inną usługę albo **To nie rachunek**: wybór obejmie też inne rachunki tego sprzedawcy.
+
+**Już zapisane wydatki.** Jeśli płatność z planu jest już w wydatkach, plan pokaże ją w sekcji **Już zapisane wydatki**. Zaznacz właściwe i stuknij **Powiąż wybrane**: płatność będzie opłacona, a drugi wydatek nie powstanie.
 
 ## Dane i raporty
 
@@ -7739,7 +7752,7 @@ Udzial % = (Wartosc aktywa / Calkowita wartosc portfela) x 100
 ## Szyfrowanie end-to-end
 URL: https://ai-budget.pl/help/pl/encryption/
 
-> Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Wszystkie wrazliwe informacje sa szyfrowane na Twoim urzadzeniu przed wyslaniem na serwer — nikt poza Toba (i czlonkami Twojego wspolnego konta) nie moze ich odczytac.
+> Chron swoje dane finansowe dzieki szyfrowaniu end-to-end (E2EE). Pola wymienione niżej są szyfrowane na Twoim urządzeniu przed wysłaniem na serwer — nikt poza Tobą (i członkami Twojego wspólnego konta) nie może ich odczytać.
 
 ## Przeglad
 
@@ -7773,7 +7786,7 @@ Aby odblokowac:
 3. Wprowadz swoje haslo szyfrowania
 4. Twoje dane staja sie ponownie czytelne
 
-Na telefonie nowy lub przemianowany tag albo projekt z zaszyfrowanego konta pozostaje na urządzeniu do czasu odblokowania szyfrowania i dopiero wtedy jest wysyłany. Nigdy nie trafia na serwer jako czytelny tekst.
+Gdy szyfrowanie jest zablokowane, z zaszyfrowanego konta nie jest wysyłane nic czytelnego. Przy zapisywaniu zmiany aplikacja prosi o hasło szyfrujące. Jeśli wybierzesz **Nie teraz**, zmiana zostaje tylko na tym urządzeniu. W przeglądarce nie zamykaj strony przed odblokowaniem.
 
 ## Co jest szyfrowane
 
@@ -7785,7 +7798,7 @@ Szyfrowanie dziala w dwoch poziomach:
 |---|---|
 | Opisy i notatki wydatkow | Tak |
 | Nazwy lokalizacji | Tak |
-| Dane paragonow | Tak |
+| Pozycje i zdjęcia paragonów | Nie |
 | Nazwy kategorii | Tak |
 | Nazwy tagow | Tak |
 | Nazwy i opisy projektow | Tak |
@@ -7797,6 +7810,8 @@ Szyfrowanie dziala w dwoch poziomach:
 W przypadku nazw wymaganych (kategorie, tagi, projekty, budżety) serwer otrzymuje zamiast nich kod. To, co serwer tworzy sam, na przykład raporty czy odpowiedzi botów, pokazuje ten kod zamiast nazwy.
 
 ### Poziom 2 — Pelne szyfrowanie (opcjonalne)
+
+Poziomu 2 nie można jeszcze włączyć w aplikacji.
 
 Wszystko z Poziomu 1, plus:
 
@@ -7813,10 +7828,12 @@ Wszystko z Poziomu 1, plus:
 Jesli zapomnisz hasla szyfrowania, ale masz Klucz odzyskiwania:
 
 1. Otworz **Ustawienia** > **Bezpieczenstwo**
-2. Dotknij **Odzyskaj**
+2. Dotknij **Nie pamiętasz hasła szyfrującego?**
 3. Wprowadz swoj Klucz odzyskiwania
 4. Ustaw nowe haslo szyfrowania
 5. Zostanie wygenerowany nowy Klucz odzyskiwania — zapisz go ponownie
+
+Klucz odzyskiwania wydany przez aplikację w wersji starszej niż 1.64 nie działa. Odblokuj szyfrowanie, otwórz **Ustawienia** > **Bezpieczeństwo** i dotknij **Utwórz nowy klucz odzyskiwania**.
 
 ## Resetowanie szyfrowania
 
@@ -7834,8 +7851,8 @@ Gdy szyfrowanie jest wlaczone dla wspolnego konta:
 
 - **Wlasciciel konta** musi przyznac klucze szyfrowania kazdemu czlonkowi
 - Nowi czlonkowie moga widziec metadane (kwoty, daty, kategorie), ale **nie moga odczytac zaszyfrowanych pol tekstowych**, dopoki wlasciciel nie przyzna dostepu
-- Przyznawanie kluczy odbywa sie, gdy wlasciciel otworzy aplikacje i zatwierdzi oczekujacych czlonkow
-- Gdy czlonek jest **usuniety** z wspolnego konta, klucze sa rotowane ze wzgledow bezpieczenstwa — usuniety czlonek nie moze juz odszyfrowac nowych danych
+- Każdy członek najpierw konfiguruje szyfrowanie w swojej aplikacji. Klucz jest potem przekazywany automatycznie, gdy właściciel odblokuje szyfrowanie
+- **Usunięty** członek traci dostęp do konta. Sam klucz się nie zmienia
 
 ## Wplyw na funkcje aplikacji
 
@@ -9948,6 +9965,16 @@ Stuknij **Dodaj produkt**, aby otworzyć panel dodawania. Produkt możesz dodać
 
 Możesz też **poprosić asystenta AI** o dodanie produktów: otwórz kartę **Czat** i powiedz na przykład „dodaj mleko i chleb do listy zakupów". Produkty są dodawane od razu do aktywnej listy — bez potwierdzania.
 
+## Link i zdjęcie
+
+Chodzi o tę konkretną lampę, a nie jakąkolwiek? Dołącz do produktu stronę sklepu albo zdjęcie.
+
+- Stuknij **+ Cena** (albo cenę) pod produktem lub otwórz **Dodaj produkt**, aby przejść do karty produktu.
+- **Link** — wklej adres strony produktu. Pod produktem pojawi się nazwa sklepu, a stuknięcie otworzy stronę. Jeśli przy dodawaniu wkleisz adres razem z nazwą, aplikacja sama przeniesie go do linku.
+- **Zdjęcie** — zrób je aparatem albo wybierz z galerii. Obok produktu pojawi się miniatura; stuknij ją, aby zobaczyć zdjęcie w całości. Jedno zdjęcie na produkt.
+
+Link i zdjęcie widzą wszyscy członkowie konta oraz osoby, którym dasz link do listy (mogą tylko oglądać). Bez internetu jedno i drugie zapisuje się w telefonie i zostaje wysłane po odzyskaniu połączenia. Na koncie z szyfrowaniem dostępny jest tylko link: zdjęcia nie dałoby się zaszyfrować.
+
 ## Ceny i sumy
 
 Chcesz wiedzieć, ile wyjdą zakupy, zanim staniesz przy kasie? Dodaj produktom ceny.
@@ -10602,7 +10629,7 @@ Gdy aplikacja ma kilka kont, przy każdym zapytaniu sama wskazuje, którego kont
 - **Widzieć, kto komu jest winien: imiona, kwoty i spłaty** — aplikacja może odczytać zapisane długi: kto pożyczył komu, kwoty, spłaty i terminy.
 - **Widzieć Twoje listy zakupów** — aplikacja może odczytać Twoje listy zakupów i ich pozycje.
 - **Widzieć Twoje cele oszczędnościowe i postęp** — aplikacja może odczytać Twoje cele: kwotę docelową, odłożoną sumę i termin.
-- **Dodawać, odhaczać, zmieniać i usuwać pozycje list zakupów** — proponowane tylko asystentowi AI, pod przełącznikiem **Zezwól na zmiany**.
+- **Tworzyć listy zakupów; dodawać, odhaczać, zmieniać i usuwać ich pozycje** — proponowane tylko asystentowi AI, pod przełącznikiem **Zezwól na zmiany**.
 
 Każda połączona aplikacja widzi też nazwę, typ i walutę kont, które zaznaczasz, oraz Twoje imię. Nigdy nie dostaje Twojego adresu e-mail i nie widzi żadnego konta, którego nie zaznaczyłeś.
 
@@ -10647,7 +10674,7 @@ Domyślnie asystent ma dostęp **tylko do odczytu**: może czytać wydatki razem
 
 Jeśli asystent został połączony przed grudniem 2026, nie widzi jeszcze długów, list zakupów ani celów. Połącz go ponownie w asystencie (w Claude: usuń konektor i dodaj go jeszcze raz) i zezwól na nowe uprawnienia.
 
-**Zezwolenie na zmiany.** Na stronie połączenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów — np. „dodaj 23,50 w Lidlu na zakupy spożywcze” albo „dopisz mleko i chleb do listy”. Przed każdą zmianą pyta Cię o zgodę, a to, co doda, ma oznaczenie **Dodano przez** z jego nazwą. Nie może zmieniać budżetów, a konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć to uprawnienie, połącz asystenta ponownie z wyłączonym przełącznikiem.
+**Zezwolenie na zmiany.** Na stronie połączenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów — np. „dodaj 23,50 w Lidlu na zakupy spożywcze” albo „dopisz mleko i chleb do listy”. Może też utworzyć listę zakupów oraz dodać do pozycji link i zdjęcie; zdjęcie musi być publicznym adresem obrazu w internecie, obrazka z czatu nie da się przekazać. Przed każdą zmianą pyta Cię o zgodę, a to, co doda, ma oznaczenie **Dodano przez** z jego nazwą. Nie może zmieniać budżetów, a konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć to uprawnienie, połącz asystenta ponownie z wyłączonym przełącznikiem.
 
 Aby odciąć asystenta, otwórz **Ustawienia → Połączone aplikacje** i dotknij **Rozłącz** przy nim. Traci dostęp natychmiast.
 

@@ -25,7 +25,8 @@ on the receipt price-history corpus, restock predictions, and deal detection.
   surface, `apps/api/src/modules/shopping-list/helpers/guest-list-page{,-i18n}.ts`
 
 Migrations: `20260707173751_add_shopping_lists`, `20260717120000_add_shopping_notification_log`,
-`20260914000000_add_shopping_list_templates`, `20260924000000_add_shopping_list_guest_token`, `20261218100000_add_shopping_list_budget_cap`.
+`20260914000000_add_shopping_list_templates`, `20260924000000_add_shopping_list_guest_token`, `20261218100000_add_shopping_list_budget_cap`,
+`20270115000000_shopping_item_link_photo`.
 
 ## Key concepts
 
@@ -250,6 +251,35 @@ list; the receipt-history price hint never reaches this surface.
 thin passthroughs to the API — the guest token is a server-side bearer credential this module's
 own offline-first mirror has no notion of, same precedent as account-transfers' `moveExpense`.
 
+### Link and photo (ABA-1100)
+
+An item may carry a product link (`linkUrl`) and one photo. The bytes live in their own table
+(`ShoppingListItemPhoto`), so a list read never loads them; the item carries only `photoKey`.
+
+- **`photoKey` is made by whoever takes the photo and changes with every picture.** It names the
+  local file (`features/shopping-list/itemPhotoFiles.ts`), so a changed key is what tells another
+  device to download again. A key is turned into a file name only if it looks like a uuid.
+- **An unsent photo keeps its row pending** (`photo_pending`, and `markShoppingListItemSynced` refuses to
+  mark such a row synced). Otherwise the next pull would take the server's `photoKey: null` and lose the
+  picture. The photo is pushed after the item's create is acknowledged, in `pushItemPhoto`.
+- **A link is pushed by the sweep only if it was edited here** (`link_pending`): a row pending for a tick
+  would otherwise send its old empty link over one another member just added.
+- **A 404 for a photo means "item not sent yet"**, except right after its create was acknowledged.
+- **A photo the server refuses for good (400/409/413) or whose file is gone is dropped locally**,
+  so it cannot block the item from syncing. Any other error is retried with the next sync. Web has no
+  local copy, so there a failed upload puts the previous photo back and tells the user.
+- **No photos in an account with `encryptionTier > 0`**: files are not end-to-end encrypted. The API
+  answers 409, turning encryption on deletes the photos, and the app hides the photo row until it knows the tier is 0. The link is allowed; the
+  shopping list's text is not encrypted anywhere.
+- **Every path that soft-deletes items calls `purgeDeletedItemPhotos`**, the `/sync` handler included.
+- **The type comes from the first bytes** (`common/utils/image-bytes.ts`), never from what the client
+  declared: the guest route serves these bytes to a browser.
+- **One link rule for every way in** (`ITEM_LINK_URL_OPTIONS`; `parseLinkInput` mirrors it): the phone sends a
+  stored link back, so a looser door would leave an item that can never sync.
+- **Only `http(s)` links are ever rendered or opened** (`linkHost` on the client and on the guest page).
+- `splitPastedLink` moves an address pasted into the name to the link. No picture is taken from the
+  shop's page automatically.
+
 ## Known gaps
 
 - Alias-aware reconciliation on mobile is best-effort: it uses whatever the price-history store
@@ -276,7 +306,7 @@ ABA-330 (M1–M6) · ABA-332 (the shopping hub quick action) · ABA-348 (archive
 AI chat add tool) · ABA-350 (push de-duplication) · ABA-352 and ABA-429 (screen decomposition,
 twice — it grew back once) · ABA-360 (remove and query chat tools) · ABA-455 (the ledger
 generalised) · ABA-531 and ABA-545 (receipt reconciliation, mobile then bots) · ABA-548
-(templates) · ABA-587 (guest share link) · ABA-622 (item prices, totals, receipt price hint) · ABA-623 (price-tag scan) · ABA-624 (in-page web camera) · ABA-1027 (screen split a third time).
+(templates) · ABA-587 (guest share link) · ABA-622 (item prices, totals, receipt price hint) · ABA-623 (price-tag scan) · ABA-624 (in-page web camera) · ABA-1027 (screen split a third time) · [ABA-1100](https://github.com/micode-ai/ai-budget-assistant/issues/1143) (link and photo; list creation through the API and MCP).
 
 ## Known gaps
 

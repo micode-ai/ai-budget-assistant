@@ -10,6 +10,7 @@ describe('ShoppingListService', () => {
     prisma = {
       shoppingList: { findMany: jest.fn(), create: jest.fn(), findFirst: jest.fn(), findUnique: jest.fn(), update: jest.fn(), updateMany: jest.fn(), upsert: jest.fn() },
       shoppingListItem: { findUnique: jest.fn(), create: jest.fn(), findFirst: jest.fn(), update: jest.fn(), updateMany: jest.fn(), findMany: jest.fn() },
+      shoppingListItemPhoto: { deleteMany: jest.fn() },
       expenseItem: { findMany: jest.fn(), findFirst: jest.fn() },
       productAlias: { findMany: jest.fn() },
       account: { findUnique: jest.fn() },

@@ -196,6 +196,7 @@ export default function ShoppingListScreen() {
 
       <ItemEditModal
         state={itemActions.editState}
+        photosAllowed={itemActions.photosAllowed}
         currency={currency}
         onCreate={itemActions.handleCreateFromSheet}
         onUpdate={itemActions.handleUpdateFromSheet}

@@ -7,7 +7,7 @@ import { ShoppingListGuestController } from './shopping-list-guest.controller';
  */
 function buildController(opts: {
   list?: any;
-  items?: { id: string; rawLabel: string; quantity: unknown; unitPrice?: unknown; isChecked: boolean }[];
+  items?: { id: string; rawLabel: string; quantity: unknown; unitPrice?: unknown; linkUrl?: string | null; photoKey?: string | null; isChecked: boolean }[];
 } = {}) {
   const items = opts.items ?? [
     { id: 'item-1', rawLabel: 'Milk', quantity: 1, unitPrice: null, isChecked: false },
@@ -54,6 +54,34 @@ describe('ShoppingListGuestController', () => {
     expect(html).toContain('aria-pressed="true"');
     expect(html).not.toContain('disabled');
     expect(html).not.toContain('type="checkbox"');
+  });
+
+  it('guestPage links the shop and shows the photo outside the toggle; other schemes are not linked', async () => {
+    const { controller } = buildController({
+      items: [
+        { id: 'item-1', rawLabel: 'Lamp', quantity: 1, linkUrl: 'https://www.shop.pl/1?a=1&b="2"', photoKey: 'k1', isChecked: false },
+        { id: 'item-2', rawLabel: 'Bad', quantity: 1, linkUrl: 'javascript:alert(1)', photoKey: null, isChecked: false },
+      ],
+    });
+    const html = await controller.guestPage('tok123', req);
+    expect(html).toContain('/sl/tok123/items/item-1/photo');
+    expect(html).toContain('href="https://www.shop.pl/1?a=1&amp;b=&quot;2&quot;"');
+    expect(html).not.toContain('javascript:');
+    expect(html).not.toContain('/items/item-2/photo');
+  });
+
+  it('itemPhoto serves only a photo of this token\'s live list, with its own type', async () => {
+    const { controller, prisma } = buildController();
+    const res = { ...mockRes(), status: jest.fn().mockReturnThis(), end: jest.fn() };
+    prisma.shoppingListItemPhoto = { findFirst: jest.fn().mockResolvedValueOnce({ data: Buffer.from('x'), mimeType: 'image/png' }).mockResolvedValue(null) };
+    await controller.itemPhoto('tok123', 'item-1', res as any);
+    expect(prisma.shoppingListItemPhoto.findFirst.mock.calls[0][0].where).toMatchObject({
+      itemId: 'item-1',
+      item: { isDeleted: false, shoppingList: { guestToken: 'tok123', isDeleted: false, isArchived: false, account: { archivedAt: null } } },
+    });
+    expect(res.set).toHaveBeenCalledWith(expect.objectContaining({ 'Content-Type': 'image/png', 'X-Content-Type-Options': 'nosniff' }));
+    await controller.itemPhoto('tok123', 'other', res as any);
+    expect(res.status).toHaveBeenCalledWith(404);
   });
 
   it('guestPage shows no price or totals block when nothing is priced', async () => {

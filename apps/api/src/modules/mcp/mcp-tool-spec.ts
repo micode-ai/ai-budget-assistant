@@ -10,6 +10,7 @@ import type { PublicAnalyticsService } from '../public-api/public-analytics.serv
 import type { AuthorizedContext, PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
 import type { PublicExpenseWriteAdapter } from '../public-api/public-expense-write.adapter';
 import type { PublicIncomeWriteAdapter } from '../public-api/public-income-write.adapter';
+import type { ShoppingListPhotoService } from '../shopping-list/shopping-list-photo.service';
 import type { ShoppingListService } from '../shopping-list/shopping-list.service';
 
 /** No tool result ever carries more rows than this (the public list maximum). */
@@ -30,7 +31,8 @@ export interface McpToolDeps {
   /** ABA-990 write tools: the same adapters the `/public/v1` write routes use. */
   expenseWriter: Pick<PublicExpenseWriteAdapter, 'create' | 'update' | 'remove'>;
   incomeWriter: Pick<PublicIncomeWriteAdapter, 'create' | 'update' | 'remove'>;
-  shopping: Pick<ShoppingListService, 'addItem' | 'updateItem' | 'deleteItem' | 'resolveOrCreateDefaultForAdd'>;
+  shopping: Pick<ShoppingListService, 'createList' | 'addItem' | 'updateItem' | 'deleteItem' | 'resolveOrCreateDefaultForAdd'>;
+  shoppingPhotos: Pick<ShoppingListPhotoService, 'set' | 'remove'>;
   /** The per-grant change budget of the write tools (`consumeWriteBudget`). */
   cache: Pick<CacheService, 'incrementWindowWithTtl'>;
 }

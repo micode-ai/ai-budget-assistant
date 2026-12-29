@@ -483,7 +483,7 @@ export const MCP_TOOLS: readonly McpToolSpec[] = [
     name: 'get_shopping_list',
     title: 'Get a shopping list',
     description: sentences(
-      'One shopping list with its items (still to buy first): label, quantity, the price the user noted, and whether it is ticked off. Without `id`, the default list.',
+      'One shopping list with its items (still to buy first): label, quantity, the price the user noted, the product link, whether it has a photo, and whether it is ticked off. Without `id`, the default list.',
       `At most ${MCP_MAX_ROWS} items; \`items_truncated\` marks a longer list.`,
       ACCOUNT,
       READ_ONLY,

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
+import { Platform } from 'react-native';
 import { MMKV } from 'react-native-mmkv';
 import type {
   ShoppingList,
@@ -23,10 +24,13 @@ import {
   updateShoppingListItem,
   softDeleteShoppingListItem,
   markShoppingListItemSynced,
+  setShoppingListItemPhotoLocal,
 } from '@/db/shoppingListItemRepository';
 import type { ShoppingListItemLocal } from '@/db/shoppingListItemRepository';
 import { api } from '@/services/api';
-import { pullAndMergeShoppingLists } from './shoppingListSync';
+import { saveItemPhoto } from '@/features/shopping-list/itemPhotoFiles';
+import { showAlert } from '@/utils/alert';
+import { pullAndMergeShoppingLists, pushItemPhoto } from './shoppingListSync';
 import { useAccountStore } from './accountStore';
 import { useAuthStore } from './authStore';
 import { useSubscriptionStore } from './subscriptionStore';
@@ -69,7 +73,7 @@ interface ShoppingListState {
     rawLabel: string,
     canonicalName?: string | null,
     quantity?: number,
-    extras?: { unitPrice?: number | null; note?: string | null },
+    extras?: { unitPrice?: number | null; note?: string | null; linkUrl?: string | null; photoBase64?: string | null },
   ) => Promise<void>;
   toggleChecked: (itemId: string) => void;
   /**
@@ -87,13 +91,15 @@ interface ShoppingListState {
   undoReceiptReconciliation: (itemIds: string[]) => void;
   updateQuantity: (itemId: string, qty: number) => void;
   /**
-   * Edits an item's name, per-unit price (account currency) and/or note.
-   * Omitted fields are left alone; null clears price or note.
+   * Edits an item's name, per-unit price (account currency), note and/or link.
+   * Omitted fields are left alone; null clears price, note or link.
    */
   updateItemDetails: (
     itemId: string,
-    patch: { rawLabel?: string; unitPrice?: number | null; note?: string | null },
+    patch: { rawLabel?: string; unitPrice?: number | null; note?: string | null; linkUrl?: string | null },
   ) => void;
+  /** Sets the item's photo (JPEG base64), or removes it with null. */
+  setItemPhoto: (itemId: string, imageBase64: string | null) => Promise<void>;
   removeItem: (itemId: string) => void;
   clearChecked: () => Promise<void>;
   createList: (name: string) => Promise<void>;
@@ -397,6 +403,7 @@ export const useShoppingListStore = create<ShoppingListState>()(
       const now = new Date();
       const userId = useAuthStore.getState().user?.id ?? '';
 
+      const photoKey = extras.photoBase64 ? storePhoto(extras.photoBase64) : null;
       const newItem: ShoppingListItemLocal = {
         id,
         shoppingListId: listId,
@@ -406,6 +413,10 @@ export const useShoppingListStore = create<ShoppingListState>()(
         quantity,
         unitPrice: extras.unitPrice ?? null,
         note: extras.note ?? null,
+        linkUrl: extras.linkUrl ?? null,
+        photoKey,
+        photoPending: photoKey !== null,
+        linkPending: false,
         isChecked: false,
         addedByUserId: userId,
         sortOrder: list ? list.items.length : 0,
@@ -439,8 +450,11 @@ export const useShoppingListStore = create<ShoppingListState>()(
           quantity,
           unitPrice: extras.unitPrice ?? undefined,
           note: extras.note ?? undefined,
+          linkUrl: extras.linkUrl ?? undefined,
         })
-        .then(() => {
+        .then(async () => {
+          // The photo needs the item to exist on the server first.
+          if (photoKey) await sendPhoto(id, photoKey, null, true);
           markShoppingListItemSynced(id).catch(() => {});
         })
         .catch((e) => {
@@ -569,6 +583,20 @@ export const useShoppingListStore = create<ShoppingListState>()(
       );
     },
 
+    setItemPhoto: async (itemId, imageBase64) => {
+      const previous = findItem(itemId)?.photoKey ?? null;
+      const photoKey = imageBase64 ? storePhoto(imageBase64) : null;
+      if (imageBase64 && !photoKey) return;
+      applyPhotoKey(itemId, photoKey);
+
+      try {
+        await setShoppingListItemPhotoLocal(itemId, photoKey);
+      } catch (e) {
+        console.error('Failed to update shopping list item photo in SQLite:', e);
+      }
+      await sendPhoto(itemId, photoKey, previous);
+    },
+
     removeItem: (itemId) => {
       set((state) => ({
         lists: state.lists.map((l) => ({
@@ -650,6 +678,51 @@ export const useShoppingListStore = create<ShoppingListState>()(
     },
   })),
 );
+
+function findItem(itemId: string): ShoppingListItem | undefined {
+  return useShoppingListStore.getState().lists.flatMap((l) => l.items).find((it) => it.id === itemId);
+}
+
+function applyPhotoKey(itemId: string, photoKey: string | null): void {
+  useShoppingListStore.setState((state) => ({
+    lists: state.lists.map((l) => ({
+      ...l,
+      items: l.items.map((it) => (it.id === itemId ? { ...it, photoKey } : it)),
+    })),
+  }));
+}
+
+/** Keeps the photo locally under a new key; null (and a message) when it cannot be written. */
+function storePhoto(imageBase64: string): string | null {
+  const key = generateUUID();
+  try {
+    if (saveItemPhoto(key, imageBase64, 'image/jpeg')) return key;
+  } catch (e) {
+    console.error('Failed to store shopping list item photo:', e);
+  }
+  showAlert(i18n.t('common.error'), i18n.t('shoppingList.photoFailed'));
+  return null;
+}
+
+/**
+ * Pushes a photo change. The phone keeps an unsent one and retries with the next sync; web has
+ * nowhere to keep it, so there a failure puts the previous photo back and says so.
+ */
+async function sendPhoto(itemId: string, photoKey: string | null, previous: string | null, itemOnServer = false): Promise<void> {
+  let restore: string | null = null;
+  try {
+    if (await pushItemPhoto(itemId, photoKey, itemOnServer)) return;
+  } catch (e) {
+    console.warn('Shopping list item photo sync deferred (offline?):', e);
+    if (Platform.OS !== 'web') return;
+    restore = previous;
+  }
+  const item = findItem(itemId);
+  // Changed again, or removed, meanwhile: that change speaks for itself.
+  if (!item || item.photoKey !== photoKey) return;
+  applyPhotoKey(itemId, restore);
+  showAlert(i18n.t('common.error'), i18n.t('shoppingList.photoFailed'));
+}
 
 // Auto-recompute `items` (the active list's items) whenever `lists` or
 // `activeListId` changes — mirrors expenseStore's totalThisMonth subscription.

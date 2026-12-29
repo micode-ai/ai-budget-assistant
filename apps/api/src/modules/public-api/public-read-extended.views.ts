@@ -462,7 +462,7 @@ export async function readShoppingLists(
 }
 
 export interface PublicShoppingList extends Omit<PublicShoppingListSummary, 'items_total' | 'items_checked'> {
-  items: Array<{ id: string; label: string; product: string | null; quantity: string; unit_price: string | null; note: string | null; checked: boolean }>;
+  items: Array<{ id: string; label: string; product: string | null; quantity: string; unit_price: string | null; note: string | null; link: string | null; has_photo: boolean; checked: boolean }>;
   items_total: number;
   items_truncated: boolean;
 }
@@ -480,7 +480,7 @@ export async function readShoppingList(prisma: PrismaService, accountId: string,
   if (!list) throw new PublicApiError(404, 'not_found', id ? 'Shopping list not found.' : 'This account has no shopping list.');
   const items = await prisma.shoppingListItem.findMany({
     where: { accountId, shoppingListId: list.id, isDeleted: false },
-    select: { id: true, rawLabel: true, canonicalName: true, quantity: true, unitPrice: true, note: true, isChecked: true },
+    select: { id: true, rawLabel: true, canonicalName: true, quantity: true, unitPrice: true, note: true, linkUrl: true, photoKey: true, isChecked: true },
     orderBy: [{ isChecked: 'asc' }, { sortOrder: 'asc' }, { createdAt: 'asc' }],
     take: MAX_ROWS + 1,
   });
@@ -498,6 +498,8 @@ export async function readShoppingList(prisma: PrismaService, accountId: string,
       quantity: i.quantity.toFixed(3),
       unit_price: i.unitPrice ? money(i.unitPrice) : null,
       note: i.note ?? null,
+      link: i.linkUrl ?? null,
+      has_photo: i.photoKey != null,
       checked: i.isChecked,
     })),
     items_total: total,

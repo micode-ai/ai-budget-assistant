@@ -3811,10 +3811,9 @@ Touchez le cercle d'une dépense pour la pointer comme rapprochée avec votre ba
 7. Selectionnez une **Categorie** parmi les pastilles :
    - Alimentation, Courses, Transport, Shopping, Divertissement, Sante & Fitness, Factures & Services, Education, Voyage, Cafe & Boissons, Abonnements, Vetements, Soins personnels
    - Appuyez sur **Toutes…** (en tête de la rangée) pour ouvrir la liste complète avec recherche et **Nouvelle catégorie**
-8. Recherchez et selectionnez des **Etiquettes** (par ex. #the, #biere, #supermarche) — optionnel
-9. Selectionnez **Ajouter a un projet** (par ex. "Vacances") — optionnel
-10. Appuyez sur **Diviser la depense** pour repartir la depense entre plusieurs categories — optionnel
-11. Appuyez sur **Enregistrer la depense**
+8. Sous **Concerne**, choisissez pour qui ou pour quoi est la dépense : un enfant, un animal, une voiture ou un projet — optionnel
+9. Sous **Ajouter**, ouvrez ce qu’il vous faut encore : **Payé par**, **Tags**, **Pourboire**, **Localisation**, **Consommation**, **Répéter**, **Diviser la dépense** ou **Prêter de l'argent** — optionnel
+10. Appuyez sur **Enregistrer la depense**
 
 ### Categories
 
@@ -3963,6 +3962,10 @@ Appuyez sur une depense pour afficher ses details complets :
 - **Supprimer** — supprimer la depense (avec confirmation)
 - **Déplacer vers un autre compte** — pour une dépense enregistrée sur le mauvais compte. Si ce magasin est presque toujours enregistré sur un autre de vos comptes, l'application le propose d'elle-même — juste après l'enregistrement et sur l'écran de la dépense : touchez **Déplacer**, ou ✕ si elle est au bon endroit (l'application ne pose alors plus la question pour ce magasin sur ce compte)
 
+### Modifier une dépense
+
+Touchez **Modifier** pour ouvrir le formulaire. **Concerne** indique au même endroit pour qui ou pour quoi est la dépense : un enfant, un animal, une voiture ou un projet. Touchez un nom pour le choisir ; pour un animal ou une voiture, le type de dépense s’ouvre en dessous. Sous **Ajouter** se trouve ce que la dépense n’a pas encore : lieu, consommation, répétition, documents. Rien n’est enregistré avant **Enregistrer**, et **Annuler** annule vos modifications. Les documents font exception : un fichier est envoyé dès que vous le choisissez. L’animal, la voiture et la consommation nécessitent une connexion ; s’ils n’ont pas pu être enregistrés, l’application vous le signale et le formulaire reste ouvert.
+
 ## Details d'un revenu
 
 Appuyez sur une entree de revenu pour afficher les details :
@@ -4029,7 +4032,7 @@ Quand vous payez au restaurant, saisissez l'addition comme montant, puis remplis
 
 ## Indiquer le mode de paiement
 
-Sous le montant, choisissez **Espèces**, **Carte**, **Virement** ou **Autre** dans la ligne **Payé par** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
+Sous **Ajouter**, touchez **Payé par** et choisissez **Espèces**, **Carte**, **Virement** ou **Autre** ; pour une carte, saisissez son nom (par ex. Visa 1234). Touchez de nouveau le choix pour l'effacer. Le mode apparaît sur la dépense et Analyses affiche **Par mode de paiement** dès qu'une dépense est renseignée.
 
 **Rempli pour vous.** Un ticket scanné remplit le mode de paiement d'après ce qu'il imprime (espèces, carte, BLIK) et, si le ticket du terminal affiche un numéro de carte masqué, la carte aussi (par exemple •1234) ; vérifiez avant d'enregistrer. L'import de relevé et les notifications bancaires capturées marquent les paiements par carte comme **Carte**, les virements, prélèvements et BLIK comme **Virement**. Les retraits d'espèces et tout ce qui n'est pas clair restent vides, et un mode que vous avez choisi n'est jamais remplacé.
 
@@ -4739,6 +4742,8 @@ Si le compte a un véhicule, la carte **Véhicules** indique ce que chacun a co�
 L'onglet Analyses liste vos abonnements, dépenses récurrentes, échéances de paiement échelonné et dettes empruntées du mois en cours, par date d'échéance, avec le total restant à payer. Une facture se coche toute seule quand vous enregistrez un paiement de même nom et de montant proche (à environ un quart près), y compris ceux capturés depuis les notifications bancaires et les imports. Si un paiement ne fait que ressembler, la ligne l'indique mais reste impayée. Les factures en retard sont surlignées ; touchez une ligne pour l'ouvrir.
 
 Une dépense récurrente fonctionne autrement : sa facture se coche dès qu'un paiement du même nom arrive, quel que soit le montant, car l'eau, l'électricité ou le gaz changent chaque mois. Tant qu'elle n'est pas payée, **Enregistrer** à côté ouvre le formulaire de dépense avec le montant précédent.
+
+Si un paiement d'un échéancier figure déjà dans vos dépenses, la ligne affiche cette dépense et le bouton **Associer**. Touchez-le pour les relier. Si la dépense se répète aussi chaque mois, l'app propose d'arrêter la répétition pour que la facture ne compte pas deux fois.
 
 ## Essentiel et flexible
 
@@ -5800,7 +5805,15 @@ Voyez si une facture d'énergie a augmenté parce que vous avez consommé davant
 
 **Ajouter un relevé.** Ouvrez une dépense d'énergie — électricité, gaz, eau ou chauffage. Sous les détails, touchez **Ajouter la consommation (kWh, m³, GJ)**, choisissez le type, saisissez la consommation indiquée sur la facture et son unité, et éventuellement un **Logement** (par exemple « Appartement » ou « Maison de campagne ») si vous payez des factures pour plusieurs endroits. L'application calcule le prix unitaire à partir du montant de la dépense. Pour modifier ou supprimer un relevé, rouvrez la dépense. Une dépense qui vient d'être ajoutée doit d'abord être synchronisée ; si ce n'est pas encore le cas, l'application vous demande de réessayer dans un instant. Les lecteurs d'un compte partagé voient les relevés mais ne peuvent pas en ajouter.
 
+**Remplir depuis la facture.** Touchez **Remplir depuis la facture** et choisissez un document déjà joint à la dépense, ou un PDF ou une photo. L'IA lit la consommation, la période, les relevés du compteur, les frais fixes et chaque ligne de la facture, puis les place dans le formulaire ; vérifiez-les avant d'enregistrer. Cela utilise une requête IA, le fichier n'est envoyé à l'IA que lorsque vous touchez le bouton, et votre nom et votre adresse ne sont pas conservés avec le relevé. Après l'enregistrement, la dépense affiche le tarif, la date de fin du contrat et **De quoi se compose la facture**. Vous pouvez ensuite demander au chat IA, par exemple, « pourquoi ma facture d'électricité a-t-elle augmenté ? » ou « combien coûte un kWh ? ». La période détermine le mois auquel appartient la facture, et les frais fixes ne sont pas comptés dans le prix unitaire. Dans les comptes chiffrés, les documents ne peuvent pas être lus. Si la dépense vient d'un reçu numérisé, **Reçu enregistré** lit ce fichier, sans le choisir à nouveau.
+
 **Ce que montre l'écran.** Pour chaque type : le prix unitaire mois par mois, et la consommation. Lorsque le prix unitaire du dernier mois dépasse de plus de 10 % la moyenne des trois mois précédents, une note le signale. Dès qu'un type a un an de relevés, chaque mois est comparé au même mois de l'année précédente — le prix comme la consommation. Avec plusieurs logements, choisissez-en un en haut ou affichez-les tous ensemble. Les coûts sont affichés dans votre devise d'affichage ; une facture dans une devise dont le taux de change est inconnu est exclue du coût, et l'écran le signale. Les dépenses prévues ne sont pas comptées.
+
+**Échéanciers.** Si un fournisseur (gaz, électricité, internet, loyer, assurance…) vous a donné un tableau de paiements, touchez **Ajouter** en haut de cet écran. Remplissez-le à partir d'une photo ou d'un PDF (une requête IA) ou indiquez des mensualités égales, puis modifiez n'importe quelle date ou n'importe quel montant. Les lignes cochées sont déjà payées et ne créent pas de dépense. Vous payez le fournisseur vous-même ; l'application vous prévient 3 jours avant, le jour même, puis 1 et 7 jours après si le paiement n'est pas marqué. Touchez **Le prochain est payé** pour enregistrer la dépense, ou associez-en une déjà présente. Les paiements à venir comptent dans la prévision du budget, dans le montant disponible aujourd'hui et dans la prévision à 30 jours. Si cette facture se répète déjà comme dépense, le formulaire propose d'arrêter la répétition.
+
+**Factures par service.** La carte du haut montre ce que chaque service a coûté sur les 12 derniers mois : gaz, électricité, eau, internet et le reste. Touchez un service pour voir ses mois. Les acomptes et les factures sans consommation comptent aussi ; les factures de la catégorie **Factures & Services** dont le service est inconnu vont dans **Autre**. La même carte se trouve dans **Analyses**. Le service est reconnu d'après le fournisseur ou la description, dans toutes les catégories. Ouvrez un service pour voir ses factures. Touchez une facture pour choisir un autre service ou **Pas une facture** : ce choix vaut aussi pour les autres factures de ce fournisseur.
+
+**Dépenses déjà enregistrées.** Si un paiement de l'échéancier figure déjà dans vos dépenses, il apparaît sous **Dépenses déjà enregistrées**. Cochez les bonnes et touchez **Associer la sélection** : le paiement est réglé et aucune deuxième dépense n'est créée.
 
 ## Donnees et rapports
 
@@ -6264,7 +6277,7 @@ Pourcentage % = (Valeur de l'actif / Valeur totale du portefeuille) x 100
 ## Chiffrement de bout en bout
 URL: https://ai-budget.pl/help/fr/encryption/
 
-> Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Toutes les informations sensibles sont chiffrees sur votre appareil avant d'etre envoyees au serveur — personne a part vous (et les membres de vos comptes partages) ne peut les lire.
+> Protegez vos donnees financieres avec le chiffrement de bout en bout (E2EE). Les champs indiqués ci-dessous sont chiffrés sur votre appareil avant d'être envoyés au serveur — personne à part vous (et les membres de votre compte partagé) ne peut les lire.
 
 ## Apercu
 
@@ -6298,7 +6311,7 @@ Pour deverrouiller :
 3. Entrez votre phrase de passe de chiffrement
 4. Vos donnees redeviennent lisibles
 
-Sur le téléphone, une étiquette ou un projet créé ou renommé dans un compte chiffré reste sur l'appareil jusqu'au déverrouillage du chiffrement, puis est envoyé. Il n'est jamais téléversé en clair.
+Tant que le chiffrement est verrouillé, un compte chiffré n'envoie rien de lisible. Lorsque vous enregistrez une modification, l'application demande votre phrase secrète. Si vous choisissez **Pas maintenant**, la modification reste uniquement sur cet appareil. Sur le web, ne fermez pas la page avant d'avoir déverrouillé.
 
 ## Ce qui est chiffre
 
@@ -6310,7 +6323,7 @@ Le chiffrement fonctionne en deux niveaux :
 |---|---|
 | Descriptions et notes des depenses | Oui |
 | Noms de lieux | Oui |
-| Donnees de recus | Oui |
+| Articles et photos des reçus | Non |
 | Noms de categories | Oui |
 | Noms d'etiquettes | Oui |
 | Noms et descriptions de projets | Oui |
@@ -6322,6 +6335,8 @@ Le chiffrement fonctionne en deux niveaux :
 Pour les noms obligatoires (catégories, étiquettes, projets, budgets), le serveur reçoit un code à la place. Tout ce que le serveur rédige lui-même, comme les rapports ou les réponses des bots, affiche ce code au lieu du nom.
 
 ### Niveau 2 — Chiffrement complet (optionnel)
+
+Le niveau 2 ne peut pas encore être activé dans l'application.
 
 Tout ce qui est dans le Niveau 1, plus :
 
@@ -6338,10 +6353,12 @@ Tout ce qui est dans le Niveau 1, plus :
 Si vous oubliez votre phrase de passe mais que vous avez votre Cle de recuperation :
 
 1. Ouvrez **Parametres** > **Securite**
-2. Appuyez sur **Recuperer**
+2. Appuyez sur **Phrase secrète oubliée ?**
 3. Entrez votre Cle de recuperation
 4. Definissez une nouvelle phrase de passe
 5. Une nouvelle Cle de recuperation est generee — sauvegardez-la a nouveau
+
+Une clé de récupération créée par une version antérieure à la 1.64 ne fonctionne pas. Déverrouillez le chiffrement, ouvrez **Paramètres** > **Sécurité** et appuyez sur **Créer une nouvelle clé de récupération**.
 
 ## Reinitialiser le chiffrement
 
@@ -6359,8 +6376,8 @@ Lorsque le chiffrement est active pour un compte partage :
 
 - Le **proprietaire du compte** doit accorder les cles de chiffrement a chaque membre
 - Les nouveaux membres peuvent voir les metadonnees (montants, dates, categories) mais **ne peuvent pas lire les champs textuels chiffres** tant que le proprietaire n'a pas accorde l'acces
-- L'attribution des cles se fait lorsque le proprietaire ouvre l'application et approuve les membres en attente
-- Lorsqu'un membre est **retire** d'un compte partage, les cles sont renouvelees pour des raisons de securite — le membre retire ne peut plus dechiffrer les nouvelles donnees
+- Chaque membre configure d'abord le chiffrement dans sa propre application. La clé est ensuite transmise automatiquement quand le propriétaire déverrouille le chiffrement
+- Un membre **retiré** perd l'accès au compte. La clé elle-même ne change pas
 
 ## Impact sur les fonctionnalites de l'application
 
@@ -8439,6 +8456,16 @@ Touchez **Ajouter un article** pour ouvrir le panneau d'ajout. Vous pouvez ajout
 
 Vous pouvez aussi **demander à l'assistant IA** d'ajouter des articles : ouvrez l'onglet **Chat** et dites par exemple « ajoute du lait et du pain à ma liste de courses ». Les articles sont ajoutés immédiatement à votre liste active, sans confirmation.
 
+## Lien et photo
+
+Vous voulez cette lampe-là et pas une autre ? Joignez à l'article la page de la boutique ou une photo.
+
+- Touchez **+ Prix** (ou le prix) sous un article, ou ouvrez **Ajouter un article**, pour accéder à la fiche de l'article.
+- **Lien** — collez l'adresse de la page du produit. Le nom de la boutique apparaît sous l'article ; un geste ouvre la page. Si vous collez une adresse avec le nom en ajoutant un article, l'application la place elle-même dans le lien.
+- **Photo** — prenez-la avec l'appareil photo ou choisissez-la dans la galerie. Une petite image apparaît à côté de l'article ; touchez-la pour la voir en grand. Une photo par article.
+
+Tous les membres du compte voient le lien et la photo, ainsi que les personnes à qui vous avez donné le lien de la liste (elles peuvent seulement regarder). Sans internet, les deux sont enregistrés sur le téléphone et envoyés au retour de la connexion. Dans un compte chiffré, seul le lien est disponible : une photo ne pourrait pas être chiffrée.
+
 ## Prix et totaux
 
 Envie de savoir combien coûteront les courses avant d’arriver à la caisse ? Donnez un prix aux articles.
@@ -9093,7 +9120,7 @@ Quand une application a plusieurs comptes, elle nous indique à chaque requête 
 - **Voir qui doit quoi à qui : noms, montants et remboursements** — l’app peut lire les dettes que vous avez enregistrées : qui a prêté à qui, les montants, les remboursements et les échéances.
 - **Voir vos listes de courses** — l’app peut lire vos listes de courses et leurs articles.
 - **Voir vos objectifs d’épargne et leur progression** — l’app peut lire vos objectifs avec le montant visé, la somme épargnée et l’échéance.
-- **Ajouter, cocher, modifier et retirer des articles des listes de courses** — proposé uniquement à un assistant IA, sous l’interrupteur **Autoriser les modifications**.
+- **Créer des listes de courses ; ajouter, cocher, modifier et retirer leurs articles** — proposé uniquement à un assistant IA, sous l’interrupteur **Autoriser les modifications**.
 
 Toute application connectée voit aussi le nom, le type et la devise des comptes que vous avez cochés, ainsi que votre nom. Elle ne reçoit jamais votre adresse e-mail et ne voit aucun compte que vous n'avez pas coché.
 
@@ -9138,7 +9165,7 @@ Par défaut, un assistant a un accès **en lecture seule** : il peut lire les d�
 
 Si vous avez connecté un assistant avant décembre 2026, il ne voit pas encore les dettes, les listes de courses ni les objectifs. Reconnectez-le dans l’assistant (dans Claude : retirez le connecteur puis ajoutez-le à nouveau) et autorisez les nouvelles permissions.
 
-**Autoriser les modifications.** La page de connexion comporte un interrupteur **Autoriser les modifications**, désactivé par défaut. S’il est activé, l’assistant peut aussi ajouter, modifier et supprimer des dépenses et des revenus, et ajouter, cocher et retirer des articles des listes de courses — par exemple « ajoute 23,50 chez Lidl en courses » ou « mets du lait et du pain sur la liste ». Il vous demande avant chaque modification, et ce qu’il ajoute affiche **Ajouté via** avec son nom. Il ne peut pas modifier les budgets, et les comptes au chiffrement du texte restent en lecture seule. Pour retirer cette permission, reconnectez l’assistant avec l’interrupteur désactivé.
+**Autoriser les modifications.** La page de connexion comporte un interrupteur **Autoriser les modifications**, désactivé par défaut. S’il est activé, l’assistant peut aussi ajouter, modifier et supprimer des dépenses et des revenus, et ajouter, cocher et retirer des articles des listes de courses — par exemple « ajoute 23,50 chez Lidl en courses » ou « mets du lait et du pain sur la liste ». Il peut aussi créer une liste de courses et donner à un article un lien et une photo ; la photo doit être l’adresse web publique d’une image, une image du chat ne peut pas être transmise. Il vous demande avant chaque modification, et ce qu’il ajoute affiche **Ajouté via** avec son nom. Il ne peut pas modifier les budgets, et les comptes au chiffrement du texte restent en lecture seule. Pour retirer cette permission, reconnectez l’assistant avec l’interrupteur désactivé.
 
 Pour déconnecter un assistant, ouvrez **Paramètres → Applications connectées** et touchez **Déconnecter** à côté de lui. Il perd l'accès immédiatement.
 

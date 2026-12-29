@@ -31,7 +31,7 @@ Quando uma aplicação tem várias contas, indica-nos a que conta se refere cada
 - **Ver quem deve a quem: nomes, montantes e reembolsos** — a aplicação pode ler as dívidas que registou: quem emprestou a quem, os montantes, os reembolsos e os prazos.
 - **Ver as suas listas de compras** — a aplicação pode ler as suas listas de compras e os respetivos artigos.
 - **Ver os seus objetivos de poupança e o progresso** — a aplicação pode ler os seus objetivos com o montante pretendido, o valor poupado e o prazo.
-- **Adicionar, assinalar, alterar e remover artigos das listas de compras** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
+- **Criar listas de compras; adicionar, assinalar, alterar e remover os respetivos artigos** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
 
 Qualquer aplicação ligada pode ver também o nome, o tipo e a moeda das contas que marcou, bem como o seu nome. Nunca recebe o seu endereço de e-mail e nunca pode ver uma conta que não tenha marcado.
 
@@ -76,7 +76,7 @@ Por predefinição, um assistente tem acesso **só de leitura**: pode ler as des
 
 Se ligou um assistente antes de dezembro de 2026, ele ainda não vê as dívidas, as listas de compras nem os objetivos. Volte a ligá-lo no assistente (no Claude: remova o conector e adicione-o novamente) e autorize as novas permissões.
 
-**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
+**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Também pode criar uma lista de compras e dar a um artigo uma ligação e uma fotografia; a fotografia tem de ser o endereço web público de uma imagem, uma imagem da conversa não pode ser passada. Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
 
 Para cortar o acesso a um assistente, abra **Definições → Aplicações ligadas** e toque em **Desligar** ao lado dele. Perde o acesso de imediato.
 

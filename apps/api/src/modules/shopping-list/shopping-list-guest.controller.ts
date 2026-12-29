@@ -15,8 +15,8 @@ import { getGuestListPageStrings, resolveGuestListLang } from './helpers/guest-l
  * or anything about the account beyond this one list's own item labels and the
  * prices members typed onto it (plus the account currency they are in).
  *
- * Deliberately only two routes (`GET /:token`, `POST /:token/items/:itemId/toggle`)
- * — no JSON variant, same "unused public read endpoint is attack surface for
+ * Deliberately only three routes (`GET /:token`, `GET /:token/items/:itemId/photo`,
+ * `POST /:token/items/:itemId/toggle`) — no JSON variant, same "unused public read endpoint is attack surface for
  * free" rule `GuestController` states.
  */
 @Controller('sl')
@@ -46,7 +46,7 @@ export class ShoppingListGuestController {
         items: {
           where: { isDeleted: false },
           orderBy: [{ sortOrder: 'asc' }, { createdAt: 'asc' }],
-          select: { id: true, rawLabel: true, quantity: true, unitPrice: true, isChecked: true },
+          select: { id: true, rawLabel: true, quantity: true, unitPrice: true, linkUrl: true, photoKey: true, isChecked: true },
         },
       },
     });
@@ -57,7 +57,7 @@ export class ShoppingListGuestController {
       id: string;
       name: string;
       account: { currencyCode: string };
-      items: { id: string; rawLabel: string; quantity: unknown; unitPrice: unknown; isChecked: boolean }[];
+      items: { id: string; rawLabel: string; quantity: unknown; unitPrice: unknown; linkUrl?: string | null; photoKey?: string | null; isChecked: boolean }[];
     },
     token: string,
   ): GuestListPageModel {
@@ -69,9 +69,11 @@ export class ShoppingListGuestController {
         rawLabel: item.rawLabel,
         quantity: Number(item.quantity),
         unitPrice: item.unitPrice == null ? null : Number(item.unitPrice),
+        linkUrl: item.linkUrl ?? null,
+        photoKey: item.photoKey ?? null,
         isChecked: item.isChecked,
       })),
-      toggleActionBase: `/sl/${token}/items`,
+      itemsBase: `/sl/${token}/items`,
     };
   }
 
@@ -89,6 +91,35 @@ export class ShoppingListGuestController {
     const list = await this.findUsableList(token);
     if (!list) return renderListNotFoundPage(strings);
     return renderGuestListPage(this.buildModel(list, token), strings);
+  }
+
+  /** An item's photo, scoped to this token's list exactly as the toggle below is. */
+  @Get(':token/items/:itemId/photo')
+  @UseGuards(ThrottlerGuard)
+  // One page view loads one image per item, so the page's own limit would cut a long list short.
+  @Throttle({ default: { limit: 200, ttl: 60000 } })
+  async itemPhoto(
+    @Param('token') token: string,
+    @Param('itemId') itemId: string,
+    @Res() res: Response,
+  ): Promise<void> {
+    const photo = await this.prisma.shoppingListItemPhoto.findFirst({
+      where: {
+        itemId,
+        item: {
+          isDeleted: false,
+          photoKey: { not: null },
+          shoppingList: { guestToken: token, isDeleted: false, isArchived: false, account: { archivedAt: null } },
+        },
+      },
+      select: { data: true, mimeType: true },
+    });
+    if (!photo) {
+      res.status(404).end();
+      return;
+    }
+    res.set({ 'Content-Type': photo.mimeType, 'Cache-Control': 'private, max-age=300', 'X-Content-Type-Options': 'nosniff' });
+    res.send(Buffer.from(photo.data));
   }
 
   /**

@@ -1421,7 +1421,7 @@ The block above is an excerpt of the core tables. `apps/api/prisma/schema.prisma
 | Children, vehicles, pets | `Child`, `ExpenseChild`, `ProductChildRule`, `Vehicle`, `VehicleCost`, `FuelLog`, `Pet`, `PetCost` |
 | Import | `ImportBatch`, `CsvImportMapping`, `BankStatementSignature`, `InboundMailAddress`, `InboundReceipt` |
 | Receipt splitting | `ReceiptSplitParticipant`, `ReceiptSplitFlag` |
-| Shopping | `ShoppingList`, `ShoppingListItem`, `ShoppingListTemplate`, `ShoppingListTemplateItem`, `ShoppingNotificationLog`, `WishlistItem` (a personal want with a cooling-off timer) |
+| Shopping | `ShoppingList`, `ShoppingListItem`, `ShoppingListItemPhoto`, `ShoppingListTemplate`, `ShoppingListTemplateItem`, `ShoppingNotificationLog`, `WishlistItem` (a personal want with a cooling-off timer) |
 | Prices and inflation | `CommunityPriceObservation`, `CommunityPromoObservation`, `CommunityStoreGeo`, `CommunityStorePinCandidate`, `CommunityReceiptSeen`, `Leaflet`, `LeafletItem`, `LeafletNotificationLog`, `InflationShieldRecommendation`, `OfficialInflationRate`, `SalaryProfile` |
 | Insights and alerts | `AnomalyAlert`, `AnomalySuppression`, `FatFinderReport`, `InsightNotificationLog`, `MonthlyDigestCache`, `GeneratedReport`, `ScheduledChartDigest`, `ExchangeRateWatch` |
 | Chat | `ChatPinnedQuestion`, `ChatMessageFeedback` |
@@ -2163,7 +2163,8 @@ A daily cron (`shopping-reminder.cron.ts`, `0 10 * * *`) pushes the top due rest
 
 ### Database Tables
 
-- `shopping_lists` / `shopping_list_items` — `@@unique([accountId, clientId])`, soft-delete + `sync_version`, cascade FKs. A list also has `guestToken` (unique) and `budgetCap`; an item has `unitPrice` and `note`
+- `shopping_lists` / `shopping_list_items` — `@@unique([accountId, clientId])`, soft-delete + `sync_version`, cascade FKs. A list also has `guestToken` (unique) and `budgetCap`; an item has `unitPrice`, `note`, `linkUrl` and `photoKey`
+- `shopping_list_item_photos` — the item's one photo (bytes and MIME type), deleted with the item
 - `shopping_list_templates` / `shopping_list_template_items` — reusable lists; server-only, hard delete
 - `shopping_notification_log` — what the crons already announced, unique `(accountId, dedupKey)`
 

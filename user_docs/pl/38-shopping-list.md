@@ -55,6 +55,16 @@ Stuknij **Dodaj produkt**, aby otworzyć panel dodawania. Produkt możesz dodać
 
 Możesz też **poprosić asystenta AI** o dodanie produktów: otwórz kartę **Czat** i powiedz na przykład „dodaj mleko i chleb do listy zakupów". Produkty są dodawane od razu do aktywnej listy — bez potwierdzania.
 
+## Link i zdjęcie
+
+Chodzi o tę konkretną lampę, a nie jakąkolwiek? Dołącz do produktu stronę sklepu albo zdjęcie.
+
+- Stuknij **+ Cena** (albo cenę) pod produktem lub otwórz **Dodaj produkt**, aby przejść do karty produktu.
+- **Link** — wklej adres strony produktu. Pod produktem pojawi się nazwa sklepu, a stuknięcie otworzy stronę. Jeśli przy dodawaniu wkleisz adres razem z nazwą, aplikacja sama przeniesie go do linku.
+- **Zdjęcie** — zrób je aparatem albo wybierz z galerii. Obok produktu pojawi się miniatura; stuknij ją, aby zobaczyć zdjęcie w całości. Jedno zdjęcie na produkt.
+
+Link i zdjęcie widzą wszyscy członkowie konta oraz osoby, którym dasz link do listy (mogą tylko oglądać). Bez internetu jedno i drugie zapisuje się w telefonie i zostaje wysłane po odzyskaniu połączenia. Na koncie z szyfrowaniem dostępny jest tylko link: zdjęcia nie dałoby się zaszyfrować.
+
 ## Ceny i sumy
 
 Chcesz wiedzieć, ile wyjdą zakupy, zanim staniesz przy kasie? Dodaj produktom ceny.

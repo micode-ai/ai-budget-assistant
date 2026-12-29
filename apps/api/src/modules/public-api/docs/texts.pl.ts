@@ -41,7 +41,7 @@ export const TEXTS_PL: DocTexts = {
   'scope.debts:read': 'Odczyt długów: kto komu jest winien, z imionami, kwotami i spłatami (`GET /public/v1/debts`).',
   'scope.shopping:read': 'Odczyt list zakupów i ich pozycji (`GET /public/v1/shopping-lists`).',
   'scope.goals:read': 'Odczyt celów oszczędnościowych i postępu (`GET /public/v1/savings-goals`).',
-  'scope.shopping:write': 'Dodawanie, odhaczanie, zmiana i usuwanie pozycji list zakupów.',
+  'scope.shopping:write': 'Tworzenie list zakupów; dodawanie, odhaczanie, zmiana i usuwanie ich pozycji.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':

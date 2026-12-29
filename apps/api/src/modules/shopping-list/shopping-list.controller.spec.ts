@@ -1,6 +1,7 @@
 import { Test } from '@nestjs/testing';
 import { ShoppingListController } from './shopping-list.controller';
 import { ShoppingListService } from './shopping-list.service';
+import { ShoppingListPhotoService } from './shopping-list-photo.service';
 import { ShoppingListTemplateService } from './shopping-list-template.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { AccountContextGuard } from '../../common/middleware/account-context.middleware';
@@ -11,6 +12,7 @@ describe('ShoppingListController routing', () => {
     getLists: jest.fn(), createList: jest.fn(), updateList: jest.fn(), deleteList: jest.fn(),
     addItem: jest.fn(), updateItem: jest.fn(), deleteItem: jest.fn(), clearChecked: jest.fn(),
   };
+  const photoSvc = { set: jest.fn(), get: jest.fn(), remove: jest.fn() };
   const templateSvc = {
     list: jest.fn(), create: jest.fn(), rename: jest.fn(), remove: jest.fn(), apply: jest.fn(),
   };
@@ -25,6 +27,7 @@ describe('ShoppingListController routing', () => {
       providers: [
         { provide: ShoppingListService, useValue: svc },
         { provide: ShoppingListTemplateService, useValue: templateSvc },
+        { provide: ShoppingListPhotoService, useValue: photoSvc },
       ],
     })
       .overrideGuard(JwtAuthGuard)
@@ -33,6 +36,14 @@ describe('ShoppingListController routing', () => {
       .useValue(passThroughGuard)
       .compile();
     controller = mod.get(ShoppingListController);
+  });
+
+  it('setItemPhoto decodes the image for the header account and refuses a non-image', () => {
+    const req: any = { accountId: 'a1', user: { id: 'u1' } };
+    const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff]), Buffer.alloc(20)]);
+    controller.setItemPhoto(req, 'i1', { photoKey: 'k1', imageBase64: jpeg.toString('base64') });
+    expect(photoSvc.set).toHaveBeenCalledWith('a1', 'i1', 'k1', { data: jpeg, mimeType: 'image/jpeg' });
+    expect(() => controller.setItemPhoto(req, 'i1', { photoKey: 'k1', imageBase64: Buffer.from('<html></html>').toString('base64') })).toThrow('photo_format');
   });
 
   it('addItem passes accountId+userId from req, not the body', async () => {

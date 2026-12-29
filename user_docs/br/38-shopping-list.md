@@ -57,6 +57,16 @@ Você também pode **pedir ao assistente de IA** para adicionar itens: abra a ab
 
 Cada item da lista tem uma caixa de seleção, um seletor de quantidade editável e um ícone para excluir. Os itens marcados vão para o fim da lista. Use **Limpar marcados** (canto superior direito da tela) para remover de uma vez tudo o que você já marcou.
 
+## Link e foto
+
+Quer exatamente aquela luminária, e não outra qualquer? Anexe ao item a página da loja ou uma foto.
+
+- Toque em **+ Preço** (ou no preço) abaixo de um item, ou abra **Adicionar item**, para chegar à ficha do item.
+- **Link** — cole o endereço da página do produto. O nome da loja aparece abaixo do item; um toque abre a página. Se, ao adicionar, você colar um endereço junto com o nome, o app passa o endereço sozinho para o link.
+- **Foto** — tire com a câmera ou escolha na galeria. Uma imagem pequena aparece ao lado do item; toque nela para ver em tamanho grande. Uma foto por item.
+
+O link e a foto são vistos por todos os membros da conta e por quem tiver o link da lista (só pode ver). Sem internet, os dois ficam salvos no celular e são enviados quando a conexão voltar. Em uma conta com criptografia só há o link: uma foto não poderia ser criptografada.
+
 ## Preços e totais
 
 Quer saber quanto as compras vão custar antes de chegar ao caixa? Coloque preço nos itens.

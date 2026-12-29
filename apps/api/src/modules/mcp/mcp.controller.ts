@@ -15,6 +15,7 @@ import { PublicAnalyticsService } from '../public-api/public-analytics.service';
 import { PublicApiAuthorizer } from '../public-api/public-api-authorizer.service';
 import { PublicExpenseWriteAdapter } from '../public-api/public-expense-write.adapter';
 import { PublicIncomeWriteAdapter } from '../public-api/public-income-write.adapter';
+import { ShoppingListPhotoService } from '../shopping-list/shopping-list-photo.service';
 import { ShoppingListService } from '../shopping-list/shopping-list.service';
 import { authenticateMcp } from './mcp-auth';
 import { createMcpServer } from './mcp-server.factory';
@@ -52,6 +53,7 @@ export class McpController {
     private readonly expenseWriter: PublicExpenseWriteAdapter,
     private readonly incomeWriter: PublicIncomeWriteAdapter,
     private readonly shopping: ShoppingListService,
+    private readonly shoppingPhotos: ShoppingListPhotoService,
     private readonly cache: CacheService,
   ) {}
 
@@ -83,6 +85,7 @@ export class McpController {
       expenseWriter: this.expenseWriter,
       incomeWriter: this.incomeWriter,
       shopping: this.shopping,
+      shoppingPhotos: this.shoppingPhotos,
       cache: this.cache,
     });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });

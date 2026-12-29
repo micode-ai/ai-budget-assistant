@@ -55,6 +55,16 @@ Toca **Añadir artículo** para abrir el panel de añadir. Puedes añadir un art
 
 También puedes **pedirle al asistente de IA** que añada artículos: abre la pestaña **Chat** y di algo como «añade leche y pan a mi lista de la compra». Los artículos se añaden a tu lista activa al instante, sin confirmación.
 
+## Enlace y foto
+
+¿Quieres esa lámpara y no otra? Añade al artículo la página de la tienda o una foto.
+
+- Toca **+ Precio** (o el precio) debajo de un artículo, o abre **Añadir artículo**, para llegar a la ficha del artículo.
+- **Enlace** — pega la dirección de la página del producto. Debajo del artículo aparece el nombre de la tienda; al tocarlo se abre la página. Si al añadir un artículo pegas una dirección junto con el nombre, la app la pasa sola al enlace.
+- **Foto** — hazla con la cámara o elígela de la galería. Junto al artículo aparece una imagen pequeña; tócala para verla grande. Una foto por artículo.
+
+El enlace y la foto los ven todos los miembros de la cuenta y quienes tengan el enlace de la lista (solo pueden mirar). Sin internet, ambos se guardan en el teléfono y se envían al recuperar la conexión. En una cuenta con cifrado solo hay enlace: una foto no se podría cifrar.
+
 ## Precios y totales
 
 ¿Quieres saber cuánto costará la compra antes de llegar a la caja? Ponle precio a los artículos.

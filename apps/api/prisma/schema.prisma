@@ -1096,6 +1096,10 @@ model ShoppingListItem {
   /// Price per unit the user typed in, in the account's currency. Null = not priced.
   unitPrice      Decimal? @map("unit_price") @db.Decimal(12, 2)
   note           String?
+  /// http(s) page of the product.
+  linkUrl        String?  @map("link_url")
+  /// Id of the current photo (made by the client, new on every replace). Null = no photo.
+  photoKey       String?  @map("photo_key")
   isChecked      Boolean  @default(false) @map("is_checked")
   addedByUserId  String   @map("added_by_user_id")
   sortOrder      Int      @default(0) @map("sort_order")
@@ -1106,10 +1110,23 @@ model ShoppingListItem {
 
   account      Account      @relation(fields: [accountId], references: [id], onDelete: Cascade)
   shoppingList ShoppingList @relation(fields: [shoppingListId], references: [id], onDelete: Cascade)
+  photo        ShoppingListItemPhoto?
 
   @@unique([accountId, clientId])
   @@index([shoppingListId, isChecked])
   @@map("shopping_list_items")
+}
+
+/// The image behind ShoppingListItem.photoKey. Its own table so list reads never load it.
+model ShoppingListItemPhoto {
+  itemId    String   @id @map("item_id")
+  mimeType  String   @map("mime_type")
+  data      Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+
+  item ShoppingListItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+
+  @@map("shopping_list_item_photos")
 }
 
 // "My weekly staples" — a named, ordered set of item labels a member can

@@ -197,6 +197,12 @@ export class EncryptionService {
       // limit itself from tier 2. The bump makes devices drop their cached copies.
       const budgetsWithLimits = { accountId, periodOverrides: { some: {} } };
       if (dto.tier >= 1) {
+        // Item photos are never encrypted, so an encrypted account keeps none (ABA-1100).
+        await tx.shoppingListItemPhoto.deleteMany({ where: { item: { accountId } } });
+        await tx.shoppingListItem.updateMany({
+          where: { accountId, photoKey: { not: null } },
+          data: { photoKey: null, syncVersion: { increment: 1 } },
+        });
         await tx.budget.updateMany({ where: budgetsWithLimits, data: { syncVersion: { increment: 1 } } });
         if (dto.tier >= 2) {
           await tx.budgetPeriodOverride.deleteMany({ where: { budget: { accountId } } });

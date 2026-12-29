@@ -154,6 +154,16 @@ the REST DTO (`validatePublicBody`) and written through the REST adapter — nev
 There is no in-app confirmation: MCP clients confirm non-read-only tools, so the annotations must be honest —
 `update` and `delete` effects are `destructiveHint`, only `create` is not.
 
+**A photo arrives as an address, never as bytes (ABA-1100).** `/mcp` takes at most 128 KB and a model cannot
+copy a picture from the chat, so `add_shopping_items` and `update_shopping_item` take `photo_url` and the
+server downloads it with `fetchPublicFile` (`common/utils/fetch-public-file.ts`). That address is chosen by a
+possibly prompt-injected assistant, so: https on 443 only; the address is checked inside the socket's own
+`lookup`, because checking the name first and connecting later lets a changing DNS answer through; literal
+addresses are checked separately, since they never reach `lookup`; every redirect is checked again; size
+and total time are capped; the type comes from the bytes. Any new server-side download of a user's address
+goes through this function. A failed photo never costs the item on add (`photos_failed`); on update it is an
+error and nothing changes.
+
 **The write budget fails closed.** On top of one rate-limit unit per call, every change costs one unit of a
 per-grant budget (60 changes, 20 deletions per 10 minutes, `mcp:w:`/`mcp:d:` keys): a prompt-injected
 assistant (instructions hidden in a merchant name, a note, a receipt line another member wrote) could
@@ -262,6 +272,8 @@ touched.
 - `grantAccountAccess` shows `read_write` only for `expenses:write`.
 
 ## History
+
+[ABA-1100](https://github.com/micode-ai/ai-budget-assistant/issues/1143): `create_shopping_list`; `link` and `photo_url` on shopping items.
 
 [ABA-991](https://github.com/micode-ai/ai-budget-assistant/issues/1032): the ABA-989/990 views and shopping writes also served on `/public/v1` (see
 [public-api](public-api.md)); shopping writes moved to `public-shopping-write.ts`, shared by both surfaces.

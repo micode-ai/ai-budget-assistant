@@ -30,6 +30,7 @@ describe('shopping-list row mappers', () => {
     const item = rowToShoppingListItem({
       id: 'i1', account_id: 'a1', shopping_list_id: 'l1', client_id: 'ci1',
       canonical_name: null, raw_label: 'Milk', quantity: 2, unit_price: 3.49, note: null,
+      link_url: 'https://shop.pl/1', photo_key: 'k1', photo_pending: 1, link_pending: 0,
       is_checked: 1, added_by_user_id: 'u1', sort_order: 0,
       is_deleted: 0, sync_status: 'synced', sync_version: 1,
       created_at: 1000, updated_at: 2000,
@@ -38,6 +39,7 @@ describe('shopping-list row mappers', () => {
     expect(item.quantity).toBe(2);
     expect(item.unitPrice).toBe(3.49);
     expect(item.isChecked).toBe(true);
+    expect(item).toMatchObject({ linkUrl: 'https://shop.pl/1', photoKey: 'k1' });
     expect(item.canonicalName).toBeNull();
     expect(item.shoppingListId).toBe('l1');
   });
@@ -46,6 +48,7 @@ describe('shopping-list row mappers', () => {
     const item = rowToShoppingListItem({
       id: 'i2', account_id: 'a1', shopping_list_id: 'l1', client_id: 'ci2',
       canonical_name: null, raw_label: 'Bread', quantity: 1, unit_price: null, note: null,
+      link_url: null, photo_key: null, photo_pending: 0, link_pending: 0,
       is_checked: 0, added_by_user_id: 'u1', sort_order: 1,
       is_deleted: 0, sync_status: 'synced', sync_version: 0,
       created_at: 1000, updated_at: 2000,

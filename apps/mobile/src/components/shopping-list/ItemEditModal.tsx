@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, TextInput, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, Modal, ScrollView, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
@@ -7,8 +7,11 @@ import type { ShoppingItemPriceHint, ShoppingListItem } from '@budget/shared-typ
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { api } from '@/services/api';
 import { lineTotal, parsePriceInput } from '@/features/shopping-list/listTotals';
+import { parseLinkInput, splitPastedLink } from '@/features/shopping-list/itemLink';
+import { useItemPhoto } from '@/features/shopping-list/useItemPhoto';
 import { priceTagToFields } from '@/features/shopping-list/priceTag';
 import { usePriceTagScan, type PriceTagSource } from '@/features/shopping-list/usePriceTagScan';
+import { ItemPhotoField } from './ItemPhotoField';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
@@ -22,25 +25,36 @@ export interface ItemEditPatch {
   rawLabel?: string;
   unitPrice?: number | null;
   note?: string | null;
+  linkUrl?: string | null;
+  /** JPEG base64 of a new photo; null removes the photo. */
+  photoBase64?: string | null;
 }
 
 interface ItemEditModalProps {
   state: ItemEditState;
   currency: string;
-  onCreate: (fields: { rawLabel: string; unitPrice: number | null; note: string | null }) => void;
+  /** False on an encrypted account: a photo could not be encrypted there. */
+  photosAllowed: boolean;
+  onCreate: (fields: {
+    rawLabel: string;
+    unitPrice: number | null;
+    note: string | null;
+    linkUrl: string | null;
+    photoBase64: string | null;
+  }) => void;
   onUpdate: (itemId: string, patch: ItemEditPatch) => void;
   onClose: () => void;
   bottomInset: number;
 }
 
 /**
- * Bottom sheet for a shopping-list item's name, price per unit and note — for a
+ * Bottom sheet for a shopping-list item's name, price per unit, link, photo and note — for a
  * new item or an existing one. "Scan price tag" photographs a shelf tag and
- * fills all three fields for the user to confirm (nothing is saved until Save).
+ * fills name, price and note for the user to confirm (nothing is saved until Save).
  * For a product already bought and scanned on a receipt, an unpriced item also
  * gets a one-tap "last paid" hint. Offline, neither appears; typing still works.
  */
-export function ItemEditModal({ state, currency, onCreate, onUpdate, onClose, bottomInset }: ItemEditModalProps) {
+export function ItemEditModal({ state, currency, photosAllowed, onCreate, onUpdate, onClose, bottomInset }: ItemEditModalProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -50,6 +64,10 @@ export function ItemEditModal({ state, currency, onCreate, onUpdate, onClose, bo
   const [name, setName] = useState('');
   const [price, setPrice] = useState('');
   const [note, setNote] = useState('');
+  const [link, setLink] = useState('');
+  // undefined = untouched, null = removed, string = a new photo (sent on Save).
+  const [newPhoto, setNewPhoto] = useState<string | null | undefined>(undefined);
+  const savedPhotoUri = useItemPhoto(item?.id ?? null, item?.photoKey ?? null);
   const [hint, setHint] = useState<ShoppingItemPriceHint | null>(null);
 
   const runScan = async (source: PriceTagSource) => {
@@ -79,6 +97,8 @@ export function ItemEditModal({ state, currency, onCreate, onUpdate, onClose, bo
     setName(item?.rawLabel ?? '');
     setPrice(item?.unitPrice != null ? String(item.unitPrice) : '');
     setNote(item?.note ?? '');
+    setLink(item?.linkUrl ?? '');
+    setNewPhoto(undefined);
     setHint(null);
     if (state?.mode === 'create' && state.autoScan) {
       runScan(state.autoScan);
@@ -102,22 +122,35 @@ export function ItemEditModal({ state, currency, onCreate, onUpdate, onClose, bo
 
   const parsedPrice = parsePriceInput(price);
   const priceValid = parsedPrice !== undefined;
-  const canSave = priceValid && name.trim().length > 0 && !isScanning;
+  // A saved link left as it is never blocks saving, whoever wrote it.
+  const savedLink = item?.linkUrl ?? null;
+  const parsedLink = savedLink && link.trim() === savedLink ? savedLink : parseLinkInput(link);
+  const canSave = priceValid && parsedLink !== undefined && name.trim().length > 0 && !isScanning;
   const quantity = item?.quantity ?? 1;
   const preview =
     typeof parsedPrice === 'number' && quantity !== 1 ? lineTotal({ unitPrice: parsedPrice, quantity }) : null;
 
   const handleSave = () => {
-    if (!state || !canSave || parsedPrice === undefined) return;
-    const trimmedName = name.trim();
+    if (!state || !canSave || parsedPrice === undefined || parsedLink === undefined) return;
+    // A shop's "share" text pasted as the name: its address belongs in the link field.
+    const pasted = parsedLink === null ? splitPastedLink(name) : { label: name.trim(), linkUrl: parsedLink };
+    const trimmedName = pasted.label;
     const trimmedNote = note.trim() || null;
     if (state.mode === 'create') {
-      onCreate({ rawLabel: trimmedName, unitPrice: parsedPrice, note: trimmedNote });
+      onCreate({
+        rawLabel: trimmedName,
+        unitPrice: parsedPrice,
+        note: trimmedNote,
+        linkUrl: pasted.linkUrl,
+        photoBase64: newPhoto ?? null,
+      });
     } else {
       const patch: ItemEditPatch = {};
       if (trimmedName !== state.item.rawLabel) patch.rawLabel = trimmedName;
       if (parsedPrice !== state.item.unitPrice) patch.unitPrice = parsedPrice;
       if (trimmedNote !== (state.item.note ?? null)) patch.note = trimmedNote;
+      if (pasted.linkUrl !== (state.item.linkUrl ?? null)) patch.linkUrl = pasted.linkUrl;
+      if (newPhoto !== undefined && (newPhoto || state.item.photoKey)) patch.photoBase64 = newPhoto;
       if (Object.keys(patch).length > 0) onUpdate(state.item.id, patch);
     }
     onClose();
@@ -133,89 +166,115 @@ export function ItemEditModal({ state, currency, onCreate, onUpdate, onClose, bo
             {t(state?.mode === 'create' ? 'shoppingList.newItemTitle' : 'shoppingList.editItemTitle')}
           </Text>
 
-          <View style={styles.scanRow}>
-            <TouchableOpacity
-              style={styles.scanBtn}
-              onPress={() => runScan('camera')}
-              disabled={isScanning}
-              accessibilityRole="button"
-            >
-              {isScanning ? (
-                <ActivityIndicator size="small" color={theme.colors.primary} />
-              ) : (
-                <Ionicons name="scan-outline" size={18} color={theme.colors.primary} />
-              )}
-              <Text style={styles.scanBtnText} numberOfLines={1}>
-                {t(isScanning ? 'shoppingList.scanningTag' : 'shoppingList.scanTag')}
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.galleryBtn}
-              onPress={() => runScan('gallery')}
-              disabled={isScanning}
-              accessibilityRole="button"
-              accessibilityLabel={t('shoppingList.scanTagFromGallery')}
-            >
-              <Ionicons name="images-outline" size={20} color={theme.colors.primary} />
-            </TouchableOpacity>
-          </View>
+          <ScrollView style={styles.scroll} keyboardShouldPersistTaps="handled">
+            <View style={styles.scanRow}>
+              <TouchableOpacity
+                style={styles.scanBtn}
+                onPress={() => runScan('camera')}
+                disabled={isScanning}
+                accessibilityRole="button"
+              >
+                {isScanning ? (
+                  <ActivityIndicator size="small" color={theme.colors.primary} />
+                ) : (
+                  <Ionicons name="scan-outline" size={18} color={theme.colors.primary} />
+                )}
+                <Text style={styles.scanBtnText} numberOfLines={1}>
+                  {t(isScanning ? 'shoppingList.scanningTag' : 'shoppingList.scanTag')}
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                style={styles.galleryBtn}
+                onPress={() => runScan('gallery')}
+                disabled={isScanning}
+                accessibilityRole="button"
+                accessibilityLabel={t('shoppingList.scanTagFromGallery')}
+              >
+                <Ionicons name="images-outline" size={20} color={theme.colors.primary} />
+              </TouchableOpacity>
+            </View>
 
-          <Text style={styles.fieldLabel}>{t('shoppingList.itemName')}</Text>
-          <TextInput
-            style={styles.input}
-            value={name}
-            onChangeText={setName}
-            placeholder={t('shoppingList.itemNamePlaceholder')}
-            placeholderTextColor={theme.colors.textTertiary}
-            autoCapitalize="sentences"
-          />
-
-          <Text style={styles.fieldLabel}>{t('shoppingList.priceTitle')}</Text>
-          <View style={styles.inputRow}>
+            <Text style={styles.fieldLabel}>{t('shoppingList.itemName')}</Text>
             <TextInput
-              style={styles.priceInput}
-              value={price}
-              onChangeText={setPrice}
-              placeholder={t('shoppingList.pricePlaceholder')}
+              style={styles.input}
+              value={name}
+              onChangeText={setName}
+              placeholder={t('shoppingList.itemNamePlaceholder')}
               placeholderTextColor={theme.colors.textTertiary}
-              keyboardType="decimal-pad"
-              autoFocus={state?.mode === 'edit'}
-              accessibilityLabel={t('shoppingList.priceTitle')}
+              autoCapitalize="sentences"
             />
-            <Text style={styles.currency}>{currency}</Text>
-          </View>
-          {!priceValid && <Text style={styles.error}>{t('shoppingList.priceInvalid')}</Text>}
-          {preview != null && (
-            <Text style={styles.preview}>
-              {t('shoppingList.priceLinePreview', { qty: quantity, total: formatCurrency(preview, currency) })}
-            </Text>
-          )}
-          {hint && price.trim() === '' && (
-            <TouchableOpacity
-              style={styles.hintChip}
-              onPress={() => setPrice(String(hint.unitPrice))}
-              accessibilityRole="button"
-            >
-              <Text style={styles.hintText} numberOfLines={2}>
-                {hint.merchant
-                  ? t('shoppingList.priceHintAt', {
-                      price: formatCurrency(hint.unitPrice, currency),
-                      merchant: hint.merchant,
-                    })
-                  : t('shoppingList.priceHint', { price: formatCurrency(hint.unitPrice, currency) })}
-              </Text>
-            </TouchableOpacity>
-          )}
 
-          <Text style={styles.fieldLabel}>{t('shoppingList.itemNote')}</Text>
-          <TextInput
-            style={[styles.input, styles.noteInput]}
-            value={note}
-            onChangeText={setNote}
-            placeholder={t('shoppingList.itemNotePlaceholder')}
-            placeholderTextColor={theme.colors.textTertiary}
-            multiline
-          />
+            <Text style={styles.fieldLabel}>{t('shoppingList.priceTitle')}</Text>
+            <View style={styles.inputRow}>
+              <TextInput
+                style={styles.priceInput}
+                value={price}
+                onChangeText={setPrice}
+                placeholder={t('shoppingList.pricePlaceholder')}
+                placeholderTextColor={theme.colors.textTertiary}
+                keyboardType="decimal-pad"
+                autoFocus={state?.mode === 'edit'}
+                accessibilityLabel={t('shoppingList.priceTitle')}
+              />
+              <Text style={styles.currency}>{currency}</Text>
+            </View>
+            {!priceValid && <Text style={styles.error}>{t('shoppingList.priceInvalid')}</Text>}
+            {preview != null && (
+              <Text style={styles.preview}>
+                {t('shoppingList.priceLinePreview', { qty: quantity, total: formatCurrency(preview, currency) })}
+              </Text>
+            )}
+            {hint && price.trim() === '' && (
+              <TouchableOpacity
+                style={styles.hintChip}
+                onPress={() => setPrice(String(hint.unitPrice))}
+                accessibilityRole="button"
+              >
+                <Text style={styles.hintText} numberOfLines={2}>
+                  {hint.merchant
+                    ? t('shoppingList.priceHintAt', {
+                        price: formatCurrency(hint.unitPrice, currency),
+                        merchant: hint.merchant,
+                      })
+                    : t('shoppingList.priceHint', { price: formatCurrency(hint.unitPrice, currency) })}
+                </Text>
+              </TouchableOpacity>
+            )}
+
+            <Text style={styles.fieldLabel}>{t('shoppingList.itemLink')}</Text>
+            <TextInput
+              style={styles.input}
+              value={link}
+              onChangeText={setLink}
+              placeholder="https://"
+              placeholderTextColor={theme.colors.textTertiary}
+              keyboardType="url"
+              autoCapitalize="none"
+              autoCorrect={false}
+              accessibilityLabel={t('shoppingList.itemLink')}
+            />
+            {parsedLink === undefined && <Text style={styles.error}>{t('shoppingList.linkInvalid')}</Text>}
+
+            {photosAllowed && (
+              <ItemPhotoField
+                uri={newPhoto ? `data:image/jpeg;base64,${newPhoto}` : savedPhotoUri}
+                hasPhoto={newPhoto !== undefined ? newPhoto !== null : !!item?.photoKey}
+                label={name}
+                onPick={setNewPhoto}
+                onRemove={() => setNewPhoto(null)}
+              />
+            )}
+
+            <Text style={styles.fieldLabel}>{t('shoppingList.itemNote')}</Text>
+            <TextInput
+              style={[styles.input, styles.noteInput]}
+              value={note}
+              onChangeText={setNote}
+              placeholder={t('shoppingList.itemNotePlaceholder')}
+              placeholderTextColor={theme.colors.textTertiary}
+              multiline
+            />
+          </ScrollView>
 
           <View style={styles.actions}>
             <TouchableOpacity style={styles.cancelBtn} onPress={onClose}>
@@ -243,7 +302,9 @@ const createStyles = (theme: Theme) => ({
     borderTopLeftRadius: theme.borderRadius['2xl'],
     borderTopRightRadius: theme.borderRadius['2xl'],
     padding: theme.spacing[6],
+    maxHeight: '90%' as const,
   },
+  scroll: { flexGrow: 0, flexShrink: 1 },
   handle: {
     width: 36,
     height: 4,

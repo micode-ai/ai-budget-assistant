@@ -26,6 +26,7 @@ const mockPrisma: any = {
     updateMany: jest.fn(),
   },
   shoppingListItem: {
+    findUnique: jest.fn(),
     upsert: jest.fn(),
     findFirst: jest.fn(),
     findMany: jest.fn(),

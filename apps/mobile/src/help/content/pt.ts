@@ -5360,6 +5360,16 @@ Também pode **pedir ao assistente de IA** para adicionar artigos: abra o separa
 
 Cada artigo da lista tem uma caixa de verificação, um seletor de quantidade editável e um ícone para eliminar. Os artigos marcados descem para o fim da lista. Use **Limpar marcados** (no canto superior direito do ecrã) para remover de uma vez tudo o que já marcou.
 
+## Ligação e fotografia
+
+Quer exatamente aquele candeeiro e não outro qualquer? Junte ao artigo a página da loja ou uma fotografia.
+
+- Toque em **+ Preço** (ou no preço) por baixo de um artigo, ou abra **Adicionar artigo**, para chegar à ficha do artigo.
+- **Ligação** — cole o endereço da página do produto. O nome da loja aparece por baixo do artigo; um toque abre a página. Se, ao adicionar, colar um endereço juntamente com o nome, a aplicação passa-o sozinha para a ligação.
+- **Fotografia** — tire-a com a câmara ou escolha-a na galeria. Aparece uma imagem pequena ao lado do artigo; toque nela para a ver em grande. Uma fotografia por artigo.
+
+A ligação e a fotografia são vistas por todos os membros da conta e por quem tiver a ligação da lista (só pode ver). Sem internet, ambas ficam guardadas no telemóvel e são enviadas quando a ligação voltar. Numa conta com encriptação só há a ligação: uma fotografia não poderia ser encriptada.
+
 ## Preços e totais
 
 Quer saber quanto vão custar as compras antes de chegar à caixa? Atribua um preço aos artigos.
@@ -6040,7 +6050,7 @@ Quando uma aplicação tem várias contas, indica-nos a que conta se refere cada
 - **Ver quem deve a quem: nomes, montantes e reembolsos** — a aplicação pode ler as dívidas que registou: quem emprestou a quem, os montantes, os reembolsos e os prazos.
 - **Ver as suas listas de compras** — a aplicação pode ler as suas listas de compras e os respetivos artigos.
 - **Ver os seus objetivos de poupança e o progresso** — a aplicação pode ler os seus objetivos com o montante pretendido, o valor poupado e o prazo.
-- **Adicionar, assinalar, alterar e remover artigos das listas de compras** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
+- **Criar listas de compras; adicionar, assinalar, alterar e remover os respetivos artigos** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
 
 Qualquer aplicação ligada pode ver também o nome, o tipo e a moeda das contas que marcou, bem como o seu nome. Nunca recebe o seu endereço de e-mail e nunca pode ver uma conta que não tenha marcado.
 
@@ -6085,7 +6095,7 @@ Por predefinição, um assistente tem acesso **só de leitura**: pode ler as des
 
 Se ligou um assistente antes de dezembro de 2026, ele ainda não vê as dívidas, as listas de compras nem os objetivos. Volte a ligá-lo no assistente (no Claude: remova o conector e adicione-o novamente) e autorize as novas permissões.
 
-**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
+**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Também pode criar uma lista de compras e dar a um artigo uma ligação e uma fotografia; a fotografia tem de ser o endereço web público de uma imagem, uma imagem da conversa não pode ser passada. Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
 
 Para cortar o acesso a um assistente, abra **Definições → Aplicações ligadas** e toque em **Desligar** ao lado dele. Perde o acesso de imediato.
 

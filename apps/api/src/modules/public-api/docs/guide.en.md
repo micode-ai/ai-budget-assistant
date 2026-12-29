@@ -330,7 +330,7 @@ Read-only views of the rest of the user's budget, plus shopping-list writes. The
 - **Tags and projects** (scope `expenses:read`): `GET /public/v1/tags`, `GET /public/v1/projects` — the ids for `tag_ids` and `project_id`.
 - **Debts** (scope `debts:read`): `GET /public/v1/debts` — lent and borrowed money with repayments, `totals` per currency.
 - **Savings goals** (scope `goals:read`): `GET /public/v1/savings-goals`.
-- **Shopping lists** (scope `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. With `shopping:write`: `POST /public/v1/shopping-lists/items` adds items (an optional `Idempotency-Key` makes a retry safe), `PATCH` and `DELETE /public/v1/shopping-list-items/{id}` change or remove one item.
+- **Shopping lists** (scope `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. With `shopping:write`: `POST /public/v1/shopping-lists` creates a list, `POST /public/v1/shopping-lists/items` adds items, each with an optional product `link` and `photo_url` (an optional `Idempotency-Key` makes a retry safe), `PATCH` and `DELETE /public/v1/shopping-list-items/{id}` change or remove one item.
 - Every list here returns at most 200 rows and says when it was cut (`total`, `items_truncated`, `price_points_truncated`). Boolean query parameters take `true` or `false`.
 
 ```bash

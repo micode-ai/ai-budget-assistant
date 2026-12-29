@@ -1038,10 +1038,9 @@ Toque no círculo de uma despesa para marcá-la como conferida com o seu banco. 
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Mercado, Transporte, Compras, Entretenimento, Saúde e academia, Contas e serviços, Educação, Viagens, Café e bebidas, Assinaturas, Roupas, Cuidados pessoais
    - Toque em **Todas…** (no começo da linha) para abrir a lista completa com busca e **Nova categoria**
-8. Pesquise e selecione **Tags** (por exemplo, #chá, #cerveja, #mercado) — opcional
-9. Selecione **Adicionar ao projeto** (por exemplo, “Férias”) — opcional
-10. Toque em **Dividir despesa** para dividir a despesa entre várias categorias — opcional
-11. Toque em **Salvar despesa**
+8. Em **Refere-se a**, escolha para quem ou para o que é a despesa: um filho, um pet, um carro ou um projeto — opcional
+9. Em **Adicionar**, abra o que mais precisar: **Pago com**, **Tags**, **Gorjeta**, **Localização**, **Consumo**, **Repetir**, **Dividir despesa** ou **Emprestar dinheiro** — opcional
+10. Toque em **Salvar despesa**
 
 ### Categorias
 
@@ -1190,6 +1189,10 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Excluir** — remove a despesa (com confirmação)
 - **Mover para outra conta** — para um gasto lançado na conta errada. Se essa loja quase sempre é lançada em outra das suas contas, o app sugere essa conta sozinho — logo depois de salvar e na tela do gasto: toque em **Mover**, ou em ✕ se estiver no lugar certo (aí o app para de perguntar sobre essa loja nesta conta)
 
+### Editar uma despesa
+
+Toque em **Editar** para abrir o formulário. **Refere-se a** mostra em um só lugar para quem ou para o que é a despesa: um filho, um pet, um carro ou um projeto. Toque em um nome para escolhê-lo; para um pet ou um carro, o tipo de despesa abre logo abaixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é salvo até você tocar em **Salvar**, e **Cancelar** desfaz as alterações. Os documentos são a exceção: o arquivo é enviado assim que você o escolhe. O pet, o carro e o consumo precisam de internet; se não foi possível salvá-los, o app avisa e o formulário continua aberto.
+
 ## Detalhes da receita
 
 Toque em qualquer receita para ver os detalhes:
@@ -1256,7 +1259,7 @@ Quando pagar em um restaurante, digite a conta como valor e preencha o campo opc
 
 ## Registrar como você pagou
 
-Abaixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
+Em **Adicionar**, toque em **Pago com** e escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro**; para um cartão você pode digitar o nome (ex.: Visa 1234). Toque de novo na opção para limpar. A forma aparece na despesa e a Análise mostra **Por forma de pagamento** assim que houver uma despesa marcada.
 
 **Preenchido para você.** Um cupom escaneado preenche a forma de pagamento com o que está impresso (dinheiro, cartão, BLIK) e, quando o comprovante da maquininha mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confira antes de salvar. A importação de extratos e as notificações do banco capturadas marcam pagamentos com cartão como **Cartão** e transferências e BLIK como **Transferência**. Saques e o que não estiver claro ficam em branco, e uma forma que você escolheu nunca é substituída.
 
@@ -1967,6 +1970,8 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 A aba Análise lista suas assinaturas, despesas recorrentes, parcelas e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta se marca sozinha quando você registra um pagamento com o mesmo nome e um valor parecido (dentro de cerca de um quarto), inclusive os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica isso, mas continua em aberto. As contas atrasadas ficam destacadas; toque em uma linha para abri-la.
 
 Uma despesa recorrente funciona diferente: a conta é marcada assim que chega um pagamento com o mesmo nome, qualquer que seja o valor, porque água, luz ou gás mudam todo mês. Enquanto não estiver paga, **Registrar** ao lado abre o formulário da despesa com o valor anterior.
+
+Se um pagamento de um plano já está nas suas despesas, a linha mostra essa despesa e o botão **Vincular**. Toque nele para ligar os dois. Se a despesa também se repete todo mês, o app oferece parar a repetição, para que a conta não entre duas vezes.
 
 ## Essencial e flexível
 
@@ -3056,7 +3061,15 @@ Descubra se uma conta de consumo subiu porque você consumiu mais ou porque o pr
 
 **Adicionando uma leitura.** Abra uma despesa de conta de consumo — energia elétrica, gás, água ou aquecimento. Abaixo dos detalhes, toque em **Adicionar consumo (kWh, m³, GJ)**, escolha o tipo, informe o consumo da conta e a unidade e, se você paga contas de mais de um lugar, opcionalmente um **Imóvel** (por exemplo, “Apartamento” ou “Casa de campo”). O app calcula o preço por unidade a partir do valor da despesa. Para alterar ou remover uma leitura, abra a despesa de novo. Uma despesa recém-adicionada precisa ser sincronizada primeiro; se isso ainda não aconteceu, o app pede para você tentar de novo daqui a pouco. Quem só pode visualizar uma conta compartilhada vê as leituras, mas não pode adicioná-las.
 
+**Preencher com a conta.** Toque em **Preencher com a conta** e escolha um documento já anexado à despesa, ou um PDF ou uma foto. A IA lê o consumo, o período, as leituras do medidor, as taxas fixas e cada linha da conta e coloca tudo no formulário; confira antes de salvar. Isso usa uma solicitação de IA, o arquivo só é enviado à IA quando você toca, e seu nome e endereço não ficam salvos com a leitura. Depois de salvar, a despesa mostra a tarifa, a data de fim do contrato e **Do que a conta é composta**. Aí você pode perguntar ao chat de IA, por exemplo, “por que minha conta de luz aumentou?” ou “quanto custa um kWh?”. O período define a que mês a conta pertence, e as taxas fixas não entram no preço unitário. Em contas com criptografia, não é possível ler documentos. Se a despesa veio de um recibo escaneado, **Recibo salvo** lê esse arquivo, sem precisar escolher de novo.
+
 **O que a tela mostra.** Para cada tipo: o preço por unidade mês a mês e o consumo. Quando o preço unitário do último mês fica mais de 10% acima da média dos três meses anteriores, um aviso informa isso. Quando um tipo tem um ano de leituras, cada mês é comparado com o mesmo mês do ano anterior — tanto o preço quanto o consumo. Com vários imóveis, escolha um no topo ou veja todos juntos. Os custos aparecem na sua moeda de exibição; uma conta em uma moeda cuja taxa de câmbio é desconhecida fica fora do custo, e a tela avisa. Despesas planejadas não são contadas.
+
+**Planos de pagamento.** Se um fornecedor (gás, luz, internet, aluguel, seguro…) enviou uma tabela de pagamentos, toque em **Adicionar plano** no topo desta tela. Preencha com uma foto ou PDF (uma solicitação de IA) ou defina pagamentos mensais iguais e depois altere qualquer data ou valor. As linhas marcadas já estão pagas e não criam despesa. Você paga ao fornecedor; o app avisa 3 dias antes, no dia e 1 e 7 dias depois se o pagamento continuar sem marcar. Toque em **O próximo já foi pago** para registrar a despesa, ou vincule uma que já esteja na lista. Os pagamentos pendentes contam na previsão do orçamento, no valor que você pode gastar hoje e na previsão de 30 dias. Se essa conta já se repete como despesa, o formulário oferece parar a repetição.
+
+**Contas por serviço.** O cartão do topo mostra quanto cada serviço custou nos últimos 12 meses: gás, energia, água, internet e o resto. Toque em um serviço para ver os meses. Pagamentos antecipados e contas sem consumo também contam; contas da categoria **Contas e serviços** sem serviço conhecido ficam em **Outro**. O mesmo cartão está em **Análises**. O serviço é reconhecido pelo fornecedor ou pela descrição, em qualquer categoria. Abra um serviço para ver as contas. Toque em uma conta para escolher outro serviço ou **Não é uma conta**: a escolha também vale para as outras contas desse fornecedor.
+
+**Despesas já registradas.** Se um pagamento do plano já está nas suas despesas, o plano mostra em **Despesas já registradas**. Marque as certas e toque em **Vincular selecionadas**: o pagamento fica pago e nenhuma segunda despesa é criada.
 
 ## Dados e relatórios
 
@@ -3522,7 +3535,7 @@ Allocation % = (Asset Value / Total Portfolio Value) x 100
 ## Criptografia de ponta a ponta
 URL: https://ai-budget.pl/help/br/encryption/
 
-> Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Todas as informações sensíveis são criptografadas no seu aparelho antes de serem enviadas ao servidor — ninguém além de você (e dos membros das suas contas compartilhadas) consegue lê-las.
+> Proteja seus dados financeiros com criptografia de ponta a ponta (E2EE). Os campos listados abaixo são criptografados no seu aparelho antes de serem enviados ao servidor — ninguém além de você (e dos membros da sua conta compartilhada) consegue lê-los.
 
 ## Visão geral
 
@@ -3556,7 +3569,7 @@ Para desbloquear:
 3. Digite sua frase secreta de criptografia
 4. Seus dados voltam a ficar legíveis
 
-No celular, uma tag ou um projeto novo ou renomeado em uma conta criptografada fica no aparelho até a criptografia ser desbloqueada e só então é enviado. Ele nunca é enviado como texto legível.
+Enquanto a criptografia está bloqueada, uma conta criptografada não envia nada legível. Ao salvar uma alteração, o app pede sua frase secreta. Se você escolher **Agora não**, a alteração fica só neste aparelho. Na web, não feche a página antes de desbloquear.
 
 ## O que é criptografado
 
@@ -3568,7 +3581,7 @@ A criptografia funciona em dois níveis:
 |---|---|
 | Descrições e notas das despesas | Sim |
 | Nomes de locais | Sim |
-| Dados dos recibos | Sim |
+| Itens e fotos dos recibos | Não |
 | Nomes de categorias | Sim |
 | Nomes de tags | Sim |
 | Nomes e descrições de projetos | Sim |
@@ -3580,6 +3593,8 @@ A criptografia funciona em dois níveis:
 Nos nomes obrigatórios (categorias, tags, projetos, orçamentos), o servidor recebe um código no lugar. Tudo o que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código em vez do nome.
 
 ### Nível 2 — Criptografia total (opcional)
+
+O nível 2 ainda não pode ser ativado no app.
 
 Tudo o que está no Nível 1, mais:
 
@@ -3596,10 +3611,12 @@ Tudo o que está no Nível 1, mais:
 Se você esqueceu a frase secreta, mas tem a Chave de recuperação:
 
 1. Abra **Configurações** > **Segurança**
-2. Toque em **Recuperar acesso**
+2. Toque em **Esqueceu a frase secreta?**
 3. Digite sua Chave de recuperação
 4. Defina uma nova frase secreta
 5. Uma nova Chave de recuperação é gerada — guarde-a de novo
+
+Uma chave de recuperação criada por uma versão anterior à 1.64 não funciona. Desbloqueie a criptografia, abra **Configurações** > **Segurança** e toque em **Criar uma nova chave de recuperação**.
 
 ## Redefinindo a criptografia
 
@@ -3617,8 +3634,8 @@ Quando a criptografia está ativada em uma conta compartilhada:
 
 - O **proprietário da conta** precisa conceder as chaves de criptografia a cada membro
 - Novos membros veem os metadados (valores, datas, categorias), mas **não conseguem ler os campos de texto criptografados** até o proprietário liberar o acesso
-- A concessão das chaves acontece quando o proprietário abre o app e aprova os membros pendentes
-- Quando um membro é **removido** de uma conta compartilhada, as chaves são trocadas por segurança — o membro removido não consegue mais descriptografar os dados novos
+- Cada membro configura primeiro a criptografia no próprio app. Depois, a chave é entregue automaticamente quando o proprietário desbloqueia a criptografia
+- Um membro **removido** perde o acesso à conta. A chave em si não muda
 
 ## Impacto nos recursos do app
 
@@ -5784,6 +5801,16 @@ Você também pode **pedir ao assistente de IA** para adicionar itens: abra a ab
 
 Cada item da lista tem uma caixa de seleção, um seletor de quantidade editável e um ícone para excluir. Os itens marcados vão para o fim da lista. Use **Limpar marcados** (canto superior direito da tela) para remover de uma vez tudo o que você já marcou.
 
+## Link e foto
+
+Quer exatamente aquela luminária, e não outra qualquer? Anexe ao item a página da loja ou uma foto.
+
+- Toque em **+ Preço** (ou no preço) abaixo de um item, ou abra **Adicionar item**, para chegar à ficha do item.
+- **Link** — cole o endereço da página do produto. O nome da loja aparece abaixo do item; um toque abre a página. Se, ao adicionar, você colar um endereço junto com o nome, o app passa o endereço sozinho para o link.
+- **Foto** — tire com a câmera ou escolha na galeria. Uma imagem pequena aparece ao lado do item; toque nela para ver em tamanho grande. Uma foto por item.
+
+O link e a foto são vistos por todos os membros da conta e por quem tiver o link da lista (só pode ver). Sem internet, os dois ficam salvos no celular e são enviados quando a conexão voltar. Em uma conta com criptografia só há o link: uma foto não poderia ser criptografada.
+
 ## Preços e totais
 
 Quer saber quanto as compras vão custar antes de chegar ao caixa? Coloque preço nos itens.
@@ -6436,7 +6463,7 @@ Quando um app tem várias contas, ele nos informa a qual conta cada solicitaçã
 - **Ver quem deve para quem: nomes, valores e pagamentos** — o app pode ler as dívidas que você registrou: quem emprestou para quem, os valores, os pagamentos e os prazos.
 - **Ver suas listas de compras** — o app pode ler suas listas de compras e os itens delas.
 - **Ver suas metas de economia e o progresso** — o app pode ler suas metas com o valor-alvo, o valor guardado e o prazo.
-- **Adicionar, marcar, alterar e remover itens das listas de compras** — oferecido só a um assistente de IA, sob a chave **Permitir alterações**.
+- **Criar listas de compras; adicionar, marcar, alterar e remover seus itens** — oferecido só a um assistente de IA, sob a chave **Permitir alterações**.
 
 Todo app conectado também pode ver o nome, o tipo e a moeda das contas que você marcou, além do seu nome. Ele nunca recebe seu endereço de e-mail e nunca pode ver uma conta que você não marcou.
 
@@ -6481,7 +6508,7 @@ Por padrão, um assistente tem acesso **somente leitura**: ele pode ler os gasto
 
 Se você conectou um assistente antes de dezembro de 2026, ele ainda não vê dívidas, listas de compras nem metas. Conecte-o de novo no assistente (no Claude: remova o conector e adicione-o outra vez) e permita as novas permissões.
 
-**Permitir alterações.** A página de conexão tem uma chave **Permitir alterações**, desligada por padrão. Com ela ligada, o assistente também pode adicionar, alterar e excluir gastos e receitas, e adicionar, marcar e remover itens das listas de compras — por exemplo, "adiciona 23,50 no Carrefour em mercado" ou "coloca leite e pão na lista". Ele pergunta antes de cada alteração, e o que ele adiciona mostra **Adicionado via** com o nome dele. Ele não pode alterar orçamentos, e contas com criptografia de texto continuam somente leitura. Para retirar a permissão, conecte o assistente de novo com a chave desligada.
+**Permitir alterações.** A página de conexão tem uma chave **Permitir alterações**, desligada por padrão. Com ela ligada, o assistente também pode adicionar, alterar e excluir gastos e receitas, e adicionar, marcar e remover itens das listas de compras — por exemplo, "adiciona 23,50 no Carrefour em mercado" ou "coloca leite e pão na lista". Ele também pode criar uma lista de compras e dar a um item um link e uma foto; a foto precisa ser o endereço público de uma imagem na web, uma imagem do chat não pode ser passada. Ele pergunta antes de cada alteração, e o que ele adiciona mostra **Adicionado via** com o nome dele. Ele não pode alterar orçamentos, e contas com criptografia de texto continuam somente leitura. Para retirar a permissão, conecte o assistente de novo com a chave desligada.
 
 Para cortar o acesso de um assistente, abra **Configurações → Apps conectados** e toque em **Desconectar** ao lado dele. Ele perde o acesso na hora.
 

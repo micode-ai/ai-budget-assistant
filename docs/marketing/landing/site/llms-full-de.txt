@@ -4416,10 +4416,9 @@ Tippe auf den Kreis bei einer Ausgabe, um sie als mit der Bank abgeglichen abzuh
 7. Wahle eine **Kategorie** aus den Chips:
    - Essen & Restaurants, Lebensmittel, Transport, Einkaufen, Unterhaltung, Gesundheit & Fitness, Rechnungen & Nebenkosten, Bildung, Reisen, Kaffee & Getranke, Abonnements, Kleidung, Korperpflege
    - Tippe auf **Alle…** (ganz vorn in der Reihe) für die vollständige Liste mit Suche und **Neue Kategorie**
-8. Suche und wahle **Tags** (z.B. #tee, #bier, #supermarkt) — optional
-9. Wahle **Zum Projekt hinzufugen** (z.B. "Urlaub") — optional
-10. Tippe auf **Ausgabe aufteilen**, um die Ausgabe auf mehrere Kategorien aufzuteilen — optional
-11. Tippe auf **Ausgabe speichern**
+8. Wähle unter **Betrifft**, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt — optional
+9. Öffne unter **Hinzufügen**, was du noch brauchst: **Bezahlt mit**, **Tags**, **Trinkgeld**, **Standort**, **Verbrauch**, **Wiederholen**, **Ausgabe aufteilen** oder **Geld verleihen** — optional
+10. Tippe auf **Ausgabe speichern**
 
 ### Kategorien
 
@@ -4568,6 +4567,10 @@ Tippe auf eine beliebige Ausgabe, um die vollstandigen Details anzuzeigen:
 - **Loschen** — die Ausgabe entfernen (mit Bestatigung)
 - **In ein anderes Konto verschieben** — für eine Ausgabe im falschen Konto. Wird dieses Geschäft fast immer in einem anderen deiner Konten erfasst, schlägt die App es von selbst vor — direkt nach dem Speichern und auf dem Ausgabenbildschirm: tippe auf **Verschieben** oder auf ✕, wenn alles stimmt (dann fragt die App für dieses Geschäft in diesem Konto nicht mehr)
 
+### Eine Ausgabe bearbeiten
+
+Tippe auf **Bearbeiten**, um das Formular zu öffnen. **Betrifft** zeigt an einer Stelle, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt. Tippe auf einen Namen, um ihn auszuwählen; bei Haustier und Auto öffnet sich darunter die Kostenart. Unter **Hinzufügen** findest du, was die Ausgabe noch nicht hat: Standort, Verbrauch, Wiederholung, Dokumente. Gespeichert wird erst mit **Speichern**, und **Abbrechen** verwirft die Änderungen. Ausnahme sind Dokumente: Eine Datei wird sofort nach der Auswahl hochgeladen. Haustier, Auto und Verbrauch brauchen eine Internetverbindung; konnten sie nicht gespeichert werden, sagt dir die App Bescheid und das Formular bleibt offen.
+
 ## Einkommensdetails
 
 Tippe auf einen beliebigen Einkommensentrag, um Details anzuzeigen:
@@ -4634,7 +4637,7 @@ Wenn du im Restaurant zahlst, gib die Rechnung als Betrag ein und fülle dann da
 
 ## Zahlungsart festhalten
 
-Wähle unter dem Betrag in der Zeile **Bezahlt mit** **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
+Tippe unter **Hinzufügen** auf **Bezahlt mit** und wähle **Bar**, **Karte**, **Überweisung** oder **Sonstiges**; bei einer Karte kannst du ihren Namen eingeben (z. B. Visa 1234). Erneutes Tippen hebt die Auswahl auf. Die Zahlungsart erscheint im Ausgabeneintrag, und die Analyse zeigt **Nach Zahlungsart**, sobald mindestens eine Ausgabe markiert ist.
 
 **Wird für dich ausgefüllt.** Ein gescannter Kassenbon füllt **Bezahlt mit** aus dem, was er druckt (bar, Karte, BLIK), und wenn der Terminalbeleg eine maskierte Kartennummer zeigt, auch die Karte (z. B. •1234); prüfe es vor dem Speichern. Ein Kontoauszugsimport und automatisch erfasste Bankbenachrichtigungen markieren Kartenzahlungen als **Karte**, Überweisungen, Lastschriften und BLIK als **Überweisung**. Bargeldabhebungen und alles Unklare bleiben leer, und eine selbst gewählte Zahlungsart wird nie ersetzt.
 
@@ -5344,6 +5347,8 @@ Hat das Konto ein Fahrzeug, zeigt die Karte **Fahrzeuge**, was jedes in den letz
 Die Registerkarte Analyse listet deine Abos, wiederkehrenden Ausgaben, Ratenzahlungen und geliehenen Schulden des aktuellen Monats nach Fälligkeit, mit der Summe, die noch zu zahlen ist. Eine Rechnung hakt sich selbst ab, wenn du eine Zahlung mit gleichem Namen und ähnlichem Betrag (etwa ein Viertel Abweichung) buchst, auch aus Bankbenachrichtigungen und Importen. Sieht eine Zahlung nur ähnlich aus, wird das vermerkt, die Zeile bleibt aber offen. Überfällige Rechnungen sind hervorgehoben; tippe auf eine Zeile, um sie zu öffnen.
 
 Eine wiederkehrende Ausgabe funktioniert anders: Ihre Rechnung hakt sich ab, sobald eine Zahlung mit demselben Namen eingeht, egal mit welchem Betrag, denn Wasser, Strom oder Gas kosten jeden Monat anders. Solange sie offen ist, öffnet **Erfassen** daneben das Ausgabenformular mit dem letzten Betrag.
+
+Ist eine Zahlung aus einem Zahlungsplan schon in deinen Ausgaben, zeigt die Zeile diese Ausgabe und die Schaltfläche **Verknüpfen**. Tippe darauf, um beide zu verbinden. Wiederholt sich die Ausgabe zusätzlich jeden Monat, bietet die App an, die Wiederholung zu beenden, damit die Rechnung nicht doppelt zählt.
 
 ## Notwendig und flexibel
 
@@ -6406,7 +6411,15 @@ Erkenne, ob eine Nebenkostenrechnung gestiegen ist, weil du mehr verbraucht hast
 
 **Verbrauch eintragen.** Öffne eine Ausgabe für Nebenkosten — Strom, Gas, Wasser oder Heizung. Tippe unter den Details auf **Verbrauch hinzufügen (kWh, m³, GJ)**, wähle die Art, gib den Verbrauch von der Rechnung und seine Einheit ein und optional ein **Objekt** (zum Beispiel „Wohnung“ oder „Ferienhaus“), wenn du Rechnungen für mehr als einen Ort bezahlst. Die App berechnet den Preis pro Einheit aus dem Betrag der Ausgabe. Um eine Angabe zu ändern oder zu entfernen, öffne die Ausgabe erneut. Eine neu angelegte Ausgabe muss zuerst synchronisiert werden; ist sie es noch nicht, bittet dich die App, es gleich noch einmal zu versuchen. Betrachter eines geteilten Kontos sehen die Angaben, können aber keine hinzufügen.
 
+**Aus der Rechnung ausfüllen.** Tippe auf **Aus der Rechnung ausfüllen** und wähle ein Dokument, das schon an der Ausgabe hängt, oder ein PDF bzw. Foto. Die KI liest Verbrauch, Zeitraum, Zählerstände, Fixkosten und jeden Posten der Rechnung und trägt sie ins Formular ein; prüfe sie vor dem Speichern. Das verbraucht eine KI-Anfrage, die Datei geht erst nach dem Tippen an die KI, und Name und Adresse werden nicht mit dem Verbrauch gespeichert. Nach dem Speichern zeigt die Ausgabe den Tarif, das Vertragsende und **Woraus die Rechnung besteht**. Danach kannst du den KI-Chat zum Beispiel fragen: „Warum ist meine Stromrechnung gestiegen?“ oder „Was kostet eine kWh?“. Der Zeitraum bestimmt, zu welchem Monat die Rechnung gehört, und Fixkosten zählen nicht zum Einheitspreis. In verschlüsselten Konten können Dokumente nicht gelesen werden. Stammt die Ausgabe aus einem gescannten Beleg, liest **Gespeicherter Beleg** diese Datei, ohne dass du sie erneut auswählst.
+
 **Was der Bildschirm zeigt.** Für jede Art: den Preis pro Einheit Monat für Monat und den Verbrauch. Liegt der Einheitspreis des letzten Monats um mehr als 10 % über dem Durchschnitt der drei Monate davor, weist ein Hinweis darauf hin. Sobald eine Art Angaben über ein ganzes Jahr hat, wird jeder Monat mit demselben Monat des Vorjahres verglichen — Preis und Verbrauch. Bei mehreren Objekten wählst du oben eines aus oder siehst alle zusammen. Die Kosten werden in deiner Anzeigewährung gezeigt; eine Rechnung in einer Währung mit unbekanntem Wechselkurs fließt nicht in die Kosten ein, und der Bildschirm sagt das. Geplante Ausgaben werden nicht mitgezählt.
+
+**Zahlungspläne.** Wenn dir ein Anbieter (Gas, Strom, Internet, Miete, Versicherung…) eine Zahlungstabelle gegeben hat, tippe oben auf diesem Bildschirm auf **Plan hinzufügen**. Fülle ihn aus einem Foto oder PDF aus (eine KI-Anfrage) oder lege gleiche Monatszahlungen fest und ändere danach jedes Datum und jeden Betrag. Abgehakte Zeilen sind schon bezahlt und erzeugen keine Ausgabe. Du bezahlst den Anbieter selbst; die App erinnert dich 3 Tage vorher, am Tag selbst sowie 1 und 7 Tage danach, wenn die Zahlung noch nicht markiert ist. Tippe auf **Nächste Zahlung ist bezahlt**, um die Ausgabe zu erfassen, oder verknüpfe eine schon vorhandene. Offene Zahlungen zählen in der Budgetprognose, im heute verfügbaren Betrag und in der 30-Tage-Prognose. Wiederholt sich dieselbe Rechnung schon als Ausgabe, bietet das Formular an, die Wiederholung zu stoppen.
+
+**Rechnungen nach Leistung.** Die obere Karte zeigt, was jede Leistung in den letzten 12 Monaten gekostet hat: Gas, Strom, Wasser, Internet und der Rest. Tippe auf eine Leistung, um die Monate zu sehen. Abschläge und Rechnungen ohne Verbrauch zählen mit; Rechnungen aus der Kategorie **Rechnungen & Versorgungsleistungen** ohne bekannte Leistung stehen unter **Sonstiges**. Dieselbe Karte findest du unter **Analysen**. Die Leistung wird am Anbieter oder an der Beschreibung erkannt, in jeder Kategorie. Öffne eine Leistung, um die einzelnen Rechnungen zu sehen. Tippe auf eine Rechnung, um eine andere Leistung oder **Keine Rechnung** zu wählen: Das gilt auch für weitere Rechnungen dieses Anbieters.
+
+**Bereits erfasste Ausgaben.** Ist eine Zahlung des Plans schon in deinen Ausgaben, zeigt der Plan sie unter **Bereits erfasste Ausgaben**. Hake die richtigen an und tippe auf **Auswahl verknüpfen**: Die Zahlung gilt als bezahlt, eine zweite Ausgabe entsteht nicht.
 
 ## Daten & Berichte
 
@@ -6870,7 +6883,7 @@ Anteil % = (Vermogenswert / Gesamtportfoliowert) x 100
 ## Ende-zu-Ende-Verschlusselung
 URL: https://ai-budget.pl/help/de/encryption/
 
-> Schutze deine Finanzdaten mit Ende-zu-Ende-Verschlusselung (E2EE). Alle sensiblen Informationen werden auf deinem Gerat verschlusselt, bevor sie an den Server gesendet werden — niemand ausser dir (und deinen gemeinsamen Kontomitgliedern) kann sie lesen.
+> Schutze deine Finanzdaten mit Ende-zu-Ende-Verschlusselung (E2EE). Die unten aufgeführten Felder werden auf deinem Gerät verschlüsselt, bevor sie an den Server gesendet werden — niemand außer dir (und den Mitgliedern deines gemeinsamen Kontos) kann sie lesen.
 
 ## Uberblick
 
@@ -6904,7 +6917,7 @@ Zum Entsperren:
 3. Gib deine Verschlusselungs-Passphrase ein
 4. Deine Daten werden wieder lesbar
 
-Auf dem Smartphone bleibt ein neuer oder umbenannter Tag bzw. ein neues oder umbenanntes Projekt eines verschlüsselten Kontos auf dem Gerät, bis die Verschlüsselung entsperrt ist, und wird erst danach gesendet. Es wird nie als lesbarer Text hochgeladen.
+Solange die Verschlüsselung gesperrt ist, wird aus einem verschlüsselten Konto nichts Lesbares gesendet. Beim Speichern einer Änderung fragt die App nach deiner Passphrase. Wählst du **Nicht jetzt**, bleibt die Änderung nur auf diesem Gerät. Schließe im Browser die Seite nicht, bevor du entsperrt hast.
 
 ## Was wird verschlusselt
 
@@ -6916,7 +6929,7 @@ Die Verschlusselung funktioniert in zwei Stufen:
 |---|---|
 | Ausgabenbeschreibungen und Notizen | Ja |
 | Standortnamen | Ja |
-| Belegdaten | Ja |
+| Belegpositionen und Belegfotos | Nein |
 | Kategorienamen | Ja |
 | Tag-Namen | Ja |
 | Projektnamen und -beschreibungen | Ja |
@@ -6928,6 +6941,8 @@ Die Verschlusselung funktioniert in zwei Stufen:
 Für Pflichtnamen (Kategorien, Tags, Projekte, Budgets) erhält der Server stattdessen einen Code. Alles, was der Server selbst erstellt, etwa Berichte oder Bot-Antworten, zeigt diesen Code anstelle des Namens.
 
 ### Stufe 2 — Vollstandige Verschlusselung (optional aktivierbar)
+
+Stufe 2 lässt sich in der App noch nicht einschalten.
 
 Alles aus Stufe 1, plus:
 
@@ -6944,10 +6959,12 @@ Alles aus Stufe 1, plus:
 Wenn du deine Passphrase vergessen hast, aber deinen Wiederherstellungsschlussel besitzt:
 
 1. Offne **Einstellungen** > **Sicherheit**
-2. Tippe auf **Wiederherstellen**
+2. Tippe auf **Passphrase vergessen?**
 3. Gib deinen Wiederherstellungsschlussel ein
 4. Lege eine neue Passphrase fest
 5. Ein neuer Wiederherstellungsschlussel wird generiert — speichere ihn erneut
+
+Ein Wiederherstellungsschlüssel aus einer App-Version vor 1.64 funktioniert nicht. Entsperre die Verschlüsselung, öffne **Einstellungen** > **Sicherheit** und tippe auf **Neuen Wiederherstellungsschlüssel erstellen**.
 
 ## Verschlusselung zurucksetzen
 
@@ -6965,8 +6982,8 @@ Wenn die Verschlusselung fur ein gemeinsames Konto aktiviert ist:
 
 - Der **Kontoeigentumer** muss jedem Mitglied Verschlusselungsschlussel gewahren
 - Neue Mitglieder konnen Metadaten (Betrage, Daten, Kategorien) sehen, aber **verschlusselte Textfelder nicht lesen**, bis der Eigentumer den Zugriff gewahrt
-- Die Schlusselgewahrung erfolgt, wenn der Eigentumer die App offnet und ausstehende Mitglieder genehmigt
-- Wenn ein Mitglied aus einem gemeinsamen Konto **entfernt** wird, werden die Schlussel aus Sicherheitsgrunden rotiert — das entfernte Mitglied kann neue Daten nicht mehr entschlusseln
+- Jedes Mitglied richtet zuerst die Verschlüsselung in seiner App ein. Der Schlüssel wird dann automatisch weitergegeben, sobald der Eigentümer die Verschlüsselung entsperrt
+- Ein **entferntes** Mitglied verliert den Zugang zum Konto. Der Schlüssel selbst wird nicht geändert
 
 ## Auswirkungen auf App-Funktionen
 
@@ -9057,6 +9074,16 @@ Tippe auf **Artikel hinzufügen**, um das Hinzufügen-Menü zu öffnen. Du kanns
 
 Du kannst auch den **KI-Assistenten** bitten, Artikel hinzuzufügen: Öffne den Tab **Chat** und sage etwa „Füge Milch und Brot zu meiner Einkaufsliste hinzu." Die Artikel werden sofort zu deiner aktiven Liste hinzugefügt — ohne Bestätigung.
 
+## Link und Foto
+
+Es soll genau diese Lampe sein und nicht irgendeine? Hänge die Shopseite oder ein Bild an den Artikel.
+
+- Tippe unter einem Artikel auf **+ Preis** (oder auf den Preis) oder öffne **Artikel hinzufügen**, um zur Karte des Artikels zu kommen.
+- **Link** — füge die Adresse der Produktseite ein. Unter dem Artikel erscheint der Name des Shops; ein Tipp öffnet die Seite. Fügst du beim Hinzufügen eine Adresse zusammen mit dem Namen ein, legt die App sie selbst als Link ab.
+- **Foto** — mit der Kamera aufnehmen oder aus der Galerie wählen. Neben dem Artikel erscheint ein kleines Bild; tippe darauf, um es groß zu sehen. Ein Foto pro Artikel.
+
+Link und Foto sehen alle im Konto und alle, denen du den Link zur Liste gegeben hast (sie können nur schauen). Ohne Internet wird beides auf dem Handy gespeichert und gesendet, sobald du wieder online bist. In einem Konto mit Verschlüsselung gibt es nur den Link: Ein Foto könnte nicht verschlüsselt werden.
+
 ## Preise und Summen
 
 Du möchtest schon vor der Kasse wissen, was der Einkauf kostet? Gib den Artikeln einen Preis.
@@ -9711,7 +9738,7 @@ Hat eine App mehrere Konten, teilt sie uns bei jeder Anfrage mit, um welches es 
 - **Sehen, wer wem etwas schuldet: Namen, Beträge und Rückzahlungen** — die App kann deine erfassten Schulden lesen: wer wem Geld geliehen hat, Beträge, Rückzahlungen und Fälligkeiten.
 - **Deine Einkaufslisten sehen** — die App kann deine Einkaufslisten und ihre Einträge lesen.
 - **Deine Sparziele und den Fortschritt sehen** — die App kann deine Ziele mit Zielbetrag, gespartem Betrag und Frist lesen.
-- **Einträge auf Einkaufslisten hinzufügen, abhaken, ändern und entfernen** — wird nur einem KI-Assistenten angeboten, unter dem Schalter **Änderungen erlauben**.
+- **Einkaufslisten anlegen; Einträge hinzufügen, abhaken, ändern und entfernen** — wird nur einem KI-Assistenten angeboten, unter dem Schalter **Änderungen erlauben**.
 
 Jede verbundene App sieht außerdem Namen, Typ und Währung der Konten, die du angehakt hast, sowie deinen Namen. Deine E-Mail-Adresse bekommt sie nie, und ein Konto, das du nicht angehakt hast, sieht sie nicht.
 
@@ -9756,7 +9783,7 @@ Standardmäßig hat ein Assistent **nur Lesezugriff**: Er kann Ausgaben mit den 
 
 Wenn du einen Assistenten vor Dezember 2026 verbunden hast, sieht er Schulden, Einkaufslisten und Sparziele noch nicht. Verbinde ihn im Assistenten erneut (in Claude: Connector entfernen und wieder hinzufügen) und erlaube die neuen Berechtigungen.
 
-**Änderungen erlauben.** Auf der Verbindungsseite gibt es den Schalter **Änderungen erlauben**, standardmäßig aus. Ist er an, kann der Assistent auch Ausgaben und Einnahmen hinzufügen, ändern und löschen sowie Einträge auf Einkaufslisten hinzufügen, abhaken und entfernen — etwa „trag 23,50 bei Lidl für Lebensmittel ein“ oder „setz Milch und Brot auf die Liste“. Vor jeder Änderung fragt er dich, und was er hinzufügt, zeigt **Hinzugefügt über** mit seinem Namen. Budgets kann er nicht ändern, und Konten mit Textverschlüsselung bleiben schreibgeschützt. Um die Erlaubnis zurückzunehmen, verbinde den Assistenten erneut mit ausgeschaltetem Schalter.
+**Änderungen erlauben.** Auf der Verbindungsseite gibt es den Schalter **Änderungen erlauben**, standardmäßig aus. Ist er an, kann der Assistent auch Ausgaben und Einnahmen hinzufügen, ändern und löschen sowie Einträge auf Einkaufslisten hinzufügen, abhaken und entfernen — etwa „trag 23,50 bei Lidl für Lebensmittel ein“ oder „setz Milch und Brot auf die Liste“. Er kann auch eine Einkaufsliste anlegen und einem Eintrag einen Link und ein Foto geben; das Foto muss eine öffentliche Webadresse eines Bildes sein, ein Bild aus dem Chat lässt sich nicht übergeben. Vor jeder Änderung fragt er dich, und was er hinzufügt, zeigt **Hinzugefügt über** mit seinem Namen. Budgets kann er nicht ändern, und Konten mit Textverschlüsselung bleiben schreibgeschützt. Um die Erlaubnis zurückzunehmen, verbinde den Assistenten erneut mit ausgeschaltetem Schalter.
 
 Um einen Assistenten zu trennen, öffne **Einstellungen → Verbundene Apps** und tippe daneben auf **Trennen**. Er verliert den Zugriff sofort.
 

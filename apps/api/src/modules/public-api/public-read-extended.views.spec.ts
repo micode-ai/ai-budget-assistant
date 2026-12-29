@@ -204,11 +204,11 @@ describe('shopping lists', () => {
 
   it('an explicit id is still scoped to the account', async () => {
     const findFirst = jest.fn(async () => ({ id: 'l1', name: 'Dom', isDefault: true, isArchived: false, budgetCap: D('300') }));
-    const findMany = jest.fn(async () => [{ id: 'i1', rawLabel: 'Mleko', canonicalName: 'mleko', quantity: D('2'), unitPrice: null, note: null, isChecked: false }]);
+    const findMany = jest.fn(async () => [{ id: 'i1', rawLabel: 'Mleko', canonicalName: 'mleko', quantity: D('2'), unitPrice: null, note: null, linkUrl: null, photoKey: null, isChecked: false }]);
     const r = await readShoppingList({ shoppingList: { findFirst }, shoppingListItem: { findMany } } as never, 'acc-1', 'l1');
     expect(callArg(findFirst, 0).where).toEqual({ accountId: 'acc-1', isDeleted: false, id: 'l1' });
     expect(r).toMatchObject({ budget_cap: '300.00', items_total: 1, items_truncated: false });
-    expect(r.items[0]).toEqual({ id: 'i1', label: 'Mleko', product: 'mleko', quantity: '2.000', unit_price: null, note: null, checked: false });
+    expect(r.items[0]).toEqual({ id: 'i1', label: 'Mleko', product: 'mleko', quantity: '2.000', unit_price: null, note: null, link: null, has_photo: false, checked: false });
   });
 });
 

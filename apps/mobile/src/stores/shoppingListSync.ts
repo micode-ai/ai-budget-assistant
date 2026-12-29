@@ -11,6 +11,7 @@
  * `markShoppingListItemSynced` are always called WITHOUT a serverId.
  */
 import { Platform } from 'react-native';
+import { pruneItemPhotos, readItemPhoto } from '@/features/shopping-list/itemPhotoFiles';
 import { withTransaction } from '@/db/client';
 import {
   getAllShoppingLists,
@@ -27,6 +28,9 @@ import {
   getPendingShoppingListItems,
   markShoppingListItemSynced,
   getShoppingListItemCreatedAtMap,
+  getShoppingListItemPhotoKeys,
+  markShoppingListItemPhotoPushed,
+  dropShoppingListItemPhoto,
 } from '@/db/shoppingListItemRepository';
 import type { ShoppingList, ShoppingListItem } from '@budget/shared-types';
 import { api } from '@/services/api';
@@ -126,6 +130,42 @@ async function pushPendingLists(accountId: string): Promise<void> {
   }
 }
 
+/** Statuses that would answer the same on every retry. */
+const PHOTO_REFUSED = new Set([400, 409, 413]);
+
+/**
+ * Sends an item's photo, or its removal. Resolves false when it can never succeed (the photo is
+ * then dropped locally, so the item itself keeps syncing); throws when it is worth a retry.
+ * A 404 is final only right after the item's create was acknowledged (`itemOnServer`); before that
+ * it just means the item itself has not been sent yet.
+ */
+export async function pushItemPhoto(
+  itemId: string,
+  photoKey: string | null,
+  itemOnServer = false,
+): Promise<boolean> {
+  try {
+    if (photoKey === null) {
+      await api.deleteItemPhoto(itemId);
+    } else {
+      const imageBase64 = await readItemPhoto(photoKey);
+      if (!imageBase64) {
+        await dropShoppingListItemPhoto(itemId, photoKey);
+        return false;
+      }
+      await api.setItemPhoto(itemId, { photoKey, imageBase64 });
+    }
+  } catch (e) {
+    const status = (e as { status?: number }).status ?? 0;
+    if (!PHOTO_REFUSED.has(status) && !(status === 404 && itemOnServer)) throw e;
+    console.warn('Shopping list item photo refused:', e);
+    await dropShoppingListItemPhoto(itemId, photoKey);
+    return false;
+  }
+  await markShoppingListItemPhotoPushed(itemId, photoKey);
+  return true;
+}
+
 async function pushPendingItems(accountId: string): Promise<void> {
   const pending = await getPendingShoppingListItems(accountId);
   for (const item of pending) {
@@ -143,6 +183,7 @@ async function pushPendingItems(accountId: string): Promise<void> {
           quantity: item.quantity,
           unitPrice: item.unitPrice,
           note: item.note ?? undefined,
+          linkUrl: item.linkUrl ?? undefined,
         });
         // The create is idempotent on clientId: for a row that already exists
         // server-side (edited offline after its first sync) it returns the old
@@ -156,7 +197,11 @@ async function pushPendingItems(accountId: string): Promise<void> {
           unitPrice: item.unitPrice,
           rawLabel: item.rawLabel,
           note: item.note,
+          // Only a link edited here: this row may be pending for a tick, while another
+          // member (or an assistant) has added a link since.
+          linkUrl: item.linkPending ? item.linkUrl : undefined,
         });
+        if (item.photoPending) await pushItemPhoto(item.id, item.photoKey, true);
       }
       await markShoppingListItemSynced(item.id);
     } catch (e) {
@@ -293,6 +338,10 @@ async function _doPullAndMerge(accountId: string, set: StoreSet): Promise<void> 
             quantity: si.quantity,
             unitPrice: si.unitPrice ?? null,
             note: si.note,
+            linkUrl: si.linkUrl ?? null,
+            photoKey: si.photoKey ?? null,
+            photoPending: false,
+            linkPending: false,
             isChecked: si.isChecked,
             addedByUserId: si.addedByUserId,
             sortOrder: si.sortOrder,
@@ -320,6 +369,9 @@ async function _doPullAndMerge(accountId: string, set: StoreSet): Promise<void> 
         await deleteShoppingList(tombId);
       }
     });
+
+    // Web has no local rows, so an empty answer there means nothing.
+    if (Platform.OS !== 'web') pruneItemPhotos(await getShoppingListItemPhotoKeys());
 
     // 5. Reload from SQLite after merge
     const merged = await loadLocalListsWithItems(accountId);

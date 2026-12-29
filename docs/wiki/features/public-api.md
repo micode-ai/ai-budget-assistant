@@ -404,6 +404,8 @@ of fuel purchases as none.
 
 ## History
 
+[ABA-1100](https://github.com/micode-ai/ai-budget-assistant/issues/1143): `POST /public/v1/shopping-lists`; `link`, `has_photo` and `photo_url` on shopping items (see [mcp-connector](mcp-connector.md) for the download rules).
+
 Public API extended resources ([ABA-991](https://github.com/micode-ai/ai-budget-assistant/issues/1032)): receipt items, products and prices, tags, projects, debts,
 savings goals and shopping lists (read and item writes) over the MCP connector's views, for manual
 integrations that hold `/public/v1` tokens.

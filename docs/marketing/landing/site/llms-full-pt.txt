@@ -1037,10 +1037,9 @@ Toque no círculo de uma despesa para a marcar como conferida com o seu banco. A
 7. Selecione uma **Categoria** nos botões:
    - Alimentação e restaurantes, Supermercado, Transportes, Compras, Entretenimento, Saúde e fitness, Contas e serviços, Educação, Viagens, Café e bebidas, Subscrições, Vestuário, Cuidados pessoais
    - Toque em **Todas…** (no início da fila) para abrir a lista completa com pesquisa e **Nova categoria**
-8. Pesquise e selecione **Etiquetas** (por exemplo, #chá, #cerveja, #supermercado) — opcional
-9. Selecione **Adicionar ao projeto** (por exemplo, «Férias») — opcional
-10. Toque em **Dividir despesa** para repartir a despesa por várias categorias — opcional
-11. Toque em **Guardar despesa**
+8. Em **Diz respeito a**, escolha para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto — opcional
+9. Em **Adicionar**, abra o que mais precisar: **Pago com**, **Etiquetas**, **Gorjeta**, **Localização**, **Consumo**, **Repetir**, **Dividir despesa** ou **Emprestar dinheiro** — opcional
+10. Toque em **Guardar despesa**
 
 ### Categorias
 
@@ -1189,6 +1188,10 @@ Toque em qualquer despesa para ver todos os detalhes:
 - **Eliminar** — remove a despesa (com confirmação)
 - **Mover para outra conta** — para uma despesa registada na conta errada. Se essa loja quase sempre fica registada noutra das suas contas, a app sugere-a sozinha — logo depois de guardar e no ecrã da despesa: toque em **Mover**, ou em ✕ se estiver no sítio certo (a app deixa então de perguntar por essa loja nesta conta)
 
+### Editar uma despesa
+
+Toque em **Editar** para abrir o formulário. **Diz respeito a** mostra num só lugar para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto. Toque num nome para o escolher; para um animal ou um carro, o tipo de despesa abre por baixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é guardado até tocar em **Guardar**, e **Cancelar** anula as alterações. Os documentos são a exceção: o ficheiro é enviado assim que o escolhe. O animal, o carro e o consumo precisam de ligação à Internet; se não foi possível guardá-los, a aplicação avisa e o formulário continua aberto.
+
 ## Detalhes da receita
 
 Toque em qualquer receita para ver os detalhes:
@@ -1255,7 +1258,7 @@ Quando paga num restaurante, introduza a conta como valor e preencha o campo opc
 
 ## Registar como pagou
 
-Por baixo do valor, escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro** na linha **Pago com**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
+Em **Adicionar**, toque em **Pago com** e escolha **Dinheiro**, **Cartão**, **Transferência** ou **Outro**; para um cartão pode escrever o nome (p. ex. Visa 1234). Toque outra vez na opção para a limpar. O método aparece na despesa e a Análise mostra **Por método de pagamento** assim que houver uma despesa marcada.
 
 **Preenchido por si.** Um talão digitalizado preenche o método de pagamento com o que imprime (numerário, cartão, BLIK) e, quando o talão do terminal mostra um número de cartão mascarado, também o cartão (por exemplo •1234); confirme antes de guardar. A importação de extratos e as notificações bancárias capturadas marcam os pagamentos com cartão como **Cartão** e as transferências e BLIK como **Transferência**. Levantamentos e tudo o que não for claro ficam em branco, e um método escolhido por si nunca é substituído.
 
@@ -1966,6 +1969,8 @@ Se a conta tiver um veículo, o cartão **Veículos** mostra quanto custou cada 
 O separador Análise lista as suas subscrições, despesas recorrentes, prestações e dívidas contraídas do mês atual por data de vencimento, com o total que falta pagar. Uma conta marca-se sozinha quando regista um pagamento com o mesmo nome e um valor semelhante (dentro de cerca de um quarto), incluindo os captados de notificações bancárias e importações. Se um pagamento apenas parecer semelhante, a linha indica-o mas continua por pagar. As contas em atraso ficam destacadas; toque numa linha para a abrir.
 
 Uma despesa recorrente funciona de outra forma: a conta fica assinalada assim que chega um pagamento com o mesmo nome, seja qual for o valor, porque a água, a eletricidade ou o gás mudam todos os meses. Enquanto não estiver paga, **Registar** ao lado abre o formulário da despesa com o valor anterior.
+
+Se um pagamento de um plano já está nas suas despesas, a linha mostra essa despesa e o botão **Associar**. Toque nele para as ligar. Se a despesa também se repete todos os meses, a aplicação propõe parar a repetição, para que a fatura não conte duas vezes.
 
 ## Essencial e flexível
 
@@ -3055,7 +3060,15 @@ Perceba se uma fatura de serviços subiu porque consumiu mais ou porque o preço
 
 **Adicionar uma leitura.** Abra uma despesa de serviços — eletricidade, gás, água ou aquecimento. Por baixo dos detalhes, toque em **Adicionar consumo (kWh, m³, GJ)**, escolha o tipo, introduza o consumo indicado na fatura e a respetiva unidade e, se paga faturas de mais do que um sítio, opcionalmente um **Imóvel** (por exemplo, «Apartamento» ou «Casa de campo»). A aplicação calcula o preço por unidade a partir do valor da despesa. Para alterar ou remover uma leitura, volte a abrir a despesa. Uma despesa acabada de adicionar tem de ser sincronizada primeiro; se ainda não o foi, a aplicação pede-lhe que tente novamente daqui a pouco. Quem só pode ver uma conta partilhada vê as leituras, mas não as pode adicionar.
 
+**Preencher a partir da fatura.** Toque em **Preencher a partir da fatura** e escolha um documento já anexado à despesa, ou um PDF ou uma foto. A IA lê o consumo, o período, as leituras do contador, os encargos fixos e cada linha da fatura e coloca-os no formulário; verifique-os antes de guardar. Usa um pedido de IA, o ficheiro só é enviado à IA quando toca, e o seu nome e morada não ficam guardados com a leitura. Depois de guardar, a despesa mostra a tarifa, a data de fim do contrato e **De que é composta a fatura**. Pode então perguntar ao chat de IA, por exemplo, «porque é que a fatura da luz subiu?» ou «quanto custa um kWh?». O período decide a que mês pertence a fatura, e os encargos fixos não entram no preço unitário. Nas contas com encriptação, não é possível ler documentos. Se a despesa foi criada a partir de um recibo digitalizado, **Recibo guardado** lê esse ficheiro, sem o escolher de novo.
+
 **O que o ecrã mostra.** Para cada tipo: o preço por unidade mês a mês e o consumo. Quando o preço unitário do último mês fica mais de 10% acima da média dos três meses anteriores, uma nota assinala-o. Quando um tipo tem leituras de um ano, cada mês é comparado com o mesmo mês do ano anterior — tanto o preço como o consumo. Com vários imóveis, escolha um no topo ou veja-os todos em conjunto. Os custos aparecem na sua moeda de apresentação; uma fatura numa moeda cuja taxa de câmbio é desconhecida fica de fora do custo, e o ecrã indica-o. As despesas planeadas não são contabilizadas.
+
+**Planos de pagamento.** Se um fornecedor (gás, luz, internet, renda, seguro…) lhe deu uma tabela de pagamentos, toque em **Adicionar plano** no topo deste ecrã. Preencha-o a partir de uma fotografia ou PDF (um pedido de IA) ou defina pagamentos mensais iguais e depois altere qualquer data ou valor. As linhas marcadas já estão pagas e não criam despesa. É o utilizador que paga ao fornecedor; a aplicação avisa 3 dias antes, no próprio dia e 1 e 7 dias depois se o pagamento continuar por marcar. Toque em **O próximo está pago** para registar a despesa, ou associe uma que já esteja na lista. Os pagamentos em falta contam na previsão do orçamento, no valor que pode gastar hoje e na previsão a 30 dias. Se essa conta já se repete como despesa, o formulário propõe parar a repetição.
+
+**Faturas por serviço.** O cartão do topo mostra quanto custou cada serviço nos últimos 12 meses: gás, eletricidade, água, internet e o resto. Toque num serviço para ver os meses. Os pagamentos antecipados e as faturas sem consumo também contam; as faturas da categoria **Contas e serviços** sem serviço conhecido ficam em **Outro**. O mesmo cartão está em **Análise**. O serviço é reconhecido pelo fornecedor ou pela descrição, em qualquer categoria. Abra um serviço para ver as faturas. Toque numa fatura para escolher outro serviço ou **Não é uma fatura**: a escolha aplica-se também às outras faturas desse fornecedor.
+
+**Despesas já registadas.** Se um pagamento do plano já está nas suas despesas, o plano mostra-o em **Despesas já registadas**. Assinale as certas e toque em **Associar selecionadas**: o pagamento fica pago e não é criada uma segunda despesa.
 
 ## Dados e relatórios
 
@@ -3521,7 +3534,7 @@ Allocation % = (Asset Value / Total Portfolio Value) x 100
 ## Encriptação ponto a ponto
 URL: https://ai-budget.pl/help/pt/encryption/
 
-> Proteja os seus dados financeiros com encriptação ponto a ponto (E2EE). Toda a informação sensível é encriptada no dispositivo antes de ser enviada para o servidor — ninguém além de si (e dos membros das suas contas partilhadas) a consegue ler.
+> Proteja os seus dados financeiros com encriptação ponto a ponto (E2EE). Os campos indicados abaixo são encriptados no dispositivo antes de serem enviados para o servidor — ninguém além de si (e dos membros da sua conta partilhada) os consegue ler.
 
 ## Visão geral
 
@@ -3555,7 +3568,7 @@ Para desbloquear:
 3. Introduza a frase-passe de encriptação
 4. Os dados voltam a ficar legíveis
 
-No telemóvel, uma etiqueta ou um projeto novo ou com o nome alterado numa conta encriptada fica no dispositivo até a encriptação ser desbloqueada e só depois é enviado. Nunca é carregado como texto legível.
+Enquanto a encriptação está bloqueada, uma conta encriptada não envia nada legível. Ao guardar uma alteração, a aplicação pede a frase-passe. Se escolher **Agora não**, a alteração fica apenas neste dispositivo. Na web, não feche a página antes de desbloquear.
 
 ## O que é encriptado
 
@@ -3567,7 +3580,7 @@ A encriptação funciona em dois níveis:
 |---|---|
 | Descrições e notas das despesas | Sim |
 | Nomes de locais | Sim |
-| Dados dos talões | Sim |
+| Artigos e fotografias dos talões | Não |
 | Nomes de categorias | Sim |
 | Nomes de etiquetas | Sim |
 | Nomes e descrições de projetos | Sim |
@@ -3579,6 +3592,8 @@ A encriptação funciona em dois níveis:
 Nos nomes obrigatórios (categorias, etiquetas, projetos, orçamentos), o servidor recebe um código em vez do nome. O que o próprio servidor escreve, como relatórios ou respostas dos bots, mostra esse código no lugar do nome.
 
 ### Nível 2 — Encriptação total (opcional)
+
+O nível 2 ainda não pode ser ativado na aplicação.
 
 Tudo o que está no Nível 1 e ainda:
 
@@ -3595,10 +3610,12 @@ Tudo o que está no Nível 1 e ainda:
 Se se esquecer da frase-passe mas tiver a Chave de recuperação:
 
 1. Abra **Definições** > **Segurança**
-2. Toque em **Recuperar acesso**
+2. Toque em **Esqueceu-se da frase-passe?**
 3. Introduza a Chave de recuperação
 4. Defina uma nova frase-passe
 5. É gerada uma nova Chave de recuperação — guarde-a novamente
+
+Uma chave de recuperação criada por uma versão anterior à 1.64 não funciona. Desbloqueie a encriptação, abra **Definições** > **Segurança** e toque em **Criar uma nova chave de recuperação**.
 
 ## Repor a encriptação
 
@@ -3616,8 +3633,8 @@ Quando a encriptação está ativa numa conta partilhada:
 
 - O **proprietário da conta** tem de conceder as chaves de encriptação a cada membro
 - Os novos membros veem os metadados (montantes, datas, categorias), mas **não conseguem ler os campos de texto encriptados** até o proprietário lhes conceder acesso
-- A concessão das chaves acontece quando o proprietário abre a aplicação e aprova os membros pendentes
-- Quando um membro é **removido** de uma conta partilhada, as chaves são substituídas por segurança — o membro removido deixa de conseguir desencriptar os dados novos
+- Cada membro configura primeiro a encriptação na sua aplicação. Depois, a chave é entregue automaticamente quando o proprietário desbloqueia a encriptação
+- Um membro **removido** perde o acesso à conta. A chave em si não muda
 
 ## Impacto nas funcionalidades da aplicação
 
@@ -5783,6 +5800,16 @@ Também pode **pedir ao assistente de IA** para adicionar artigos: abra o separa
 
 Cada artigo da lista tem uma caixa de verificação, um seletor de quantidade editável e um ícone para eliminar. Os artigos marcados descem para o fim da lista. Use **Limpar marcados** (no canto superior direito do ecrã) para remover de uma vez tudo o que já marcou.
 
+## Ligação e fotografia
+
+Quer exatamente aquele candeeiro e não outro qualquer? Junte ao artigo a página da loja ou uma fotografia.
+
+- Toque em **+ Preço** (ou no preço) por baixo de um artigo, ou abra **Adicionar artigo**, para chegar à ficha do artigo.
+- **Ligação** — cole o endereço da página do produto. O nome da loja aparece por baixo do artigo; um toque abre a página. Se, ao adicionar, colar um endereço juntamente com o nome, a aplicação passa-o sozinha para a ligação.
+- **Fotografia** — tire-a com a câmara ou escolha-a na galeria. Aparece uma imagem pequena ao lado do artigo; toque nela para a ver em grande. Uma fotografia por artigo.
+
+A ligação e a fotografia são vistas por todos os membros da conta e por quem tiver a ligação da lista (só pode ver). Sem internet, ambas ficam guardadas no telemóvel e são enviadas quando a ligação voltar. Numa conta com encriptação só há a ligação: uma fotografia não poderia ser encriptada.
+
 ## Preços e totais
 
 Quer saber quanto vão custar as compras antes de chegar à caixa? Atribua um preço aos artigos.
@@ -6435,7 +6462,7 @@ Quando uma aplicação tem várias contas, indica-nos a que conta se refere cada
 - **Ver quem deve a quem: nomes, montantes e reembolsos** — a aplicação pode ler as dívidas que registou: quem emprestou a quem, os montantes, os reembolsos e os prazos.
 - **Ver as suas listas de compras** — a aplicação pode ler as suas listas de compras e os respetivos artigos.
 - **Ver os seus objetivos de poupança e o progresso** — a aplicação pode ler os seus objetivos com o montante pretendido, o valor poupado e o prazo.
-- **Adicionar, assinalar, alterar e remover artigos das listas de compras** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
+- **Criar listas de compras; adicionar, assinalar, alterar e remover os respetivos artigos** — oferecido apenas a um assistente de IA, sob o interruptor **Permitir alterações**.
 
 Qualquer aplicação ligada pode ver também o nome, o tipo e a moeda das contas que marcou, bem como o seu nome. Nunca recebe o seu endereço de e-mail e nunca pode ver uma conta que não tenha marcado.
 
@@ -6480,7 +6507,7 @@ Por predefinição, um assistente tem acesso **só de leitura**: pode ler as des
 
 Se ligou um assistente antes de dezembro de 2026, ele ainda não vê as dívidas, as listas de compras nem os objetivos. Volte a ligá-lo no assistente (no Claude: remova o conector e adicione-o novamente) e autorize as novas permissões.
 
-**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
+**Permitir alterações.** A página de ligação tem um interruptor **Permitir alterações**, desligado por predefinição. Com ele ligado, o assistente também pode adicionar, alterar e apagar despesas e receitas, e adicionar, assinalar e remover artigos das listas de compras — por exemplo, «adiciona 23,50 no Lidl em mercearia» ou «põe leite e pão na lista». Também pode criar uma lista de compras e dar a um artigo uma ligação e uma fotografia; a fotografia tem de ser o endereço web público de uma imagem, uma imagem da conversa não pode ser passada. Pergunta-lhe antes de cada alteração, e o que adiciona mostra **Adicionado via** com o seu nome. Não pode alterar orçamentos, e as contas com encriptação de texto continuam só de leitura. Para retirar a permissão, volte a ligar o assistente com o interruptor desligado.
 
 Para cortar o acesso a um assistente, abra **Definições → Aplicações ligadas** e toque em **Desligar** ao lado dele. Perde o acesso de imediato.
 

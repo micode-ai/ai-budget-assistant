@@ -330,7 +330,7 @@ Widoki tylko do odczytu pozostałej części budżetu użytkownika oraz zapis li
 - **Tagi i projekty** (zakres `expenses:read`): `GET /public/v1/tags`, `GET /public/v1/projects` — identyfikatory do `tag_ids` i `project_id`.
 - **Długi** (zakres `debts:read`): `GET /public/v1/debts` — pieniądze pożyczone komuś i od kogoś, ze spłatami, `totals` w podziale na waluty.
 - **Cele oszczędnościowe** (zakres `goals:read`): `GET /public/v1/savings-goals`.
-- **Listy zakupów** (zakres `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. Z `shopping:write`: `POST /public/v1/shopping-lists/items` dodaje pozycje (opcjonalny `Idempotency-Key` czyni ponowienie bezpiecznym), `PATCH` i `DELETE /public/v1/shopping-list-items/{id}` zmieniają lub usuwają jedną pozycję.
+- **Listy zakupów** (zakres `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. Z `shopping:write`: `POST /public/v1/shopping-lists` tworzy listę, `POST /public/v1/shopping-lists/items` dodaje pozycje, każdą opcjonalnie z `link` do produktu i `photo_url` (opcjonalny `Idempotency-Key` czyni ponowienie bezpiecznym), `PATCH` i `DELETE /public/v1/shopping-list-items/{id}` zmieniają lub usuwają jedną pozycję.
 - Każda lista tutaj zwraca najwyżej 200 wierszy i mówi, gdy została obcięta (`total`, `items_truncated`, `price_points_truncated`). Parametry logiczne w zapytaniu przyjmują `true` lub `false`.
 
 ```bash

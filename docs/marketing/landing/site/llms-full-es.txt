@@ -3824,10 +3824,9 @@ Toca el círculo de un gasto para marcarlo como conciliado con tu banco. La barr
 7. Selecciona una **Categoria** de las fichas:
    - Comida y Restaurantes, Supermercado, Transporte, Compras, Entretenimiento, Salud y Fitness, Facturas y Servicios, Educacion, Viajes, Cafe y Bebidas, Suscripciones, Ropa, Cuidado personal
    - Toca **Todas…** (al principio de la fila) para abrir la lista completa con búsqueda y **Nueva categoría**
-8. Busca y selecciona **Etiquetas** (por ejemplo, #te, #cerveza, #supermercado) — opcional
-9. Selecciona **Agregar a proyecto** (por ejemplo, "Vacaciones") — opcional
-10. Toca **Dividir gasto** para dividir el gasto entre multiples categorias — opcional
-11. Toca **Guardar gasto**
+8. En **Corresponde a** elige para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto — opcional
+9. En **Añadir** abre lo que más necesites: **Pagado con**, **Etiquetas**, **Propina**, **Ubicación**, **Consumo**, **Repetir**, **Dividir gasto** o **Prestar dinero** — opcional
+10. Toca **Guardar gasto**
 
 ### Categorias
 
@@ -3976,6 +3975,10 @@ Toca cualquier gasto para ver sus detalles completos:
 - **Eliminar** — eliminar el gasto (con confirmacion)
 - **Mover a otra cuenta** — para un gasto anotado en la cuenta equivocada. Si esa tienda casi siempre se anota en otra de tus cuentas, la app te la propone sola — justo después de guardar y en la pantalla del gasto: toca **Mover**, o ✕ si está donde debe (entonces la app deja de preguntar por esa tienda en esta cuenta)
 
+### Editar un gasto
+
+Toca **Editar** para abrir el formulario. **Corresponde a** muestra en un solo lugar para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto. Toca un nombre para elegirlo; para una mascota o un coche, el tipo de gasto se abre debajo. En **Añadir** está lo que el gasto todavía no tiene: ubicación, consumo, repetición, documentos. Nada se guarda hasta que tocas **Guardar**, y **Cancelar** deshace los cambios. La excepción son los documentos: el archivo se sube en cuanto lo eliges. La mascota, el coche y el consumo necesitan conexión; si no se pudieron guardar, la app te avisa y el formulario sigue abierto.
+
 ## Detalles del ingreso
 
 Toca cualquier entrada de ingreso para ver los detalles:
@@ -4042,7 +4045,7 @@ Cuando pagues en un restaurante, introduce la cuenta como importe y rellena el c
 
 ## Registrar cómo pagaste
 
-Bajo el importe, elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro** en la fila **Pagado con**; para una tarjeta puedes escribir su nombre (p. ej. Visa 1234). Toca de nuevo la opción para quitarla. El método aparece en el gasto y Análisis muestra **Por método de pago** cuando hay al menos un gasto marcado.
+En **Añadir**, toca **Pagado con** y elige **Efectivo**, **Tarjeta**, **Transferencia** u **Otro**; para una tarjeta puedes escribir su nombre (p. ej. Visa 1234). Toca de nuevo la opción para quitarla. El método aparece en el gasto y Análisis muestra **Por método de pago** cuando hay al menos un gasto marcado.
 
 **Se rellena solo.** Un ticket escaneado rellena el método de pago con lo que imprime (efectivo, tarjeta, BLIK) y, si el comprobante del terminal muestra un número de tarjeta enmascarado, también la tarjeta (por ejemplo •1234); revísalo antes de guardar. La importación de extractos y las notificaciones bancarias capturadas marcan los pagos con tarjeta como **Tarjeta** y las transferencias y BLIK como **Transferencia**. Las retiradas de efectivo y lo que no esté claro quedan en blanco, y nunca se reemplaza un método que elegiste tú.
 
@@ -4752,6 +4755,8 @@ Si la cuenta tiene un vehículo, la tarjeta **Vehículos** muestra lo que costó
 La pestaña Análisis enumera tus suscripciones, gastos recurrentes, cuotas y deudas pedidas del mes actual por fecha de vencimiento, con el total que falta por pagar. Una factura se marca sola cuando registras un pago con el mismo nombre y un importe similar (dentro de aproximadamente un cuarto), incluidos los capturados desde notificaciones bancarias e importaciones. Si un pago solo parece similar, la fila lo indica pero sigue sin pagar. Las facturas vencidas se resaltan; toca una fila para abrirla.
 
 Un gasto recurrente funciona distinto: su factura se marca en cuanto llega un pago con el mismo nombre, sea cual sea el importe, porque el agua, la luz o el gas cambian cada mes. Mientras no esté pagada, **Registrar** a su lado abre el formulario del gasto con el importe anterior.
+
+Si un pago de un plan ya está en tus gastos, la fila muestra ese gasto y el botón **Vincular**. Tócalo para unirlos. Si además el gasto se repite cada mes, la app te propone detener la repetición para que la factura no cuente dos veces.
 
 ## Esencial y flexible
 
@@ -5815,7 +5820,15 @@ Descubre si una factura de suministros subió porque consumiste más o porque su
 
 **Añadir una lectura.** Abre un gasto de suministros: electricidad, gas, agua o calefacción. Debajo de los detalles toca **Añadir consumo (kWh, m³, GJ)**, elige el tipo, introduce el consumo de la factura y su unidad y, si pagas facturas de más de un sitio, opcionalmente una **Propiedad** (por ejemplo, «Piso» o «Casa de campo»). La app calcula el precio por unidad a partir del importe del gasto. Para cambiar o eliminar una lectura, vuelve a abrir el gasto. Un gasto recién añadido tiene que sincronizarse primero; si aún no lo ha hecho, la app te pide que lo intentes de nuevo en un momento. Quienes solo pueden ver una cuenta compartida ven las lecturas, pero no pueden añadirlas.
 
+**Rellenar desde la factura.** Toca **Rellenar desde la factura** y elige un documento ya adjunto al gasto, o un PDF o una foto. La IA lee el consumo, el periodo, las lecturas del contador, los cargos fijos y cada línea de la factura y los pone en el formulario; compruébalos antes de guardar. Usa una solicitud de IA, el archivo se envía a la IA solo cuando tocas, y tu nombre y dirección no se guardan con la lectura. Después de guardar, el gasto muestra la tarifa, la fecha de fin del contrato y **De qué se compone la factura**. Luego puedes preguntar al chat de IA, por ejemplo, «¿por qué ha subido la factura de la luz?» o «¿cuánto cuesta un kWh?». El periodo decide a qué mes pertenece la factura, y los cargos fijos no entran en el precio unitario. En las cuentas con cifrado no se pueden leer documentos. Si el gasto se creó desde un recibo escaneado, **Recibo guardado** lee ese archivo y no hace falta elegirlo otra vez.
+
 **Qué muestra la pantalla.** Para cada tipo: el precio por unidad mes a mes y el consumo. Cuando el precio unitario del último mes supera en más de un 10 % la media de los tres meses anteriores, un aviso lo indica. Cuando un tipo tiene lecturas de un año, cada mes se compara con el mismo mes del año anterior, tanto el precio como el consumo. Si tienes varias propiedades, elige una arriba o velas todas juntas. Los costes se muestran en tu moneda de visualización; una factura en una moneda cuyo tipo de cambio se desconoce queda fuera del coste, y la pantalla lo indica. Los gastos planificados no se cuentan.
+
+**Planes de pago.** Si un proveedor (gas, luz, internet, alquiler, seguro…) te dio una tabla de pagos, toca **Añadir plan** en la parte superior de esta pantalla. Rellénalo con una foto o un PDF (una consulta de IA) o pon pagos mensuales iguales y luego cambia cualquier fecha o importe. Las filas marcadas ya están pagadas y no crean ningún gasto. Al proveedor le pagas tú; la app te avisa 3 días antes, el mismo día y 1 y 7 días después si el pago sigue sin marcar. Toca **Ya pagué el siguiente** para registrar el gasto, o vincula uno que ya esté en tu lista. Los pagos pendientes cuentan en la previsión del presupuesto, en lo que puedes gastar hoy y en la previsión a 30 días. Si esa factura ya se repite como gasto, el formulario ofrece detener la repetición.
+
+**Facturas por servicio.** La tarjeta superior muestra cuánto costó cada servicio en los últimos 12 meses: gas, electricidad, agua, internet y el resto. Toca un servicio para ver sus meses. Los pagos anticipados y las facturas sin consumo también cuentan; las facturas de la categoría **Facturas y Servicios** sin servicio conocido van a **Otro**. La misma tarjeta está en **Análisis**. El servicio se reconoce por el proveedor o la descripción, en cualquier categoría. Abre un servicio para ver sus facturas. Toca una factura para elegir otro servicio o **No es una factura**: también se aplica a las demás de ese proveedor.
+
+**Gastos ya registrados.** Si un pago del plan ya está en tus gastos, el plan lo muestra en **Gastos ya registrados**. Marca los correctos y toca **Vincular seleccionados**: el pago queda pagado y no se crea un segundo gasto.
 
 ## Datos e informes
 
@@ -6279,7 +6292,7 @@ Porcentaje % = (Valor del activo / Valor total de la cartera) x 100
 ## Cifrado de extremo a extremo
 URL: https://ai-budget.pl/help/es/encryption/
 
-> Protege tus datos financieros con cifrado de extremo a extremo (E2EE). Toda la informacion sensible se cifra en tu dispositivo antes de enviarse al servidor — nadie excepto tu (y los miembros de tu cuenta compartida) puede leerla.
+> Protege tus datos financieros con cifrado de extremo a extremo (E2EE). Los campos indicados abajo se cifran en tu dispositivo antes de enviarse al servidor — nadie excepto tú (y los miembros de tu cuenta compartida) puede leerlos.
 
 ## Vista general
 
@@ -6313,7 +6326,7 @@ Para desbloquear:
 3. Introduce tu frase de cifrado
 4. Tus datos vuelven a ser legibles
 
-En el teléfono, una etiqueta o un proyecto nuevo o renombrado de una cuenta cifrada se queda en el dispositivo hasta que se desbloquea el cifrado, y se envía después. Nunca se sube como texto legible.
+Mientras el cifrado está bloqueado, una cuenta cifrada no envía nada legible. Al guardar un cambio, la app pide tu frase de contraseña. Si eliges **Ahora no**, el cambio se queda solo en este dispositivo. En la web, no cierres la página antes de desbloquear.
 
 ## Que se cifra
 
@@ -6325,7 +6338,7 @@ El cifrado funciona en dos niveles:
 |---|---|
 | Descripciones y notas de gastos | Si |
 | Nombres de ubicaciones | Si |
-| Datos de recibos | Si |
+| Artículos y fotos de recibos | No |
 | Nombres de categorias | Si |
 | Nombres de etiquetas | Si |
 | Nombres y descripciones de proyectos | Si |
@@ -6337,6 +6350,8 @@ El cifrado funciona en dos niveles:
 En los nombres obligatorios (categorías, etiquetas, proyectos, presupuestos) el servidor recibe un código en su lugar. Lo que el propio servidor genera, como informes o respuestas de los bots, muestra ese código en vez del nombre.
 
 ### Nivel 2 — Cifrado completo (opcional)
+
+El nivel 2 todavía no se puede activar en la app.
 
 Todo lo del Nivel 1, mas:
 
@@ -6353,10 +6368,12 @@ Todo lo del Nivel 1, mas:
 Si olvidas tu frase de cifrado pero tienes tu Clave de recuperacion:
 
 1. Abre **Ajustes** > **Seguridad**
-2. Toca **Recuperar**
+2. Toca **¿Olvidaste la frase de contraseña?**
 3. Introduce tu Clave de recuperacion
 4. Establece una nueva frase de cifrado
 5. Se genera una nueva Clave de recuperacion — guardala de nuevo
+
+Una clave de recuperación creada con una versión anterior a la 1.64 no funciona. Desbloquea el cifrado, abre **Ajustes** > **Seguridad** y toca **Crear una nueva clave de recuperación**.
 
 ## Restablecer el cifrado
 
@@ -6374,8 +6391,8 @@ Cuando el cifrado esta activado para una cuenta compartida:
 
 - El **propietario de la cuenta** debe otorgar claves de cifrado a cada miembro
 - Los nuevos miembros pueden ver metadatos (importes, fechas, categorias) pero **no pueden leer los campos de texto cifrados** hasta que el propietario les conceda acceso
-- La concesion de claves ocurre cuando el propietario abre la aplicacion y aprueba a los miembros pendientes
-- Cuando un miembro es **eliminado** de una cuenta compartida, las claves se rotan por seguridad — el miembro eliminado ya no puede descifrar datos nuevos
+- Cada miembro configura primero el cifrado en su propia app. Después, la clave se entrega automáticamente cuando el propietario desbloquea el cifrado
+- Un miembro **eliminado** pierde el acceso a la cuenta. La clave en sí no cambia
 
 ## Impacto en las funciones de la aplicacion
 
@@ -8454,6 +8471,16 @@ Toca **Añadir artículo** para abrir el panel de añadir. Puedes añadir un art
 
 También puedes **pedirle al asistente de IA** que añada artículos: abre la pestaña **Chat** y di algo como «añade leche y pan a mi lista de la compra». Los artículos se añaden a tu lista activa al instante, sin confirmación.
 
+## Enlace y foto
+
+¿Quieres esa lámpara y no otra? Añade al artículo la página de la tienda o una foto.
+
+- Toca **+ Precio** (o el precio) debajo de un artículo, o abre **Añadir artículo**, para llegar a la ficha del artículo.
+- **Enlace** — pega la dirección de la página del producto. Debajo del artículo aparece el nombre de la tienda; al tocarlo se abre la página. Si al añadir un artículo pegas una dirección junto con el nombre, la app la pasa sola al enlace.
+- **Foto** — hazla con la cámara o elígela de la galería. Junto al artículo aparece una imagen pequeña; tócala para verla grande. Una foto por artículo.
+
+El enlace y la foto los ven todos los miembros de la cuenta y quienes tengan el enlace de la lista (solo pueden mirar). Sin internet, ambos se guardan en el teléfono y se envían al recuperar la conexión. En una cuenta con cifrado solo hay enlace: una foto no se podría cifrar.
+
 ## Precios y totales
 
 ¿Quieres saber cuánto costará la compra antes de llegar a la caja? Ponle precio a los artículos.
@@ -9108,7 +9135,7 @@ Cuando una app tiene varias cuentas, nos indica en cada petición a cuál se ref
 - **Ver quién debe a quién: nombres, importes y devoluciones** — la app puede leer las deudas que registraste: quién prestó a quién, los importes, las devoluciones y los plazos.
 - **Ver tus listas de la compra** — la app puede leer tus listas de la compra y sus artículos.
 - **Ver tus metas de ahorro y su progreso** — la app puede leer tus metas con el objetivo, lo ahorrado y la fecha límite.
-- **Añadir, marcar, cambiar y quitar artículos de las listas de la compra**: solo se ofrece a un asistente de IA, bajo el interruptor **Permitir cambios**.
+- **Crear listas de la compra; añadir, marcar, cambiar y quitar sus artículos**: solo se ofrece a un asistente de IA, bajo el interruptor **Permitir cambios**.
 
 Toda app conectada ve además el nombre, el tipo y la moneda de las cuentas que marcaste, y tu nombre. Nunca recibe tu dirección de correo y no puede ver ninguna cuenta que no hayas marcado.
 
@@ -9153,7 +9180,7 @@ Por defecto, un asistente tiene acceso **de solo lectura**: puede leer los gasto
 
 Si conectaste un asistente antes de diciembre de 2026, todavía no ve las deudas, las listas de la compra ni las metas. Vuelve a conectarlo en el asistente (en Claude: quita el conector y añádelo de nuevo) y permite los nuevos permisos.
 
-**Permitir cambios.** En la página de conexión hay un interruptor **Permitir cambios**, desactivado por defecto. Si lo activas, el asistente también puede añadir, cambiar y borrar gastos e ingresos, y añadir, marcar y quitar artículos de las listas de la compra; por ejemplo, «añade 23,50 en Lidl a comida» o «pon leche y pan en la lista». Te pregunta antes de cada cambio, y lo que añade muestra **Añadido mediante** con su nombre. No puede cambiar presupuestos, y las cuentas con cifrado de texto siguen siendo de solo lectura. Para retirar el permiso, vuelve a conectar el asistente con el interruptor desactivado.
+**Permitir cambios.** En la página de conexión hay un interruptor **Permitir cambios**, desactivado por defecto. Si lo activas, el asistente también puede añadir, cambiar y borrar gastos e ingresos, y añadir, marcar y quitar artículos de las listas de la compra; por ejemplo, «añade 23,50 en Lidl a comida» o «pon leche y pan en la lista». También puede crear una lista de la compra y poner a un artículo un enlace y una foto; la foto tiene que ser la dirección web pública de una imagen, una imagen del chat no se puede pasar. Te pregunta antes de cada cambio, y lo que añade muestra **Añadido mediante** con su nombre. No puede cambiar presupuestos, y las cuentas con cifrado de texto siguen siendo de solo lectura. Para retirar el permiso, vuelve a conectar el asistente con el interruptor desactivado.
 
 Para desconectar un asistente, abre **Ajustes → Apps conectadas** y toca **Desconectar** junto a él. Pierde el acceso al instante.
 

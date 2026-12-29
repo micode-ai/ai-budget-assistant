@@ -45,7 +45,7 @@ export const TEXTS_EN: DocTexts = {
   'scope.debts:read': 'Read debts: who owes whom, with names, amounts and repayments (`GET /public/v1/debts`).',
   'scope.shopping:read': 'Read shopping lists and their items (`GET /public/v1/shopping-lists`).',
   'scope.goals:read': 'Read savings goals and their progress (`GET /public/v1/savings-goals`).',
-  'scope.shopping:write': 'Add, tick off, change and remove shopping-list items.',
+  'scope.shopping:write': 'Create shopping lists; add, tick off, change and remove their items.',
 
   // ── tags ─────────────────────────────────────────────────────────────────
   'tag.OAuth':

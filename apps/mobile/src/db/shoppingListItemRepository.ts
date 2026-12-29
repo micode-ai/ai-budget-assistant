@@ -11,6 +11,10 @@ interface ShoppingListItemRow {
   quantity: number;
   unit_price: number | null;
   note: string | null;
+  link_url: string | null;
+  photo_key: string | null;
+  photo_pending: number | null;
+  link_pending: number | null;
   is_checked: number;
   added_by_user_id: string | null;
   sort_order: number;
@@ -26,6 +30,10 @@ interface ShoppingListItemRow {
 // `shoppingListRepository.ts`'s `ShoppingListLocal`.
 export interface ShoppingListItemLocal extends ShoppingListItem {
   accountId: string;
+  /** `photoKey` (a photo, or its removal) is not on the server yet. */
+  photoPending: boolean;
+  /** The link was edited here and is not on the server yet. */
+  linkPending: boolean;
   isDeleted: boolean;
   syncStatus: SyncStatus;
   syncVersion: number;
@@ -43,6 +51,8 @@ export function rowToShoppingListItem(row: ShoppingListItemRow): ShoppingListIte
     quantity: row.quantity,
     unitPrice: row.unit_price ?? null,
     note: row.note,
+    linkUrl: row.link_url ?? null,
+    photoKey: row.photo_key ?? null,
     isChecked: row.is_checked === 1,
     addedByUserId: row.added_by_user_id ?? '',
     sortOrder: row.sort_order,
@@ -53,6 +63,8 @@ function rowToShoppingListItemLocal(row: ShoppingListItemRow): ShoppingListItemL
   return {
     ...rowToShoppingListItem(row),
     accountId: row.account_id,
+    photoPending: row.photo_pending === 1,
+    linkPending: row.link_pending === 1,
     isDeleted: row.is_deleted === 1,
     syncStatus: row.sync_status as SyncStatus,
     syncVersion: row.sync_version,
@@ -72,6 +84,10 @@ function shoppingListItemToParams(item: ShoppingListItemLocal): (string | number
     item.quantity,
     item.unitPrice ?? null,
     item.note ?? null,
+    item.linkUrl ?? null,
+    item.photoKey ?? null,
+    item.photoPending ? 1 : 0,
+    item.linkPending ? 1 : 0,
     item.isChecked ? 1 : 0,
     item.addedByUserId ?? null,
     item.sortOrder,
@@ -87,9 +103,9 @@ export async function upsertShoppingListItem(item: ShoppingListItemLocal): Promi
   await executeSql(
     `INSERT INTO shopping_list_items (
       id, account_id, shopping_list_id, client_id, canonical_name, raw_label,
-      quantity, unit_price, note, is_checked, added_by_user_id, sort_order,
+      quantity, unit_price, note, link_url, photo_key, photo_pending, link_pending, is_checked, added_by_user_id, sort_order,
       is_deleted, sync_status, sync_version, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
       account_id = excluded.account_id,
       shopping_list_id = excluded.shopping_list_id,
@@ -99,6 +115,10 @@ export async function upsertShoppingListItem(item: ShoppingListItemLocal): Promi
       quantity = excluded.quantity,
       unit_price = excluded.unit_price,
       note = excluded.note,
+      link_url = excluded.link_url,
+      photo_key = excluded.photo_key,
+      photo_pending = excluded.photo_pending,
+      link_pending = excluded.link_pending,
       is_checked = excluded.is_checked,
       added_by_user_id = excluded.added_by_user_id,
       sort_order = excluded.sort_order,
@@ -162,6 +182,10 @@ export async function updateShoppingListItem(
     setClauses.push('note = ?');
     params.push(patch.note);
   }
+  if (patch.linkUrl !== undefined) {
+    setClauses.push('link_url = ?', 'link_pending = 1');
+    params.push(patch.linkUrl);
+  }
   if (patch.isChecked !== undefined) {
     setClauses.push('is_checked = ?');
     params.push(patch.isChecked ? 1 : 0);
@@ -199,9 +223,42 @@ export async function getPendingShoppingListItems(accountId: string): Promise<Sh
   return rows.map(rowToShoppingListItemLocal);
 }
 
+/** Sets (or with null clears) the photo locally; the row stays pending until it is pushed. */
+export async function setShoppingListItemPhotoLocal(id: string, photoKey: string | null): Promise<void> {
+  await executeSql(
+    `UPDATE shopping_list_items SET photo_key = ?, photo_pending = 1, sync_status = 'pending', updated_at = ? WHERE id = ?`,
+    [photoKey, Date.now(), id],
+  );
+}
+
+/** The server has this photo. A photo changed again meanwhile keeps its own pending mark. */
+export async function markShoppingListItemPhotoPushed(id: string, photoKey: string | null): Promise<void> {
+  await executeSql(
+    `UPDATE shopping_list_items SET photo_pending = 0 WHERE id = ? AND photo_key IS ?`,
+    [id, photoKey],
+  );
+}
+
+/** The server refused the photo for good: the item goes on without it. */
+export async function dropShoppingListItemPhoto(id: string, photoKey: string | null): Promise<void> {
+  await executeSql(
+    `UPDATE shopping_list_items SET photo_key = NULL, photo_pending = 0 WHERE id = ? AND photo_key IS ?`,
+    [id, photoKey],
+  );
+}
+
+/** Photo keys of every live item of every account: the files to keep. */
+export async function getShoppingListItemPhotoKeys(): Promise<Set<string>> {
+  const rows = await executeSql<{ photo_key: string }>(
+    `SELECT photo_key FROM shopping_list_items WHERE photo_key IS NOT NULL AND is_deleted = 0`,
+  );
+  return new Set(rows.map((r) => r.photo_key));
+}
+
+/** A row whose photo is still to be pushed stays pending, or the next pull would wipe the photo. */
 export async function markShoppingListItemSynced(id: string, serverId?: string): Promise<void> {
   await executeSql(
-    `UPDATE shopping_list_items SET sync_status = 'synced', id = COALESCE(?, id) WHERE id = ?`,
+    `UPDATE shopping_list_items SET sync_status = CASE WHEN photo_pending = 1 THEN 'pending' ELSE 'synced' END, link_pending = 0, id = COALESCE(?, id) WHERE id = ?`,
     [serverId ?? null, id],
   );
 }

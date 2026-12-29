@@ -31,7 +31,7 @@ Quand une application a plusieurs comptes, elle nous indique à chaque requête 
 - **Voir qui doit quoi à qui : noms, montants et remboursements** — l’app peut lire les dettes que vous avez enregistrées : qui a prêté à qui, les montants, les remboursements et les échéances.
 - **Voir vos listes de courses** — l’app peut lire vos listes de courses et leurs articles.
 - **Voir vos objectifs d’épargne et leur progression** — l’app peut lire vos objectifs avec le montant visé, la somme épargnée et l’échéance.
-- **Ajouter, cocher, modifier et retirer des articles des listes de courses** — proposé uniquement à un assistant IA, sous l’interrupteur **Autoriser les modifications**.
+- **Créer des listes de courses ; ajouter, cocher, modifier et retirer leurs articles** — proposé uniquement à un assistant IA, sous l’interrupteur **Autoriser les modifications**.
 
 Toute application connectée voit aussi le nom, le type et la devise des comptes que vous avez cochés, ainsi que votre nom. Elle ne reçoit jamais votre adresse e-mail et ne voit aucun compte que vous n'avez pas coché.
 
@@ -76,7 +76,7 @@ Par défaut, un assistant a un accès **en lecture seule** : il peut lire les d�
 
 Si vous avez connecté un assistant avant décembre 2026, il ne voit pas encore les dettes, les listes de courses ni les objectifs. Reconnectez-le dans l’assistant (dans Claude : retirez le connecteur puis ajoutez-le à nouveau) et autorisez les nouvelles permissions.
 
-**Autoriser les modifications.** La page de connexion comporte un interrupteur **Autoriser les modifications**, désactivé par défaut. S’il est activé, l’assistant peut aussi ajouter, modifier et supprimer des dépenses et des revenus, et ajouter, cocher et retirer des articles des listes de courses — par exemple « ajoute 23,50 chez Lidl en courses » ou « mets du lait et du pain sur la liste ». Il vous demande avant chaque modification, et ce qu’il ajoute affiche **Ajouté via** avec son nom. Il ne peut pas modifier les budgets, et les comptes au chiffrement du texte restent en lecture seule. Pour retirer cette permission, reconnectez l’assistant avec l’interrupteur désactivé.
+**Autoriser les modifications.** La page de connexion comporte un interrupteur **Autoriser les modifications**, désactivé par défaut. S’il est activé, l’assistant peut aussi ajouter, modifier et supprimer des dépenses et des revenus, et ajouter, cocher et retirer des articles des listes de courses — par exemple « ajoute 23,50 chez Lidl en courses » ou « mets du lait et du pain sur la liste ». Il peut aussi créer une liste de courses et donner à un article un lien et une photo ; la photo doit être l’adresse web publique d’une image, une image du chat ne peut pas être transmise. Il vous demande avant chaque modification, et ce qu’il ajoute affiche **Ajouté via** avec son nom. Il ne peut pas modifier les budgets, et les comptes au chiffrement du texte restent en lecture seule. Pour retirer cette permission, reconnectez l’assistant avec l’interrupteur désactivé.
 
 Pour déconnecter un assistant, ouvrez **Paramètres → Applications connectées** et touchez **Déconnecter** à côté de lui. Il perd l'accès immédiatement.
 

@@ -10,6 +10,7 @@ import {
 } from '@nestjs/swagger';
 import { PrismaService } from '../../../database/prisma.service';
 import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.guard';
+import { ShoppingListPhotoService } from '../../shopping-list/shopping-list-photo.service';
 import { ShoppingListService } from '../../shopping-list/shopping-list.service';
 import { PublicWrite } from '../decorators/public-write.decorator';
 import { RequireScopes } from '../decorators/require-scopes.decorator';
@@ -22,6 +23,7 @@ import {
   PublicShoppingItemUpdated,
   PublicShoppingItemsAddDto,
   PublicShoppingList,
+  PublicShoppingListCreateDto,
   PublicShoppingListSummaryList,
 } from '../dto/public-extended.dto';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
@@ -32,6 +34,7 @@ import { readShoppingList, readShoppingLists } from '../public-read-extended.vie
 import { parseIdempotencyKey } from '../public-write.shared';
 import {
   addPublicShoppingItems,
+  createPublicShoppingList,
   isEmptyShoppingChange,
   removePublicShoppingItem,
   updatePublicShoppingItem,
@@ -53,6 +56,7 @@ export class PublicShoppingController {
   constructor(
     private readonly prisma: PrismaService,
     private readonly shopping: ShoppingListService,
+    private readonly photos: ShoppingListPhotoService,
   ) {}
 
   @Get('shopping-lists')
@@ -86,6 +90,29 @@ export class PublicShoppingController {
     return readShoppingList(this.prisma, req.accountId, id);
   }
 
+  /** Creates an empty list. `200`: with an `Idempotency-Key` a retry answers the same list. */
+  @Post('shopping-lists')
+  @HttpCode(200)
+  @RequireScopes('shopping:write')
+  @PublicWrite()
+  @ApiOperation({ operationId: 'createShoppingList' })
+  @ApiOAuth2(['shopping:write'], 'oauth2')
+  @ApiHeader({
+    name: 'Idempotency-Key',
+    required: false,
+    schema: { type: 'string', format: 'uuid', example: 'b7e3c1a9-4f2d-4e8b-9a6c-0d5f7e1b3a24' },
+  })
+  @ApiOkResponse({ type: PublicShoppingList, description: '' })
+  @ApiPublicErrors()
+  async create(
+    @Req() req: PublicApiRequest,
+    @Headers('idempotency-key') idempotencyKey: string | undefined,
+    @Body() body: PublicShoppingListCreateDto,
+  ): Promise<PublicShoppingList> {
+    const key = idempotencyKey === undefined || idempotencyKey === '' ? undefined : parseIdempotencyKey(idempotencyKey);
+    return createPublicShoppingList(this.shopping, this.prisma, { accountId: req.accountId, userId: req.user.id }, body.name, key);
+  }
+
   /**
    * Adds items to `list_id`, else to the account's first active list (created if there is none).
    * Always `200` with the list written to. With an `Idempotency-Key` a retry adds nothing twice.
@@ -110,14 +137,16 @@ export class PublicShoppingController {
   ): Promise<PublicShoppingList> {
     // Optional here (unlike the expense/income create): without it a retry adds the items again.
     const key = idempotencyKey === undefined || idempotencyKey === '' ? undefined : parseIdempotencyKey(idempotencyKey);
-    return addPublicShoppingItems(
+    const { list } = await addPublicShoppingItems(
       this.shopping,
+      this.photos,
       this.prisma,
       { accountId: req.accountId, userId: req.user.id },
       body.list_id,
       key,
       body.items,
     );
+    return list;
   }
 
   @Patch('shopping-list-items/:id')
@@ -136,7 +165,7 @@ export class PublicShoppingController {
     if (isEmptyShoppingChange(body)) {
       throw new PublicApiError(400, 'validation_failed', 'Send at least one field to change.', { fields: { _: ['no field to change'] } });
     }
-    return updatePublicShoppingItem(this.shopping, req.accountId, id, body);
+    return updatePublicShoppingItem(this.shopping, this.photos, req.accountId, id, body);
   }
 
   @Delete('shopping-list-items/:id')

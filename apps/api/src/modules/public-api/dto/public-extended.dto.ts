@@ -9,6 +9,7 @@ import {
   IsNumber,
   IsOptional,
   IsString,
+  IsUrl,
   IsUUID,
   Max,
   MaxLength,
@@ -174,6 +175,28 @@ export class PublicShoppingItemInput {
   @IsString()
   @MaxLength(500)
   note?: string;
+
+  @ApiPropertyOptional({ type: String, format: 'uri', maxLength: 2048, example: 'https://shop.example/butter' })
+  @IsOptional()
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
+  @MaxLength(2048)
+  link?: string;
+
+  @ApiPropertyOptional({ type: String, format: 'uri', maxLength: 2048, example: 'https://shop.example/butter.jpg' })
+  @IsOptional()
+  @IsUrl({ protocols: ['https'], require_protocol: true })
+  @MaxLength(2048)
+  photo_url?: string;
+}
+
+/** `POST /public/v1/shopping-lists`. */
+export class PublicShoppingListCreateDto {
+  @ApiProperty({ type: String, minLength: 1, maxLength: 60, example: 'Groceries' })
+  @Trimmed()
+  @IsString()
+  @MinLength(1)
+  @MaxLength(60)
+  name!: string;
 }
 
 /** `POST /public/v1/shopping-lists/items`. */
@@ -226,6 +249,18 @@ export class PublicShoppingItemUpdateDto {
   @IsString()
   @MaxLength(500)
   note?: string | null;
+
+  @ApiPropertyOptional({ type: String, format: 'uri', nullable: true, maxLength: 2048, example: 'https://shop.example/butter' })
+  @ValidateIf((_o, v) => v !== undefined && v !== null)
+  @IsUrl({ protocols: ['http', 'https'], require_protocol: true })
+  @MaxLength(2048)
+  link?: string | null;
+
+  @ApiPropertyOptional({ type: String, format: 'uri', nullable: true, maxLength: 2048, example: 'https://shop.example/butter.jpg' })
+  @ValidateIf((_o, v) => v !== undefined && v !== null)
+  @IsUrl({ protocols: ['https'], require_protocol: true })
+  @MaxLength(2048)
+  photo_url?: string | null;
 }
 
 // ── receipt lines ───────────────────────────────────────────────────────────
@@ -481,6 +516,10 @@ export class PublicShoppingListItem {
   unit_price!: string | null;
   @ApiProperty({ type: String, nullable: true, example: null })
   note!: string | null;
+  @ApiProperty({ type: String, format: 'uri', nullable: true, example: 'https://shop.example/butter' })
+  link!: string | null;
+  @ApiProperty({ type: Boolean, example: false })
+  has_photo!: boolean;
   @ApiProperty({ type: Boolean, example: false })
   checked!: boolean;
 }
@@ -516,6 +555,10 @@ export class PublicShoppingItemUpdated {
   unit_price!: string | null;
   @ApiProperty({ type: String, nullable: true, example: null })
   note!: string | null;
+  @ApiProperty({ type: String, format: 'uri', nullable: true, example: 'https://shop.example/butter' })
+  link!: string | null;
+  @ApiProperty({ type: Boolean, example: false })
+  has_photo!: boolean;
   @ApiProperty({ type: Boolean, example: true })
   checked!: boolean;
 }

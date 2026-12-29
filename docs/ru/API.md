@@ -7150,11 +7150,12 @@ Content-Type: application/json
   "canonicalName": "Milk 1L",
   "quantity": 1,
   "unitPrice": 3.49,
-  "note": "2% only"
+  "note": "2% only",
+  "linkUrl": "https://shop.example/milk"
 }
 ```
 
-`:id` = PK списка или `clientId`. `clientId` и `rawLabel` обязательны; `quantity` по умолчанию `1`. Идемпотентно по `clientId` позиции (восстанавливает мягко удалённую строку). Коллаборативно — **не** блокируется для viewer.
+`"linkUrl"` (http/https, до 2048 символов) — страница товара. `:id` = PK списка или `clientId`. `clientId` и `rawLabel` обязательны; `quantity` по умолчанию `1`. Идемпотентно по `clientId` позиции (восстанавливает мягко удалённую строку). Коллаборативно — **не** блокируется для viewer.
 
 **Ответ** `201 Created` — созданная позиция.
 
@@ -7166,7 +7167,7 @@ Authorization: Bearer <token>
 X-Account-Id: <account-uuid>
 Content-Type: application/json
 
-{ "isChecked": true, "quantity": 2, "unitPrice": 3.49, "rawLabel": "Milk", "note": null, "sortOrder": 3 }
+{ "isChecked": true, "quantity": 2, "unitPrice": 3.49, "rawLabel": "Milk", "note": null, "linkUrl": null, "sortOrder": 3 }
 ```
 
 `:itemId` = PK позиции или `clientId`. Все поля тела опциональны; `unitPrice: null` убирает цену. **Ответ** `200 OK` — обновлённая позиция. Коллаборативно — **не** блокируется для viewer.
@@ -7180,6 +7181,21 @@ X-Account-Id: <account-uuid>
 ```
 
 Мягко удаляет позицию. **Ответ** `200 OK`, пустое тело. Коллаборативно — **не** блокируется для viewer.
+
+### Фото позиции
+
+```http
+POST /shopping-list/items/:itemId/photo
+GET /shopping-list/items/:itemId/photo
+DELETE /shopping-list/items/:itemId/photo
+Authorization: Bearer <token>
+X-Account-Id: <account-uuid>
+Content-Type: application/json
+
+{ "photoKey": "client-uuid", "imageBase64": "<JPEG, PNG или WebP, до 1,5 МБ>" }
+```
+
+Одно фото на позицию; сама позиция несёт только `photoKey`, который меняется вместе со снимком, поэтому клиент кеширует по нему. `POST` ставит или заменяет фото и отвечает `{ "photoKey" }`; `GET` отвечает `{ "photoKey", "mimeType", "imageBase64" }` или `404`; `DELETE` убирает его. `400 photo_format` / `photo_size` — файл не такое изображение или слишком большой; `409 photo_encrypted` — аккаунт с шифрованием. Удаление позиции удаляет и фото. Совместная операция — viewer **не** блокируется.
 
 ### Очистить отмеченные позиции
 
@@ -7367,10 +7383,11 @@ X-Account-Id: <account-uuid>
 
 ```http
 GET /sl/:token
+GET /sl/:token/items/:itemId/photo
 POST /sl/:token/items/:itemId/toggle
 ```
 
-Без префикса `/api/v1` (шаблон `sl/(.*)`). Страница — HTML, отрисованный на сервере (`Cache-Control: no-store`), с названием списка, его текущими позициями и, если заданы, их ценами и итогом в валюте аккаунта — без предела расходов и имён участников; ограничение 20 запросов/мин с IP. `toggle` (30/мин) переключает отметку одной позиции — id позиции проверяется в рамках списка этого токена — и перенаправляет `303` обратно на страницу (Post/Redirect/Get). Неизвестный, отозванный, заархивированный или удалённый список, а также список из заархивированного аккаунта, отдаёт одинаковую страницу «не найдено».
+Без префикса `/api/v1` (шаблон `sl/(.*)`). Страница — HTML, отрисованный на сервере (`Cache-Control: no-store`), с названием списка, его текущими позициями и, если заданы, их ценами и итогом в валюте аккаунта — без предела расходов и имён участников; ограничение 20 запросов/мин с IP. Позиция показывает ссылку на магазин и, через `GET /sl/:token/items/:itemId/photo` (200/мин), фото. `toggle` (30/мин) переключает отметку одной позиции — id позиции проверяется в рамках списка этого токена — и перенаправляет `303` обратно на страницу (Post/Redirect/Get). Неизвестный, отозванный, заархивированный или удалённый список, а также список из заархивированного аккаунта, отдаёт одинаковую страницу «не найдено».
 
 ---
 
@@ -7905,9 +7922,12 @@ Bearer-токен (`Authorization: Bearer aba_at_...`), никогда не JWT.
 | `GET` | `/public/v1/shopping-lists` | `shopping:read` | Списки покупок; `include_archived` |
 | `GET` | `/public/v1/shopping-lists/default` | `shopping:read` | Список, в который попадают позиции, если список не назван |
 | `GET` | `/public/v1/shopping-lists/:id` | `shopping:read` | Один список с позициями: не больше 200, `items_total`, `items_truncated` |
-| `POST` | `/public/v1/shopping-lists/items` | `shopping:write` | Добавить 1–50 позиций: `{ "list_id"?, "items": [{ "label", "quantity"?, "unit_price"?, "note"? }] }`; `Idempotency-Key` необязателен. Без `list_id` берётся первый активный список, а если его нет — создаётся → `200` со списком |
-| `PATCH` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Изменить `checked`, `label`, `quantity`, `unit_price`, `note`; пустое тело — `400` |
+| `POST` | `/public/v1/shopping-lists` | `shopping:write` | Создать пустой список: `{ "name" }` (1–60 символов); `Idempotency-Key` необязателен → `200` со списком |
+| `POST` | `/public/v1/shopping-lists/items` | `shopping:write` | Добавить 1–50 позиций: `{ "list_id"?, "items": [{ "label", "quantity"?, "unit_price"?, "note"?, "link"?, "photo_url"? }] }`; `Idempotency-Key` необязателен. Без `list_id` берётся первый активный список, а если его нет — создаётся → `200` со списком |
+| `PATCH` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Изменить `checked`, `label`, `quantity`, `unit_price`, `note`, `link`, `photo_url`; пустое тело — `400` |
 | `DELETE` | `/public/v1/shopping-list-items/:id` | `shopping:write` | Убрать позицию, `204` |
+
+Позиция отдаёт `link` и `has_photo`. `photo_url` — прямой публичный адрес `https` файла JPEG, PNG или WebP до 1,5 МБ; сервер скачивает его один раз и хранит копию (только порт 443 и публичные адреса). При добавлении берётся не больше 10 фото за вызов, а позиция, фото которой использовать нельзя, добавляется без него; инструмент MCP перечисляет такие в `photos_failed`. При изменении такой адрес — `400 validation_failed`, и ничего не меняется; `null` убирает фото.
 
 Тело создания расхода (суммы — десятичные **строки**):
 
@@ -7998,7 +8018,7 @@ Content-Type: application/json
 
 Инструменты чтения: `list_accounts`, `list_expenses`, `get_expense`, `list_incomes`, `get_income`, `list_categories`, `list_budgets`, `get_budget`, `get_spending_summary` (`from`, `to`, `group_by` = `total`/`category`/`month`), `search_receipt_items`, `list_products`, `get_product_price_history`, `list_tags`, `list_projects`, `get_debt_summary`, `list_shopping_lists`, `get_shopping_list`, `list_savings_goals`.
 
-Инструменты записи: `create_expense`, `update_expense`, `delete_expense`, `create_income`, `update_income`, `delete_income`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_item`. Инструменты создания и добавления принимают необязательный `idempotency_key`. Запись отклоняется в зашифрованном аккаунте, в архивном аккаунте (`forbidden`) и в архивной поездке (`trip_archived`) и ограничена: 60 изменений и 20 удалений на подключение за 10 минут.
+Инструменты записи: `create_expense`, `update_expense`, `delete_expense`, `create_income`, `update_income`, `delete_income`, `create_shopping_list`, `add_shopping_items`, `update_shopping_item`, `remove_shopping_item`. Инструменты создания и добавления принимают необязательный `idempotency_key`. Запись отклоняется в зашифрованном аккаунте, в архивном аккаунте (`forbidden`) и в архивной поездке (`trip_archived`) и ограничена: 60 изменений и 20 удалений на подключение за 10 минут.
 
 Все инструменты, кроме `list_accounts`, принимают `account_id`, если в подключении несколько аккаунтов. Инструмент-список возвращает не больше 200 строк; расходы, доходы и строки чеков листаются через `limit` (по умолчанию 50) и `cursor`.
 

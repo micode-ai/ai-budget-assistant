@@ -20,7 +20,7 @@ function pageShell(title: string, bodyHtml: string): string {
   // no-referrer: the token is a bearer credential embedded in this page's
   // own URL — without this, an outbound link (the CTA button) would leak the
   // full guest URL, token included, via the Referer header.
-  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${escapeHtml(title)}</title><style>*,*::before,*::after{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:32px auto;padding:0 20px;color:#1d1c1d;background:#fafafa}.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:20px;margin-bottom:16px}h1{font-size:19px;margin:8px 0 4px}.muted{color:#6b6b73;font-size:14px;margin:0 0 12px}.items{margin:8px 0 0;padding:0;list-style:none}.items li{border-bottom:1px solid #f0f0f0}.items li:last-child{border-bottom:none}.item-row{display:flex;align-items:center;gap:10px;padding:10px 0}.box{width:20px;height:20px;flex-shrink:0;border:2px solid #c7c7cc;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:13px;line-height:1}.item-checked .box{background:#E37F2B;border-color:#E37F2B}.item-row button:focus-visible{outline:2px solid #E37F2B;outline-offset:2px;border-radius:6px}.item-label{font-size:15px;flex:1}.item-checked .item-label{text-decoration:line-through;color:#9a9aa3}.item-qty{color:#9a9aa3;font-size:13px}.item-price{color:#1d1c1d;font-size:14px;white-space:nowrap}.item-checked .item-price{color:#9a9aa3;text-decoration:line-through}.totals{border-top:1px solid #e5e5e5;margin-top:8px;padding-top:12px}.total-row{display:flex;justify-content:space-between;gap:12px;font-size:15px}.total-sub{color:#6b6b73;font-size:13px;margin-top:4px}form{margin:0}.item-row button{all:unset;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;text-align:left}.footer{text-align:center;margin-top:20px;font-size:12px;color:#9a9aa3}.cta{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin-top:20px;text-align:center}.cta-title{font-size:14px;font-weight:600;margin-bottom:12px}.btn{display:inline-block;text-align:center;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;background:#E37F2B;color:#fff;font-size:14px}.cta .play{display:block;margin-top:8px;font-size:12px;color:#6b6b73}</style></head><body>${bodyHtml}</body></html>`;
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>${escapeHtml(title)}</title><style>*,*::before,*::after{box-sizing:border-box}body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;max-width:520px;margin:32px auto;padding:0 20px;color:#1d1c1d;background:#fafafa}.card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:20px;margin-bottom:16px}h1{font-size:19px;margin:8px 0 4px}.muted{color:#6b6b73;font-size:14px;margin:0 0 12px}.items{margin:8px 0 0;padding:0;list-style:none}.items li{border-bottom:1px solid #f0f0f0}.items li:last-child{border-bottom:none}.item-row{display:flex;align-items:center;gap:10px;padding:10px 0}.box{width:20px;height:20px;flex-shrink:0;border:2px solid #c7c7cc;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:13px;line-height:1}.item-checked .box{background:#E37F2B;border-color:#E37F2B}.item-row button:focus-visible{outline:2px solid #E37F2B;outline-offset:2px;border-radius:6px}.item-label{font-size:15px;flex:1}.item-checked .item-label{text-decoration:line-through;color:#9a9aa3}.item-qty{color:#9a9aa3;font-size:13px}.item-price{color:#1d1c1d;font-size:14px;white-space:nowrap}.item-checked .item-price{color:#9a9aa3;text-decoration:line-through}.totals{border-top:1px solid #e5e5e5;margin-top:8px;padding-top:12px}.total-row{display:flex;justify-content:space-between;gap:12px;font-size:15px}.total-sub{color:#6b6b73;font-size:13px;margin-top:4px}form{margin:0}.item-row button{all:unset;display:flex;align-items:center;gap:10px;width:100%;cursor:pointer;text-align:left}.item-line{display:flex;align-items:center;gap:10px}.item-line form{flex:1;min-width:0}.item-label{overflow-wrap:anywhere}.thumb{flex-shrink:0;line-height:0}.thumb img{width:48px;height:48px;object-fit:cover;border-radius:8px}.item-link{display:inline-block;margin:0 0 10px 30px;font-size:13px;color:#a8520f;overflow-wrap:anywhere}.footer{text-align:center;margin-top:20px;font-size:12px;color:#9a9aa3}.cta{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:16px;margin-top:20px;text-align:center}.cta-title{font-size:14px;font-weight:600;margin-bottom:12px}.btn{display:inline-block;text-align:center;padding:12px 20px;border-radius:8px;font-weight:600;text-decoration:none;background:#E37F2B;color:#fff;font-size:14px}.cta .play{display:block;margin-top:8px;font-size:12px;color:#6b6b73}</style></head><body>${bodyHtml}</body></html>`;
 }
 
 /**
@@ -40,7 +40,20 @@ export interface GuestListPageItem {
   quantity: number;
   /** Price per unit in the list's currency; null = not priced. */
   unitPrice: number | null;
+  linkUrl: string | null;
+  photoKey: string | null;
   isChecked: boolean;
+}
+
+/** "allegro.pl" for an http(s) link; null for anything else, so no other scheme becomes an href. */
+function linkHost(url: string | null): string | null {
+  if (!url) return null;
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' || u.protocol === 'http:' ? u.hostname.replace(/^www\./, '') : null;
+  } catch {
+    return null;
+  }
 }
 
 export interface GuestListPageModel {
@@ -48,8 +61,8 @@ export interface GuestListPageModel {
   /** The account's currency — every price on the list is in it. */
   currencyCode: string;
   items: GuestListPageItem[];
-  /** `/sl/{token}/items/{itemId}/toggle` — the form action for every item row. */
-  toggleActionBase: string;
+  /** `/sl/{token}/items` — `/{itemId}/toggle` is each row's form action, `/{itemId}/photo` its image. */
+  itemsBase: string;
 }
 
 /** Formats money for the page; falls back to "12.50 PLN" for a currency ICU does not know. */
@@ -80,7 +93,18 @@ export function renderGuestListPage(model: GuestListPageModel, strings: GuestLis
           // click, so tapping the box itself submitted nothing. `item-row` is
           // the class the stylesheet targets; without it the row rendered as
           // a bare browser button.
-          return `<li class="${item.isChecked ? 'item-checked' : ''}"><form class="item-row" method="post" action="${escapeHtml(model.toggleActionBase)}/${encodeURIComponent(item.id)}/toggle"><button type="submit" aria-pressed="${item.isChecked ? 'true' : 'false'}"><span class="box" aria-hidden="true">${item.isChecked ? '✓' : ''}</span><span class="item-label">${escapeHtml(item.rawLabel)}${qty}</span>${price}</button></form></li>`;
+          const itemBase = `${escapeHtml(model.itemsBase)}/${encodeURIComponent(item.id)}`;
+          // Outside the button: a link inside it would toggle the item instead of opening.
+          // The key only defeats the browser cache after a replaced photo.
+          const photoUrl = item.photoKey ? `${itemBase}/photo?v=${encodeURIComponent(item.photoKey)}` : '';
+          const photo = photoUrl
+            ? `<a class="thumb" href="${photoUrl}" target="_blank" rel="noopener"><img src="${photoUrl}" alt="${escapeHtml(item.rawLabel)}" loading="lazy"></a>`
+            : '';
+          const host = linkHost(item.linkUrl);
+          const link = host
+            ? `<a class="item-link" href="${escapeHtml(item.linkUrl!)}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(host)} ↗</a>`
+            : '';
+          return `<li class="${item.isChecked ? 'item-checked' : ''}"><div class="item-line"><form class="item-row" method="post" action="${itemBase}/toggle"><button type="submit" aria-pressed="${item.isChecked ? 'true' : 'false'}"><span class="box" aria-hidden="true">${item.isChecked ? '✓' : ''}</span><span class="item-label">${escapeHtml(item.rawLabel)}${qty}</span>${price}</button></form>${photo}</div>${link}</li>`;
         })
         .join('')}</ul>`
     : `<p class="muted">${escapeHtml(strings.emptyList)}</p>`;

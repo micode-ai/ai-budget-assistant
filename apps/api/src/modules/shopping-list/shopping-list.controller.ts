@@ -5,6 +5,8 @@ import { ViewerBlockGuard } from '../accounts/guards/account-role.guard';
 import { AuthenticatedRequest } from '../../common/types';
 import { ShoppingListService } from './shopping-list.service';
 import { ShoppingListTemplateService } from './shopping-list-template.service';
+import { ShoppingListPhotoService } from './shopping-list-photo.service';
+import { toItemPhoto } from './shopping-list-photo.util';
 import {
   CreateListDto,
   UpdateListDto,
@@ -14,6 +16,7 @@ import {
   UpdateTemplateDto,
   ApplyTemplateDto,
   PriceHintQueryDto,
+  UploadItemPhotoDto,
 } from './dto';
 
 @Controller('shopping-list')
@@ -22,6 +25,7 @@ export class ShoppingListController {
   constructor(
     private readonly service: ShoppingListService,
     private readonly templates: ShoppingListTemplateService,
+    private readonly photos: ShoppingListPhotoService,
   ) {}
 
   // GET /shopping-list
@@ -111,6 +115,25 @@ export class ShoppingListController {
   @Delete('items/:itemId')
   deleteItem(@Req() req: AuthenticatedRequest, @Param('itemId') itemId: string) {
     return this.service.deleteItem(req.accountId, itemId);
+  }
+
+  // One photo per item; item writes are open to every member, so these are too.
+  // POST /shopping-list/items/:itemId/photo
+  @Post('items/:itemId/photo')
+  setItemPhoto(@Req() req: AuthenticatedRequest, @Param('itemId') itemId: string, @Body() dto: UploadItemPhotoDto) {
+    return this.photos.set(req.accountId, itemId, dto.photoKey, toItemPhoto(Buffer.from(dto.imageBase64, 'base64')));
+  }
+
+  // GET /shopping-list/items/:itemId/photo
+  @Get('items/:itemId/photo')
+  getItemPhoto(@Req() req: AuthenticatedRequest, @Param('itemId') itemId: string) {
+    return this.photos.get(req.accountId, itemId);
+  }
+
+  // DELETE /shopping-list/items/:itemId/photo
+  @Delete('items/:itemId/photo')
+  removeItemPhoto(@Req() req: AuthenticatedRequest, @Param('itemId') itemId: string) {
+    return this.photos.remove(req.accountId, itemId);
   }
 
   // POST /shopping-list/:id/items

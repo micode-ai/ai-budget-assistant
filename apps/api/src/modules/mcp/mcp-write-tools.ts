@@ -5,7 +5,16 @@ import { PublicIncomeCreateDto, PublicIncomeUpdateDto } from '../public-api/dto/
 import type { AuthorizedContext } from '../public-api/public-api-authorizer.service';
 import { PublicApiError } from '../public-api/public-api-error';
 import { validatePublicBody } from '../public-api/public-body-validation';
-import { addPublicShoppingItems, notFoundAs, removePublicShoppingItem } from '../public-api/public-shopping-write';
+import { isURL } from 'class-validator';
+import { ITEM_LINK_URL_OPTIONS } from '../shopping-list/dto';
+import {
+  addPublicShoppingItems,
+  createPublicShoppingList,
+  isEmptyShoppingChange,
+  PHOTOS_PER_ADD_MAX,
+  removePublicShoppingItem,
+  updatePublicShoppingItem,
+} from '../public-api/public-shopping-write';
 import { readPublicExpense, readPublicIncome } from '../public-api/public-read.views';
 import type { PublicWriteContext } from '../public-api/public-write.shared';
 import { tool, type McpToolSpec } from './mcp-tool-spec';
@@ -69,6 +78,14 @@ const EXPENSE_CREATE_FIELDS = ['amount', 'currency', 'date', 'time', 'category_i
 const EXPENSE_UPDATE_FIELDS = ['amount', 'currency', 'date', 'time', 'category_id', 'description', 'merchant', 'notes', 'tag_ids', 'project_id'] as const;
 const INCOME_CREATE_FIELDS = ['amount', 'currency', 'date', 'category_id', 'description', 'notes', 'tag_ids', 'project_id'] as const;
 const INCOME_UPDATE_FIELDS = INCOME_CREATE_FIELDS;
+
+const linkInput = z.string().trim().max(2048).refine((v) => isURL(v, ITEM_LINK_URL_OPTIONS), 'link must be an http(s) address').describe('Web page of the product, e.g. the shop page.');
+const photoUrlInput = z
+  .string()
+  .trim()
+  .max(2048)
+  .regex(/^https:\/\/\S+$/i, 'photo_url must be an https address')
+  .describe('Direct public https address of the product image itself (JPEG, PNG or WebP, at most 1.5 MB), not of a web page. A copy is stored. A picture attached to the chat cannot be sent.');
 
 const nullable = <T extends z.ZodTypeAny>(t: T, what: string) => t.nullable().optional().describe(`${what} Send null to clear it.`);
 
@@ -267,11 +284,41 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
 
   // ── shopping list ─────────────────────────────────────────────────────────
   tool({
+    name: 'create_shopping_list',
+    title: 'Create a shopping list',
+    description: sentences(
+      'Creates a new, empty shopping list and returns it. Then call add_shopping_items with its `id` as `list_id`.',
+      'Check list_shopping_lists first: use an existing list when one fits.',
+      ACCOUNT,
+      WRITES,
+    ),
+    scopes: ['shopping:write'],
+    effect: 'create',
+    input: {
+      account_id: accountIdInput,
+      idempotency_key: idempotencyInput,
+      name: z.string().trim().min(1).max(60).describe('The list name, e.g. "Birthday party".'),
+    },
+    run: async (d, auth, a) => {
+      refuseEncrypted(auth);
+      const json = await createPublicShoppingList(
+        d.shopping,
+        d.prisma,
+        { accountId: auth.accountId!, userId: auth.user.id },
+        a.name,
+        a.idempotency_key,
+      );
+      return { json: json as unknown as Record<string, unknown>, summary: `Created the shopping list ${json.name} (${json.id}).` };
+    },
+  }),
+
+  tool({
     name: 'add_shopping_items',
     title: 'Add to a shopping list',
     description: sentences(
       'Adds items to a shopping list: the one in `list_id`, otherwise the account\'s first active list (created if there is none).',
-      'Returns the list as get_shopping_list shows it.',
+      `Each item may carry a product link and a photo (at most ${PHOTOS_PER_ADD_MAX} photos per call).`,
+      'Returns the list as get_shopping_list shows it; `photos_failed` names items added without their photo and why.',
       ACCOUNT,
       WRITES,
     ),
@@ -292,6 +339,8 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
             quantity: z.number().positive().max(9999).optional().describe('Default 1.'),
             unit_price: z.number().min(0).max(9_999_999).optional().describe("Expected price per unit, in the account's currency."),
             note: z.string().max(500).optional(),
+            link: linkInput.optional(),
+            photo_url: photoUrlInput.optional(),
           }),
         )
         .min(1)
@@ -299,15 +348,20 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
     },
     run: async (d, auth, a) => {
       refuseEncrypted(auth);
-      const json = await addPublicShoppingItems(
+      const { list, photosFailed } = await addPublicShoppingItems(
         d.shopping,
+        d.shoppingPhotos,
         d.prisma,
         { accountId: auth.accountId!, userId: auth.user.id },
         a.list_id,
         a.idempotency_key,
         a.items,
       );
-      return { json: json as unknown as Record<string, unknown>, summary: `Added ${a.items.length} items to ${json.name}.` };
+      const failed = photosFailed.length ? ` Without a photo: ${photosFailed.map((p) => `${p.label} (${p.reason})`).join(', ')}.` : '';
+      return {
+        json: { ...list, photos_failed: photosFailed },
+        summary: `Added ${a.items.length} items to ${list.name}.${failed}`,
+      };
     },
   }),
 
@@ -315,7 +369,7 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
     name: 'update_shopping_item',
     title: 'Change a shopping-list item',
     description: sentences(
-      'Ticks an item off (`checked: true`) or back, or changes its label, quantity, expected price or note. Item ids come from get_shopping_list.',
+      'Ticks an item off (`checked: true`) or back, or changes its label, quantity, expected price, note, link or photo. Item ids come from get_shopping_list.',
       ACCOUNT,
       WRITES,
     ),
@@ -329,24 +383,19 @@ export const MCP_WRITE_TOOLS: readonly McpToolSpec[] = [
       quantity: z.number().positive().max(9999).optional(),
       unit_price: z.number().min(0).max(9_999_999).nullable().optional().describe('Expected price per unit; null clears it.'),
       note: z.string().max(500).nullable().optional().describe('null clears it.'),
+      link: nullable(linkInput, 'Web page of the product (http or https).'),
+      photo_url: nullable(photoUrlInput, 'Direct public https address of the product image (JPEG, PNG or WebP, at most 1.5 MB); replaces the photo.'),
     },
     run: async (d, auth, a) => {
       refuseEncrypted(auth);
-      if ([a.checked, a.label, a.quantity, a.unit_price, a.note].every((v) => v === undefined)) {
+      if (isEmptyShoppingChange(a)) {
         throw new PublicApiError(400, 'validation_failed', 'Send at least one field to change.', { fields: { _: ['no field to change'] } });
       }
-      const item = await notFoundAs('Shopping list item', () =>
-        d.shopping.updateItem(auth.accountId!, a.item_id, {
-          isChecked: a.checked,
-          rawLabel: a.label,
-          quantity: a.quantity,
-          unitPrice: a.unit_price,
-          note: a.note,
-        }),
-      );
+      const item = await updatePublicShoppingItem(d.shopping, d.shoppingPhotos, auth.accountId!, a.item_id, a);
       return {
-        json: { id: item.id, label: item.rawLabel, quantity: item.quantity, unit_price: item.unitPrice, note: item.note, checked: item.isChecked },
-        summary: `${item.rawLabel}: ${item.isChecked ? 'ticked off' : 'still to buy'}.`,
+        // Numbers, as this tool has always answered them; /public/v1 writes them as decimal strings.
+        json: { ...item, quantity: Number(item.quantity), unit_price: item.unit_price == null ? null : Number(item.unit_price) },
+        summary: `${item.label}: ${item.checked ? 'ticked off' : 'still to buy'}.`,
       };
     },
   }),

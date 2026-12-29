@@ -5243,6 +5243,16 @@ Toca **Añadir artículo** para abrir el panel de añadir. Puedes añadir un art
 
 También puedes **pedirle al asistente de IA** que añada artículos: abre la pestaña **Chat** y di algo como «añade leche y pan a mi lista de la compra». Los artículos se añaden a tu lista activa al instante, sin confirmación.
 
+## Enlace y foto
+
+¿Quieres esa lámpara y no otra? Añade al artículo la página de la tienda o una foto.
+
+- Toca **+ Precio** (o el precio) debajo de un artículo, o abre **Añadir artículo**, para llegar a la ficha del artículo.
+- **Enlace** — pega la dirección de la página del producto. Debajo del artículo aparece el nombre de la tienda; al tocarlo se abre la página. Si al añadir un artículo pegas una dirección junto con el nombre, la app la pasa sola al enlace.
+- **Foto** — hazla con la cámara o elígela de la galería. Junto al artículo aparece una imagen pequeña; tócala para verla grande. Una foto por artículo.
+
+El enlace y la foto los ven todos los miembros de la cuenta y quienes tengan el enlace de la lista (solo pueden mirar). Sin internet, ambos se guardan en el teléfono y se envían al recuperar la conexión. En una cuenta con cifrado solo hay enlace: una foto no se podría cifrar.
+
 ## Precios y totales
 
 ¿Quieres saber cuánto costará la compra antes de llegar a la caja? Ponle precio a los artículos.
@@ -5925,7 +5935,7 @@ Cuando una app tiene varias cuentas, nos indica en cada petición a cuál se ref
 - **Ver quién debe a quién: nombres, importes y devoluciones** — la app puede leer las deudas que registraste: quién prestó a quién, los importes, las devoluciones y los plazos.
 - **Ver tus listas de la compra** — la app puede leer tus listas de la compra y sus artículos.
 - **Ver tus metas de ahorro y su progreso** — la app puede leer tus metas con el objetivo, lo ahorrado y la fecha límite.
-- **Añadir, marcar, cambiar y quitar artículos de las listas de la compra**: solo se ofrece a un asistente de IA, bajo el interruptor **Permitir cambios**.
+- **Crear listas de la compra; añadir, marcar, cambiar y quitar sus artículos**: solo se ofrece a un asistente de IA, bajo el interruptor **Permitir cambios**.
 
 Toda app conectada ve además el nombre, el tipo y la moneda de las cuentas que marcaste, y tu nombre. Nunca recibe tu dirección de correo y no puede ver ninguna cuenta que no hayas marcado.
 
@@ -5970,7 +5980,7 @@ Por defecto, un asistente tiene acceso **de solo lectura**: puede leer los gasto
 
 Si conectaste un asistente antes de diciembre de 2026, todavía no ve las deudas, las listas de la compra ni las metas. Vuelve a conectarlo en el asistente (en Claude: quita el conector y añádelo de nuevo) y permite los nuevos permisos.
 
-**Permitir cambios.** En la página de conexión hay un interruptor **Permitir cambios**, desactivado por defecto. Si lo activas, el asistente también puede añadir, cambiar y borrar gastos e ingresos, y añadir, marcar y quitar artículos de las listas de la compra; por ejemplo, «añade 23,50 en Lidl a comida» o «pon leche y pan en la lista». Te pregunta antes de cada cambio, y lo que añade muestra **Añadido mediante** con su nombre. No puede cambiar presupuestos, y las cuentas con cifrado de texto siguen siendo de solo lectura. Para retirar el permiso, vuelve a conectar el asistente con el interruptor desactivado.
+**Permitir cambios.** En la página de conexión hay un interruptor **Permitir cambios**, desactivado por defecto. Si lo activas, el asistente también puede añadir, cambiar y borrar gastos e ingresos, y añadir, marcar y quitar artículos de las listas de la compra; por ejemplo, «añade 23,50 en Lidl a comida» o «pon leche y pan en la lista». También puede crear una lista de la compra y poner a un artículo un enlace y una foto; la foto tiene que ser la dirección web pública de una imagen, una imagen del chat no se puede pasar. Te pregunta antes de cada cambio, y lo que añade muestra **Añadido mediante** con su nombre. No puede cambiar presupuestos, y las cuentas con cifrado de texto siguen siendo de solo lectura. Para retirar el permiso, vuelve a conectar el asistente con el interruptor desactivado.
 
 Para desconectar un asistente, abre **Ajustes → Apps conectadas** y toca **Desconectar** junto a él. Pierde el acceso al instante.
 

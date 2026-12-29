@@ -55,4 +55,4 @@ list in `loadUserRecords`. The archive is streamed with the receipt vault's `Zip
 
 ## History
 
-ABA-1001 — first version.
+ABA-1001 — first version. ABA-1100 — shopping item photos in `shopping/`, under the same 100 MB cap.

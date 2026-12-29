@@ -55,6 +55,16 @@ Tik op **Artikel toevoegen** om het toevoegvenster te openen. Je kunt een artike
 
 Je kunt ook de **AI-assistent** vragen om artikelen toe te voegen: open het tabblad **Chat** en zeg iets als "voeg melk en brood toe aan mijn boodschappenlijst." De artikelen worden meteen aan je actieve lijst toegevoegd — zonder bevestiging.
 
+## Link en foto
+
+Moet het precies die lamp zijn en niet zomaar een? Voeg de winkelpagina of een foto toe aan het artikel.
+
+- Tik op **+ Prijs** (of op de prijs) onder een artikel, of open **Artikel toevoegen**, om bij de kaart van het artikel te komen.
+- **Link** — plak het adres van de productpagina. Onder het artikel verschijnt de naam van de winkel; een tik opent de pagina. Plak je bij het toevoegen een adres samen met de naam, dan zet de app het zelf in de link.
+- **Foto** — maak er een met de camera of kies er een uit de galerij. Naast het artikel verschijnt een kleine afbeelding; tik erop om hem groot te zien. Eén foto per artikel.
+
+Iedereen in het account ziet de link en de foto, net als wie jij de link naar de lijst hebt gegeven (die kan alleen kijken). Zonder internet worden beide op je telefoon bewaard en verstuurd zodra je weer online bent. In een account met versleuteling is er alleen de link: een foto zou niet versleuteld kunnen worden.
+
 ## Prijzen en totalen
 
 Wil je al vóór de kassa weten wat de boodschappen kosten? Geef artikelen een prijs.

@@ -1,9 +1,12 @@
-import { View, Text, TouchableOpacity } from 'react-native';
+import { Linking, View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { ShoppingListItem } from '@budget/shared-types';
+import { linkHost } from '@/features/shopping-list/itemLink';
 import { lineTotal } from '@/features/shopping-list/listTotals';
+import { useItemPhoto } from '@/features/shopping-list/useItemPhoto';
+import { ItemPhotoThumb } from './ItemPhotoThumb';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
 interface ShoppingListRowProps {
@@ -16,7 +19,7 @@ interface ShoppingListRowProps {
   onRemove: (itemId: string) => void;
 }
 
-/** One item of a shopping list: tick box, label, note, price line, quantity stepper, delete. */
+/** One item of a shopping list: tick box, photo, label, note, link, price line, quantity stepper, delete. */
 export function ShoppingListRow({
   item,
   currency,
@@ -29,6 +32,8 @@ export function ShoppingListRow({
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
+  const photoUri = useItemPhoto(item.id, item.photoKey ?? null);
+  const host = linkHost(item.linkUrl);
 
   return (
     <>
@@ -45,6 +50,8 @@ export function ShoppingListRow({
           </View>
         </TouchableOpacity>
 
+        {!!item.photoKey && <ItemPhotoThumb uri={photoUri} size={44} label={item.rawLabel} />}
+
         <View style={styles.labelTouch}>
           <TouchableOpacity onPress={() => onToggle(item.id)} activeOpacity={0.7}>
             <Text style={[styles.label, item.isChecked && styles.labelChecked]} numberOfLines={2}>
@@ -55,6 +62,22 @@ export function ShoppingListRow({
             <TouchableOpacity onPress={() => onEdit(item.id)} activeOpacity={0.7}>
               <Text style={styles.noteText} numberOfLines={2}>
                 {item.note}
+              </Text>
+            </TouchableOpacity>
+          )}
+          {host && (
+            <TouchableOpacity
+              onPress={() => {
+                Linking.openURL(item.linkUrl!).catch((e) => console.warn('Shopping item link not opened:', e));
+              }}
+              hitSlop={{ top: 4, bottom: 4, left: 0, right: 8 }}
+              style={styles.linkTouch}
+              accessibilityRole="link"
+              accessibilityLabel={`${t('shoppingList.itemLink')}: ${host}`}
+            >
+              <Ionicons name="open-outline" size={14} color={theme.colors.textLink} />
+              <Text style={styles.linkText} numberOfLines={1}>
+                {host}
               </Text>
             </TouchableOpacity>
           )}
@@ -139,6 +162,15 @@ const createStyles = (theme: Theme) => ({
   label: { ...theme.textStyles.body, color: theme.colors.textPrimary },
   labelChecked: { color: theme.colors.textTertiary, textDecorationLine: 'line-through' as const },
   priceTouch: { alignSelf: 'flex-start' as const, marginTop: theme.spacing[0.5] },
+  linkTouch: {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    alignSelf: 'flex-start' as const,
+    maxWidth: '100%' as const,
+    gap: theme.spacing[1],
+    marginTop: theme.spacing[0.5],
+  },
+  linkText: { ...theme.textStyles.bodySm, color: theme.colors.textLink, flexShrink: 1 },
   noteText: {
     ...theme.textStyles.bodySm,
     color: theme.colors.textTertiary,

@@ -55,6 +55,16 @@ Touchez **Ajouter un article** pour ouvrir le panneau d'ajout. Vous pouvez ajout
 
 Vous pouvez aussi **demander à l'assistant IA** d'ajouter des articles : ouvrez l'onglet **Chat** et dites par exemple « ajoute du lait et du pain à ma liste de courses ». Les articles sont ajoutés immédiatement à votre liste active, sans confirmation.
 
+## Lien et photo
+
+Vous voulez cette lampe-là et pas une autre ? Joignez à l'article la page de la boutique ou une photo.
+
+- Touchez **+ Prix** (ou le prix) sous un article, ou ouvrez **Ajouter un article**, pour accéder à la fiche de l'article.
+- **Lien** — collez l'adresse de la page du produit. Le nom de la boutique apparaît sous l'article ; un geste ouvre la page. Si vous collez une adresse avec le nom en ajoutant un article, l'application la place elle-même dans le lien.
+- **Photo** — prenez-la avec l'appareil photo ou choisissez-la dans la galerie. Une petite image apparaît à côté de l'article ; touchez-la pour la voir en grand. Une photo par article.
+
+Tous les membres du compte voient le lien et la photo, ainsi que les personnes à qui vous avez donné le lien de la liste (elles peuvent seulement regarder). Sans internet, les deux sont enregistrés sur le téléphone et envoyés au retour de la connexion. Dans un compte chiffré, seul le lien est disponible : une photo ne pourrait pas être chiffrée.
+
 ## Prix et totaux
 
 Envie de savoir combien coûteront les courses avant d’arriver à la caisse ? Donnez un prix aux articles.

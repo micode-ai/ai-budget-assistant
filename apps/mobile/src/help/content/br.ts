@@ -5360,6 +5360,16 @@ Você também pode **pedir ao assistente de IA** para adicionar itens: abra a ab
 
 Cada item da lista tem uma caixa de seleção, um seletor de quantidade editável e um ícone para excluir. Os itens marcados vão para o fim da lista. Use **Limpar marcados** (canto superior direito da tela) para remover de uma vez tudo o que você já marcou.
 
+## Link e foto
+
+Quer exatamente aquela luminária, e não outra qualquer? Anexe ao item a página da loja ou uma foto.
+
+- Toque em **+ Preço** (ou no preço) abaixo de um item, ou abra **Adicionar item**, para chegar à ficha do item.
+- **Link** — cole o endereço da página do produto. O nome da loja aparece abaixo do item; um toque abre a página. Se, ao adicionar, você colar um endereço junto com o nome, o app passa o endereço sozinho para o link.
+- **Foto** — tire com a câmera ou escolha na galeria. Uma imagem pequena aparece ao lado do item; toque nela para ver em tamanho grande. Uma foto por item.
+
+O link e a foto são vistos por todos os membros da conta e por quem tiver o link da lista (só pode ver). Sem internet, os dois ficam salvos no celular e são enviados quando a conexão voltar. Em uma conta com criptografia só há o link: uma foto não poderia ser criptografada.
+
 ## Preços e totais
 
 Quer saber quanto as compras vão custar antes de chegar ao caixa? Coloque preço nos itens.
@@ -6040,7 +6050,7 @@ Quando um app tem várias contas, ele nos informa a qual conta cada solicitaçã
 - **Ver quem deve para quem: nomes, valores e pagamentos** — o app pode ler as dívidas que você registrou: quem emprestou para quem, os valores, os pagamentos e os prazos.
 - **Ver suas listas de compras** — o app pode ler suas listas de compras e os itens delas.
 - **Ver suas metas de economia e o progresso** — o app pode ler suas metas com o valor-alvo, o valor guardado e o prazo.
-- **Adicionar, marcar, alterar e remover itens das listas de compras** — oferecido só a um assistente de IA, sob a chave **Permitir alterações**.
+- **Criar listas de compras; adicionar, marcar, alterar e remover seus itens** — oferecido só a um assistente de IA, sob a chave **Permitir alterações**.
 
 Todo app conectado também pode ver o nome, o tipo e a moeda das contas que você marcou, além do seu nome. Ele nunca recebe seu endereço de e-mail e nunca pode ver uma conta que você não marcou.
 
@@ -6085,7 +6095,7 @@ Por padrão, um assistente tem acesso **somente leitura**: ele pode ler os gasto
 
 Se você conectou um assistente antes de dezembro de 2026, ele ainda não vê dívidas, listas de compras nem metas. Conecte-o de novo no assistente (no Claude: remova o conector e adicione-o outra vez) e permita as novas permissões.
 
-**Permitir alterações.** A página de conexão tem uma chave **Permitir alterações**, desligada por padrão. Com ela ligada, o assistente também pode adicionar, alterar e excluir gastos e receitas, e adicionar, marcar e remover itens das listas de compras — por exemplo, "adiciona 23,50 no Carrefour em mercado" ou "coloca leite e pão na lista". Ele pergunta antes de cada alteração, e o que ele adiciona mostra **Adicionado via** com o nome dele. Ele não pode alterar orçamentos, e contas com criptografia de texto continuam somente leitura. Para retirar a permissão, conecte o assistente de novo com a chave desligada.
+**Permitir alterações.** A página de conexão tem uma chave **Permitir alterações**, desligada por padrão. Com ela ligada, o assistente também pode adicionar, alterar e excluir gastos e receitas, e adicionar, marcar e remover itens das listas de compras — por exemplo, "adiciona 23,50 no Carrefour em mercado" ou "coloca leite e pão na lista". Ele também pode criar uma lista de compras e dar a um item um link e uma foto; a foto precisa ser o endereço público de uma imagem na web, uma imagem do chat não pode ser passada. Ele pergunta antes de cada alteração, e o que ele adiciona mostra **Adicionado via** com o nome dele. Ele não pode alterar orçamentos, e contas com criptografia de texto continuam somente leitura. Para retirar a permissão, conecte o assistente de novo com a chave desligada.
 
 Para cortar o acesso de um assistente, abra **Configurações → Apps conectados** e toque em **Desconectar** ao lado dele. Ele perde o acesso na hora.
 

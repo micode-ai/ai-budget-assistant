@@ -10,6 +10,7 @@ import { GLOBAL_PREFIX_EXCLUDED_ROUTES } from '../../../global-prefix-exclusions
 import { DebtsService } from '../../debts/debts.service';
 import { PublicApiEnabledGuard } from '../../oauth/guards/public-api-enabled.guard';
 import { PriceHistoryService } from '../../price-history/price-history.service';
+import { ShoppingListPhotoService } from '../../shopping-list/shopping-list-photo.service';
 import { ShoppingListService } from '../../shopping-list/shopping-list.service';
 import { PublicApiExceptionFilter } from '../filters/public-api-exception.filter';
 import { PublicApiAuthGuard } from '../guards/public-api-auth.guard';
@@ -119,7 +120,7 @@ describe('public ABA-991 routes (HTTP)', () => {
     shoppingListItem: {
       groupBy: jest.fn(async () => [{ shoppingListId: LIST_ID, isChecked: false, _count: { _all: 2 } }]),
       findMany: jest.fn(async () => [
-        { id: ITEM_ID, rawLabel: 'Butter', canonicalName: null, quantity: D('2'), unitPrice: D('7.99'), note: null, isChecked: false },
+        { id: ITEM_ID, rawLabel: 'Butter', canonicalName: null, quantity: D('2'), unitPrice: D('7.99'), note: null, linkUrl: 'https://shop.example/butter', photoKey: 'k1', isChecked: false },
       ]),
       count: jest.fn(async () => 1),
     },
@@ -143,6 +144,7 @@ describe('public ABA-991 routes (HTTP)', () => {
   const debts = { getDebtSummary: jest.fn(async () => ({ lent: [debt('active'), debt('paid', 'EUR')], borrowed: [] })) };
   const shopping = {
     resolveOrCreateDefaultForAdd: jest.fn(async () => ({ id: LIST_ID })),
+    createList: jest.fn(async (_acc: string, _u: string, _dto: { clientId: string; name: string }) => ({ id: LIST_ID })),
     addItem: jest.fn(async (_acc: string, _u: string, listId: string, _dto: { clientId: string; rawLabel: string }) => {
       if (listId !== LIST_ID) throw new NotFoundException('List not found');
       return { id: ITEM_ID, shoppingListId: LIST_ID };
@@ -168,6 +170,7 @@ describe('public ABA-991 routes (HTTP)', () => {
         { provide: PriceHistoryService, useValue: priceHistory },
         { provide: DebtsService, useValue: debts },
         { provide: ShoppingListService, useValue: shopping },
+        { provide: ShoppingListPhotoService, useValue: { set: jest.fn(), remove: jest.fn() } },
         { provide: CacheService, useValue: { setIfAbsent: jest.fn(async () => false) } },
         { provide: PublicApiRateLimitService, useValue: { check: jest.fn(async () => ({ limit: 120, remaining: 119 })) } },
         { provide: ConfigService, useValue: { get: () => 'true' } },
@@ -207,6 +210,7 @@ describe('public ABA-991 routes (HTTP)', () => {
       ['get', '/public/v1/shopping-lists', 'shopping:read'],
       ['get', '/public/v1/shopping-lists/default', 'shopping:read'],
       ['get', `/public/v1/shopping-lists/${LIST_ID}`, 'shopping:read'],
+      ['post', '/public/v1/shopping-lists', 'shopping:write'],
       ['post', '/public/v1/shopping-lists/items', 'shopping:write'],
       ['patch', `/public/v1/shopping-list-items/${ITEM_ID}`, 'shopping:write'],
       ['delete', `/public/v1/shopping-list-items/${ITEM_ID}`, 'shopping:write'],
@@ -355,7 +359,7 @@ describe('public ABA-991 routes (HTTP)', () => {
       const def = await get('/public/v1/shopping-lists/default');
       expect(def.status).toBe(200);
       expect(prisma.shoppingList.findFirst.mock.calls[0][0].where).toEqual({ accountId: 'acc-1', isDeleted: false, isArchived: false });
-      expect(def.body.items[0]).toEqual({ id: ITEM_ID, label: 'Butter', product: null, quantity: '2.000', unit_price: '7.99', note: null, checked: false });
+      expect(def.body.items[0]).toEqual({ id: ITEM_ID, label: 'Butter', product: null, quantity: '2.000', unit_price: '7.99', note: null, link: 'https://shop.example/butter', has_photo: true, checked: false });
       await get(`/public/v1/shopping-lists/${LIST_ID}`);
       expect(prisma.shoppingList.findFirst.mock.calls[1][0].where).toEqual({ accountId: 'acc-1', isDeleted: false, id: LIST_ID });
     });
@@ -365,6 +369,19 @@ describe('public ABA-991 routes (HTTP)', () => {
       const res = await get(`/public/v1/shopping-lists/${LIST_ID}`);
       expect(res.status).toBe(404);
       expect(res.body.error.code).toBe('not_found');
+    });
+
+    it('creates a list; a bad name or address is 400', async () => {
+      const res = await send('post', '/public/v1/shopping-lists').set('Idempotency-Key', KEY).send({ name: ' Groceries ' });
+      expect(res.status).toBe(200);
+      expect(res.body.id).toBe(LIST_ID);
+      expect(shopping.createList.mock.calls[0]).toEqual(['acc-1', 'user-1', { clientId: expect.any(String), name: 'Groceries' }]);
+      expect((await send('post', '/public/v1/shopping-lists').send({ name: ' ' })).status).toBe(400);
+      expect((await send('post', '/public/v1/shopping-lists').send({ name: 'x'.repeat(61) })).status).toBe(400);
+      for (const bad of [{ link: 'javascript:alert(1)' }, { photo_url: 'http://shop.example/a.jpg' }]) {
+        expect((await send('post', '/public/v1/shopping-lists/items').send({ items: [{ label: 'x', ...bad }] })).status).toBe(400);
+      }
+      expect(shopping.addItem).not.toHaveBeenCalled();
     });
 
     it('adds items to the default list and answers the list', async () => {
@@ -405,7 +422,7 @@ describe('public ABA-991 routes (HTTP)', () => {
     it('PATCH changes an item and answers decimal strings; an empty body is 400; another id is 404', async () => {
       const res = await send('patch', `/public/v1/shopping-list-items/${ITEM_ID}`).send({ checked: true, note: null });
       expect(res.status).toBe(200);
-      expect(res.body).toEqual({ id: ITEM_ID, label: 'Butter', quantity: '1.000', unit_price: '7.50', note: null, checked: true });
+      expect(res.body).toEqual({ id: ITEM_ID, label: 'Butter', quantity: '1.000', unit_price: '7.50', note: null, link: null, has_photo: false, checked: true });
       expect(shopping.updateItem).toHaveBeenCalledWith('acc-1', ITEM_ID, expect.objectContaining({ isChecked: true, note: null }));
       expect((await send('patch', `/public/v1/shopping-list-items/${ITEM_ID}`).send({})).body.error.code).toBe('validation_failed');
       const missing = await send('patch', '/public/v1/shopping-list-items/other').send({ checked: true });

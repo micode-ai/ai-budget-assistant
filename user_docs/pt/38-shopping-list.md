@@ -57,6 +57,16 @@ Também pode **pedir ao assistente de IA** para adicionar artigos: abra o separa
 
 Cada artigo da lista tem uma caixa de verificação, um seletor de quantidade editável e um ícone para eliminar. Os artigos marcados descem para o fim da lista. Use **Limpar marcados** (no canto superior direito do ecrã) para remover de uma vez tudo o que já marcou.
 
+## Ligação e fotografia
+
+Quer exatamente aquele candeeiro e não outro qualquer? Junte ao artigo a página da loja ou uma fotografia.
+
+- Toque em **+ Preço** (ou no preço) por baixo de um artigo, ou abra **Adicionar artigo**, para chegar à ficha do artigo.
+- **Ligação** — cole o endereço da página do produto. O nome da loja aparece por baixo do artigo; um toque abre a página. Se, ao adicionar, colar um endereço juntamente com o nome, a aplicação passa-o sozinha para a ligação.
+- **Fotografia** — tire-a com a câmara ou escolha-a na galeria. Aparece uma imagem pequena ao lado do artigo; toque nela para a ver em grande. Uma fotografia por artigo.
+
+A ligação e a fotografia são vistas por todos os membros da conta e por quem tiver a ligação da lista (só pode ver). Sem internet, ambas ficam guardadas no telemóvel e são enviadas quando a ligação voltar. Numa conta com encriptação só há a ligação: uma fotografia não poderia ser encriptada.
+
 ## Preços e totais
 
 Quer saber quanto vão custar as compras antes de chegar à caixa? Atribua um preço aos artigos.

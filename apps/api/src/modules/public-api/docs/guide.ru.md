@@ -330,7 +330,7 @@ curl "https://api.ai-budget.pl/public/v1/analytics/summary?from=2026-10-01&to=20
 - **Теги и проекты** (scope `expenses:read`): `GET /public/v1/tags`, `GET /public/v1/projects` — идентификаторы для `tag_ids` и `project_id`.
 - **Долги** (scope `debts:read`): `GET /public/v1/debts` — деньги, данные и взятые в долг, с погашениями, `totals` по валютам.
 - **Цели накоплений** (scope `goals:read`): `GET /public/v1/savings-goals`.
-- **Списки покупок** (scope `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. С `shopping:write`: `POST /public/v1/shopping-lists/items` добавляет позиции (необязательный `Idempotency-Key` делает повтор безопасным), `PATCH` и `DELETE /public/v1/shopping-list-items/{id}` меняют или удаляют одну позицию.
+- **Списки покупок** (scope `shopping:read`): `GET /public/v1/shopping-lists`, `GET /public/v1/shopping-lists/default`, `GET /public/v1/shopping-lists/{id}`. С `shopping:write`: `POST /public/v1/shopping-lists` создаёт список, `POST /public/v1/shopping-lists/items` добавляет позиции, каждую при желании со ссылкой `link` и фото `photo_url` (необязательный `Idempotency-Key` делает повтор безопасным), `PATCH` и `DELETE /public/v1/shopping-list-items/{id}` меняют или удаляют одну позицию.
 - Каждый список здесь возвращает не больше 200 строк и сообщает, если он обрезан (`total`, `items_truncated`, `price_points_truncated`). Логические параметры запроса принимают `true` или `false`.
 
 ```bash

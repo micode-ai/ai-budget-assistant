@@ -69,6 +69,7 @@ describe('public OpenAPI document', () => {
     const ids = operations(doc).map((o) => o.op.operationId).sort();
     expect(ids).toEqual(
       [
+        'createShoppingList',
         'addShoppingItems',
         'createBudget',
         'createExpense',

@@ -1426,7 +1426,7 @@ model SpendingStory {
 | Дети, автомобили, питомцы | `Child`, `ExpenseChild`, `ProductChildRule`, `Vehicle`, `VehicleCost`, `FuelLog`, `Pet`, `PetCost` |
 | Импорт | `ImportBatch`, `CsvImportMapping`, `BankStatementSignature`, `InboundMailAddress`, `InboundReceipt` |
 | Разделение чека | `ReceiptSplitParticipant`, `ReceiptSplitFlag` |
-| Покупки | `ShoppingList`, `ShoppingListItem`, `ShoppingListTemplate`, `ShoppingListTemplateItem`, `ShoppingNotificationLog`, `WishlistItem` (личное желание с таймером на раздумье) |
+| Покупки | `ShoppingList`, `ShoppingListItem`, `ShoppingListItemPhoto`, `ShoppingListTemplate`, `ShoppingListTemplateItem`, `ShoppingNotificationLog`, `WishlistItem` (личное желание с таймером на раздумье) |
 | Цены и инфляция | `CommunityPriceObservation`, `CommunityPromoObservation`, `CommunityStoreGeo`, `CommunityStorePinCandidate`, `CommunityReceiptSeen`, `Leaflet`, `LeafletItem`, `LeafletNotificationLog`, `InflationShieldRecommendation`, `OfficialInflationRate`, `SalaryProfile` |
 | Инсайты и оповещения | `AnomalyAlert`, `AnomalySuppression`, `FatFinderReport`, `InsightNotificationLog`, `MonthlyDigestCache`, `GeneratedReport`, `ScheduledChartDigest`, `ExchangeRateWatch` |
 | Чат | `ChatPinnedQuestion`, `ChatMessageFeedback` |
@@ -2173,7 +2173,8 @@ DM-бот с тем же набором функций, что у Telegram и Wh
 
 ### Таблицы базы данных
 
-- `shopping_lists` / `shopping_list_items` — `@@unique([accountId, clientId])`, мягкое удаление + `sync_version`, каскадные FK. У списка есть ещё `guestToken` (уникальный) и `budgetCap`, у позиции — `unitPrice` и `note`
+- `shopping_lists` / `shopping_list_items` — `@@unique([accountId, clientId])`, мягкое удаление + `sync_version`, каскадные FK. У списка есть ещё `guestToken` (уникальный) и `budgetCap`, у позиции — `unitPrice`, `note`, `linkUrl` и `photoKey`
+- `shopping_list_item_photos` — единственное фото позиции (байты и MIME-тип), удаляется вместе с позицией
 - `shopping_list_templates` / `shopping_list_template_items` — повторно используемые списки; только на сервере, удаляются полностью
 - `shopping_notification_log` — о чём cron-задачи уже сообщили, уникально по `(accountId, dedupKey)`
 

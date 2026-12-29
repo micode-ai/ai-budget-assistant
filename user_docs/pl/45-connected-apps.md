@@ -31,7 +31,7 @@ Gdy aplikacja ma kilka kont, przy każdym zapytaniu sama wskazuje, którego kont
 - **Widzieć, kto komu jest winien: imiona, kwoty i spłaty** — aplikacja może odczytać zapisane długi: kto pożyczył komu, kwoty, spłaty i terminy.
 - **Widzieć Twoje listy zakupów** — aplikacja może odczytać Twoje listy zakupów i ich pozycje.
 - **Widzieć Twoje cele oszczędnościowe i postęp** — aplikacja może odczytać Twoje cele: kwotę docelową, odłożoną sumę i termin.
-- **Dodawać, odhaczać, zmieniać i usuwać pozycje list zakupów** — proponowane tylko asystentowi AI, pod przełącznikiem **Zezwól na zmiany**.
+- **Tworzyć listy zakupów; dodawać, odhaczać, zmieniać i usuwać ich pozycje** — proponowane tylko asystentowi AI, pod przełącznikiem **Zezwól na zmiany**.
 
 Każda połączona aplikacja widzi też nazwę, typ i walutę kont, które zaznaczasz, oraz Twoje imię. Nigdy nie dostaje Twojego adresu e-mail i nie widzi żadnego konta, którego nie zaznaczyłeś.
 
@@ -76,7 +76,7 @@ Domyślnie asystent ma dostęp **tylko do odczytu**: może czytać wydatki razem
 
 Jeśli asystent został połączony przed grudniem 2026, nie widzi jeszcze długów, list zakupów ani celów. Połącz go ponownie w asystencie (w Claude: usuń konektor i dodaj go jeszcze raz) i zezwól na nowe uprawnienia.
 
-**Zezwolenie na zmiany.** Na stronie połączenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów — np. „dodaj 23,50 w Lidlu na zakupy spożywcze” albo „dopisz mleko i chleb do listy”. Przed każdą zmianą pyta Cię o zgodę, a to, co doda, ma oznaczenie **Dodano przez** z jego nazwą. Nie może zmieniać budżetów, a konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć to uprawnienie, połącz asystenta ponownie z wyłączonym przełącznikiem.
+**Zezwolenie na zmiany.** Na stronie połączenia jest przełącznik **Zezwól na zmiany**, domyślnie wyłączony. Gdy go włączysz, asystent może też dodawać, zmieniać i usuwać wydatki i przychody oraz dodawać, odhaczać i usuwać pozycje list zakupów — np. „dodaj 23,50 w Lidlu na zakupy spożywcze” albo „dopisz mleko i chleb do listy”. Może też utworzyć listę zakupów oraz dodać do pozycji link i zdjęcie; zdjęcie musi być publicznym adresem obrazu w internecie, obrazka z czatu nie da się przekazać. Przed każdą zmianą pyta Cię o zgodę, a to, co doda, ma oznaczenie **Dodano przez** z jego nazwą. Nie może zmieniać budżetów, a konta z szyfrowaniem tekstu pozostają tylko do odczytu. Aby cofnąć to uprawnienie, połącz asystenta ponownie z wyłączonym przełącznikiem.
 
 Aby odciąć asystenta, otwórz **Ustawienia → Połączone aplikacje** i dotknij **Rozłącz** przy nim. Traci dostęp natychmiast.
 

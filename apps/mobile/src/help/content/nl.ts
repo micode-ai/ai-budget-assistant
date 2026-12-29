@@ -5331,6 +5331,16 @@ Tik op **Artikel toevoegen** om het toevoegvenster te openen. Je kunt een artike
 
 Je kunt ook de **AI-assistent** vragen om artikelen toe te voegen: open het tabblad **Chat** en zeg iets als "voeg melk en brood toe aan mijn boodschappenlijst." De artikelen worden meteen aan je actieve lijst toegevoegd — zonder bevestiging.
 
+## Link en foto
+
+Moet het precies die lamp zijn en niet zomaar een? Voeg de winkelpagina of een foto toe aan het artikel.
+
+- Tik op **+ Prijs** (of op de prijs) onder een artikel, of open **Artikel toevoegen**, om bij de kaart van het artikel te komen.
+- **Link** — plak het adres van de productpagina. Onder het artikel verschijnt de naam van de winkel; een tik opent de pagina. Plak je bij het toevoegen een adres samen met de naam, dan zet de app het zelf in de link.
+- **Foto** — maak er een met de camera of kies er een uit de galerij. Naast het artikel verschijnt een kleine afbeelding; tik erop om hem groot te zien. Eén foto per artikel.
+
+Iedereen in het account ziet de link en de foto, net als wie jij de link naar de lijst hebt gegeven (die kan alleen kijken). Zonder internet worden beide op je telefoon bewaard en verstuurd zodra je weer online bent. In een account met versleuteling is er alleen de link: een foto zou niet versleuteld kunnen worden.
+
 ## Prijzen en totalen
 
 Wil je al vóór de kassa weten wat de boodschappen kosten? Geef artikelen een prijs.
@@ -6013,7 +6023,7 @@ Heeft een app meerdere rekeningen, dan geeft hij bij elk verzoek zelf aan om wel
 - **Zien wie wie wat schuldig is: namen, bedragen en terugbetalingen** — de app kan de schulden lezen die je hebt vastgelegd: wie aan wie leende, de bedragen, terugbetalingen en vervaldatums.
 - **Je boodschappenlijsten zien** — de app kan je boodschappenlijsten en de artikelen erop lezen.
 - **Je spaardoelen en de voortgang zien** — de app kan je doelen lezen met het doelbedrag, het gespaarde bedrag en de deadline.
-- **Artikelen op boodschappenlijsten toevoegen, afvinken, wijzigen en verwijderen** — alleen aangeboden aan een AI-assistent, onder de schakelaar **Wijzigingen toestaan**.
+- **Boodschappenlijsten maken; artikelen erop toevoegen, afvinken, wijzigen en verwijderen** — alleen aangeboden aan een AI-assistent, onder de schakelaar **Wijzigingen toestaan**.
 
 Elke gekoppelde app ziet ook de naam, het type en de valuta van de rekeningen die je hebt aangevinkt, en jouw naam. Je e-mailadres krijgt hij nooit, en een rekening die je niet hebt aangevinkt ziet hij niet.
 
@@ -6058,7 +6068,7 @@ Standaard heeft een assistent **alleen leestoegang**: hij kan uitgaven lezen met
 
 Heb je een assistent vóór december 2026 gekoppeld, dan ziet hij schulden, boodschappenlijsten en spaardoelen nog niet. Koppel hem opnieuw in de assistent (in Claude: verwijder de connector en voeg hem opnieuw toe) en sta de nieuwe rechten toe.
 
-**Wijzigingen toestaan.** Op de koppelpagina staat de schakelaar **Wijzigingen toestaan**, standaard uit. Staat hij aan, dan kan de assistent ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen, en artikelen op boodschappenlijsten toevoegen, afvinken en verwijderen — bijvoorbeeld "voeg 23,50 bij Lidl toe voor boodschappen" of "zet melk en brood op de lijst". Hij vraagt het je vóór elke wijziging, en wat hij toevoegt toont **Toegevoegd via** met zijn naam. Budgetten kan hij niet wijzigen, en accounts met tekstversleuteling blijven alleen-lezen. Om de toestemming in te trekken, koppel je de assistent opnieuw met de schakelaar uit.
+**Wijzigingen toestaan.** Op de koppelpagina staat de schakelaar **Wijzigingen toestaan**, standaard uit. Staat hij aan, dan kan de assistent ook uitgaven en inkomsten toevoegen, wijzigen en verwijderen, en artikelen op boodschappenlijsten toevoegen, afvinken en verwijderen — bijvoorbeeld "voeg 23,50 bij Lidl toe voor boodschappen" of "zet melk en brood op de lijst". Hij kan ook een boodschappenlijst maken en een artikel een link en een foto geven; de foto moet een openbaar webadres van een afbeelding zijn, een afbeelding uit de chat kan niet worden doorgegeven. Hij vraagt het je vóór elke wijziging, en wat hij toevoegt toont **Toegevoegd via** met zijn naam. Budgetten kan hij niet wijzigen, en accounts met tekstversleuteling blijven alleen-lezen. Om de toestemming in te trekken, koppel je de assistent opnieuw met de schakelaar uit.
 
 Om een assistent los te koppelen open je **Instellingen → Gekoppelde apps** en tik je ernaast op **Ontkoppelen**. Hij verliest direct de toegang.
 
