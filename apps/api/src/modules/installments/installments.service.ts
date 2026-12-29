@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, Logger, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException, Optional } from '@nestjs/common';
 import { randomUUID } from 'crypto';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../../database/prisma.service';
@@ -18,6 +18,7 @@ import { invalidateExpenseChatCache } from '../expenses/expense-cache.util';
 import { safeToSpendCacheKey } from '../insights/safe-to-spend.service';
 import { cashFlowForecastCacheKey } from '../insights/cash-flow-forecast.service';
 import { ExpenseCreatedHooksService } from '../expenses/expense-created-hooks.service';
+import { PaymentBillService } from './payment-bill.service';
 import { buildSchedule, formatDateOnly, parseDateOnly, scheduleFromRows } from './installment-schedule.util';
 
 type PlanWithPayments = Prisma.InstallmentPlanGetPayload<{ include: { payments: true } }>;
@@ -38,6 +39,7 @@ export class InstallmentsService {
     private readonly cacheService: CacheService,
     private readonly createdHooks: ExpenseCreatedHooksService,
     private readonly expensesService: ExpensesService,
+    @Optional() private readonly bills?: PaymentBillService,
   ) {}
 
   toResponse(plan: PlanWithPayments, states?: Map<string, InstallmentExpenseState>) {
@@ -253,6 +255,7 @@ export class InstallmentsService {
         await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
       }
     });
+    await this.bills?.moveToExpense(accountId, paymentId, expenseId);
     if (existing) this.planChanged(accountId);
     else {
       this.afterExpenseBooked(accountId, userId, {
@@ -406,6 +409,8 @@ export class InstallmentsService {
       }
       await tx.installmentPlan.update({ where: { id: planId }, data: { status: 'completed' } });
     });
+    // One expense holds one reading, so only a payoff of a single payment carries its bill.
+    if (pending.length === 1) await this.bills?.moveToExpense(accountId, pending[0].id, expenseId);
     if (existing) this.planChanged(accountId);
     else {
       this.afterExpenseBooked(accountId, userId, {

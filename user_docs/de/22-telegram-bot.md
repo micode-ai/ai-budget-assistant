@@ -77,6 +77,8 @@ Sie können Belegbilder auch als Dokumente senden (PDF oder Bilder). PDF-Belege 
 
 **Nebenkostenrechnungen und Zahlungspläne.** Sende die Rechnung als PDF oder Foto, Text ist nicht nötig. Bei Strom, Gas, Wasser und Heizung liest der Bot auch den Verbrauch und den Zeitraum, zeigt sie auf der Karte und speichert sie mit der Ausgabe. Schickst du die Tabelle eines Anbieters mit künftigen Zahlungen, listet der Bot Termine und Beträge auf und bietet **Zahlungsplan anlegen** statt einer Ausgabe an. Vergangene Termine gelten als schon bezahlt. Das Lesen eines solchen Dokuments kostet eine weitere KI-Anfrage. In verschlüsselten Konten funktioniert es nicht. Ist die Rechnung schon als Ausgabe mit demselben Betrag erfasst, bietet der Bot an, Verbrauch und Datei dort zu ergänzen, damit sie nicht doppelt zählt.
 
+**Eine noch nicht bezahlte Rechnung.** Liegt die Fälligkeit noch vor dir, bietet der Bot **Zahlung planen** an. Sie zählt nicht als Ausgabe, wird aber in Budget und Prognose berücksichtigt, und du bekommst Erinnerungen. Markiere sie nach dem Bezahlen in der App unter **Nebenkosten** als bezahlt: Dann entsteht die Ausgabe mit Verbrauch und Datei. Hast du schon bezahlt, tippe auf **Schon bezahlt: Ausgabe hinzufügen**.
+
 ## Konten wechseln
 
 Wenn du mehrere Konten hast:

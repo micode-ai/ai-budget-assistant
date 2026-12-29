@@ -77,6 +77,8 @@ Você também pode enviar imagens de recibos como documentos (PDF ou imagens). O
 
 **Contas de consumo e cronogramas de pagamento.** Envie a conta em PDF ou foto; não precisa escrever nada. Para eletricidade, gás, água ou aquecimento, o bot lê também o consumo e o período, mostra no cartão e salva com a despesa. Se você enviar a tabela de pagamentos futuros de um fornecedor, o bot lista as datas e os valores e oferece **Criar plano de pagamento** em vez de uma despesa. As datas passadas são consideradas já pagas. Ler um documento assim custa mais uma solicitação de IA. Não funciona em contas com criptografia. Se a conta já estiver registrada como despesa do mesmo valor, o bot oferece adicionar o consumo e o arquivo a ela, para não ser contada duas vezes.
 
+**Uma conta que você ainda não pagou.** Se o vencimento ainda não chegou, o bot oferece **Agendar o pagamento**. Não conta como despesa, mas entra no orçamento e na previsão, e você recebe lembretes. Quando pagar, marque como pago no app, em **Contas de consumo**: a despesa é criada com o consumo e o arquivo. Se já pagou, toque em **Já paga: adicionar despesa**.
+
 ## Trocar de conta
 
 Se você tem várias contas:

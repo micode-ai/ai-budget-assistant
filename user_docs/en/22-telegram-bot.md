@@ -77,6 +77,8 @@ You can also send receipt images as documents (PDF or images). PDF receipts are 
 
 **Utility bills and payment schedules.** Send the bill as a PDF or photo; no text is needed. For electricity, gas, water or heating the bot also reads the consumption and the billing period, shows them on the card and saves them with the expense. If you send a supplier's table of future payments, the bot lists the dates and amounts and offers **Create payment plan** instead of an expense. Dates that have passed are taken as already paid. Reading such a document costs one more AI request. It does not work in accounts with encryption. If the bill is already recorded as an expense with the same amount, the bot offers to add the consumption and the file to it, so it is not counted twice.
 
+**A bill you have not paid yet.** If the due date is still ahead, the bot offers **Schedule the payment**. It is not counted as an expense, but it is taken into account in budgets and the forecast, and you get reminders. When you pay, mark it as paid under **Utilities** in the app: the expense is created with the consumption and the file. If you have already paid, tap **Already paid: add expense**.
+
 ## Switching Accounts
 
 If you have multiple accounts:

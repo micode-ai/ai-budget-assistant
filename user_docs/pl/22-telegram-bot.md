@@ -77,6 +77,8 @@ Możesz też wysyłać zdjęcia paragonów jako dokumenty (PDF lub obrazy). Para
 
 **Rachunki za media i harmonogramy wpłat.** Wyślij rachunek jako PDF lub zdjęcie, nic nie trzeba pisać. Dla prądu, gazu, wody i ogrzewania bot odczyta też zużycie i okres, pokaże je na karcie i zapisze razem z wydatkiem. Jeśli wyślesz tabelę przyszłych wpłat od dostawcy, bot wypisze terminy i kwoty i zaproponuje **Utwórz plan płatności** zamiast wydatku. Minione terminy są traktowane jako już opłacone. Odczyt takiego dokumentu kosztuje jedno dodatkowe zapytanie AI. Nie działa na kontach z szyfrowaniem. Jeśli ten rachunek jest już zapisany jako wydatek na tę samą kwotę, bot zaproponuje dodanie do niego zużycia i pliku, żeby nie policzył się podwójnie.
 
+**Rachunek jeszcze nieopłacony.** Jeśli termin płatności dopiero nadejdzie, bot zaproponuje **Zaplanuj płatność**. Nie liczy się ona jako wydatek, ale jest uwzględniana w budżecie i prognozie, a Ty dostaniesz przypomnienia. Po zapłacie oznacz ją jako opłaconą w aplikacji w sekcji **Media**: powstanie wydatek ze zużyciem i plikiem. Jeśli już zapłacono, stuknij **Już opłacony: dodaj wydatek**.
+
 ## Przelaczanie kont
 
 Jesli masz wiele kont:

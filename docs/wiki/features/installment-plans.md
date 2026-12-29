@@ -42,6 +42,12 @@ table under `telegram:plan_offer:{id}` for 30 minutes. On the button it re-check
 `setIfAbsent` lock so a double tap makes one plan, and creates it in the bills category. It warns when that category
 also has a repeating expense, which would count the same bill twice.
 
+**The bill behind a payment** (`InstallmentPaymentBill`, `payment-bill.service.ts`). A bill needs an expense to hang
+on, and an unpaid one has none, so it waits by `paymentId` in a table of its own (loading a plan never loads the
+file). `markPaid`, and a payoff of a single payment, move it after the commit; a failure is logged and never fails
+the payment, and an expense that has its own reading or documents keeps them. The row stays, so paying again after
+an undo carries it over once more.
+
 **Linking on pay.** `expenseId` in the pay body marks the payment paid with an expense the user already has
 (`payoffLinked` without a `payoffId`). The app looks for one around today and around the due date.
 
@@ -119,6 +125,7 @@ then forces `hydrateTransactions` so the booked expense shows up locally. A `deb
 
 ## History
 
+- [ABA-1088](https://github.com/micode-ai/ai-budget-assistant/issues/1131) — a payment can hold the bill it is for.
 - [ABA-1085](https://github.com/micode-ai/ai-budget-assistant/issues/1128) — advance-payment plans; unpaid payments in budgets, Safe-to-Spend and the forecast.
 - [ABA-1051](https://github.com/micode-ai/ai-budget-assistant/issues/1094) — pay off the rest of a plan with one expense.
 - ABA-914 — plans, schedule, paying and reminders.

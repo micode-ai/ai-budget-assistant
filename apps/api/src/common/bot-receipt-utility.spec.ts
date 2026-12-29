@@ -21,19 +21,21 @@ function setup(over: { role?: string | null; repeat?: boolean; createFails?: boo
   };
   const documents = { read: jest.fn().mockResolvedValue(BILL) };
   const utilities = { upsert: jest.fn().mockResolvedValue({}) };
-  const installments = { create: over.createFails ? jest.fn().mockRejectedValue(new Error('x')) : jest.fn().mockResolvedValue({}) };
+  const installments = { create: over.createFails ? jest.fn().mockRejectedValue(new Error('x')) : jest.fn().mockResolvedValue({ payments: [{ id: 'p1' }] }) };
+  const bills = { keep: jest.fn().mockResolvedValue(undefined) };
   const usage = { trackAiUsage: jest.fn().mockResolvedValue(undefined), refundAiUsage: jest.fn().mockResolvedValue(undefined) };
   const prisma = {
     user: { findUnique: jest.fn().mockResolvedValue({ timezone: 'Europe/Warsaw' }) },
     accountMember: { findFirst: jest.fn().mockResolvedValue(over.role === null ? null : { role: over.role ?? 'editor' }) },
+    installmentPayment: { findFirst: jest.fn().mockResolvedValue(null) },
     category: { findFirst: jest.fn().mockResolvedValue({ id: 'bills' }) },
     expense: { findMany: jest.fn().mockResolvedValue([]), findFirst: jest.fn().mockResolvedValue(over.repeat ? { id: 'e1' } : null) },
   };
   const docs = { add: jest.fn().mockResolvedValue({}) };
   const svc = new BotReceiptUtilityService(
-    documents as never, utilities as never, installments as never, usage as never, prisma as never, cache as never, docs as never,
+    documents as never, utilities as never, installments as never, usage as never, prisma as never, cache as never, docs as never, bills as never,
   );
-  return { svc, documents, utilities, installments, usage, prisma, docs };
+  return { svc, documents, utilities, installments, usage, prisma, docs, bills };
 }
 const FILE = { userId: 'u1', accountId: 'a1', base64: 'eA==', mimeType: 'application/pdf' };
 const OWNER = { userId: 'u1', accountId: 'a1' };
@@ -88,6 +90,30 @@ describe('BotReceiptUtilityService', () => {
     expect(where.date.lte.toISOString().slice(0, 10)).toBe('2027-02-12');
     prisma.expense.findMany.mockRejectedValue(new Error('x'));
     await expect(svc.findTwin(OWNER, bill)).resolves.toBeNull();
+  });
+
+  it('schedules an unpaid bill as one pending payment and keeps the bill with it', async () => {
+    const { svc, installments, bills, prisma } = setup();
+    const reading = utilityReadingInput(BILL, { amount: 133.1, currencyCode: 'PLN' });
+    const bill = { name: 'Power Ltd', amount: 133.1, currencyCode: 'PLN', dueDate: '2027-01-04', reading, file: { imageBase64: 'eA==', mimeType: 'application/pdf' } };
+    await expect(svc.scheduleBill(OWNER, bill)).resolves.toBe('created');
+    expect(installments.create).toHaveBeenCalledWith('a1', 'u1', {
+      name: 'Power Ltd', currencyCode: 'PLN', service: 'electricity', categoryId: 'bills', payments: [{ dueDate: '2027-01-04', amount: 133.1 }],
+    });
+    expect(bills.keep).toHaveBeenCalledWith('a1', 'p1', reading, bill.file);
+
+    // Sent again, or already a row of a plan: no second plan.
+    prisma.installmentPayment.findFirst.mockResolvedValue({ id: 'p7' });
+    await expect(svc.scheduleBill(OWNER, bill)).resolves.toBe('planned');
+    expect(installments.create).toHaveBeenCalledTimes(1);
+    expect(bills.keep).toHaveBeenLastCalledWith('a1', 'p7', reading, bill.file);
+  });
+
+  it('knows whether a bill is still to be paid', async () => {
+    const { svc } = setup();
+    await expect(svc.isUpcoming('u1', '2999-01-01')).resolves.toBe(true);
+    await expect(svc.isUpcoming('u1', '2020-01-01')).resolves.toBe(false);
+    await expect(svc.isUpcoming('u1', null)).resolves.toBe(false);
   });
 
   it('attaches the reading and the file; a full attachment list does not undo the reading; a viewer cannot', async () => {

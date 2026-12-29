@@ -8,6 +8,7 @@ import { DAY_MS, expensePayee, payeesLooselyMatch } from '../modules/anomaly/ano
 import { ExpenseDocumentsService } from '../modules/expenses/expense-documents.service';
 import { describeDuplicate } from './bot-i18n/shared-messages';
 import { InstallmentsService } from '../modules/installments/installments.service';
+import { PaymentBillService, type PaymentBillFile } from '../modules/installments/payment-bill.service';
 import { UsageTrackingService } from '../modules/subscriptions/usage-tracking.service';
 import type { UpsertUtilityReadingDto } from '../modules/utilities/dto';
 import { UtilitiesService } from '../modules/utilities/utilities.service';
@@ -26,6 +27,8 @@ const NAME_MAX = 120;
 /** A bill is dated when issued, the expense when paid: from a few days before the issue date to well past the due date. */
 const TWIN_DAYS_BEFORE = 3;
 const TWIN_DAYS_AFTER = 45;
+/** A payment of the same amount this close to the due date is the same bill. */
+const PLANNED_DAYS = 10;
 const planOfferKey = (offerId: string) => `telegram:plan_offer:${offerId}`;
 const planBusyKey = (offerId: string) => `telegram:plan_offer_busy:${offerId}`;
 
@@ -53,6 +56,17 @@ export interface BillFacts {
   date?: string | null;
   dueDate?: string | null;
   periodEnd?: string | null;
+}
+
+/** A bill still to be paid, as the user confirmed it. */
+export interface UpcomingBill {
+  name: string;
+  amount: number;
+  currencyCode: string;
+  dueDate: string;
+  categoryId?: string | null;
+  reading: UpsertUtilityReadingDto | null;
+  file?: PaymentBillFile;
 }
 
 export interface TwinRow {
@@ -126,6 +140,7 @@ export class BotReceiptUtilityService {
     private readonly prisma: PrismaService,
     private readonly cache: CacheService,
     private readonly expenseDocuments: ExpenseDocumentsService,
+    private readonly paymentBills: PaymentBillService,
   ) {}
 
   /** The expense that already records this bill, whatever its source, or null. Never throws. */
@@ -162,6 +177,66 @@ export class BotReceiptUtilityService {
       this.logger.warn(`bill twin lookup failed: ${e instanceof Error ? e.message : String(e)}`);
       return null;
     }
+  }
+
+  /** Is the bill's due date today or later, on the user's own calendar. */
+  async isUpcoming(userId: string, dueDate: string | null | undefined): Promise<boolean> {
+    if (!dueDate) return false;
+    const user = await this.prisma.user.findUnique({ where: { id: userId }, select: { timezone: true } }).catch(() => null);
+    return dueDate >= todayInTimezone(user?.timezone);
+  }
+
+  /**
+   * An unpaid bill becomes a plan of one payment: reminders, budgets and the forecast already know those, and
+   * an expense appears when it is marked paid. A payment already planned for it takes the bill instead.
+   */
+  async scheduleBill(
+    owner: { userId: string; accountId: string },
+    bill: UpcomingBill,
+  ): Promise<'created' | 'planned' | 'viewer' | 'failed'> {
+    if (!(await this.canWrite(owner))) return 'viewer';
+    try {
+      const due = new Date(`${bill.dueDate}T00:00:00.000Z`).getTime();
+      const planned = await this.prisma.installmentPayment.findFirst({
+        where: {
+          accountId: owner.accountId,
+          status: 'pending',
+          amount: bill.amount,
+          dueDate: { gte: new Date(due - PLANNED_DAYS * DAY_MS), lte: new Date(due + PLANNED_DAYS * DAY_MS) },
+          plan: { status: 'active', service: { not: null }, currencyCode: bill.currencyCode },
+        },
+        orderBy: { dueDate: 'asc' },
+        select: { id: true },
+      });
+      let paymentId = planned?.id;
+      if (!paymentId) {
+        const categoryId = bill.categoryId || (await this.billsCategoryId(owner.accountId));
+        const plan = await this.installments.create(owner.accountId, owner.userId, {
+          name: bill.name.slice(0, NAME_MAX),
+          currencyCode: bill.currencyCode,
+          service: bill.reading?.kind ?? 'other',
+          payments: [{ dueDate: bill.dueDate, amount: bill.amount }],
+          ...(categoryId ? { categoryId } : {}),
+        });
+        paymentId = plan.payments[0].id;
+      }
+      // The payment is what matters; without its bill it only loses the consumption.
+      await this.paymentBills
+        .keep(owner.accountId, paymentId, bill.reading, bill.file)
+        .catch((e) => this.logger.warn(`bill of a planned payment not kept: ${e instanceof Error ? e.message : String(e)}`));
+      return planned ? 'planned' : 'created';
+    } catch (e) {
+      this.logger.warn(`bill scheduling failed: ${e instanceof Error ? e.message : String(e)}`);
+      return 'failed';
+    }
+  }
+
+  private async billsCategoryId(accountId: string): Promise<string | undefined> {
+    const category = await this.prisma.category.findFirst({
+      where: { accountId, systemKey: 'billsAndUtilities', type: 'expense', isDeleted: false, isArchived: false },
+      select: { id: true },
+    });
+    return category?.id;
   }
 
   /** Puts the consumption, and the file, on an expense the user already has. No new expense. */
@@ -252,19 +327,16 @@ export class BotReceiptUtilityService {
     // A double tap must not create two plans.
     if (!(await this.cache.setIfAbsent(planBusyKey(offerId), PLAN_BUSY_TTL_SEC))) return { status: 'expired' };
     try {
-      const category = await this.prisma.category.findFirst({
-        where: { accountId: offer.accountId, systemKey: 'billsAndUtilities', type: 'expense', isDeleted: false, isArchived: false },
-        select: { id: true },
-      });
+      const categoryId = await this.billsCategoryId(offer.accountId);
       await this.installments.create(offer.accountId, userId, {
         name: offer.name,
         currencyCode: offer.currencyCode,
         service: offer.service,
         payments: offer.payments,
-        ...(category ? { categoryId: category.id } : {}),
+        ...(categoryId ? { categoryId } : {}),
       });
       await this.cache.del(planOfferKey(offerId));
-      return { status: 'created', offer, repeats: await this.hasRepeat(offer.accountId, category?.id) };
+      return { status: 'created', offer, repeats: await this.hasRepeat(offer.accountId, categoryId) };
     } catch (e) {
       this.logger.warn(`payment plan create failed: ${e instanceof Error ? e.message : String(e)}`);
       await this.cache.del(planBusyKey(offerId));

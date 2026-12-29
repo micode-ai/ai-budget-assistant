@@ -3872,11 +3872,28 @@ model InstallmentPayment {
   /// The expense existed before the payoff, so undo never removes it.
   payoffLinked Boolean  @default(false) @map("payoff_linked")
 
-  plan InstallmentPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+  plan InstallmentPlan         @relation(fields: [planId], references: [id], onDelete: Cascade)
+  bill InstallmentPaymentBill?
 
   @@unique([planId, seq])
   @@index([accountId, status, dueDate])
   @@map("installment_payments")
+}
+
+/// The bill of a payment still to be made; moved onto the expense when the payment is marked paid.
+/// A table of its own, so loading a plan never loads the file.
+model InstallmentPaymentBill {
+  paymentId String   @id @map("payment_id")
+  accountId String   @map("account_id")
+  /// `UpsertUtilityReadingDto`
+  reading   Json?
+  mimeType  String?  @map("mime_type")
+  data      Bytes?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  payment InstallmentPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@map("installment_payment_bills")
 }
 
 // ---- Transaction comment threads (shared accounts) ----

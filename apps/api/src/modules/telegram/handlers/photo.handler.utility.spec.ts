@@ -10,7 +10,7 @@ const BILL = {
   meterFrom: null, meterTo: null, fixedCost: null, bill: { currencyCode: 'PLN' }, payments: [],
 };
 
-function setup(documentKind: string | null, over: { doc?: unknown; offer?: unknown; twin?: unknown; saved?: boolean } = {}) {
+function setup(documentKind: string | null, over: { doc?: unknown; offer?: unknown; twin?: unknown; upcoming?: boolean; saved?: boolean } = {}) {
   const store = new Map<string, unknown>();
   const cache = {
     get: jest.fn(async (k: string) => store.get(k) ?? null),
@@ -27,6 +27,8 @@ function setup(documentKind: string | null, over: { doc?: unknown; offer?: unkno
     createPlanOffer: jest.fn().mockResolvedValue(over.offer ?? null),
     saveReading: jest.fn().mockResolvedValue(over.saved ?? true),
     findTwin: jest.fn().mockResolvedValue(over.twin ?? null),
+    isUpcoming: jest.fn().mockResolvedValue(over.upcoming ?? false),
+    scheduleBill: jest.fn().mockResolvedValue('created'),
     attachToExpense: jest.fn().mockResolvedValue('saved'),
     createPlan: jest.fn(),
     dropPlanOffer: jest.fn().mockResolvedValue(true),
@@ -77,6 +79,31 @@ describe('Telegram PhotoHandler — utility documents', () => {
     await handler.handleReceiptAddCallback(ctx as never, button(ctx.reply.mock.calls[0]).split(':')[1]);
     expect(utility.saveReading).toHaveBeenCalledWith('a1', 'exp-1', expect.objectContaining({ kind: 'electricity', consumption: 85, unit: 'kwh' }));
     expect(ctx.editMessageText.mock.calls[0][0]).toContain('Electricity: 85 kWh');
+  });
+
+  const DUE = { ...BILL, bill: { currencyCode: 'PLN', dueDate: '2027-01-04' } };
+
+  it('offers to schedule an unpaid bill first and creates no expense', async () => {
+    const { handler, utility, expenses, ctx } = setup('utility_bill', { doc: DUE, upcoming: true });
+    await handler.handleDocument(ctx as never);
+    const id = button(ctx.reply.mock.calls[0]).split(':')[1];
+    expect(button(ctx.reply.mock.calls[0])).toBe(`bill_plan:${id}`);
+    await handler.handleBillPlanCallback(ctx as never, id);
+    expect(utility.scheduleBill.mock.calls[0][1]).toMatchObject({ name: 'Power Ltd', amount: 133.1, dueDate: '2027-01-04', reading: { consumption: 85 } });
+    expect(expenses.create).not.toHaveBeenCalled();
+    await handler.handleBillPlanCallback(ctx as never, id);
+    expect(utility.scheduleBill).toHaveBeenCalledTimes(1);
+  });
+
+  it('asks about an existing expense before scheduling', async () => {
+    const { handler, utility, ctx } = setup('utility_bill', { doc: DUE, upcoming: true, twin: { id: 'old', what: 'Power' } });
+    await handler.handleDocument(ctx as never);
+    const id = button(ctx.reply.mock.calls[0]).split(':')[1];
+    await handler.handleBillPlanCallback(ctx as never, id);
+    expect(utility.scheduleBill).not.toHaveBeenCalled();
+    expect(button(ctx.reply.mock.calls[1])).toBe(`receipt_bill:${id}`);
+    await handler.handleBillPlanCallback(ctx as never, id, true);
+    expect(utility.scheduleBill).toHaveBeenCalledTimes(1);
   });
 
   it('asks before recording a bill twice and puts the consumption on the existing expense', async () => {

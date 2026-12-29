@@ -77,6 +77,8 @@ También puedes enviar imágenes de recibos como documentos (PDF o imágenes). L
 
 **Facturas de suministros y calendarios de pago.** Envía la factura en PDF o como foto; no hace falta escribir nada. Para electricidad, gas, agua o calefacción, el bot lee también el consumo y el periodo, los muestra en la tarjeta y los guarda con el gasto. Si envías la tabla de pagos futuros de un proveedor, el bot muestra las fechas y los importes y ofrece **Crear plan de pago** en lugar de un gasto. Las fechas pasadas se consideran ya pagadas. Leer un documento así cuesta una solicitud de IA más. No funciona en cuentas con cifrado. Si la factura ya está registrada como gasto por el mismo importe, el bot ofrece añadirle el consumo y el archivo, para que no cuente dos veces.
 
+**Una factura que aún no has pagado.** Si el vencimiento está por llegar, el bot ofrece **Programar el pago**. No cuenta como gasto, pero se tiene en cuenta en el presupuesto y la previsión, y recibirás avisos. Cuando pagues, márcalo como pagado en la app, en **Suministros**: se creará el gasto con el consumo y el archivo. Si ya has pagado, toca **Ya pagada: añadir gasto**.
+
 ## Cambiar de cuenta
 
 Si tienes varias cuentas:

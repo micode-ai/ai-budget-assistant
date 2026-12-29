@@ -724,3 +724,4 @@ Newest last within each section.
 - 2026-12-29 ABA-1085: advance-payment plans are instalment plans with `service` set; unpaid plan payments now count in budgets, Safe-to-Spend and the forecast — `features/installment-plans.md`.
 - 2026-12-29 ABA-1086: the Telegram bot recognises a utility bill or a payment schedule from the receipt scan itself and reads only those a second time — `features/utility-bill-readings.md`.
 - 2026-12-29 ABA-1087: a bill is dated when issued and paid weeks later, so the one-day duplicate window missed it; the Telegram bot looks up to 45 days past the due date — `features/utility-bill-readings.md`.
+- 2026-12-29 ABA-1088: an unpaid utility bill sent to the Telegram bot becomes a one-payment plan, its consumption and file move to the expense when paid — `features/utility-bill-readings.md`.

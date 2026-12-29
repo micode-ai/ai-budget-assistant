@@ -40,6 +40,12 @@ but a bill is dated when issued and the expense when paid. `findTwin` looks from
 days past the due date for the same amount and currency, whatever the source (repeats and scans included), and the
 bot offers to put the consumption and the file on that expense instead of creating a second one.
 
+**A bill that is not paid yet (ABA-1088)** is not spend. When its due date is today or later the bot offers
+**Schedule the payment** first: `scheduleBill` creates a [payment plan](installment-plans.md) of one payment, or
+uses a pending payment of the same amount within 10 days of the due date. The consumption and the file wait in
+`InstallmentPaymentBill` and move to the expense when the payment is marked paid (`PaymentBillService`).
+`isPlanned` was not used: it belongs to purchase requests, has no reminder and no way to mark it paid on desktop.
+
 **What is kept.** Period, meter readings and `fixedCost` are columns; the seller, tariff, contract end and every
 charge (`group`, `basis`, net unit price, gross) are the `bill` JSON. The model copies lines, the server adds
 them up: `chargesComplete` says whether they reach the printed total.
@@ -86,6 +92,8 @@ no chart library (the screen draws bars from plain views). WhatsApp and Slack st
 In Telegram only the first photo of a bill sent in several photos is read for consumption.
 
 ## History
+
+[ABA-1088](https://github.com/micode-ai/ai-budget-assistant/issues/1131) — an unpaid bill sent to the bot becomes a scheduled payment.
 
 [ABA-1087](https://github.com/micode-ai/ai-budget-assistant/issues/1130) — the bot recognises a bill that is already an expense.
 

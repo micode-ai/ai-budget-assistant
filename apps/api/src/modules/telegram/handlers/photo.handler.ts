@@ -171,6 +171,8 @@ interface PendingReceiptData {
   utility?: UpsertUtilityReadingDto | null;
   /** The expense that already records this bill; asked about before a second one is created. */
   billTwin?: BillTwin | null;
+  /** Due date of a bill still to be paid: the card offers to schedule it instead of recording an expense. */
+  billDue?: string | null;
   language?: string;
 }
 
@@ -386,7 +388,10 @@ export class PhotoHandler {
             periodEnd: doc?.periodEnd,
           })
         : null;
-    const documentLine = this.documentLine(receipt, utility, lang);
+    const due = doc?.type === 'bill' ? doc.bill?.dueDate : null;
+    const billDue = due && (await this.utility!.isUpcoming(scan.userId, due)) ? due : null;
+    const documentLine =
+      this.documentLine(receipt, utility, lang) + (billDue ? `\n${t('billDue', lang, { date: billDue })}\n` : '');
 
     const receiptId = randomUUID().slice(0, 8);
     const data: PendingReceiptData = {
@@ -397,6 +402,7 @@ export class PhotoHandler {
       ...receiptFields(receipt),
       utility,
       billTwin,
+      billDue,
       receiptMimeType: scan.mimeType,
       parts: [{ imageBase64: scan.base64, mimeType: scan.mimeType }],
       caption: scan.caption,
@@ -404,7 +410,7 @@ export class PhotoHandler {
     };
     await this.cache.set<PendingReceiptData>(pendingReceiptKey(receiptId), data, PENDING_RECEIPT_TTL_SEC);
 
-    const sent = await ctx.reply(this.buildCardSummary(receipt, lang) + documentLine + this.accountLine(data), this.cardMarkup(receiptId, lang));
+    const sent = await ctx.reply(this.buildCardSummary(receipt, lang) + documentLine + this.accountLine(data), this.cardMarkup(receiptId, lang, billDue));
 
     // Where the card is, so a continuation can replace it, and the pointer that
     // makes this user's next photo in this chat ask "continuation?". Only an
@@ -510,11 +516,12 @@ export class PhotoHandler {
     );
   }
 
-  private cardMarkup(receiptId: string, lang: string | undefined) {
+  private cardMarkup(receiptId: string, lang: string | undefined, billDue?: string | null) {
     return {
       parse_mode: 'HTML' as const,
       ...Markup.inlineKeyboard([
-        [Markup.button.callback(t('addExpense', lang), `receipt_add:${receiptId}`)],
+        ...(billDue ? [[Markup.button.callback(t('billSchedule', lang), `bill_plan:${receiptId}`)]] : []),
+        [Markup.button.callback(t(billDue ? 'billPaid' : 'addExpense', lang), `receipt_add:${receiptId}`)],
         [
           Markup.button.callback(t('editItems', lang), `receipt_items:${receiptId}`),
           Markup.button.callback(t('changeDate', lang), `receipt_date:${receiptId}`),
@@ -722,7 +729,7 @@ export class PhotoHandler {
    * photo, so an edit there looked to the user like nothing happened.
    */
   private async replaceCard(ctx: BotContext, receiptId: string, data: PendingReceiptData, summary: string): Promise<void> {
-    const markup = this.cardMarkup(receiptId, data.language);
+    const markup = this.cardMarkup(receiptId, data.language, data.billDue);
     if (data.cardChatId !== undefined && data.cardMessageId !== undefined) {
       await ctx.telegram.deleteMessage(data.cardChatId, data.cardMessageId).catch((e) => {
         this.logger.warn(`old receipt card delete failed: ${e}`);
@@ -753,6 +760,60 @@ export class PhotoHandler {
     );
   }
 
+  /** "Schedule the payment": an unpaid bill becomes a planned payment, not an expense. */
+  async handleBillPlanCallback(ctx: BotContext, receiptId: string, anyway = false): Promise<void> {
+    await this.withReceiptLock(ctx, receiptId, ctx.userState?.language, async () => {
+      await safeAnswerCb(ctx);
+      const data = await this.cache.get<PendingReceiptData>(pendingReceiptKey(receiptId));
+      if (!data?.billDue || !this.utility) {
+        await ctx.reply(t('scanRequestExpired', ctx.userState?.language));
+        return;
+      }
+      if (data.userId !== ctx.userState?.userId) return;
+      const lang = data.language;
+      if (data.billTwin && !anyway) {
+        await this.askBillTwin(ctx, receiptId, data, t('billScheduleAnyway', lang), `bill_plan_new:${receiptId}`);
+        return;
+      }
+      const result = await this.utility.scheduleBill(data, {
+        name: data.merchant || data.description,
+        amount: data.amount,
+        currencyCode: data.currencyCode,
+        dueDate: data.billDue,
+        categoryId: data.categoryId,
+        reading: data.utility ?? null,
+        file: data.parts[0],
+      });
+      if (result === 'viewer' || result === 'failed') {
+        await ctx.reply(t(result === 'viewer' ? 'viewerRestricted' : 'planFailed', lang));
+        return;
+      }
+      await this.finishReceipt(ctx, receiptId);
+      const what = `${data.merchant || data.description}, ${formatCurrency(data.amount, data.currencyCode)}`;
+      const text = escapeHtml(t(result === 'planned' ? 'billAlreadyPlanned' : 'billScheduled', lang, { what, date: data.billDue }));
+      await ctx.editMessageText(text, { parse_mode: 'HTML' }).catch(() => ctx.reply(text, { parse_mode: 'HTML' }));
+    });
+  }
+
+  /** "You already have this bill": put the consumption there, go on with `other`, or cancel. */
+  private async askBillTwin(ctx: BotContext, receiptId: string, data: PendingReceiptData, other: string, otherData: string): Promise<void> {
+    await ctx.reply(escapeHtml(t('billTwinQuestion', data.language, { what: data.billTwin!.what })), {
+      parse_mode: 'HTML',
+      ...Markup.inlineKeyboard([
+        ...(data.utility ? [[Markup.button.callback(t('billTwinAttach', data.language), `receipt_bill:${receiptId}`)]] : []),
+        [Markup.button.callback(other, otherData)],
+        [Markup.button.callback(t('cancel', data.language), `receipt_cancel:${receiptId}`)],
+      ]),
+    });
+  }
+
+  /** The receipt is dealt with: forget it and leave the modes that edit it. */
+  private async finishReceipt(ctx: BotContext, receiptId: string): Promise<void> {
+    await this.cache.del(pendingReceiptKey(receiptId));
+    await this.clearPointer(ctx, receiptId);
+    await this.cache.del(awaitingItemEditKey(String(ctx.from!.id)), awaitingDateKey(String(ctx.from!.id)));
+  }
+
   /** "Add the consumption to it": the bill goes on the expense that already records it. */
   async handleBillAttachCallback(ctx: BotContext, receiptId: string): Promise<void> {
     await this.withReceiptLock(ctx, receiptId, ctx.userState?.language, async () => {
@@ -769,9 +830,7 @@ export class PhotoHandler {
         await ctx.reply(t(result === 'viewer' ? 'viewerRestricted' : 'billTwinFailed', lang));
         return;
       }
-      await this.cache.del(pendingReceiptKey(receiptId));
-      await this.clearPointer(ctx, receiptId);
-      await this.cache.del(awaitingItemEditKey(String(ctx.from!.id)), awaitingDateKey(String(ctx.from!.id)));
+      await this.finishReceipt(ctx, receiptId);
       const text = escapeHtml(
         `${t('billTwinSaved', lang, { what: data.billTwin.what })}\n${t('utilitySaved', lang, this.utilityParams(data.utility, lang))}`,
       );
@@ -790,14 +849,7 @@ export class PhotoHandler {
     // made; without one a mergeable row is still better folded in, by the question below.
     if (data.billTwin && !mode && (data.utility || !data.mergeCandidate)) {
       await safeAnswerCb(ctx);
-      await ctx.reply(escapeHtml(t('billTwinQuestion', data.language, { what: data.billTwin.what })), {
-        parse_mode: 'HTML',
-        ...Markup.inlineKeyboard([
-          ...(data.utility ? [[Markup.button.callback(t('billTwinAttach', data.language), `receipt_bill:${receiptId}`)]] : []),
-          [Markup.button.callback(t('receiptKeepBoth', data.language), `receipt_keep:${receiptId}`)],
-          [Markup.button.callback(t('cancel', data.language), `receipt_cancel:${receiptId}`)],
-        ]),
-      });
+      await this.askBillTwin(ctx, receiptId, data, t('receiptKeepBoth', data.language), `receipt_keep:${receiptId}`);
       return;
     }
 

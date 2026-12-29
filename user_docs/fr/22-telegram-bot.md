@@ -77,6 +77,8 @@ Vous pouvez aussi envoyer des images de reçus comme documents (PDF ou images). 
 
 **Factures d'énergie et échéanciers.** Envoyez la facture en PDF ou en photo, sans rien écrire. Pour l'électricité, le gaz, l'eau ou le chauffage, le bot lit aussi la consommation et la période, les affiche sur la carte et les enregistre avec la dépense. Si vous envoyez le tableau des paiements à venir d'un fournisseur, le bot liste les dates et les montants et propose **Créer l'échéancier** au lieu d'une dépense. Les dates passées sont considérées comme déjà payées. La lecture d'un tel document coûte une requête IA de plus. Cela ne fonctionne pas dans les comptes chiffrés. Si la facture est déjà enregistrée comme dépense du même montant, le bot propose d'y ajouter la consommation et le fichier, pour qu'elle ne compte pas deux fois.
 
+**Une facture pas encore payée.** Si l'échéance est à venir, le bot propose **Planifier le paiement**. Il ne compte pas comme dépense, mais il est pris en compte dans le budget et la prévision, et vous recevez des rappels. Une fois payé, marquez-le comme payé dans l'app, sous **Factures d'énergie** : la dépense est créée avec la consommation et le fichier. Si c'est déjà payé, touchez **Déjà payée : ajouter la dépense**.
+
 ## Changer de compte
 
 Si vous avez plusieurs comptes :
