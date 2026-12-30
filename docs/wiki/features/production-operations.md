@@ -62,6 +62,7 @@ it — if `docker-compose.prod.yml` or `.env.production` there differs from the 
 
 - **A migration must also work with the version before it** (ABA-1117): a rollback puts the old code back, never the old schema. Drop or rename a column only in a later release than the code that stopped using it.
 - **`deploy.sh` names the new images `:latest` only after the migrations**, so a failed pull or migration leaves the running version as the one a restart would start. `scripts/test-deploy.sh` runs every failure path against a fake `docker`, in the quality gate.
+- **`:previous` changes only when the API or admin image does, and always for both** (ABA-1117). A deploy of settings alone would otherwise make it the running version, with nothing left to go back to.
 - **On SIGTERM the API finishes its requests before it closes Prisma and Redis** (`common/http/graceful-shutdown.ts`). Nest's own shutdown hooks do it in the opposite order. Its limits (12 s + 4 s) stay below `stop_grace_period: 20s`.
 
 - **The API's `lint` script passes `--fix`; CI runs `lint:check`.** A gate that rewrites its checkout passes on code that is wrong in the repository.

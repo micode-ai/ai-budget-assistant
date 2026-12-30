@@ -5,14 +5,15 @@ set -uo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 FAILED=0
 
-# case <name> <expected exit> <expected api image> <expected log text> <env...> -- <args...>
+# case <name> <expected exit> <expected api image> <expected previous image> <expected log text> <env...> -- <args...>
 case_() {
-  local name="$1" want_code="$2" want_image="$3" want_text="$4"; shift 4
+  local name="$1" want_code="$2" want_image="$3" want_previous="$4" want_text="$5"; shift 5
   local dir; dir="$(mktemp -d)"
   mkdir -p "$dir/bin" "$dir/app" "$dir/tags"
   echo "POSTGRES_PASSWORD=x" > "$dir/app/.env.production"
   sed -e "s#^APP_DIR=.*#APP_DIR=\"$dir/app\"#" -e 's/\r$//' "$HERE/deploy.sh" > "$dir/deploy.sh"
   echo old > "$dir/running"; echo old > "$dir/tags/ai-budget-api:latest"; echo old > "$dir/tags/ai-budget-admin:latest"
+  if [[ " $* " != *" NO_PREVIOUS=1 "* ]]; then echo older > "$dir/tags/ai-budget-api:previous"; echo older > "$dir/tags/ai-budget-admin:previous"; fi
   cat > "$dir/bin/docker" <<'FAKE'
 #!/usr/bin/env bash
 T="$FAKE_DIR/tags"; echo "$*" >> "$FAKE_DIR/calls"
@@ -27,9 +28,9 @@ case "$1" in
     exit 0 ;;
   exec) grep -qx "${BROKEN:-none}" "$FAKE_DIR/running" && exit 1; exit 0 ;;
   inspect) [[ "$*" == *Health* ]] && echo healthy || cat "$FAKE_DIR/running"; exit 0 ;;
-  pull) [[ -n "${PULL_FAILS:-}" ]] && exit 1; echo new > "$T/$(key "$3")"; exit 0 ;;
+  pull) [[ -n "${PULL_FAILS:-}" ]] && exit 1; echo "${PULLED:-new}" > "$T/$(key "$3")"; exit 0 ;;
   tag) if [[ -f "$T/$(key "$2")" ]]; then cp "$T/$(key "$2")" "$T/$(key "$3")"; else echo "$2" > "$T/$(key "$3")"; fi; exit 0 ;;
-  image) [[ "$2" == inspect ]] && { [[ -f "$T/$(key "$3")" ]]; exit $?; }; exit 0 ;;
+  image) [[ "$2" == inspect ]] && { cat "$T/$(key "${!#}")" 2>/dev/null; exit $?; }; exit 0 ;;
   *) exit 0 ;;
 esac
 FAKE
@@ -38,20 +39,24 @@ FAKE
   local vars=(); while [[ "$1" != "--" ]]; do vars+=("$1"); shift; done; shift
   local out code
   out="$(env PATH="$dir/bin:$PATH" FAKE_DIR="$dir" UP_ATTEMPTS=2 UP_PAUSE=0 "${vars[@]}" bash "$dir/deploy.sh" "$@" 2>&1)"; code=$?
+  local previous; previous="$(cat "$dir/tags/ai-budget-api:previous" 2>/dev/null || echo none)"
   local latest running; latest="$(cat "$dir/tags/ai-budget-api:latest")"; running="$(cat "$dir/running")"
-  if [[ $code -eq $want_code && "$running" == "$want_image" && "$latest" == "$want_image" && "$out" == *"$want_text"* ]]; then
+  if [[ $code -eq $want_code && "$running" == "$want_image" && "$latest" == "$want_image" && "$previous" == "$want_previous" && "$out" == *"$want_text"* ]]; then
     echo "ok   $name"
   else
-    echo "FAIL $name: exit $code, running $running, latest $latest"; echo "$out" | tail -15; FAILED=1
+    echo "FAIL $name: exit $code, running $running, latest $latest, previous $previous"; echo "$out" | tail -15; FAILED=1
   fi
   rm -rf "$dir"
 }
 
-case_ "a good version is started"                  0 new   "Deployment complete"             IMAGE_TAG=abc -- 
-case_ "a version that does not answer is undone"   1 old   "previous version is running"     IMAGE_TAG=abc BROKEN=new -- 
-case_ "a failed pull changes nothing"              1 old   "Pulling images"                  IMAGE_TAG=abc PULL_FAILS=1 -- 
-case_ "a failed migration changes nothing"         1 old   "Running database migrations"     IMAGE_TAG=abc MIGRATE_EXIT=1 -- 
-case_ "without a tag it builds on the server"      0 built "Building containers"             A=1 -- 
-case_ "a bad build on the server is undone too"    1 old   "previous version is running"     BROKEN=built -- 
-case_ "a broken version is not remembered"         1 old   "nothing to go back to"           IMAGE_TAG=abc BROKEN=old PULL_FAILS= -- rollback
+case_ "a good version is started"                0 new   old   "Deployment complete"           IMAGE_TAG=abc --
+case_ "a version that does not answer is undone" 1 old   old   "previous version is running"   IMAGE_TAG=abc BROKEN=new --
+case_ "a failed pull changes nothing"            1 old   older "Pulling images"                IMAGE_TAG=abc PULL_FAILS=1 --
+case_ "a failed migration changes nothing"       1 old   older "Running database migrations"   IMAGE_TAG=abc MIGRATE_EXIT=1 --
+case_ "without a tag it builds on the server"    0 built old   "Building containers"           A=1 --
+case_ "a bad build on the server is undone too"  1 old   old   "previous version is running"   BROKEN=built --
+case_ "the same version keeps the earlier one"   0 old   older "Deployment complete"           IMAGE_TAG=abc PULLED=old --
+case_ "a broken version is not remembered"       0 new   older "are kept"                      IMAGE_TAG=abc BROKEN=old --
+case_ "a rollback by hand starts the earlier one" 0 older older "Going back"                   A=1 -- rollback
+case_ "a rollback needs an earlier version"      1 old   none  "nothing to go back to"         NO_PREVIOUS=1 -- rollback
 exit "$FAILED"

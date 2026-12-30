@@ -95,12 +95,13 @@ echo "=== Cleaning up stale containers ==="
 docker container prune -f 2>/dev/null || true
 
 echo "=== Remembering the running version ==="
+RUNNING=()
 for app in "${APPS[@]}"; do
   # Only a version that answers is worth going back to.
   if answers "$app"; then
-    docker tag "$(docker inspect --format '{{.Image}}' "budget-$app-prod")" "ai-budget-$app:previous"
+    RUNNING+=("$(docker inspect --format '{{.Image}}' "budget-$app-prod")")
   else
-    echo "WARNING: $app does not answer now, the earlier 'previous' image is kept"
+    echo "WARNING: $app does not answer now, the earlier 'previous' images are kept"
   fi
 done
 
@@ -147,8 +148,22 @@ if [[ -n "$IMAGE_TAG" ]]; then
   for app in api admin migrator; do docker rmi "$REGISTRY/ai-budget-$app:$IMAGE_TAG" >/dev/null || true; done
 fi
 
+# A deploy that changes neither app leaves `previous` alone: otherwise it would name the version that
+# is being started. The two are kept as a pair, so a rollback never mixes versions.
+CHANGED=""
+for i in "${!APPS[@]}"; do
+  if [[ "$(docker image inspect --format '{{.Id}}' "ai-budget-${APPS[$i]}:latest")" != "${RUNNING[$i]:-}" ]]; then CHANGED=1; fi
+done
+if [[ -n "$CHANGED" && ${#RUNNING[@]} -eq ${#APPS[@]} ]]; then
+  for i in "${!APPS[@]}"; do docker tag "${RUNNING[$i]}" "ai-budget-${APPS[$i]}:previous"; done
+fi
+
 if ! start_apps || ! wait_until_up; then
   docker logs --tail 100 budget-api-prod || true
+  if [[ -z "$CHANGED" ]]; then
+    echo "ERROR: the same version as before does not answer any more: look at the settings, not the code" >&2
+    exit 1
+  fi
   echo "=== The new version does not answer, going back ===" >&2
   if rollback; then
     echo "ERROR: deploy failed, the previous version is running again" >&2
