@@ -2595,6 +2595,7 @@ Avec des limites plus élevées :
 - **Jusqu'a 5 comptes** — gerez vos finances personnelles, partagees et professionnelles
 - **Jusqu'a 5 membres par compte** — collaborez avec votre famille ou votre equipe
 - **Fonctionnalites IA avancees** — Histoire des depenses, Fat Finder et Apercus IA
+- **Relevés PDF lus par l'IA** et **comparaison du prix du panier** entre magasins
 
 ### Essai gratuit de 7 jours
 Essayez le plan Pro gratuitement pendant 7 jours. Annulez a tout moment avant la fin de l'essai pour eviter les frais.
@@ -2605,6 +2606,7 @@ Sans limites :
 - **Requetes IA illimitees**
 - **Comptes illimites**
 - **Membres illimites**
+- **Rapport hebdomadaire par e-mail**
 
 ## Utilisation de l'IA
 

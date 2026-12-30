@@ -11,6 +11,8 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { SubscriptionTier } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
+import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
+import { openBilling } from '@/features/plans/openBilling';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -35,11 +37,6 @@ const PLAN_ICONS: Record<string, IconName> = {
   pro: 'diamond-outline',
   business: 'rocket-outline',
 };
-
-interface PlanFeature {
-  icon: IconName;
-  text: string;
-}
 
 export default function SubscriptionScreen() {
   const { t } = useTranslation();
@@ -73,54 +70,27 @@ export default function SubscriptionScreen() {
   }, []);
 
   const handleUpgrade = async (priceEnvKey: string) => {
-    try {
-      const url = await createCheckout(priceEnvKey);
-      const result = await WebBrowser.openAuthSessionAsync(url, 'budget://subscription');
-      // Browser closed — reload subscription data
-      await loadSubscription();
-      await loadUsage();
-      if (result.type === 'success') {
-        showAlert(
-          t('subscription.upgraded'),
-          t('subscription.upgradeSuccess'),
-        );
-      }
-    } catch (error) {
-      console.error('Failed to open checkout:', error);
+    const result = await openBilling(
+      () => createCheckout(priceEnvKey),
+      (url) => WebBrowser.openAuthSessionAsync(url, 'budget://subscription'),
+    );
+    if (!result) return;
+    // Browser closed — reload subscription data
+    await loadSubscription();
+    await loadUsage();
+    if (result.type === 'success') {
+      showAlert(t('subscription.upgraded'), t('subscription.upgradeSuccess'));
     }
   };
 
   const handleManage = async () => {
-    try {
-      const url = await openPortal();
-      await WebBrowser.openAuthSessionAsync(url, 'budget://subscription');
-      // Browser closed — reload subscription data
-      loadSubscription();
-      loadUsage();
-    } catch (error) {
-      console.error('Failed to open portal:', error);
-    }
-  };
-
-  const proFeatures: PlanFeature[] = [
-    { icon: 'sparkles-outline', text: t('subscription.features.aiRequests300') },
-    { icon: 'people-outline', text: t('subscription.features.accounts5') },
-    { icon: 'person-add-outline', text: t('subscription.features.members5') },
-    { icon: 'analytics-outline', text: t('subscription.features.predictiveAnalytics') },
-    { icon: 'alert-circle-outline', text: t('subscription.features.anomalyDetection') },
-    { icon: 'wallet-outline', text: t('subscription.features.unlimitedCurrencies') },
-  ];
-
-  const businessFeatures: PlanFeature[] = [
-    { icon: 'infinite-outline', text: t('subscription.features.unlimitedAi') },
-    { icon: 'business-outline', text: t('subscription.features.unlimitedAccounts') },
-    { icon: 'people-outline', text: t('subscription.features.unlimitedMembers') },
-    { icon: 'document-text-outline', text: t('subscription.features.advancedReporting') },
-  ];
-
-  const featuresByTier: Record<string, PlanFeature[]> = {
-    pro: proFeatures,
-    business: businessFeatures,
+    const result = await openBilling(openPortal, (url) =>
+      WebBrowser.openAuthSessionAsync(url, 'budget://subscription'),
+    );
+    if (!result) return;
+    // Browser closed — reload subscription data
+    loadSubscription();
+    loadUsage();
   };
 
   // Filter plans based on current tier
@@ -225,7 +195,8 @@ export default function SubscriptionScreen() {
             {availablePlans.map((plan) => {
               const color = PLAN_COLORS[plan.tier] || theme.colors.primary;
               const icon = PLAN_ICONS[plan.tier] || 'star-outline';
-              const features = featuresByTier[plan.tier] || [];
+              const features = PLAN_FEATURES[plan.tier] ?? [];
+              const discount = yearlyDiscountPercent(plan);
 
               return (
                 <View
@@ -251,10 +222,10 @@ export default function SubscriptionScreen() {
                     </Text>
                   )}
 
-                  {features.map((f, i) => (
-                    <View key={i} style={styles.featureRow}>
+                  {features.map((f) => (
+                    <View key={f.key} style={styles.featureRow}>
                       <Ionicons name={f.icon} size={16} color={color} />
-                      <Text style={styles.featureText}>{f.text}</Text>
+                      <Text style={styles.featureText}>{t(`subscription.features.${f.key}`)}</Text>
                     </View>
                   ))}
 
@@ -274,7 +245,7 @@ export default function SubscriptionScreen() {
                       disabled={isLoading}
                     >
                       <Text style={[styles.planButtonText, styles.planButtonTextPrimary]}>
-                        {plan.yearly.display}/{t('subscription.year')} (-{Math.round((1 - plan.yearly.amount / (plan.monthly.amount * 12)) * 100)}%)
+                        {plan.yearly.display}/{t('subscription.year')}{discount !== null ? ` (-${discount}%)` : ''}
                       </Text>
                     </TouchableOpacity>
                   </View>

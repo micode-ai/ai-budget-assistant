@@ -19,7 +19,9 @@ the trial limits and reminders around it.
 - `apps/mobile/src/stores/upgradeStore.ts` — `visible`/`feature`/`requiredTier`, `show()`/`hide()`
 - `apps/mobile/src/components/UpgradeGate.tsx` — the one modal, mounted once in `app/_layout.tsx`
 - `apps/mobile/src/components/Paywall.tsx` — the sheet's body: plan, prices, trial badge, checkout
-- `apps/mobile/app/subscription.tsx` — the full plans screen
+- `apps/mobile/app/subscription.tsx` — the full plans screen; `app/welcome.tsx` — plans after sign-up
+- `apps/mobile/src/features/plans/` — `planFeatures.ts` (`PLAN_FEATURES`, `yearlyDiscountPercent`) and
+  `openBilling.ts`, shared by all three surfaces
 
 ## Key concepts
 
@@ -55,6 +57,13 @@ row the concurrent request created. The same pattern applies to any such `upsert
 **Plan bullets come from local i18n**, `subscription.features.*`, never from the English
 `features[]` strings `getPlans()` returns — those are not translated.
 
+**A plan bullet names only what a free user cannot do ([ABA-1103](https://github.com/micode-ai/ai-budget-assistant/issues/1146)).** Each `PLAN_FEATURES`
+entry is backed by a server gate. Anomaly detection and unlimited currencies were sold as Pro while
+every user had them. PDF import is worded as AI import, because the Erste and Alior PDF parsers are free.
+
+**A billing page opens through `openBilling`.** It shows an alert when the session or the page fails
+and returns null, so a caller cannot treat the failure as a finished checkout.
+
 **Keep `user_docs/*/12-subscription.md` in sync** with what is gated: Story, Fat Finder and AI
 insights were free before this and became Pro-only, which is a positioning change users read about.
 
@@ -62,8 +71,8 @@ insights were free before this and became Pro-only, which is a positioning chang
 
 - Because each caller opts in, a new tier-gated endpoint shows the user a generic error until its
   caller is taught to call `show()`.
-- `Paywall`'s checkout failure is only `console.error`ed — the user sees nothing happen.
 
 ## History
 
-ABA-265/266 (shared paywall, tier gating) · ABA-314 (the P2002 upsert race).
+ABA-265/266 (shared paywall, tier gating) · ABA-314 (the P2002 upsert race) ·
+ABA-1103 (real discount, real plan bullets, visible checkout errors).

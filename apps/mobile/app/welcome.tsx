@@ -8,6 +8,8 @@ import { useTranslation } from 'react-i18next';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
+import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
+import { openBilling } from '@/features/plans/openBilling';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -17,32 +19,6 @@ const FREE_FEATURES: { icon: IconName; key: string }[] = [
   { icon: 'person-outline', key: 'freeMember' },
   { icon: 'receipt-outline', key: 'freeTracking' },
 ];
-
-interface PlanFeature {
-  icon: IconName;
-  featureKey: string;
-}
-
-const PRO_FEATURES: PlanFeature[] = [
-  { icon: 'sparkles-outline', featureKey: 'aiRequests300' },
-  { icon: 'people-outline', featureKey: 'accounts5' },
-  { icon: 'person-add-outline', featureKey: 'members5' },
-  { icon: 'analytics-outline', featureKey: 'predictiveAnalytics' },
-  { icon: 'alert-circle-outline', featureKey: 'anomalyDetection' },
-  { icon: 'wallet-outline', featureKey: 'unlimitedCurrencies' },
-];
-
-const BUSINESS_FEATURES: PlanFeature[] = [
-  { icon: 'infinite-outline', featureKey: 'unlimitedAi' },
-  { icon: 'business-outline', featureKey: 'unlimitedAccounts' },
-  { icon: 'people-outline', featureKey: 'unlimitedMembers' },
-  { icon: 'document-text-outline', featureKey: 'advancedReporting' },
-];
-
-const PLAN_FEATURES: Record<string, PlanFeature[]> = {
-  pro: PRO_FEATURES,
-  business: BUSINESS_FEATURES,
-};
 
 const PLAN_COLORS: Record<string, string> = {
   pro: '#4ECDC4',
@@ -67,13 +43,11 @@ export default function WelcomeScreen() {
   }, []);
 
   const handleUpgrade = async (priceEnvKey: string) => {
-    try {
-      const url = await createCheckout(priceEnvKey);
-      await WebBrowser.openAuthSessionAsync(url, 'budget://subscription/success');
-      router.replace('/(tabs)');
-    } catch (error) {
-      console.error('Failed to open checkout:', error);
-    }
+    const result = await openBilling(
+      () => createCheckout(priceEnvKey),
+      (url) => WebBrowser.openAuthSessionAsync(url, 'budget://subscription/success'),
+    );
+    if (result) router.replace('/(tabs)');
   };
 
   const handleContinueFree = () => {
@@ -119,6 +93,7 @@ export default function WelcomeScreen() {
               const color = PLAN_COLORS[plan.tier] || theme.colors.primary;
               const icon = PLAN_ICONS[plan.tier] || ('star-outline' as IconName);
               const localFeatures = PLAN_FEATURES[plan.tier] ?? [];
+              const discount = yearlyDiscountPercent(plan);
 
               return (
                 <View key={plan.tier} style={[styles.planCard, { borderColor: color }]}>
@@ -133,10 +108,10 @@ export default function WelcomeScreen() {
                   </View>
 
                   {localFeatures.map((feature) => (
-                    <View key={feature.featureKey} style={styles.planFeatureRow}>
+                    <View key={feature.key} style={styles.planFeatureRow}>
                       <Ionicons name={feature.icon} size={16} color={color} />
                       <Text style={styles.planFeatureText}>
-                        {t(`subscription.features.${feature.featureKey}`)}
+                        {t(`subscription.features.${feature.key}`)}
                       </Text>
                     </View>
                   ))}
@@ -157,7 +132,7 @@ export default function WelcomeScreen() {
                       disabled={isLoading}
                     >
                       <Text style={[styles.planButtonText, styles.planButtonTextPrimary]}>
-                        {plan.yearly.display}/{t('subscription.year')} (-20%)
+                        {plan.yearly.display}/{t('subscription.year')}{discount !== null ? ` (-${discount}%)` : ''}
                       </Text>
                     </TouchableOpacity>
                   </View>

@@ -2596,6 +2596,7 @@ Mit höheren Limits:
 - **Bis zu 5 Konten** — personliche, gemeinsame und geschaftliche Finanzen verwalten
 - **Bis zu 5 Mitglieder pro Konto** — mit Familie oder Team zusammenarbeiten
 - **Erweiterte KI-Funktionen** — Ausgabengeschichte, Fat Finder und KI-Einblicke
+- **PDF-Kontoauszüge per KI** und **Warenkorb-Preisvergleich** zwischen Geschäften
 
 ### 7-tagige kostenlose Testversion
 Probiere Pro 7 Tage kostenlos aus. Kundige jederzeit vor Ende der Testversion, um Kosten zu vermeiden.
@@ -2606,6 +2607,7 @@ Ohne Limits:
 - **Unbegrenzte KI-Anfragen**
 - **Unbegrenzte Konten**
 - **Unbegrenzte Mitglieder**
+- **Wöchentlicher Bericht per E-Mail**
 
 ## KI-Nutzung
 

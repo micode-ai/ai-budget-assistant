@@ -2597,6 +2597,7 @@ Con límites más altos:
 - **Hasta 5 cuentas** — gestiona finanzas personales, compartidas y de empresa
 - **Hasta 5 miembros por cuenta** — colabora con familia o equipo
 - **Funciones avanzadas de IA** — Historia de gastos, Fat Finder e Informacion de IA
+- **Extractos en PDF leídos por IA** y **comparación del precio de la cesta** entre tiendas
 
 ### Prueba gratuita de 7 dias
 Prueba Pro gratis durante 7 dias. Cancela en cualquier momento antes de que termine la prueba para evitar cargos.
@@ -2607,6 +2608,7 @@ Sin límites:
 - **Solicitudes IA ilimitadas**
 - **Cuentas ilimitadas**
 - **Miembros ilimitados**
+- **Informe semanal por correo**
 
 ## Uso de IA
 

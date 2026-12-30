@@ -35,6 +35,7 @@ Ze zwiększonymi limitami:
 - **Do 5 kont** — zarzadzaj finansami osobistymi, wspolnymi i firmowymi
 - **Do 5 czlonkow na konto** — wspolpracuj z rodzina lub zespolem
 - **Zaawansowane funkcje AI** — Historia wydatkow, Fat Finder i Wnioski AI
+- **Wyciągi PDF odczytywane przez AI** i **porównanie cen koszyka** między sklepami
 
 ### 7-dniowy bezplatny okres probny
 Wyprobuj Pro za darmo przez 7 dni. Anuluj w dowolnym momencie przed koncem okresu probnego, aby uniknac oplat.
@@ -45,6 +46,7 @@ Bez limitów:
 - **Nieograniczone zapytania AI**
 - **Nieograniczone konta**
 - **Nieograniczeni czlonkowie**
+- **Cotygodniowy raport e-mailem**
 
 ## Uzycie AI
 

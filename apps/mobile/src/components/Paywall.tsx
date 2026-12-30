@@ -6,6 +6,8 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useStyles, type Theme } from '@/theme';
 import { getLegalUrls } from '@/constants/legal';
 import { fontFamilies } from '@/theme/typography';
+import { yearlyDiscountPercent } from '@/features/plans/planFeatures';
+import { openBilling } from '@/features/plans/openBilling';
 
 interface PaywallProps {
   feature: string;
@@ -29,14 +31,10 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
 
   const plan = plans.find((p) => p.tier === requiredTier);
 
-  const handleUpgrade = async (priceEnvKey: string) => {
-    try {
-      const url = await createCheckout(priceEnvKey);
-      await Linking.openURL(url);
-    } catch (error) {
-      console.error('Failed to open checkout:', error);
-    }
-  };
+  const discount = plan ? yearlyDiscountPercent(plan) : null;
+
+  const handleUpgrade = (priceEnvKey: string) =>
+    openBilling(() => createCheckout(priceEnvKey), (url) => Linking.openURL(url));
 
   return (
     <View style={styles.container}>
@@ -71,9 +69,11 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
             onPress={() => handleUpgrade(plan.yearly.priceEnvKey)}
             disabled={isLoading}
           >
-            <View style={styles.badge}>
-              <Text style={styles.badgeText}>-20%</Text>
-            </View>
+            {discount !== null && (
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>-{discount}%</Text>
+              </View>
+            )}
             <Text style={styles.planPrice}>{plan.yearly.display}</Text>
             <Text style={styles.planPeriod}>/{t('subscription.year')}</Text>
             <Text style={styles.planSubtext}>

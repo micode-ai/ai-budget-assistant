@@ -35,6 +35,7 @@ Everything in Free, with higher limits:
 - **Up to 5 accounts** — manage personal, shared, and business finances
 - **Up to 5 members per account** — collaborate with family or team
 - **Advanced AI features** — Spending Story, Fat Finder, and AI Insights
+- **PDF statements read by AI** and **basket price comparison** between stores
 
 ### 7-Day Free Trial
 Try Pro free for 7 days. Cancel anytime before the trial ends to avoid charges.
@@ -45,6 +46,7 @@ Everything in Pro, with no limits:
 - **Unlimited AI requests**
 - **Unlimited accounts**
 - **Unlimited members**
+- **Weekly report by e-mail**
 
 ## AI Usage
 

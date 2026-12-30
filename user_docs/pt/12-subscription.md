@@ -35,6 +35,7 @@ Tudo o que o Free inclui, com limites mais altos:
 - **Até 5 contas** — para finanças pessoais, partilhadas e empresariais
 - **Até 5 membros por conta** — colabore com a família ou com a equipa
 - **Funcionalidades de IA avançadas** — História dos gastos, Auditoria de despesas e Análises de IA
+- **Extratos em PDF lidos por IA** e **comparação do preço do cesto** entre lojas
 
 ### Período experimental gratuito de 7 dias
 Experimente o Pro gratuitamente durante 7 dias. Cancele a qualquer momento antes do fim do período experimental para evitar cobranças.
@@ -45,6 +46,7 @@ Tudo o que o Pro inclui, sem limites:
 - **Pedidos de IA ilimitados**
 - **Contas ilimitadas**
 - **Membros ilimitados**
+- **Relatório semanal por e-mail**
 
 ## Utilização da IA
 

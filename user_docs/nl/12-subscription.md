@@ -25,7 +25,7 @@ Je startabonnement bevat:
 - **50 AI-verzoeken per maand**
 - **3 persoonlijke accounts**
 - **1 lid** (jij)
-- **Alle functies** — geen functionele beperkingen
+- **Basisfuncties** — uitgaven bijhouden, AI-chat, spraakinvoer, bonnen scannen (geavanceerde AI-functies vereisen Pro)
 
 ## Pro-abonnement
 
@@ -33,6 +33,8 @@ Alles in Gratis, met hogere limieten:
 - **300 AI-verzoeken per maand**
 - **Tot 5 accounts** — beheer persoonlijke, gedeelde en zakelijke financiën
 - **Tot 5 leden per account** — werk samen met familie of team
+- **Geavanceerde AI-functies** — Uitgavenverhaal, Fat Finder en AI-inzichten
+- **PDF-afschriften gelezen door AI** en **prijsvergelijking van je mandje** tussen winkels
 
 ### Gratis proefperiode van 7 dagen
 Probeer Pro 7 dagen gratis. Annuleer op elk moment voordat de proefperiode afloopt om kosten te voorkomen.
@@ -43,6 +45,7 @@ Alles in Pro, zonder limieten:
 - **Onbeperkte AI-verzoeken**
 - **Onbeperkte accounts**
 - **Onbeperkte leden**
+- **Wekelijks rapport per e-mail**
 
 ## AI-gebruik
 
