@@ -28,6 +28,11 @@ npx expo export --platform web
 # apps/mobile/public/ (manifest + icons) is copied into dist/ by the export.
 node scripts/inject-pwa-tags.js dist/index.html
 grep -q 'rel="manifest"' dist/index.html   || { echo "ERROR: PWA tags missing from dist/index.html" >&2; exit 1; }
+grep -q 'id="boot-splash"' dist/index.html || { echo "ERROR: start-up splash missing from dist/index.html" >&2; exit 1; }
+# Every preloaded font must exist, or the browser gets the SPA's index.html under a font URL.
+for f in $(grep -oE '/fonts/[A-Za-z0-9_]+\.woff2' dist/index.html); do
+  test -f "dist$f" || { echo "ERROR: $f is preloaded but not in dist" >&2; exit 1; }
+done
 
 echo ""
 echo "==> Done. Static site in: $ROOT/apps/mobile/dist"

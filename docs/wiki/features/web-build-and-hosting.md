@@ -55,7 +55,16 @@ chunk; the main bundle went from 19.2 MB to 7.6 MB raw (ABA-906). A static impor
 `help/content/<lang>.ts` or `i18n/locales/<lang>.ts` module from web code silently undoes it — the
 export's file list (`npx expo export --platform web`) shows the chunks if it is intact.
 
+**Start-up ([ABA-1112](https://github.com/micode-ai/ai-budget-assistant/issues/1155)).** `inject-pwa-tags.js` also puts a splash (`#boot-splash`) and four font preloads in the HTML,
+so something shows at once instead of after the bundle. The splash lies behind the app (`z-index: -1`): whatever the
+app draws covers it, an error screen too, and `useAppBootstrap` removes it. Web fonts are `public/fonts/*.woff2`
+(399 KB against 1.33 MB of .ttf), listed in `theme/fontSources.web.ts`; the first screen waits for them 1.5 s at most.
+
 ## Invariants
+
+**A deploy does not delete the hashed files of earlier builds at once** (ABA-1112). A tab opened before it still asks for
+its own language, help and map chunks; the SPA fallback would answer with `index.html`. `web-deploy.yml` keeps
+`_expo/static` and `assets` files for 14 days and uploads `index.html` last.
 
 **Hashed-asset locations use `^~`.** nginx checks regex locations after a plain prefix match and
 lets the regex win, so a bare `location /_expo/` loses to `location ~* \.(?:js|…)$` for every

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { MAP_HTML } from './mapHtml.generated';
 import type { ExpenseMapViewProps } from './ExpenseMapView';
 
 // srcDoc iframes are same-origin: we call the window.__* API directly and
@@ -18,7 +17,19 @@ export function ExpenseMapView({
 }: ExpenseMapViewProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [readyTick, setReadyTick] = useState(0);
+  // 212 KB that only map screens need, so it is its own chunk.
+  const [mapHtml, setMapHtml] = useState<string | null>(null);
   const lastSyncRef = useRef<{ tick: number; key: string } | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    import('./mapHtml.generated')
+      .then((m) => mounted && setMapHtml(m.MAP_HTML))
+      .catch((e) => console.warn('[map] could not load the map page:', e));
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     const handler = (event: MessageEvent) => {
@@ -52,7 +63,7 @@ export function ExpenseMapView({
 
   return (
     <View style={[styles.container, style]}>
-      <iframe ref={iframeRef} srcDoc={MAP_HTML} style={iframeStyle} title="expense-map" />
+      {mapHtml !== null && <iframe ref={iframeRef} srcDoc={mapHtml} style={iframeStyle} title="expense-map" />}
     </View>
   );
 }

@@ -44,7 +44,8 @@ degraded. API-backed screens (auth, subscriptions, lists…) work normally.
 **Automatic (CI):** `.github/workflows/web-deploy.yml` runs on every push to
 `development` and via `workflow_dispatch`. It builds the bundle **on the GitHub
 runner** (not the VPS — no prod load), guards that `dist/index.html` + a JS bundle
-exist, then `rsync --delete`s `apps/mobile/dist/` to `/opt/ai-budget-web/html/`
+exist, then rsyncs `apps/mobile/dist/` to `/opt/ai-budget-app/html/` (hashed files of
+earlier builds stay for 14 days) and the apex tree to `/opt/ai-budget-web/html/`
 over SSH (same `SSH_HOST`/`SSH_USER`/`SSH_PRIVATE_KEY` secrets as `deploy.yml`),
 and verifies `https://ai-budget.pl` returns 200. No container restart / nginx
 reload (the `html/` dir is bind-mounted; nginx serves new files immediately;

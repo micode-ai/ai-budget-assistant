@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Inject the PWA <head> tags into the exported web index.html.
+ * Inject the PWA <head> tags, the font preloads and the start-up splash into the exported web index.html.
  *
  * Why this exists instead of `app/+html.tsx`, which is the documented way to
  * customise the HTML shell: with `web.output: "single"` (this app's setting, and
@@ -26,7 +26,22 @@ const TAGS = `    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="AI Budget" />
+${['400Regular', '500Medium', '600SemiBold', '700Bold']
+  .map((w) => `    <link rel="preload" href="/fonts/Montserrat_${w}.woff2" as="font" type="font/woff2" crossorigin />\n`)
+  .join('')}    <style>
+      #boot-splash { position: fixed; inset: 0; z-index: -1; display: flex; align-items: center; justify-content: center; background: #fff; }
+      #boot-splash img { width: 96px; height: 96px; border-radius: 22px; animation: boot-splash 1.6s ease-in-out infinite; }
+      @keyframes boot-splash { 50% { opacity: 0.55; } }
+      @media (prefers-color-scheme: dark) { #boot-splash { background: #000; } }
+      @media (prefers-reduced-motion: reduce) { #boot-splash img { animation: none; } }
+    </style>
 `;
+
+// Shown until the bundle has run (ABA-1112). It lies BEHIND the app, so anything the app draws,
+// an error screen included, covers it; useAppBootstrap removes it when the first screen is ready.
+const SPLASH = `<div id="boot-splash" aria-hidden="true"><img src="/icon-192.png" alt="" /></div>
+    `;
+const ROOT = '<div id="root">';
 
 const file = process.argv[2];
 if (!file) {
@@ -54,5 +69,10 @@ if (!html.includes('</head>')) {
   process.exit(1);
 }
 
-fs.writeFileSync(file, html.replace('</head>', `${TAGS}  </head>`), 'utf8');
-console.log(`[pwa] injected manifest + iOS install tags into ${file}`);
+if (!html.includes(ROOT)) {
+  console.error('[pwa] no #root in the exported HTML — Expo changed its shell');
+  process.exit(1);
+}
+
+fs.writeFileSync(file, html.replace('</head>', `${TAGS}  </head>`).replace(ROOT, `${SPLASH}${ROOT}`), 'utf8');
+console.log(`[pwa] injected manifest, iOS install tags, font preloads and splash into ${file}`);

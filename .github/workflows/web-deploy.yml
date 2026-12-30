@@ -109,10 +109,15 @@ jobs:
 
       - name: Deploy app (SPA) to app.ai-budget.pl
         run: |
-          rsync -avz --delete \
-            -e "ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new" \
-            apps/mobile/dist/ \
-            "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/opt/ai-budget-app/html/"
+          # The hashed files of earlier builds stay for 14 days: a tab opened before this deploy
+          # still asks for its own language, help and map chunks. index.html goes last, so it never
+          # names a file that has not arrived. rsync refreshes the mtime of every file still in use.
+          DEST="${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}"
+          SSH="ssh -i ~/.ssh/id_deploy -o StrictHostKeyChecking=accept-new"
+          rsync -avz -e "$SSH" --exclude=/index.html apps/mobile/dist/ "$DEST:/opt/ai-budget-app/html/"
+          rsync -avz --delete --filter='P /_expo/static/**' --filter='P /assets/**' \
+            -e "$SSH" apps/mobile/dist/ "$DEST:/opt/ai-budget-app/html/"
+          $SSH "$DEST" 'find /opt/ai-budget-app/html/_expo/static /opt/ai-budget-app/html/assets -type f -mtime +14 -delete'
 
       - name: Deploy apex (landing + blog + help) to ai-budget.pl
         run: |
