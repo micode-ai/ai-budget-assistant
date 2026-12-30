@@ -76,6 +76,9 @@ payee predicate — `expensePayee()` (merchant, else description, lowercased and
   currency, payee, date ±1 day). On the client, `contentMatch.ts` checks a parsed push against local
   expenses and skips the create entirely — skipping on the client avoids a row the server would
   then have to delete. `@@index([accountId, source])` keeps the stub lookup cheap.
+  The server covers the other order too (ABA-1119): a push created AFTER the purchase was recorded
+  (receipt, import, manual, voice, bot text) is folded into that record by `absorbLatePush`, on the
+  exact payee only. It runs before `checkExpense`, so no alert is raised.
 - **Tier 2, different currency (`Q`) — suggest only.** A card charge booked in the merchant's
   currency by the push and in the settlement currency by the import cannot be auto-matched on
   amount. `detectPossibleMerge` inserts a `possible_merge` alert; the bank-import preview marks
@@ -131,7 +134,17 @@ the fire-and-forget `checkExpense`, so the stub it deletes is never a `duplicate
 Only notification stubs are ever deletion candidates; two genuine non-notification expenses are
 never deleted by Tier 1.
 
-**A receipt scan is never reconciled silently — it is offered as a merge (ABA-625).**
+**One record absorbs one push (ABA-1119).** `absorbLatePush` counts the other pushes of the same purchase,
+removed or live, against the matching records; with none left over the push stays and only the alert is
+raised. Without the count a second real purchase of the same amount in the same shop would vanish.
+Private, planned, split-receivable and encrypted records never absorb.
+
+**The phone checks for a match twice (ABA-1119).** The rules load and the GPS fix (up to 4 s) sit between
+the first check and the insert, long enough for the receipt of that purchase to be saved. The second
+check reads SQLite too (the store may be empty after a cold start) and the store last, with no `await`
+before `addExpense`.
+
+**A receipt scanned AFTER the push is never reconciled silently — it is offered as a merge (ABA-625).**
 `onExpenseCreated` skips Tier 1 for `source: 'ocr'`, and `detectDuplicateCharge` pairs a
 `notification` row with an `ocr` row through `pickPushReceiptCounterpart`
 (`anomaly-helpers.util.ts`): a loose payee match (`payeesLooselyMatch` — diacritics folded, a
@@ -171,7 +184,7 @@ fires once per pair regardless of which side arrived first.
   push or imported row loosely since ABA-630 and offers the merge before saving; the post-save alert
   remains the fallback when the box is left unticked or the create was retried offline.
 - `contentMatch.ts` (client skip of a push that arrives after a receipt) is still exact-payee; a
-  push it lets through is caught by the server's loose pairing instead.
+  push it lets through is caught by the server's loose pairing instead, as a suggestion.
 
 - **Nothing confirms a capture except the row appearing.** The in-app toast handler in `captureService.ts` (`_toastHandler`) is never registered. Found while verifying the ABA-694 advert.
 
@@ -183,4 +196,4 @@ ABA-296 (two-tier dedup, `POST /expenses/merge`) · ABA-297 (New-Arch emission, 
 PKO template) · ABA-387 (the spend gate, percentage masking, the `EUR` and `brutto` fixes) · ABA-597
 (documentation-only: this page previously understated the category resolution above, found while
 investigating why merchant rules weren't yet applied at receipt-scan time) · ABA-625 (receipt scans
-are paired loosely with pushes and offered as a merge; Tier 1 no longer runs for `ocr`). · [ABA-743](https://github.com/micode-ai/ai-budget-assistant/issues/781) (a hand-entered row ↔ its receipt: loose payee, never amount alone, merge offered). · ABA-695 (the description drops the English `(auto-captured)` suffix: merchant alone, else the localized source label)
+are paired loosely with pushes and offered as a merge; Tier 1 no longer runs for `ocr`). · [ABA-743](https://github.com/micode-ai/ai-budget-assistant/issues/781) (a hand-entered row ↔ its receipt: loose payee, never amount alone, merge offered). · ABA-695 (the description drops the English `(auto-captured)` suffix: merchant alone, else the localized source label) · ABA-1119 (a push after the receipt is folded in by the server; the phone re-checks before the insert)

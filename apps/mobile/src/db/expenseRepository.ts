@@ -416,6 +416,22 @@ export async function hasExpenseWithExternalRef(externalRef: string): Promise<bo
   return Number(rows[0]?.n ?? 0) > 0;
 }
 
+/** Live rows of one account within a day of `around`, for the bank-push content match. */
+export async function getExpensesForContentMatch(
+  accountId: string,
+  currencyCode: string,
+  around: Date,
+): Promise<{ amount: number; currencyCode: string; date: Date; merchant: string | null; description: string | null }[]> {
+  const day = 86_400_000;
+  const rows = await executeSql<{ amount: number; date: number; merchant: string | null; description: string | null }>(
+    `SELECT amount, date, merchant, description FROM expenses
+     WHERE account_id = ? AND currency_code = ? AND is_deleted = 0
+       AND (is_planned IS NULL OR is_planned = 0) AND date BETWEEN ? AND ?`,
+    [accountId, currencyCode, around.getTime() - day, around.getTime() + day],
+  );
+  return rows.map((r) => ({ ...r, currencyCode, date: new Date(r.date) }));
+}
+
 export async function saveReceiptImageLocally(
   expenseId: string,
   imageBase64: string,

@@ -4966,6 +4966,7 @@ A aplicação também concilia as notificações capturadas com despesas adicion
 
 - **Mesma moeda:** se mais tarde registar o mesmo pagamento manualmente ou através de um bot, a aplicação mantém automaticamente o registo mais completo e remove o registo provisório da notificação. Não precisa de fazer nada.
 - **Digitalização de talão:** se digitalizar o talão de um pagamento que a aplicação já captou de uma notificação do banco (mesmo valor, no espaço de um dia), recebe uma sugestão de junção no feed de alertas — mesmo quando o banco e o talão dão nomes diferentes à loja («ZABKA Z5712» vs «Żabka»). Toque para juntar: os artigos e a fotografia do talão passam para o registo que fica.
+- **Notificação depois do talão:** se a notificação do banco chegar depois de guardar a compra, e a loja, o valor e a moeda forem iguais (no espaço de um dia), a aplicação junta-a sozinha ao seu registo. Uma segunda compra real do mesmo valor mantém-se. Se a loja tiver outro nome, recebe uma sugestão de junção.
 - **Moeda diferente:** por vezes, a mesma compra aparece em duas moedas — por exemplo, um cartão cobrado em euros enquanto a notificação do banco mostra o valor em zlótis. A aplicação não consegue juntá-las automaticamente (os valores são diferentes), por isso mostra uma sugestão no feed de alertas. Toque no alerta para abrir o ecrã de junção, escolha o registo a manter e confirme. Também pode juntar diretamente a partir do ecrã de pré-visualização da importação, se vir numa linha o aviso «Pode já existir noutra moeda».
 
 ### Rever capturas

@@ -4966,6 +4966,7 @@ O app também concilia as notificações capturadas com despesas adicionadas por
 
 - **Mesma moeda:** se depois você registrar o mesmo pagamento manualmente ou por um bot, o app mantém automaticamente o registro mais completo e remove o registro provisório da notificação. Você não precisa fazer nada.
 - **Recibo escaneado:** se você escanear o recibo de um pagamento que o app já capturou de uma notificação do banco (mesmo valor, dentro de um dia), recebe uma sugestão de mesclagem no feed de alertas — mesmo quando o banco e o recibo chamam a loja por nomes diferentes (“ZABKA Z5712” vs “Żabka”). Toque para mesclar: os itens e a foto do recibo passam para o registro que fica.
+- **Notificação depois do recibo:** se a notificação do banco chegar depois que você salvou a compra, e a loja, o valor e a moeda forem iguais (dentro de um dia), o app a mescla sozinho ao seu registro. Uma segunda compra real do mesmo valor continua lá. Se a loja tiver outro nome, você recebe uma sugestão de mesclagem.
 - **Moeda diferente:** às vezes a mesma compra aparece em duas moedas — por exemplo, um cartão cobrado em euros enquanto a notificação do banco mostra o valor em zlótis. O app não consegue mesclar esses registros automaticamente (os valores são diferentes), então mostra uma sugestão no feed de alertas. Toque no alerta para abrir a tela de mesclagem, escolha qual registro manter e confirme. Você também pode mesclar direto na tela de prévia da importação, se vir o aviso “Pode já existir em outra moeda” em uma linha.
 
 ### Revisando as capturas

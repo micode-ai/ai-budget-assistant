@@ -19,6 +19,7 @@ import {
   updateExpenseInDb,
   moveExpenseAccountInDb,
   hasExpenseWithExternalRef,
+  getExpensesForContentMatch,
   loadAllExpenses,
   upsertExpense,
   resetExpenseListColumnsCache,
@@ -179,5 +180,18 @@ describe('hasExpenseWithExternalRef', () => {
   it('is false when no row carries the ref', async () => {
     mockExecuteSql.mockResolvedValueOnce([{ n: 0 }]);
     await expect(hasExpenseWithExternalRef('notif:abc')).resolves.toBe(false);
+  });
+});
+
+describe('getExpensesForContentMatch', () => {
+  it('asks for live rows of the account within a day', async () => {
+    const at = new Date('2026-12-30T19:13:00Z');
+    mockExecuteSql.mockResolvedValueOnce([{ amount: 361.03, date: at.getTime(), merchant: 'Biedronka', description: 'x' }]);
+    await expect(getExpensesForContentMatch('acc', 'PLN', at)).resolves.toEqual([
+      { amount: 361.03, currencyCode: 'PLN', date: at, merchant: 'Biedronka', description: 'x' },
+    ]);
+    const [sql, params] = mockExecuteSql.mock.calls[0];
+    expect(sql).toContain('is_deleted = 0');
+    expect(params).toEqual(['acc', 'PLN', at.getTime() - 86_400_000, at.getTime() + 86_400_000]);
   });
 });

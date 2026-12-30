@@ -23,12 +23,13 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useMerchantRulesStore } from '@/stores/merchantRulesStore';
 import { useAuthStore } from '@/stores/authStore';
+import { useAccountStore } from '@/stores/accountStore';
 import { sha256SimpleHex } from './dedup';
 import { contentMatchesExisting } from './contentMatch';
 import { capturedExpenseDescription } from './description';
 import i18n from '@/i18n';
 import { captureCurrentLocation } from '@/services/locationCapture';
-import { hasExpenseWithExternalRef } from '@/db/expenseRepository';
+import { getExpensesForContentMatch, hasExpenseWithExternalRef } from '@/db/expenseRepository';
 
 /** The row's own source label ("Autozapis" / "Auto-captured"), used as the description when no merchant was parsed. */
 function sourceLabel(): string {
@@ -108,21 +109,14 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
       // + payee). This prevents a double-count when the user manually logged the same
       // expense before the bank push arrived — or when the stub fires for a transaction
       // already recorded via OCR / voice / manual. The richer source wins; the stub is
-      // silently skipped. Case A on the server will reconcile any stubs that slip
-      // through to the API (notification-before-manual race) via the sync pull.
+      // silently skipped. A stub that slips through is folded in by the server
+      // (`absorbLatePush`), e.g. when the other record was made on another device.
       //
       // ACCEPTED MISS: push "Żabka" vs OCR "ZABKA Z123 WARSZAWA" will NOT match here
-      // (exact equality only, no fuzzy). Case A is the backstop for that scenario.
-      const contentDup = contentMatchesExisting(
-        { amount, currencyCode, occurredAt, merchant: merchant ?? null },
-        existingExpenses,
-      );
-      if (contentDup) {
-        // A richer expense already exists for this transaction — do not create a stub.
-        console.warn(
-          '[NotificationCapture] Content-dedup: skipping stub — existing expense matches',
-          { amount, currencyCode, merchant, isoDate },
-        );
+      // (exact equality only, no fuzzy). The server then offers a merge.
+      const stub = { amount, currencyCode, occurredAt, merchant: merchant ?? null };
+      if (contentMatchesExisting(stub, existingExpenses)) {
+        console.warn('[NotificationCapture] Content-dedup: skipping stub — existing expense matches');
         return;
       }
 
@@ -150,6 +144,23 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
       // --- Create expense (offline-first) ---
       const userId = useAuthStore.getState().user?.id ?? '';
       const capturedLocation = await captureCurrentLocation();
+
+      // Look again: the rules load and the GPS fix above take seconds, long enough for
+      // a receipt of this very purchase to be saved. SQLite as well, because after a
+      // cold start the store may not be filled yet. The store is read LAST, with no
+      // await between it and addExpense.
+      const accountId = useAccountStore.getState().currentAccountId;
+      const stored = accountId
+        ? await getExpensesForContentMatch(accountId, currencyCode, occurredAt).catch((e) => {
+            console.warn('[NotificationCapture] Content-dedup: SQLite lookup failed:', e);
+            return [];
+          })
+        : [];
+      if (contentMatchesExisting(stub, [...stored, ...useExpenseStore.getState().expenses])) {
+        console.warn('[NotificationCapture] Content-dedup: skipping stub — saved while it was being prepared');
+        return;
+      }
+
       const expense = await useExpenseStore.getState().addExpense({
         userId,
         amount,

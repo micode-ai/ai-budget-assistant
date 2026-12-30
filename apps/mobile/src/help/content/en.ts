@@ -4965,6 +4965,7 @@ The app also reconciles captured notifications with expenses added through other
 
 - **Same currency:** if you later record the same payment manually or via a bot, the app automatically keeps the richer record and removes the notification stub. No action needed.
 - **Receipt scan:** if you scan the receipt for a payment the app already captured from a bank notification (same amount, within a day), you get a merge suggestion in your alerts feed — even when the bank and the receipt name the shop differently ("ZABKA Z5712" vs "Żabka"). Tap it to merge: the receipt's items and photo move onto the kept record.
+- **Notification after the receipt:** if the bank notification arrives after you saved the purchase, and the shop, amount and currency are the same (within a day), the app folds the notification into your record by itself. A second real purchase of the same amount stays. If the shop is named differently, you get a merge suggestion instead.
 - **Different currency:** occasionally the same purchase appears in two currencies — for example, a card charged in euros while the bank notification shows the amount in złoty. The app cannot merge these automatically (the amounts differ), so it shows a suggestion in your alerts feed. Tap the alert to open the merge screen, choose which record to keep, and confirm. You can also merge directly from the import preview screen if you see a "May already exist in another currency" flag on a row.
 
 ### Reviewing captures

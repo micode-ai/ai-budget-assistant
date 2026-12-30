@@ -31,6 +31,9 @@ export interface ExpenseCreatedHookOptions {
   scanAttestation?: string;
 }
 
+/** The records a late bank push may be folded into: a scan, a bank import, or what the user entered. */
+const PUSH_ABSORBING_SOURCES = ['ocr', ...RECEIPT_MERGEABLE_SOURCES.filter((s) => s !== 'notification')];
+
 /** A resolved, already-server-categorized receipt line, ready to teach a product rule. */
 export interface LearnableExpenseItem {
   /**
@@ -170,6 +173,60 @@ export class ExpenseCreatedHooksService {
     await invalidateExpenseChatCache(this.cacheService, accountId);
   }
 
+  /**
+   * The mirror of Case A: the bank push arrives AFTER the purchase was already
+   * recorded (the receipt scanned at the till, the push seconds later). The phone
+   * skips such a push only when it already holds the other record, so the server
+   * has to catch the rest.
+   *
+   * Exact predicate P only (amount, currency, ±1 day, same payee label); a loose
+   * match stays a suggestion. One record absorbs one push: every other push for the
+   * same purchase, removed or not, uses up one record, so a second real purchase
+   * of the same amount is kept. Returns whether the push was folded in.
+   */
+  private async absorbLatePush(accountId: string, userId: string, pushId: string): Promise<boolean> {
+    if (!this.crossAccount) return false;
+    const push = await this.prisma.expense.findFirst({
+      where: { id: pushId, accountId, isDeleted: false, source: 'notification', encryptedPayload: null },
+      select: { id: true, amount: true, currencyCode: true, date: true, merchant: true, description: true },
+    });
+    const label = push ? expensePayee(push) : '';
+    if (!push || !label) return false;
+
+    const rows = await this.prisma.expense.findMany({
+      where: {
+        accountId,
+        id: { not: push.id },
+        amount: push.amount,
+        currencyCode: push.currencyCode,
+        date: {
+          gte: new Date(push.date.getTime() - DUP_DAY_MS),
+          lte: new Date(push.date.getTime() + DUP_DAY_MS),
+        },
+        OR: [
+          {
+            isDeleted: false,
+            source: { in: PUSH_ABSORBING_SOURCES },
+            isPrivate: false,
+            isPlanned: false,
+            isSplitReceivable: false,
+            encryptedPayload: null,
+          },
+          { source: 'notification' },
+        ],
+      },
+      select: { id: true, merchant: true, description: true, source: true },
+      orderBy: { createdAt: 'asc' },
+    });
+    const same = rows.filter((row) => expensePayee(row) === label);
+    const records = same.filter((row) => row.source !== 'notification');
+    const used = same.length - records.length;
+    if (records.length <= used) return false;
+
+    await this.crossAccount.mergeExpenses(accountId, userId, { keepId: records[used].id, mergeId: push.id });
+    return true;
+  }
+
   /** An existing expense just turned private: take back what was already said about it. */
   async retractShared(accountId: string, expenseId: string): Promise<void> {
     await this.prisma.familyFeedEvent.deleteMany({ where: { accountId, entityId: expenseId } });
@@ -215,7 +272,14 @@ export class ExpenseCreatedHooksService {
           logFireAndForget(this.logger, 'ExpenseCreatedHooksService.reconcileNotificationStub'),
         );
       }
-      if (!isPrivate) await this.anomalyService
+      const absorbed =
+        expense.source === 'notification' && !isPrivate
+          ? await this.absorbLatePush(accountId, userId, expense.id).catch((e) => {
+              logFireAndForget(this.logger, 'ExpenseCreatedHooksService.absorbLatePush')(e);
+              return false;
+            })
+          : false;
+      if (!isPrivate && !absorbed) await this.anomalyService
         .checkExpense(accountId, userId, expense.id)
         .catch(logFireAndForget(this.logger, 'ExpenseCreatedHooksService.checkExpense'));
       // ABA-660: a captured payment may be one of the user's group cash legs (budget mirror). Last, so

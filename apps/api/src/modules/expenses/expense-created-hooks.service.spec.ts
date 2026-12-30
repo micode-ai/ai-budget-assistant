@@ -450,3 +450,63 @@ describe('onExpenseCreated budget mirror trigger', () => {
     expect(afterPersonalWrite).not.toHaveBeenCalled();
   });
 });
+
+// ---------------------------------------------------------------------------
+// absorbLatePush — the bank push that arrives after the receipt (ABA-1119)
+// ---------------------------------------------------------------------------
+
+describe('onExpenseCreated — a bank push after the purchase was recorded', () => {
+  const flush = () => new Promise((r) => setImmediate(r));
+  const push = { id: 'push', amount: 361.03, currencyCode: 'PLN', date: new Date('2026-12-30'), merchant: 'Biedronka', description: 'Biedronka' };
+  const receipt = { id: 'rcpt', merchant: 'BIEDRONKA', description: 'Biedronka (33 items)', source: 'ocr' };
+  const oldPush = { id: 'push-0', merchant: 'Biedronka', description: null, source: 'notification' };
+
+  async function run(rows: any[], opts: { isPrivate?: boolean; mergeFails?: boolean } = {}) {
+    const prisma: any = {
+      expense: { findFirst: jest.fn().mockResolvedValue(push), findMany: jest.fn().mockResolvedValue(rows), update: jest.fn() },
+    };
+    const anomaly: any = { checkExpense: jest.fn().mockResolvedValue(undefined) };
+    const cache: any = { incr: jest.fn().mockResolvedValue(1), delByPrefix: jest.fn().mockResolvedValue(undefined) };
+    const mergeExpenses = opts.mergeFails ? jest.fn().mockRejectedValue(new Error('x')) : jest.fn().mockResolvedValue({});
+    const service = new ExpenseCreatedHooksService(
+      prisma, anomaly, cache, undefined, undefined, undefined, undefined, undefined, { mergeExpenses } as any,
+    );
+    await service.onExpenseCreated(
+      'acc-1', 'u-1', { id: 'push', amount: 361.03, currencyCode: 'PLN', source: 'notification', isPrivate: opts.isPrivate }, [],
+    );
+    await flush();
+    return { prisma, anomaly, mergeExpenses };
+  }
+
+  it('folds the push into the receipt and raises no duplicate alert', async () => {
+    const { prisma, anomaly, mergeExpenses } = await run([receipt]);
+    expect(prisma.expense.findMany.mock.calls[0][0].where).toMatchObject({ accountId: 'acc-1', amount: 361.03, currencyCode: 'PLN' });
+    expect(mergeExpenses).toHaveBeenCalledWith('acc-1', 'u-1', { keepId: 'rcpt', mergeId: 'push' });
+    expect(anomaly.checkExpense).not.toHaveBeenCalled();
+  });
+
+  it('keeps a second purchase: the only receipt already took a push', async () => {
+    const { anomaly, mergeExpenses } = await run([receipt, oldPush]);
+    expect(mergeExpenses).not.toHaveBeenCalled();
+    expect(anomaly.checkExpense).toHaveBeenCalled();
+  });
+
+  it('gives the second push to the second receipt', async () => {
+    const { mergeExpenses } = await run([receipt, oldPush, { ...receipt, id: 'rcpt-2' }]);
+    expect(mergeExpenses).toHaveBeenCalledWith('acc-1', 'u-1', { keepId: 'rcpt-2', mergeId: 'push' });
+  });
+
+  it('only suggests when the shop is named differently', async () => {
+    const { anomaly, mergeExpenses } = await run([{ ...receipt, merchant: 'Jeronimo Martins Polska' }]);
+    expect(mergeExpenses).not.toHaveBeenCalled();
+    expect(anomaly.checkExpense).toHaveBeenCalled();
+  });
+
+  it('leaves a private push alone', async () => {
+    expect((await run([receipt], { isPrivate: true })).mergeExpenses).not.toHaveBeenCalled();
+  });
+
+  it('falls back to the alert when the merge fails', async () => {
+    expect((await run([receipt], { mergeFails: true })).anomaly.checkExpense).toHaveBeenCalled();
+  });
+});

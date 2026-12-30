@@ -4942,6 +4942,7 @@ De app stemt vastgelegde meldingen ook af met uitgaven die via andere wegen zijn
 
 - **Zelfde valuta:** als je dezelfde betaling later handmatig of via een bot registreert, behoudt de app automatisch de uitgebreidere vermelding en verwijdert de meldingsstub. Er is geen actie vereist.
 - **Bonnetjesscan:** scan je het bonnetje van een betaling die de app al uit een bankmelding heeft vastgelegd (zelfde bedrag, binnen een dag), dan verschijnt er een samenvoegsuggestie in het alertoverzicht — ook als de bank en het bonnetje de winkel anders noemen ("ZABKA Z5712" vs "Żabka"). Tik erop om samen te voegen: de artikelen en foto van het bonnetje gaan naar de bewaarde vermelding.
+- **Melding na het bonnetje:** komt de bankmelding binnen nadat je de aankoop hebt opgeslagen, en zijn winkel, bedrag en valuta gelijk (binnen een dag), dan voegt de app de melding zelf samen met je vermelding. Een tweede echte aankoop van hetzelfde bedrag blijft staan. Heet de winkel anders, dan krijg je een samenvoegsuggestie.
 - **Andere valuta:** soms verschijnt dezelfde aankoop in twee valuta's — bijvoorbeeld een kaartbetaling in euro's terwijl de bankmelding het bedrag in złoty toont. De app kan deze niet automatisch samenvoegen (de bedragen verschillen), dus toont een suggestie in het alertoverzicht. Tik op de melding om het samenvoegscherm te openen, kies welke vermelding je wilt bewaren en bevestig. Je kunt ook samenvoegen vanuit het importvoorbeeldscherm als een rij het label "Bestaat mogelijk al in een andere valuta" draagt.
 
 ### Vastleggingen controleren
