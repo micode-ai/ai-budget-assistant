@@ -74,13 +74,13 @@ iOS, Android, Web
 3. Digite seu endereço de **E-mail**
 4. Crie uma **Senha** (mínimo de 8 caracteres, com pelo menos uma letra maiúscula A-Z, uma letra minúscula a-z e um número 0-9)
 5. Confirme sua senha
-6. Selecione a **Moeda** de sua preferência (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
+6. Selecione a **Moeda** de sua preferência. O app sugere a do lugar onde você está; a lista mostra as 15 moedas aceitas
 7. Selecione o **Idioma** de sua preferência (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
 8. Toque em **Criar conta**
 9. Confira seu e-mail: você vai receber um **código de verificação de 6 dígitos**
 10. Digite o código no app e toque em **Verificar**
 
-> **Mais rápido: Continuar com o Google.** Na tela de cadastro, toque em **Continuar com o Google** e escolha sua conta Google — sua conta é criada na hora (sem código de verificação por e-mail) e você já entra direto. Você pode mudar a moeda e o nome depois em Configurações.
+> **Mais rápido: Continuar com o Google.** Na tela de cadastro, toque em **Continuar com o Google** e escolha sua conta Google — sua conta é criada na hora (sem código de verificação por e-mail) e você já entra direto. A moeda será a do lugar onde você está. Você pode mudar a moeda e o nome depois em Configurações.
 
 ## Entrando
 

@@ -47,6 +47,8 @@ import { useExpenseDraftStore } from './expenseDraftStore';
 import { useReceiptQueueStore } from './receiptQueueStore';
 import * as investmentRepo from '../db/investmentRepository';
 import { clearAllChildData } from '../db/childRepository';
+import { googleSignupFields, setSignupChoice } from '../features/auth/deviceCurrency';
+import { getReferralCode } from '../services/attribution';
 import { registerRestoreCredential, attemptRestoreSession } from '../features/auth/restoreCredential';
 import { clearRestoreCredential, isRestoreCredentialAvailable } from '../services/restoreCredentials';
 import { resetTelemetry } from '../services/telemetry';
@@ -475,7 +477,10 @@ export async function registerAction(
 export async function googleLoginAction(set: AuthStoreSet, idToken: string, language?: string): Promise<void> {
   set({ isLoading: true, error: null });
   try {
-    const response = await api.loginWithGoogle(idToken, language);
+    // Used by the server only when this sign-in creates the user.
+    const signup = googleSignupFields(getReferralCode());
+    const response = await api.loginWithGoogle(idToken, language, signup.currencyCode, signup.referralCode);
+    setSignupChoice({});
 
     const user: User = {
       id: response.user.id,

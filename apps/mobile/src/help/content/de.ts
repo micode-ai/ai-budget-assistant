@@ -74,13 +74,13 @@ iOS, Android, Web
 3. Gib deine **E-Mail**-Adresse ein
 4. Erstelle ein **Passwort** (mindestens 8 Zeichen, muss einen Grossbuchstaben A-Z, einen Kleinbuchstaben a-z und eine Zahl 0-9 enthalten)
 5. Bestatige dein Passwort
-6. Wahle deine bevorzugte **Wahrung** (USD, EUR, PLN, GBP, UAH, RUB oder BYN)
+6. Wahle deine bevorzugte **Wahrung**. Die App schlägt die Währung deines Aufenthaltsorts vor; alle 15 unterstützten Währungen stehen zur Wahl
 7. Wahle deine bevorzugte **Sprache** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) oder Português (Brasil))
 8. Tippe auf **Konto erstellen**
 9. Überprüfen Sie Ihre E-Mail auf einen **6-stelligen Verifizierungscode**
 10. Geben Sie den Code in der App ein und tippen Sie auf **Verifizieren**
 
-> **Schneller: Mit Google fortfahren.** Tippe auf dem Registrierungsbildschirm auf **Mit Google fortfahren** und wähle dein Google-Konto — dein Konto wird sofort erstellt (kein E-Mail-Verifizierungscode nötig) und du bist direkt eingeloggt. Währung und Name kannst du später in den Einstellungen ändern.
+> **Schneller: Mit Google fortfahren.** Tippe auf dem Registrierungsbildschirm auf **Mit Google fortfahren** und wähle dein Google-Konto — dein Konto wird sofort erstellt (kein E-Mail-Verifizierungscode nötig) und du bist direkt eingeloggt. Als Währung wird die deines Aufenthaltsorts eingestellt. Währung und Name kannst du später in den Einstellungen ändern.
 
 ## Anmelden
 

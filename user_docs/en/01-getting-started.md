@@ -9,13 +9,13 @@
 3. Enter your **Email** address
 4. Create a **Password** (minimum 8 characters, must include an uppercase letter A-Z, a lowercase letter a-z, and a number 0-9)
 5. Confirm your password
-6. Select your preferred **Currency** (USD, EUR, PLN, GBP, UAH, RUB, or BYN)
+6. Select your preferred **Currency**. The app suggests the one used where you are; all 15 supported currencies are listed
 7. Select your preferred **Language** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) or Português (Brasil))
 8. Tap **Create Account**
 9. Check your email for a **6-digit verification code**
 10. Enter the code in the app and tap **Verify**
 
-> **Faster: Continue with Google.** On the Sign Up screen, tap **Continue with Google** and choose your Google account — your account is created instantly (no email verification code needed) and you're signed straight in. You can change your currency and name later in Settings.
+> **Faster: Continue with Google.** On the Sign Up screen, tap **Continue with Google** and choose your Google account — your account is created instantly (no email verification code needed) and you're signed straight in. Your currency is set to the one used where you are. You can change your currency and name later in Settings.
 
 ## Signing In
 

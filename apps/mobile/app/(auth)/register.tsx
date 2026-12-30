@@ -19,7 +19,10 @@ import { SUPPORTED_LANGUAGES, changeLanguage } from '@/i18n';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getLegalUrls } from '@/constants/legal';
 import { getReferralCode } from '@/services/attribution';
+import { detectDeviceCurrency, setSignupChoice } from '@/features/auth/deviceCurrency';
 import { fontFamilies } from '@/theme/typography';
+import { SUPPORTED_CURRENCIES } from '@budget/shared-utils';
+import type { Currency } from '@budget/shared-types';
 
 const API_ERROR_MAP: Record<string, string> = {
   'User with this email already exists': 'errors.emailAlreadyExists',
@@ -30,15 +33,12 @@ function mapApiError(message: string, t: (key: string) => string, fallbackKey: s
   return i18nKey ? t(i18nKey) : t(fallbackKey);
 }
 
-const CURRENCIES = [
-  { code: 'USD', label: '$ USD' },
-  { code: 'EUR', label: '\u20AC EUR' },
-  { code: 'GBP', label: '\u00A3 GBP' },
-  { code: 'UAH', label: '\u20B4 UAH' },
-  { code: 'PLN', label: 'z\u0142 PLN' },
-  { code: 'RUB', label: '\u20BD RUB' },
-  { code: 'BYN', label: 'Br BYN' },
-];
+/** Every supported currency, the detected one first so it is never below the fold. */
+function currencyChips(first: Currency): { code: Currency; label: string }[] {
+  return [...SUPPORTED_CURRENCIES]
+    .sort((a, b) => Number(b.code === first) - Number(a.code === first))
+    .map(({ code, symbol }) => ({ code, label: symbol === code ? code : `${symbol} ${code}` }));
+}
 
 export default function RegisterScreen() {
   const { t, i18n } = useTranslation();
@@ -50,7 +50,8 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [currencyCode, setCurrencyCode] = useState('USD');
+  const [detectedCurrency] = useState(detectDeviceCurrency);
+  const [currencyCode, setCurrencyCode] = useState<Currency>(detectedCurrency);
   const [language, setLanguage] = useState(i18n.language);
   // Pre-filled from a `?ref=` link on web; empty on native, where an install
   // carries no query string and the code has to be typed from the message.
@@ -71,6 +72,8 @@ export default function RegisterScreen() {
 
   const handleGoogle = async () => {
     setError(null);
+    // The native flow comes back through app/oauth.tsx, not here, so the form's choices are parked.
+    setSignupChoice({ currencyCode, referralCode });
     try {
       const outcome = await googleSignIn(i18n.language);
       if (outcome === 'success') {
@@ -229,7 +232,7 @@ export default function RegisterScreen() {
             <View>
               <Text style={styles.fieldLabel}>{t('auth.currency')}</Text>
               <View style={styles.chipRow}>
-                {CURRENCIES.map((c) => (
+                {currencyChips(detectedCurrency).map((c) => (
                   <TouchableOpacity
                     key={c.code}
                     style={[

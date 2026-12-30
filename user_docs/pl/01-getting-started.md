@@ -9,13 +9,13 @@
 3. Wprowadz adres **E-mail**
 4. Utworz **Haslo** (minimum 8 znakow, musi zawierac wielka litere A-Z, mala litere a-z i cyfre 0-9)
 5. Potwierdz haslo w polu **Potwierdz haslo**
-6. Wybierz preferowana **Walute** (USD, EUR, PLN, GBP, UAH, RUB lub BYN)
+6. Wybierz preferowana **Walute**. Aplikacja podpowiada walutę miejsca, w którym jesteś; na liście jest wszystkich 15 obsługiwanych walut
 7. Wybierz preferowany **Jezyk** (English, Deutsch, Espanol, Francais, Polski, Russkij, Ukrainska, Беларуская, Nederlands, Português (Portugal) lub Português (Brasil))
 8. Dotknij **Utwórz konto**
 9. Sprawdź swoją pocztę — otrzymasz **6-cyfrowy kod weryfikacyjny**
 10. Wprowadź kod w aplikacji i naciśnij **Zweryfikuj**
 
-> **Szybciej: Kontynuuj z Google.** Na ekranie rejestracji dotknij **Kontynuuj z Google** i wybierz swoje konto Google — konto zostanie utworzone natychmiast (bez kodu weryfikacyjnego na e-mail) i od razu się zalogujesz. Walutę i imię możesz zmienić później w Ustawieniach.
+> **Szybciej: Kontynuuj z Google.** Na ekranie rejestracji dotknij **Kontynuuj z Google** i wybierz swoje konto Google — konto zostanie utworzone natychmiast (bez kodu weryfikacyjnego na e-mail) i od razu się zalogujesz. Waluta zostanie ustawiona według miejsca, w którym jesteś. Walutę i imię możesz zmienić później w Ustawieniach.
 
 ## Logowanie
 

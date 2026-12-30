@@ -52,6 +52,8 @@ Migration: `20260621000000_add_google_auth` (`User.googleId String? @unique`, `p
 - **Changing the password from Settings (ABA-1047) checks the password before the second factor**, so a mistyped password never spends a recovery code. The hash, the `tokenVersion` bump, restore-credential removal and the clearing of pending reset and e-mail-change codes are one write (`setPasswordAndRevoke`). Its limit fails CLOSED (with a stolen session the route is a password oracle), and wrong input answers 400, because the clients read 401 as an expired session.
 - **A Google-only account has no password to change**, so the card is hidden; "Forgot password" is how such a user sets one.
 
+- **A new user's currency comes from the device, time zone first ([ABA-1104](https://github.com/micode-ai/ai-budget-assistant/issues/1147)).** `features/auth/deviceCurrency.ts` pre-selects it on the form and `googleLoginAction` sends it; before that every Google sign-up got USD. The zone beats the locale because a phone in Warsaw set to English (US) reports USD as its locale currency. What was picked on the form before tapping Google is parked in memory (`setSignupChoice`), since the native flow returns to `app/oauth.tsx`. A malformed referral code is dropped there: the API answers 400 and would block the sign-in itself.
+
 ## Known gaps
 - The password-change limit is per 15 minutes with no daily cap, a session revocation leaves OAuth/MCP tokens alive, and the reset flow sends no "password changed" e-mail.
 - A stranger can exhaust someone's password-reset quota (keyed by e-mail), and register's 409 and login's Google-only message reveal that an address is registered.
