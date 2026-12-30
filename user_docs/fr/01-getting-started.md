@@ -8,12 +8,11 @@
 2. Entrez votre **Nom complet** (au moins 2 caracteres)
 3. Entrez votre adresse **E-mail**
 4. Creez un **Mot de passe** (minimum 8 caracteres, doit inclure une lettre majuscule A-Z, une lettre minuscule a-z et un chiffre 0-9)
-5. Confirmez votre mot de passe
-6. Selectionnez votre **Devise** preferee. L'application propose celle du lieu où vous êtes ; les 15 devises prises en charge sont affichées
-7. Selectionnez votre **Langue** preferee (English, Deutsch, Espanol, Francais, Polski, Pyccкий, Yкpaїнcькa, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
-8. Appuyez sur **Creer un compte**
-9. Vérifiez votre e-mail pour un **code de vérification à 6 chiffres**
-10. Entrez le code dans l'application et appuyez sur **Vérifier**
+5. Selectionnez votre **Devise** preferee. L'application propose celle du lieu où vous êtes ; les 15 devises prises en charge sont affichées
+6. Selectionnez votre **Langue** preferee (English, Deutsch, Espanol, Francais, Polski, Pyccкий, Yкpaїнcькa, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
+7. Appuyez sur **Creer un compte**
+8. Vérifiez votre e-mail pour un **code de vérification à 6 chiffres**
+9. Entrez le code dans l'application et appuyez sur **Vérifier**
 
 > **Plus rapide : Continuer avec Google.** Sur l'écran d'inscription, appuyez sur **Continuer avec Google** et choisissez votre compte Google — votre compte est créé instantanément (aucun code de vérification par e-mail requis) et vous êtes connecté directement. La devise est celle du lieu où vous êtes. Vous pouvez modifier votre devise et votre nom plus tard dans les Paramètres.
 

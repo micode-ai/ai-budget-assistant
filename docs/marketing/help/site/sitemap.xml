@@ -11,7 +11,7 @@
 <url><loc>https://ai-budget.pl/help/nl/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://ai-budget.pl/help/pt/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
 <url><loc>https://ai-budget.pl/help/br/</loc><lastmod>2026-12-30</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>
-<url><loc>https://ai-budget.pl/help/en/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/en/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/en/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/en/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/en/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -56,7 +56,7 @@
 <url><loc>https://ai-budget.pl/help/en/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/en/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/en/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/pl/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/pl/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pl/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pl/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pl/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -101,7 +101,7 @@
 <url><loc>https://ai-budget.pl/help/pl/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pl/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pl/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/de/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/de/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/de/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/de/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/de/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -146,7 +146,7 @@
 <url><loc>https://ai-budget.pl/help/de/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/de/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/de/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/es/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/es/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/es/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/es/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/es/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -191,7 +191,7 @@
 <url><loc>https://ai-budget.pl/help/es/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/es/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/es/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/fr/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/fr/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/fr/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/fr/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/fr/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -236,7 +236,7 @@
 <url><loc>https://ai-budget.pl/help/fr/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/fr/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/fr/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/ru/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/ru/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ru/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ru/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ru/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -281,7 +281,7 @@
 <url><loc>https://ai-budget.pl/help/ru/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ru/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ru/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/ua/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/ua/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ua/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ua/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ua/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -326,7 +326,7 @@
 <url><loc>https://ai-budget.pl/help/ua/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ua/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/ua/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/be/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/be/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/be/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/be/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/be/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -371,7 +371,7 @@
 <url><loc>https://ai-budget.pl/help/be/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/be/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/be/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/nl/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/nl/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/nl/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/nl/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/nl/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -416,7 +416,7 @@
 <url><loc>https://ai-budget.pl/help/nl/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/nl/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/nl/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/pt/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/pt/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pt/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pt/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pt/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
@@ -461,7 +461,7 @@
 <url><loc>https://ai-budget.pl/help/pt/connected-apps/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pt/pet-costs/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/pt/all-features/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-<url><loc>https://ai-budget.pl/help/br/getting-started/</loc><lastmod>2026-12-04</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+<url><loc>https://ai-budget.pl/help/br/getting-started/</loc><lastmod>2026-12-30</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/br/dashboard/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/br/expenses-and-income/</loc><lastmod>2026-12-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 <url><loc>https://ai-budget.pl/help/br/voice-and-receipt/</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>

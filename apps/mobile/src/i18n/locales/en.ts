@@ -14,6 +14,12 @@ export default {
     split: 'Split with others',
     undo: 'Undo',
   },
+  notificationOffer: {
+    title: 'Turn on notifications?',
+    body: 'We will tell you when a budget is running out, a bill is due, or someone adds an expense to a shared account.',
+    later: 'Not now',
+    allow: 'Turn on',
+  },
   common: {
     total: 'Total',
     save: 'Save',
@@ -4462,6 +4468,7 @@ export default {
     copy: 'Copy',
     copied: 'Copied!',
     codeOptional: 'Referral code (optional)',
+    haveCode: 'Have a referral code?',
     stats: {
       total: 'Total',
       qualified: 'Active',

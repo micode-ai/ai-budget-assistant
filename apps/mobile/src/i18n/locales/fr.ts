@@ -13,6 +13,12 @@ export default {
     split: "Partager avec d'autres",
     undo: 'Annuler',
   },
+  notificationOffer: {
+    title: 'Activer les notifications ?',
+    body: "Nous vous préviendrons quand un budget s'épuise, qu'une facture arrive à échéance ou que quelqu'un ajoute une dépense dans un compte partagé.",
+    later: 'Pas maintenant',
+    allow: 'Activer',
+  },
   common: {
     total: 'Total',
     save: 'Enregistrer',
@@ -4454,6 +4460,7 @@ export default {
     copy: 'Copier',
     copied: 'Copié !',
     codeOptional: 'Code de parrainage (facultatif)',
+    haveCode: 'Vous avez un code de parrainage ?',
     stats: {
       total: 'Total',
       qualified: 'Actifs',

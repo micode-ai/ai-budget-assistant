@@ -19,6 +19,7 @@ import { buildReceiptPrefill } from '@/features/receipt/receiptPrefill';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
+import { offerNotifications } from '@/features/notifications/notificationOffer';
 import { maybeAskForReview } from '@/features/review/maybeAskForReview';
 import { offerPriceSharing } from '@/features/communityPrices/offerPriceSharing';
 import { attributeNewReceiptLines } from '@/features/children/attributeNewExpense';
@@ -301,7 +302,11 @@ export function useReceiptSave({
       let exited = false;
       // One question per save: the price-sharing offer, when due, takes the rating ask's place.
       const askOnDone = () => {
-        if (!offerPriceSharing(scannedReceipt.scanAttestation)) void maybeAskForReview();
+        if (!offerPriceSharing(scannedReceipt.scanAttestation)) {
+          void offerNotifications().then((offered) => {
+            if (!offered) void maybeAskForReview();
+          });
+        }
       };
       const finish = () => {
         exited = true;

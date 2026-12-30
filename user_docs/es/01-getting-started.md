@@ -8,12 +8,11 @@
 2. Introduce tu **Nombre completo** (minimo 2 caracteres)
 3. Introduce tu **Correo electronico**
 4. Crea una **Contrasena** (minimo 8 caracteres, debe incluir una letra mayuscula A-Z, una letra minuscula a-z y un numero 0-9)
-5. Confirma tu contrasena
-6. Selecciona tu **Moneda** preferida. La app sugiere la del lugar donde estás; se muestran las 15 monedas disponibles
-7. Selecciona tu **Idioma** preferido (English, Deutsch, Espanol, Francais, Polski, Russki, Ukrainska, Беларуская, Nederlands, Português (Portugal) o Português (Brasil))
-8. Toca **Crear cuenta**
-9. Revisa tu correo para obtener un **código de verificación de 6 dígitos**
-10. Ingresa el código en la aplicación y toca **Verificar**
+5. Selecciona tu **Moneda** preferida. La app sugiere la del lugar donde estás; se muestran las 15 monedas disponibles
+6. Selecciona tu **Idioma** preferido (English, Deutsch, Espanol, Francais, Polski, Russki, Ukrainska, Беларуская, Nederlands, Português (Portugal) o Português (Brasil))
+7. Toca **Crear cuenta**
+8. Revisa tu correo para obtener un **código de verificación de 6 dígitos**
+9. Ingresa el código en la aplicación y toca **Verificar**
 
 > **Más rápido: Continuar con Google.** En la pantalla de registro, toca **Continuar con Google** y elige tu cuenta de Google — tu cuenta se crea al instante (sin necesidad de código de verificación por correo) y quedas conectado de inmediato. La moneda será la del lugar donde estás. Puedes cambiar la moneda y el nombre más tarde en Ajustes.
 

@@ -49,17 +49,16 @@ export default function RegisterScreen() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [detectedCurrency] = useState(detectDeviceCurrency);
   const [currencyCode, setCurrencyCode] = useState<Currency>(detectedCurrency);
   const [language, setLanguage] = useState(i18n.language);
   // Pre-filled from a `?ref=` link on web; empty on native, where an install
   // carries no query string and the code has to be typed from the message.
   const [referralCode, setReferralCode] = useState(() => getReferralCode() ?? '');
+  const [showReferral, setShowReferral] = useState(referralCode !== '');
   const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [showPassword, setShowPassword] = useState(false);
-  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const { register, isLoading } = useAuthStore();
   const { signIn: googleSignIn, isReady: googleReady } = useGoogleAuth();
@@ -88,7 +87,7 @@ export default function RegisterScreen() {
   };
 
   const handleRegister = async () => {
-    if (!name || !email || !password || !confirmPassword) {
+    if (!name || !email || !password) {
       showError(t('validation.fillAllFields'));
       return;
     }
@@ -111,11 +110,6 @@ export default function RegisterScreen() {
 
     if (!/(?=.*[a-z])(?=.*[A-Z])(?=.*\d)/.test(password)) {
       showError(t('validation.passwordLatin'));
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      showError(t('validation.passwordsNoMatch'));
       return;
     }
 
@@ -161,6 +155,24 @@ export default function RegisterScreen() {
               </View>
             )}
 
+            {/* First: no password and no e-mail code. The terms note has to stay beside the button. */}
+            <TouchableOpacity
+              style={styles.googleButton}
+              onPress={handleGoogle}
+              disabled={isLoading || !googleReady}
+            >
+              <Ionicons name="logo-google" size={18} color={theme.colors.textPrimary} />
+              <Text style={styles.googleButtonText}>{t('auth.continueWithGoogle')}</Text>
+            </TouchableOpacity>
+
+            <Text style={styles.googleTerms}>{t('auth.googleTermsNote')}</Text>
+
+            <View style={styles.dividerRow}>
+              <View style={styles.dividerLine} />
+              <Text style={styles.dividerText}>{t('auth.or')}</Text>
+              <View style={styles.dividerLine} />
+            </View>
+
             <TextInput
               style={styles.input}
               placeholder={t('auth.fullName')}
@@ -200,31 +212,6 @@ export default function RegisterScreen() {
               >
                 <Ionicons
                   name={showPassword ? 'eye-off-outline' : 'eye-outline'}
-                  size={20}
-                  color={theme.colors.textTertiary}
-                />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.passwordContainer}>
-              <TextInput
-                style={styles.passwordInput}
-                placeholder={t('auth.confirmPassword')}
-                placeholderTextColor={theme.colors.textTertiary}
-                value={confirmPassword}
-                onChangeText={setConfirmPassword}
-                secureTextEntry={!showConfirmPassword}
-                autoCapitalize="none"
-                autoCorrect={false}
-              />
-              <TouchableOpacity
-                accessibilityRole="button" accessibilityLabel={t(showConfirmPassword ? 'a11y.hidePassword' : 'a11y.showPassword')}
-                style={styles.eyeButton}
-                onPress={() => setShowConfirmPassword(!showConfirmPassword)}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-              >
-                <Ionicons
-                  name={showConfirmPassword ? 'eye-off-outline' : 'eye-outline'}
                   size={20}
                   color={theme.colors.textTertiary}
                 />
@@ -284,15 +271,21 @@ export default function RegisterScreen() {
               </View>
             </View>
 
-            <TextInput
-              style={styles.input}
-              placeholder={t('referral.codeOptional')}
-              placeholderTextColor={theme.colors.textTertiary}
-              value={referralCode}
-              onChangeText={(text) => setReferralCode(text.toUpperCase())}
-              autoCapitalize="characters"
-              maxLength={10}
-            />
+            {showReferral ? (
+              <TextInput
+                style={styles.input}
+                placeholder={t('referral.codeOptional')}
+                placeholderTextColor={theme.colors.textTertiary}
+                value={referralCode}
+                onChangeText={(text) => setReferralCode(text.toUpperCase())}
+                autoCapitalize="characters"
+                maxLength={10}
+              />
+            ) : (
+              <TouchableOpacity accessibilityRole="button" onPress={() => setShowReferral(true)} hitSlop={8}>
+                <Text style={styles.linkText}>{t('referral.haveCode')}</Text>
+              </TouchableOpacity>
+            )}
 
             <TouchableOpacity
               style={styles.termsRow}
@@ -333,23 +326,6 @@ export default function RegisterScreen() {
                 <Text style={styles.buttonText}>{t('auth.createAccount')}</Text>
               )}
             </TouchableOpacity>
-
-            <View style={styles.dividerRow}>
-              <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>{t('auth.or')}</Text>
-              <View style={styles.dividerLine} />
-            </View>
-
-            <TouchableOpacity
-              style={styles.googleButton}
-              onPress={handleGoogle}
-              disabled={isLoading || !googleReady}
-            >
-              <Ionicons name="logo-google" size={18} color={theme.colors.textPrimary} />
-              <Text style={styles.googleButtonText}>{t('auth.continueWithGoogle')}</Text>
-            </TouchableOpacity>
-
-            <Text style={styles.googleTerms}>{t('auth.googleTermsNote')}</Text>
 
             <View style={styles.footer}>
               <Text style={styles.footerText}>{t('auth.haveAccount')}</Text>

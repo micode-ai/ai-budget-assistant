@@ -13,6 +13,12 @@ export default {
     split: 'Met anderen delen',
     undo: 'Ongedaan maken',
   },
+  notificationOffer: {
+    title: 'Meldingen inschakelen?',
+    body: 'We laten het weten als een budget bijna op is, een rekening betaald moet worden of iemand een uitgave toevoegt aan een gedeeld account.',
+    later: 'Niet nu',
+    allow: 'Inschakelen',
+  },
   common: {
     total: 'Totaal',
     save: 'Opslaan',
@@ -4454,6 +4460,7 @@ export default {
     copy: 'Kopiëren',
     copied: 'Gekopieerd!',
     codeOptional: 'Verwijzingscode (optioneel)',
+    haveCode: 'Heb je een verwijzingscode?',
     stats: {
       total: 'Totaal',
       qualified: 'Actief',

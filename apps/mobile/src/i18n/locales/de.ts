@@ -13,6 +13,12 @@ export default {
     split: 'Mit anderen teilen',
     undo: 'Rückgängig',
   },
+  notificationOffer: {
+    title: 'Benachrichtigungen einschalten?',
+    body: 'Wir melden uns, wenn ein Budget knapp wird, eine Rechnung fällig ist oder jemand im gemeinsamen Konto eine Ausgabe einträgt.',
+    later: 'Nicht jetzt',
+    allow: 'Einschalten',
+  },
   common: {
     total: 'Gesamt',
     save: 'Speichern',
@@ -4454,6 +4460,7 @@ export default {
     copy: 'Kopieren',
     copied: 'Kopiert!',
     codeOptional: 'Empfehlungscode (optional)',
+    haveCode: 'Hast du einen Empfehlungscode?',
     stats: {
       total: 'Gesamt',
       qualified: 'Aktiv',

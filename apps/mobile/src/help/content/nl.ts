@@ -73,12 +73,11 @@ iOS, Android, Web
 2. Voer je **Volledige naam** in (minimaal 2 tekens)
 3. Voer je **E-mailadres** in
 4. Maak een **Wachtwoord** aan (minimaal 8 tekens, moet een hoofdletter A-Z, een kleine letter a-z en een cijfer 0-9 bevatten)
-5. Bevestig je wachtwoord
-6. Selecteer je voorkeurs **Valuta**. De app stelt de valuta voor van de plaats waar je bent; alle 15 ondersteunde valuta's staan in de lijst
-7. Selecteer je voorkeurs **Taal** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) of Português (Brasil))
-8. Tik op **Account aanmaken**
-9. Controleer je e-mail op een **6-cijferige verificatiecode**
-10. Voer de code in de app in en tik op **Verifiëren**
+5. Selecteer je voorkeurs **Valuta**. De app stelt de valuta voor van de plaats waar je bent; alle 15 ondersteunde valuta's staan in de lijst
+6. Selecteer je voorkeurs **Taal** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) of Português (Brasil))
+7. Tik op **Account aanmaken**
+8. Controleer je e-mail op een **6-cijferige verificatiecode**
+9. Voer de code in de app in en tik op **Verifiëren**
 
 > **Sneller: Doorgaan met Google.** Tik op het registratiescherm op **Doorgaan met Google** en kies je Google-account — je account wordt direct aangemaakt (geen verificatiecode per e-mail nodig) en je bent meteen ingelogd. De valuta wordt die van de plaats waar je bent. Je kunt later in Instellingen je valuta en naam wijzigen.
 

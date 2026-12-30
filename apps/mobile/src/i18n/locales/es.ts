@@ -13,6 +13,12 @@ export default {
     split: 'Dividir con otros',
     undo: 'Deshacer',
   },
+  notificationOffer: {
+    title: '¿Activar las notificaciones?',
+    body: 'Te avisaremos cuando un presupuesto se esté agotando, venza una factura o alguien añada un gasto en una cuenta compartida.',
+    later: 'Ahora no',
+    allow: 'Activar',
+  },
   common: {
     total: 'Total',
     save: 'Guardar',
@@ -4454,6 +4460,7 @@ export default {
     copy: 'Copiar',
     copied: '¡Copiado!',
     codeOptional: 'Código de referido (opcional)',
+    haveCode: '¿Tienes un código de referido?',
     stats: {
       total: 'Total',
       qualified: 'Activos',

@@ -13,6 +13,12 @@ export default {
     split: 'Podziel z innymi',
     undo: 'Cofnij',
   },
+  notificationOffer: {
+    title: 'Włączyć powiadomienia?',
+    body: 'Damy znać, gdy budżet się kończy, zbliża się termin rachunku albo ktoś doda wydatek na wspólnym koncie.',
+    later: 'Nie teraz',
+    allow: 'Włącz',
+  },
   common: {
     total: 'Razem',
     save: 'Zapisz',
@@ -4474,6 +4480,7 @@ export default {
     copy: 'Kopiuj',
     copied: 'Skopiowano!',
     codeOptional: 'Kod polecenia (opcjonalnie)',
+    haveCode: 'Masz kod polecenia?',
     stats: {
       total: 'Łącznie',
       qualified: 'Aktywne',

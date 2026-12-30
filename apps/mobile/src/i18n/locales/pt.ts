@@ -13,6 +13,12 @@ export default {
     split: 'Dividir com outros',
     undo: 'Anular',
   },
+  notificationOffer: {
+    title: 'Ativar as notificações?',
+    body: 'Avisamos quando um orçamento estiver a acabar, uma conta estiver a vencer ou alguém adicionar uma despesa numa conta partilhada.',
+    later: 'Agora não',
+    allow: 'Ativar',
+  },
   common: {
     total: 'Total',
     save: 'Guardar',
@@ -4450,6 +4456,7 @@ export default {
     copy: 'Copiar',
     copied: 'Copiado!',
     codeOptional: 'Código de recomendação (opcional)',
+    haveCode: 'Tem um código de recomendação?',
     stats: {
       total: 'Total',
       qualified: 'Ativas',

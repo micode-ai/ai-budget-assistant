@@ -42,6 +42,11 @@ keep reporting absence, so a separate screen only defers the problem.
 
 ## Invariants
 
+**The notification question follows a saved expense, never the sign-in** ([ABA-1114](https://github.com/micode-ai/ai-budget-assistant/issues/1157), `features/notifications/notificationOffer.ts`).
+The app says first what it will send, and only a yes opens the system dialog, which Android stops showing after two
+refusals; at most two questions, two weeks apart. At start `registerForPushNotifications()` never asks. On Android 13+ a
+user with no saved expense therefore has no push token, and the next-day reminder reaches them by e-mail only.
+
 **Count from SQLite, never from the stores.** The stores fill from SQLite only *after* the cold-start
 gate opens, so an established user's in-memory list is empty for a moment on every cold start — long
 enough to route them into onboarding on top of their own data. `useHydrationStore.isHydrating`

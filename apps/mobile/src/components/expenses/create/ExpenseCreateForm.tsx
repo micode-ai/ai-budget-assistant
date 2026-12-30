@@ -69,6 +69,7 @@ import { captureCurrentLocation, type CapturedLocation } from '@/services/locati
 import { trackAction } from '@/services/telemetry';
 import { useTravelCurrencyStore } from '@/features/travelCurrency/travelCurrencyStore';
 import { useTravelCurrencySuggestion, rememberedTravelCurrency } from '@/hooks/useTravelCurrencySuggestion';
+import { offerNotifications } from '@/features/notifications/notificationOffer';
 import { maybeAskForReview } from '@/features/review/maybeAskForReview';
 import { MIN_TRANSACTIONS_AFTER_MANUAL_SAVE } from '@/features/review/shouldAskForReview';
 import { useCaptureSuggestionStore } from '@/stores/captureSuggestionStore';
@@ -534,7 +535,9 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       // over the same screen: two sheets on one save is how a prompt earns a
       // one-star answer. Throttles itself; a no-op on web.
       if (!useCaptureSuggestionStore.getState().isPending) {
-        void maybeAskForReview({ minTransactions: MIN_TRANSACTIONS_AFTER_MANUAL_SAVE });
+        void offerNotifications().then((offered) => {
+          if (!offered) void maybeAskForReview({ minTransactions: MIN_TRANSACTIONS_AFTER_MANUAL_SAVE });
+        });
       }
     } catch {
       trackAction('expense_manual', 'failed');

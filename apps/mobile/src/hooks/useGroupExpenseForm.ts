@@ -35,6 +35,7 @@ import {
   type ItemsIssue,
 } from '@/features/groups/groupItems';
 import { fromDateInputValue, toDateInputValue } from '@/utils/dateInput';
+import { offerNotifications } from '@/features/notifications/notificationOffer';
 import { showAlert } from '@/utils/alert';
 import type { GroupDetail, GroupExpense, GroupExpenseItemsView, ShareType } from '@budget/shared-types';
 
@@ -263,12 +264,16 @@ export function useGroupExpenseForm(
             { ...common, items, ...(typeof discount === 'number' ? { discountAmount: discount } : {}) },
             clientRequestId,
           );
+          void offerNotifications();
         }
         return true;
       }
       const body = { ...common, splitType: draft.splitType, shares: buildShareInputs(draft) };
       if (existing) await updateExpense(detail.id, existing.id, body);
-      else await addExpense(detail.id, body, clientRequestId);
+      else {
+        await addExpense(detail.id, body, clientRequestId);
+        void offerNotifications();
+      }
       return true;
     } catch (e) {
       if (isItemsInvalid(e)) {

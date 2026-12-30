@@ -24,7 +24,11 @@ if (Platform.OS !== 'web') {
   });
 }
 
-export async function registerForPushNotifications(): Promise<string | null> {
+/**
+ * Registers this device for push. Without `ask` it only registers where the permission is already
+ * there; the question itself belongs to `features/notifications/notificationOffer.ts`.
+ */
+export async function registerForPushNotifications({ ask = false }: { ask?: boolean } = {}): Promise<string | null> {
   // Push notifications are not supported on web.
   if (Platform.OS === 'web') {
     return null;
@@ -37,7 +41,7 @@ export async function registerForPushNotifications(): Promise<string | null> {
     const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
 
-    if (existingStatus !== 'granted') {
+    if (existingStatus !== 'granted' && ask) {
       const { status } = await Notifications.requestPermissionsAsync();
       finalStatus = status;
     }
