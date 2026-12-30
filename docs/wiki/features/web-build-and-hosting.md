@@ -47,7 +47,13 @@ assembled apex tree (landing + `/blog` + `/help` + sitemap/robots) to the web co
 `api.ai-budget.pl` server block in `shared-nginx` gzips `application/json` only. Before 2026-12-03
 neither did: the 19.2 MB bundle went out raw (now 4.1 MB on the wire), and the `/_expo/` prefix
 rule was silently beaten by the extension regex, so the bundle was cached 30 days instead of
-immutably. The text of both blocks is in `docs/ops/web-deploy.md`.
+immutably. The app's block is kept in `docs/ops/ai-budget-app.nginx.conf`, the API's in `docs/ops/web-deploy.md`.
+
+**Scripts go out in brotli (ABA-1120).** `apps/mobile/scripts/compress-web.js` writes `<file>.js.br` during the build,
+because the nginx image has no brotli module; the app's block hands the file out when the browser accepts
+it, and gzips otherwise. The main script is 1.51 MB instead of 2.05 MB. Splitting by route (`asyncRoutes`) was
+measured on 2026-12-30 and left out: 1.62 MB in gzip, 1.27 MB with brotli, at the price of a load on the first visit
+to every screen. The shared chunk stays 4.8 MB raw (reanimated, charts, English texts).
 
 **What the main bundle carries.** Help text and the ten non-English locales are loaded on demand
 (`src/help/useHelpContent.ts`, `src/i18n/localeLoaders.web.ts`) and Metro emits each as its own

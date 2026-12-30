@@ -667,6 +667,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1118](https://github.com/micode-ai/ai-budget-assistant/issues/1160) — tags can be set on a saved expense, and creating a project no longer opens under the dialog — `features/tags.md`, `features/expense-detail-editing.md`.
 - 2026-12-30 · [ABA-1119](https://github.com/micode-ai/ai-budget-assistant/issues/1161) — a bank push that arrives after the receipt is folded in by the server, one push per record; the phone looks again right before the insert — `features/bank-notification-capture.md`.
 - 2026-12-30 · [ABA-1117](https://github.com/micode-ai/ai-budget-assistant/issues/1162) — images are built on GitHub and pulled by the server; a version that does not answer is replaced by the previous one, its migration stays — `features/production-operations.md`.
+- 2026-12-30 · [ABA-1120](https://github.com/micode-ai/ai-budget-assistant/issues/1163) — the web build ships ready brotli copies and nginx hands them out, the main script 2.05 → 1.51 MB; splitting by route measured and not done — `features/web-build-and-hosting.md`.
 
 ## Queries
 

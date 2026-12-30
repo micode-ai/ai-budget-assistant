@@ -34,6 +34,8 @@ for f in $(grep -oE '/fonts/[A-Za-z0-9_]+\.woff2' dist/index.html); do
   test -f "dist$f" || { echo "ERROR: $f is preloaded but not in dist" >&2; exit 1; }
 done
 
+node scripts/compress-web.js dist
+
 echo ""
 echo "==> Done. Static site in: $ROOT/apps/mobile/dist"
 echo "    Deploy with, e.g.:"

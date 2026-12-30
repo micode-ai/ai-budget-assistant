@@ -57,6 +57,9 @@ jobs:
           set -e
           test -f apps/mobile/dist/index.html || { echo "::error::dist/index.html missing — aborting before deploy"; exit 1; }
           ls apps/mobile/dist/_expo/static/js/web/*.js >/dev/null 2>&1 || { echo "::error::no JS bundle in dist — aborting"; exit 1; }
+          for f in apps/mobile/dist/_expo/static/js/web/*.js; do
+            test -s "$f.br" || { echo "::error::$f has no brotli copy"; exit 1; }
+          done
           echo "dist OK: $(du -sh apps/mobile/dist | cut -f1)"
 
       - name: Assemble apex tree (landing + blog + help)
