@@ -8,6 +8,44 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.65.0 - 2026-12-30
+
+**Sync**
+
+- **Changes made offline are no longer lost.** An entry the server refused stays on the device and is marked, and
+  loading data no longer overwrites changes that have not been sent (ABA-1102).
+- An expense created offline is sent with its category split and the members' shares. On the web, tags, the project
+  and the receipt are kept too, and a deletion made offline stays deleted (ABA-1107).
+
+**Reliability**
+
+- A request that gets no answer ends instead of loading forever, and a server error no longer signs you out (ABA-1108).
+- A read that failed for a moment is repeated once, so a card does not stay empty (ABA-1113).
+- One broken dashboard card no longer takes down the whole screen (ABA-1109).
+
+**Getting started**
+
+- **Shorter sign-up**: Google comes first, the password is typed once, the referral code opens from a link (ABA-1114).
+- The currency is suggested from where you are (ABA-1104).
+- The app asks about notifications after you save an expense, and says what it will send (ABA-1114).
+
+**Plans**
+
+- The plans and the pricing page show the real yearly discount and only what Pro and Business really add
+  (ABA-1103, ABA-1106).
+- A message appears when the payment page cannot be opened (ABA-1103).
+
+**Web and accessibility**
+
+- **The web app shows a start screen at once** instead of a blank page and loads lighter fonts (ABA-1112).
+- Buttons that show only an icon have names for screen readers; the dashboard and the transaction table redraw
+  less (ABA-1111).
+
+**Under the hood**
+
+- Daily server tasks start at different minutes, and live admin statistics run only while someone watches (ABA-1110).
+- The payment steps and unconfirmed sign-ups are measured (ABA-1105).
+
 ## 1.64.0 - 2026-12-30
 
 **Shopping list**
