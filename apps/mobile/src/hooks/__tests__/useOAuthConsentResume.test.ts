@@ -60,6 +60,7 @@ jest.mock('expo-router', () => ({
 import { createElement } from 'react';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import { useOAuthConsentResume } from '../useOAuthConsentResume';
+import { rememberPlansForSignIn } from '@/features/plans/plansAfterSignIn';
 import { stashPendingConsent } from '@/features/oauth-consent/pendingConsent';
 import { buildAuthorizePath } from '@/features/oauth-consent/consentParams';
 import { appStackRouteName, consentResumeDecision } from '@/features/oauth-consent/consentResume';
@@ -106,6 +107,32 @@ beforeEach(() => {
   mockNav.root = '(auth)';
   mockNav.listeners.clear();
   mockNav.history = [];
+});
+
+describe('plans screen after sign-in', () => {
+  const signIn = async () => {
+    const hook = mountHook(false);
+    hook.openGate();
+    act(() => mockGo('/(tabs)'));
+    await settle();
+    hook.unmount();
+  };
+
+  it('returns a visitor who came for the plans, once', async () => {
+    rememberPlansForSignIn();
+    await signIn();
+    expect(mockReplace.mock.calls).toEqual([['/subscription']]);
+    mockNav.root = '(auth)';
+    await signIn();
+    expect(mockReplace).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets a consent request win', async () => {
+    rememberPlansForSignIn();
+    await stashPendingConsent(PARAMS);
+    await signIn();
+    expect(mockReplace.mock.calls).toEqual([[AUTHORIZE_PATH]]);
+  });
 });
 
 describe('useOAuthConsentResume', () => {

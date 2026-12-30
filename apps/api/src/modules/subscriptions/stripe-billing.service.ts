@@ -17,6 +17,9 @@ const PRICING: Record<string, unknown> = pricingData.currencies;
 const TRIAL_DAYS = 7;
 const REFERRED_TRIAL_DAYS = 14;
 
+/** Statuses in which a Stripe subscription still exists and bills, now or later. */
+const RUNNING_STATUSES: readonly string[] = ['active', 'trialing', 'past_due', 'paused'];
+
 /**
  * Stripe billing lifecycle: customer, checkout, portal and webhook handling.
  * Mutates status/tier/stripeSubscriptionId. Usage metering lives in
@@ -81,15 +84,17 @@ export class StripeBillingService {
     const stripePriceId = this.subscriptions.resolvePriceId(priceEnvKey);
     const customerId = await this.getOrCreateStripeCustomer(userId);
 
-    // Check if user already has an active subscription
+    // One Stripe subscription per user: a second checkout would bill both. A trial counts, and so does
+    // a failed payment, which is settled in the customer portal.
     const sub = await this.prisma.subscription.findUnique({
       where: { userId },
     });
 
-    if (sub?.stripeSubscriptionId && sub.status === 'active') {
-      throw new BadRequestException(
-        'You already have an active subscription. Use the customer portal to manage it.',
-      );
+    if (sub?.stripeSubscriptionId && RUNNING_STATUSES.includes(sub.status)) {
+      throw new BadRequestException({
+        message: 'You already have an active subscription. Use the customer portal to manage it.',
+        code: 'ALREADY_SUBSCRIBED',
+      });
     }
 
     // The trial starts here, not at signup, so this is where a referred user gets the longer one.

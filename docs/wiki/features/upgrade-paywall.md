@@ -55,7 +55,8 @@ action. E-mail may link to the plans page, the app may not.
 
 **Stripe returns the browser to `/subscription` on the same origin**, in the same tab. The old
 `budget://` return had nothing to open on a computer. `?checkout=success` re-reads the plan a few times,
-because the webhook can land later; the note re-reads it when the native app comes back to the front.
+because the webhook can land later, and then leaves the address bar, or a reload would repeat the
+message; the note re-reads it when the native app comes back to the front.
 `GET /subscriptions/redirect` stays for app versions released before this.
 
 **One modal, mounted once.** Features call `show()`; none mounts its own paywall. Duplicated
@@ -79,6 +80,14 @@ and returns null, so a caller cannot treat the failure as a finished checkout.
 
 **Keep `user_docs/*/12-subscription.md` in sync** with what is gated: Story, Fat Finder and AI
 insights were free before this and became Pro-only, which is a positioning change users read about.
+
+**One Stripe subscription per user.** `createCheckoutSession` refuses (400 `ALREADY_SUBSCRIBED`) while
+one is `active`, `trialing`, `past_due` or `paused`; it used to check `active` only, so a Pro trial could
+be joined by a second, separately billed Business subscription. `openBilling` shows that refusal in
+words. There is no plan switch in the app: the user cancels the current plan first.
+
+**Signed out, `/subscription` asks to sign in** instead of showing the store defaults as a Free plan.
+`plansAfterSignIn` and `useOAuthConsentResume` bring the visitor back to it; a consent request wins.
 
 ## Known gaps
 

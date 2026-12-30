@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { router, useNavigationContainerRef } from 'expo-router';
 import { takePendingConsent } from '@/features/oauth-consent/pendingConsent';
+import { takePlansAfterSignIn } from '@/features/plans/plansAfterSignIn';
 import { appStackRouteName, consentResumeDecision } from '@/features/oauth-consent/consentResume';
 
 /**
@@ -38,9 +39,12 @@ export function useOAuthConsentResume(coldStartGateReady: boolean): void {
 
       running = true;
       void takePendingConsent()
-        .then((path) => {
+        .then((consentPath) => {
+          // A consent request wins; otherwise a visitor who came for the plans goes back to them.
+          const plansPath = takePlansAfterSignIn();
+          const target = consentPath ?? plansPath;
           settled = true;
-          if (!cancelled && path && decision === 'navigate') router.replace(path as never);
+          if (!cancelled && target && decision === 'navigate') router.replace(target as never);
         })
         .catch((e) => {
           settled = true;

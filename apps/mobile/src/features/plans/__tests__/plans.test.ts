@@ -39,4 +39,9 @@ describe('openBilling', () => {
     await expect(openBilling(async () => 'u', boom)).resolves.toBeNull();
     expect(showAlert).toHaveBeenCalledTimes(2);
   });
+  it('explains a refused second subscription instead of blaming the connection', async () => {
+    const refused = async () => { throw Object.assign(new Error('x'), { code: 'ALREADY_SUBSCRIBED' }); };
+    await expect(openBilling(refused, async () => 1)).resolves.toBeNull();
+    expect(showAlert).toHaveBeenCalledWith('subscription.alreadySubscribed', 'subscription.alreadySubscribedBody');
+  });
 });

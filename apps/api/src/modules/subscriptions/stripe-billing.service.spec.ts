@@ -285,6 +285,28 @@ describe('StripeBillingService — createCheckoutSession allow-list', () => {
     expect(sessionsCreate.mock.calls[0][0].subscription_data.trial_period_days).toBe(days);
   });
 
+  it.each(['active', 'trialing', 'past_due', 'paused'])('refuses a second subscription while one is %s', async (status) => {
+    const { service, sessionsCreate, prisma } = checkoutService();
+    prisma.subscription.findUnique.mockResolvedValue({ stripeSubscriptionId: 'sub_1', status });
+    const error = await service
+      .createCheckoutSession('u1', 'STRIPE_BUSINESS_MONTHLY_PRICE_ID_USD', 's', 'c', 'USD')
+      .catch((e) => e);
+    expect(error).toBeInstanceOf(BadRequestException);
+    expect(error.getResponse()).toMatchObject({ code: 'ALREADY_SUBSCRIBED' });
+    expect(sessionsCreate).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['ended', { stripeSubscriptionId: 'sub_1', status: 'canceled' }],
+    ['never completed', { stripeSubscriptionId: 'sub_1', status: 'incomplete' }],
+    ['not from Stripe', { stripeSubscriptionId: null, status: 'active' }],
+  ])('allows checkout when the subscription %s', async (_what, sub) => {
+    const { service, sessionsCreate, prisma } = checkoutService();
+    prisma.subscription.findUnique.mockResolvedValue(sub);
+    await service.createCheckoutSession('u1', 'STRIPE_PRO_MONTHLY_PRICE_ID_USD', 's', 'c', 'USD');
+    expect(sessionsCreate).toHaveBeenCalled();
+  });
+
   it('accepts the USD keys for any user', async () => {
     const { service } = checkoutService();
     await expect(

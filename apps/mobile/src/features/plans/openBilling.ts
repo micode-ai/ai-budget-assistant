@@ -13,7 +13,11 @@ export async function openBilling<T>(
     return await open(await getUrl());
   } catch (error) {
     console.warn('Failed to open the billing page:', error);
-    showAlert(i18n.t('subscription.checkoutFailed'), i18n.t('subscription.checkoutFailedBody'));
+    const already = (error as { code?: string } | null)?.code === 'ALREADY_SUBSCRIBED';
+    showAlert(
+      i18n.t(already ? 'subscription.alreadySubscribed' : 'subscription.checkoutFailed'),
+      i18n.t(already ? 'subscription.alreadySubscribedBody' : 'subscription.checkoutFailedBody'),
+    );
     return null;
   }
 }

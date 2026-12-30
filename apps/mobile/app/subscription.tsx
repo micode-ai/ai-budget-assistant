@@ -6,6 +6,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSubscriptionStore } from '@/stores/subscriptionStore';
+import { useAuthStore } from '@/stores/authStore';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { rememberPlansForSignIn } from '@/features/plans/plansAfterSignIn';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { SubscriptionTier } from '@budget/shared-types';
@@ -13,7 +16,8 @@ import { fontFamilies } from '@/theme/typography';
 import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
 import { openBilling } from '@/features/plans/openBilling';
 import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
-import { canPurchaseHere, openBillingPage, waitForPaidPlan } from '@/features/plans/purchasePlatform';
+import { CHECKOUT_PARAM, canPurchaseHere, openBillingPage, waitForPaidPlan } from '@/features/plans/purchasePlatform';
+import { searchWithoutParam } from '@/features/chat/chatPrefill';
 import { PlansOnWebsiteNote } from '@/components/plans/PlansOnWebsiteNote';
 
 type IconName = keyof typeof Ionicons.glyphMap;
@@ -64,12 +68,15 @@ export default function SubscriptionScreen() {
     openPortal,
   } = useSubscriptionStore();
 
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+
   useEffect(() => {
+    if (!isAuthenticated) return;
     loadSubscription();
     loadUsage();
     loadPlans();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isAuthenticated]);
 
   // Filter plans based on current tier
   const availablePlans = plans.filter((plan) => {
@@ -85,20 +92,45 @@ export default function SubscriptionScreen() {
   const { checkout: checkoutResult } = useLocalSearchParams<{ checkout?: string }>();
   const handledReturn = useRef(false);
   useEffect(() => {
-    if (!canPurchase || checkoutResult !== 'success' || handledReturn.current) return;
+    if (!isAuthenticated || !canPurchase || checkoutResult !== 'success' || handledReturn.current) return;
     handledReturn.current = true;
-    router.setParams({ checkout: undefined });
+    // An empty value, then a clean address: `undefined` leaves the parameter in the address bar on
+    // web, and a reload would show the message again (same as the chat's `prefill`).
+    router.setParams({ [CHECKOUT_PARAM]: '' });
+    setTimeout(() => {
+      const { pathname, search, hash } = window.location;
+      const next = searchWithoutParam(search, CHECKOUT_PARAM);
+      if (next !== search) window.history.replaceState(window.history.state, '', `${pathname}${next}${hash}`);
+    }, 0);
     void waitForPaidPlan(loadSubscription, () => useSubscriptionStore.getState().isPaid()).then((paid) => {
       if (!paid) return;
       void loadUsage();
       showAlert(t('subscription.upgraded'), t('subscription.upgradeSuccess'));
     });
-  }, [canPurchase, checkoutResult, loadSubscription, loadUsage, t]);
+  }, [isAuthenticated, canPurchase, checkoutResult, loadSubscription, loadUsage, t]);
 
   const handleUpgrade = (priceEnvKey: string) =>
     checkout(() => createCheckout(priceEnvKey), openBillingPage);
 
   const handleManage = () => openBilling(openPortal, openBillingPage);
+
+  // The address can be opened without a session; the store defaults would then read as a real Free plan.
+  if (!isAuthenticated) {
+    const signIn = () => {
+      rememberPlansForSignIn();
+      router.replace('/(auth)/login');
+    };
+    return (
+      <SafeAreaView style={styles.container} edges={[]}>
+        <EmptyState
+          icon="diamond-outline"
+          title={t('subscription.signInToSee')}
+          action={{ label: t('auth.signIn'), onPress: signIn }}
+          style={styles.signIn}
+        />
+      </SafeAreaView>
+    );
+  }
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>
@@ -267,6 +299,7 @@ const createStyles = (theme: Theme) => ({
   container: { flex: 1, backgroundColor: theme.colors.background },
   scrollView: { flex: 1 },
   content: { padding: 16, paddingBottom: 40 },
+  signIn: { flex: 1, justifyContent: 'center' as const },
 
   section: { marginBottom: 24 },
   sectionTitle: {
