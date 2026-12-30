@@ -8,6 +8,18 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.66.1 - 2026-12-31
+
+**Plans**
+
+- The phone app shows what each plan includes and says in words where a plan is changed. Prices, payment and
+  subscription management are on the website only (ABA-1123).
+- **After a payment the browser returns to the plans screen**, which shows the new plan. Before, it was sent to an
+  address that opens nothing on a computer (ABA-1123).
+- **A second subscription is refused while one is running, a trial included.** Before, Business could be bought during
+  a Pro trial, next to the Pro subscription (ABA-1123).
+- Opened without signing in, the plans screen asks to sign in and comes back after it (ABA-1123).
+
 ## 1.66.0 - 2026-12-31
 
 **Expenses**
