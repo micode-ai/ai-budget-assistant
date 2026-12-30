@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../common/utils/openai-client';
 import { PrismaService } from '../../database/prisma.service';
 import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { getResponseModeInstruction, AiResponseMode } from '../ai/services/response-mode.helper';
@@ -56,9 +57,7 @@ export class FatFinderService {
     private readonly subscriptionsService: UsageTrackingService,
     private readonly exchangeRateService: ExchangeRateService,
   ) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'chat');
   }
 
 

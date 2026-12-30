@@ -143,6 +143,19 @@ the container reading the old inode; neither `nginx -s reload` nor `SIGHUP` cycl
 `nginx -t` passing proves nothing about whether an edit landed. **If an opaque `Failed to fetch`
 reappears, check this first.**
 
+## Request limits (ABA-1108)
+
+`services/requestTimeout.ts` limits every request: 60 s ordinary, 180 s for AI, documents and whole-account
+loads, 600 s for downloads. The limit covers reading the body; native hands an answer over only when all of
+it arrived, so a slow large load needs the long one. A new slow route goes into `LONG_ROUTES`.
+
+- **The proxy cuts an API answer that has not started after 60 seconds** (nginx's default, nothing sets it), so
+  a receipt read longer than that fails for the user whatever the app allows, while the server finishes and pays.
+- A timeout error carries no `status`: the offline queues treat it as "no answer" and keep the row.
+- **`refreshToken()` returns `false` only when the server refused the session**; no answer, 429 and 5xx throw.
+  Returning `false` for them signed users out on a bad connection.
+- A raw `fetch` to the API goes through `fetchWithTimeout`.
+
 ## Known gaps
 
 - The dashboard still fires more than twenty endpoints at once on a cold start. The raised ceiling
@@ -156,5 +169,5 @@ reappears, check this first.**
 ABA-498 (selection lost on refresh) · ABA-506 (failed account list) · ABA-518 (wallet
 reconstruction, budget retry) · ABA-519 (remembered account, categories after a failed fetch) ·
 ABA-520 (module-scope caches) · ABA-522 (proxy rate limit) · ABA-712 (category create collapsed the
-list) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (multipart file uploads on web). The dashboard's own readiness rules
+list) · [ABA-951](https://github.com/micode-ai/ai-budget-assistant/issues/991) (multipart file uploads on web) · [ABA-1108](https://github.com/micode-ai/ai-budget-assistant/issues/1151) (request limits). The dashboard's own readiness rules
 (ABA-521) are on [desktop-dashboard](desktop-dashboard.md).

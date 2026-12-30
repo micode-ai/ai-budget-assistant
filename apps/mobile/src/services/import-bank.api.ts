@@ -1,4 +1,5 @@
 import { httpClient } from './http-client';
+import { LONG_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 import { ImportRequestError } from './importErrors';
 import { appendFormDataFile } from './formDataFile';
 import type {
@@ -46,13 +47,13 @@ export const importBankApi = {
     if (opts.encoding) qs.set('encoding', opts.encoding);
     const url = `${httpClient.baseUrl}/import/bank/preview${qs.toString() ? `?${qs}` : ''}`;
 
-    let response = await fetch(url, { method: 'POST', headers, body: form });
+    let response = await fetchWithTimeout(url, { method: 'POST', headers, body: form }, LONG_TIMEOUT_MS);
     if (response.status === 401) {
       const refreshed = await httpClient.refreshToken();
       if (refreshed) {
         const newToken = await httpClient.getAuthToken();
         if (newToken) headers['Authorization'] = `Bearer ${newToken}`;
-        response = await fetch(url, { method: 'POST', headers, body: form });
+        response = await fetchWithTimeout(url, { method: 'POST', headers, body: form }, LONG_TIMEOUT_MS);
       }
     }
     if (!response.ok) {
@@ -121,13 +122,13 @@ export const importBankApi = {
     if (accountId) headers['X-Account-Id'] = accountId;
 
     const url = `${httpClient.baseUrl}/import/bank/request-bank`;
-    let response = await fetch(url, { method: 'POST', headers, body: form });
+    let response = await fetchWithTimeout(url, { method: 'POST', headers, body: form }, LONG_TIMEOUT_MS);
     if (response.status === 401) {
       const refreshed = await httpClient.refreshToken();
       if (refreshed) {
         const newToken = await httpClient.getAuthToken();
         if (newToken) headers['Authorization'] = `Bearer ${newToken}`;
-        response = await fetch(url, { method: 'POST', headers, body: form });
+        response = await fetchWithTimeout(url, { method: 'POST', headers, body: form }, LONG_TIMEOUT_MS);
       }
     }
     if (!response.ok) {

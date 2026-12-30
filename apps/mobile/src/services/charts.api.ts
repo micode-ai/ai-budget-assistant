@@ -1,5 +1,6 @@
 import type { AdhocChartSpec } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { LONG_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 
 export const chartsApi = {
   /**
@@ -14,11 +15,11 @@ export const chartsApi = {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (accountId) headers['X-Account-Id'] = accountId;
-    const response = await fetch(`${httpClient.baseUrl}/charts/adhoc/image`, {
+    const response = await fetchWithTimeout(`${httpClient.baseUrl}/charts/adhoc/image`, {
       method: 'POST',
       headers,
       body: JSON.stringify(spec),
-    });
+    }, LONG_TIMEOUT_MS);
     if (!response.ok) {
       const body = await response.json().catch(() => ({}) as { message?: string; code?: string });
       const err = new Error(body.message || `HTTP ${response.status}`) as Error & {

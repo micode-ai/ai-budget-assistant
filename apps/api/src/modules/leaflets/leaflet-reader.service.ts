@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../common/utils/openai-client';
 import { CANONICAL_NAME_RULES } from '../ai/prompts/canonical-name-rules';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { sanitizeForPrompt } from '../ai/utils/sanitize';
@@ -50,7 +51,7 @@ export class LeafletReaderService {
   private readonly openai: OpenAI;
 
   constructor(private readonly configService: ConfigService) {
-    this.openai = new OpenAI({ apiKey: this.configService.get<string>('OPENAI_API_KEY') });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'recognition');
   }
 
   async readPage(

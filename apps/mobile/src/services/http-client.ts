@@ -2,6 +2,7 @@ import { secureStorage } from './secureStorage';
 import { isDemoAccountId, DemoAccountOfflineError } from '@/features/demo/demoAccount';
 import { reportApiFetchFailure, reportApiResponse } from './connectivity';
 import { clientHeaders } from '@/features/about/clientHeaders';
+import { REFRESH_TIMEOUT_MS, requestTimeoutMs, withTimeout } from './requestTimeout';
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
 
@@ -13,6 +14,17 @@ export interface RequestOptions extends RequestInit {
    * The bearer token is still sent. Default `false`: every other caller is unchanged.
    */
   skipAccountScope?: boolean;
+  /** Overrides the limit `requestTimeoutMs` picks for the endpoint. */
+  timeoutMs?: number;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the error body has no one shape
+function parseErrorBody(text: string): any {
+  try {
+    return JSON.parse(text) ?? { message: 'Request failed' };
+  } catch {
+    return { message: 'Request failed' };
+  }
 }
 
 export class HttpClient {
@@ -61,20 +73,29 @@ export class HttpClient {
     return this.refreshInFlight;
   }
 
+  /**
+   * `false` = the session is over, and the caller signs the user out. A refresh that got no answer, or
+   * a rate limit or server error, says nothing about the session: it throws, and the user stays in.
+   */
   private async doRefreshToken(): Promise<boolean> {
-    try {
-      const refreshToken = await secureStorage.getItem('refreshToken');
-      if (!refreshToken) return false;
+    const refreshToken = await secureStorage.getItem('refreshToken').catch(() => null);
+    if (!refreshToken) return false;
 
+    const { status, data } = await withTimeout(REFRESH_TIMEOUT_MS, async (signal) => {
       const response = await fetch(`${this.baseUrl}/auth/refresh`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ refreshToken }),
+        signal,
       });
+      return { status: response.status, data: response.ok ? await response.json() : null };
+    });
+    if (status === 429 || status >= 500) {
+      throw Object.assign(new Error(`Session refresh failed: HTTP ${status}`), { status });
+    }
+    if (!data) return false;
 
-      if (!response.ok) return false;
-
-      const data = await response.json();
+    try {
       await secureStorage.setItem('accessToken', data.accessToken);
       // The server now returns a fresh refresh token with every refresh
       // (sliding session) — persist it so an active user's window keeps
@@ -89,7 +110,7 @@ export class HttpClient {
   }
 
   async request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
-    const { skipAuth = false, skipAccountScope = false, ...fetchOptions } = options;
+    const { skipAuth = false, skipAccountScope = false, timeoutMs, ...fetchOptions } = options;
 
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
@@ -118,12 +139,20 @@ export class HttpClient {
 
     const url = `${this.baseUrl}${endpoint}`;
 
-    let response: Response;
+    // The limit covers the body too: on web `fetch` resolves at the headers.
+    const send = () =>
+      withTimeout(
+        timeoutMs ?? requestTimeoutMs(endpoint, fetchOptions.body),
+        async (signal) => {
+          const answer = await fetch(url, { ...fetchOptions, headers, signal });
+          return { ok: answer.ok, status: answer.status, text: await answer.text() };
+        },
+        fetchOptions.signal,
+      );
+
+    let response: Awaited<ReturnType<typeof send>>;
     try {
-      response = await fetch(url, {
-        ...fetchOptions,
-        headers,
-      });
+      response = await send();
       reportApiResponse();
     } catch (e) {
       // Only an offline CANDIDATE: connectivity confirms with a /health probe (ABA-648).
@@ -142,10 +171,7 @@ export class HttpClient {
         if (newToken) {
           (headers as Record<string, string>)['Authorization'] = `Bearer ${newToken}`;
         }
-        response = await fetch(url, {
-          ...fetchOptions,
-          headers,
-        });
+        response = await send();
       } else {
         if (!this.isLoggingOut) {
           this.isLoggingOut = true;
@@ -159,7 +185,7 @@ export class HttpClient {
     }
 
     if (!response.ok) {
-      const error = await response.json().catch(() => ({ message: 'Request failed' }));
+      const error = parseErrorBody(response.text);
       const message = Array.isArray(error.message)
         ? error.message.join('\n')
         : error.message || `HTTP ${response.status}`;
@@ -176,8 +202,7 @@ export class HttpClient {
       throw apiError;
     }
 
-    const text = await response.text();
-    return text ? JSON.parse(text) : (undefined as unknown as T);
+    return response.text ? JSON.parse(response.text) : (undefined as unknown as T);
   }
 }
 

@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../common/utils/openai-client';
 import type { UtilityDocumentReading } from '@budget/shared-types';
 import { PrismaService } from '../../database/prisma.service';
 import { AI_MODELS } from '../ai/services/ai-models';
@@ -37,7 +38,7 @@ export class UtilityDocumentService {
     private readonly pdf: ReceiptPdfService,
     config: ConfigService,
   ) {
-    this.openai = new OpenAI({ apiKey: config.get<string>('OPENAI_API_KEY') });
+    this.openai = createOpenAi(config.get<string>('OPENAI_API_KEY'), 'recognition');
   }
 
   async read(accountId: string, dto: ReadUtilityDocumentDto): Promise<UtilityDocumentReading> {

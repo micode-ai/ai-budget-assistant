@@ -2,6 +2,7 @@ import type {
   RealSalaryCategoryRow, RealSalaryProfileResponse, RealSalaryResponse, SalaryProfileDto,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { DOWNLOAD_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 
 export const realSalaryApi = {
   getRealSalary() {
@@ -31,9 +32,10 @@ export const realSalaryApi = {
     const headers: Record<string, string> = {};
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (accountId) headers['X-Account-Id'] = accountId;
-    const response = await fetch(
+    const response = await fetchWithTimeout(
       `${httpClient.baseUrl}/insights/real-salary/brief?lang=${encodeURIComponent(lang)}`,
       { method: 'POST', headers },
+      DOWNLOAD_TIMEOUT_MS,
     );
     if (!response.ok) {
       const body = await response.json().catch(() => ({} as { message?: string; code?: string }));

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { NO_REASONING, resolveCheapModel } from '../services/model-resolver';
 import {
   buildCandidateLines,
@@ -16,9 +17,7 @@ export class SemanticExpenseFilterService {
   private readonly logger = new Logger(SemanticExpenseFilterService.name);
 
   constructor(private readonly configService: ConfigService) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'quick');
   }
 
   /**

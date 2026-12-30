@@ -10,6 +10,7 @@ import type {
   BackupStatusResponse,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { DOWNLOAD_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 
 export const reportsApi = {
   generateReport(dto: GenerateReportDto) {
@@ -30,7 +31,7 @@ export const reportsApi = {
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (accountId) headers['X-Account-Id'] = accountId;
 
-    const response = await fetch(`${httpClient.baseUrl}/reports/${reportId}/download`, { headers });
+    const response = await fetchWithTimeout(`${httpClient.baseUrl}/reports/${reportId}/download`, { headers }, DOWNLOAD_TIMEOUT_MS);
     if (!response.ok) {
       const error = await response.json().catch(() => ({ message: 'Download failed' }));
       throw new Error(error.message || `HTTP ${response.status}`);
@@ -69,10 +70,10 @@ export const reportsApi = {
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (accountId) headers['X-Account-Id'] = accountId;
 
-    const response = await fetch(`${httpClient.baseUrl}/backups/export`, {
+    const response = await fetchWithTimeout(`${httpClient.baseUrl}/backups/export`, {
       method: 'POST',
       headers,
-    });
+    }, DOWNLOAD_TIMEOUT_MS);
     if (!response.ok) {
       const error = await response.json().catch(() => ({ message: 'Export failed' }));
       throw new Error(error.message || `HTTP ${response.status}`);
@@ -88,9 +89,9 @@ export const reportsApi = {
   /** Everything the server holds about the user, across every account, as one ZIP. */
   async exportAllData(includeReceipts: boolean): Promise<{ blob: Blob; fileName: string }> {
     const token = await httpClient.getAuthToken();
-    const response = await fetch(`${httpClient.baseUrl}/users/me/export?includeReceipts=${includeReceipts}`, {
+    const response = await fetchWithTimeout(`${httpClient.baseUrl}/users/me/export?includeReceipts=${includeReceipts}`, {
       headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
+    }, DOWNLOAD_TIMEOUT_MS);
     if (!response.ok) {
       const body = await response.json().catch(() => ({}));
       const err = new Error(body?.message || `HTTP ${response.status}`) as Error & { code?: string };

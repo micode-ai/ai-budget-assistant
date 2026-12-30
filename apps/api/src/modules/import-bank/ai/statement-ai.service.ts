@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import {
   buildMappingPrompt,
   buildExtractionPrompt,
@@ -37,7 +38,7 @@ export class StatementAiService {
 
   constructor(private readonly configService: ConfigService) {
     const apiKey = this.configService.get<string>('OPENAI_API_KEY');
-    this.openai = apiKey ? new OpenAI({ apiKey }) : null;
+    this.openai = apiKey ? createOpenAi(apiKey, 'recognition') : null;
   }
 
   isEnabled(): boolean {

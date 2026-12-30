@@ -1,6 +1,7 @@
 import { BadRequestException, Injectable, Logger, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { PrismaService } from '../../../database/prisma.service';
 import { NO_REASONING, resolveAiModel } from './model-resolver';
 import { AI_MODELS } from './ai-models';
@@ -194,9 +195,7 @@ export class OcrService {
     private readonly subscriptions: UsageTrackingService,
     @Optional() private readonly receiptDuplicates?: ReceiptDuplicateService,
   ) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'recognition');
   }
 
   /**

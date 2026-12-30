@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../common/utils/openai-client';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
 import { sanitizeForPrompt } from '../ai/utils/sanitize';
 import type { BasketProduct } from './leaflet-basket.util';
@@ -75,7 +76,7 @@ export class LeafletPushMatchService {
   private readonly openai: OpenAI;
 
   constructor(private readonly configService: ConfigService) {
-    this.openai = new OpenAI({ apiKey: this.configService.get<string>('OPENAI_API_KEY') });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'chat');
   }
 
   /** Model failure or malformed output → [] (never "everything"). */

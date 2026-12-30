@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import type {
   CategorizeCandidateExpense,
   CategorizeSuggestionGroup,
@@ -109,7 +110,7 @@ export class CategorizeSuggestionsService {
     private readonly cache: CacheService,
     private readonly merchantRules: MerchantRulesService,
   ) {
-    this.openai = new OpenAI({ apiKey: this.configService.get<string>('OPENAI_API_KEY') });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'chat');
   }
 
   async suggest(accountId: string): Promise<CategorizeSuggestionsResponse> {

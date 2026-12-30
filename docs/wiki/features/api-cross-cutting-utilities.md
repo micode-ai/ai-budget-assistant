@@ -22,8 +22,14 @@ rate-limit primitives.
 
 **Caching layer.** (ABA-151): `common/cache/cache.service.ts` — global `@Global()` ioredis wrapper; `delByPrefix` uses cursor-based `SCAN` (not blocking `KEYS`). `common/cache/redis-throttler-storage.ts` — `RedisThrottlerStorage` (`ThrottlerStorage` v5 interface, INCR+PEXPIRE NX+PTTL pipeline, `keyPrefix: 'throttle:'`); registered via `ThrottlerModule.forRootAsync` in `app.module.ts` so rate limits survive restarts. **`CacheService.incr(key, ttlSec)`** (swallows Redis errors, returns `null` on an outage) backs per-account cache version counters such as `chat:ver:{accountId}` (`common/cache/chat-cache-key.ts`): bumping the version replaces a prefix `SCAN`-and-delete. **`CacheService.incrementWindow(key, windowMs)`** (ABA-416) is the general-purpose version of the same INCR+PEXPIRE-NX pattern for any security-sensitive rate limit that needs to live outside `ThrottlerModule` — unlike every other `CacheService` method it does NOT swallow Redis errors (callers must fail closed, not silently allow unlimited attempts on a Redis outage). First consumer: `EncryptionService.checkRecoveryRateLimit` (`enc:recovery:{email}`, 5/15min) — replaced a plain in-memory `Map` that reset on every deploy, the same defect class as the `auth.service.ts` rate-limit Maps, which ABA-808 moved to Redis too (login fails open, code checks fail closed — `docs/wiki/auth.md`).
 
+**OpenAI clients (ABA-1108).** `common/utils/openai-client.ts` — `createOpenAi(apiKey, work)` sets the timeout
+and one retry by kind of work: `quick` 20 s, `chat` 50 s, `recognition` 90 s. The SDK's defaults are 10 minutes
+and two retries.
+
 ## Invariants
 
+- An OpenAI client always has a timeout: made by `createOpenAi`, or with its own explicit one
+  (`openai-client.spec.ts` fails otherwise).
 - A fire-and-forget `.catch` always logs, through `logFireAndForget` (`Logger.warn`), never an empty `.catch(() => {})`.
 - New cron or batch code that scans an unbounded table uses `paginateById`, not a bare `findMany`.
 - `CacheService.incrementWindow` is the only `CacheService` method that throws on a Redis error, so a
@@ -32,4 +38,4 @@ rate-limit primitives.
 ## History
 
 ABA-151 (cache, throttler storage) · ABA-416 (`incrementWindow`) · ABA-457 (cron pagination) ·
-ABA-461 (fire-and-forget) · ABA-808 (auth rate limits moved to Redis).
+ABA-461 (fire-and-forget) · ABA-808 (auth rate limits moved to Redis) · [ABA-1108](https://github.com/micode-ai/ai-budget-assistant/issues/1151) (OpenAI limits).

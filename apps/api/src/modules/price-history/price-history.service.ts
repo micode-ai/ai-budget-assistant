@@ -1,6 +1,7 @@
 import { runRedacted } from '../../common/privacy/privacy-context';
 import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../common/utils/openai-client';
 import { PrismaService } from '../../database/prisma.service';
 import { CacheService } from '../../common/cache/cache.service';
 import { logCacheUsage } from '../ai/utils/log-cache-usage';
@@ -109,7 +110,7 @@ export class PriceHistoryService {
     private readonly prisma: PrismaService,
     private readonly cache: CacheService,
   ) {
-    this.openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    this.openai = createOpenAi(process.env.OPENAI_API_KEY, 'chat');
   }
 
   async getPriceHistory(accountId: string, period: Period = '6m'): Promise<PriceHistoryResponse> {

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { PrismaService } from '../../../database/prisma.service';
 import { NO_REASONING, resolveAiModel, resolveCheapModel } from './model-resolver';
 import { sanitizeForPrompt } from '../utils/sanitize';
@@ -69,9 +70,7 @@ export class CategorizationService {
     private readonly prisma: PrismaService,
     private readonly embeddingService: EmbeddingService,
   ) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'chat');
   }
 
   async suggestFromHistory(

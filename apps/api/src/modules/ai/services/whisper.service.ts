@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { AI_MODELS } from './ai-models';
 
 /** Without it the model often spells amounts out in words. */
@@ -15,9 +16,7 @@ export class WhisperService {
   private readonly openai: OpenAI;
 
   constructor(private readonly configService: ConfigService) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'recognition');
   }
 
   async transcribe(audioBuffer: Buffer, language?: string, mimeType?: string): Promise<{ text: string; language: string; duration: number }> {

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { PrismaService } from '../../../database/prisma.service';
 import { bestMatch } from '../utils/cosine';
 import { AI_MODELS } from './ai-models';
@@ -35,9 +36,7 @@ export class EmbeddingService {
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
   ) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'quick');
   }
 
   async embed(text: string): Promise<number[]> {

@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { CacheService } from '../../../common/cache/cache.service';
 import { ProductRulesService, normalizeProductName } from '../../merchant-rules/product-rules.service';
 import { NO_REASONING, resolveCheapModel } from './model-resolver';
@@ -147,7 +148,7 @@ export class ReceiptCategorySplitService {
     private readonly productRules: ProductRulesService,
     private readonly cache: CacheService,
   ) {
-    this.openai = new OpenAI({ apiKey: this.configService.get<string>('OPENAI_API_KEY') });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'chat');
   }
 
   async classify(params: {

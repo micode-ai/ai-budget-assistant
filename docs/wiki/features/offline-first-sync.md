@@ -197,7 +197,6 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
   comes to the foreground; the other queues still wait for their screen.
 - On web an unsent row lives in memory: a page reload or an account switch before the push loses it.
 - After an app restart a retry goes without the scan token, the merge target and an income's project.
-- `http-client.ts` has no request timeout, so a stalled connection holds a load until the platform gives up.
 
 - On web a failed tag or project write is logged and not retried.
 - A queued tag or project change that fails with 500 is dropped after ten drains (a rename onto a taken name is the usual cause).

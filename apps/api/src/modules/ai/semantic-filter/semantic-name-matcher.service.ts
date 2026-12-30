@@ -1,6 +1,7 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { NO_REASONING, resolveCheapModel } from '../services/model-resolver';
 import { parseMatchedIndices } from '../utils/semantic-filter';
 import { logCacheUsage } from '../utils/log-cache-usage';
@@ -18,9 +19,7 @@ export class SemanticNameMatcherService {
   private readonly logger = new Logger(SemanticNameMatcherService.name);
 
   constructor(private readonly configService: ConfigService) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'quick');
   }
 
   /**

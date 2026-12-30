@@ -11,6 +11,7 @@ import type {
   SyncPullResponse,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { LONG_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 import { appendFormDataFile } from './formDataFile';
 
 export const subscriptionsApi = {
@@ -107,14 +108,14 @@ export const subscriptionsApi = {
     if (accountId) headers['X-Account-Id'] = accountId;
 
     const url = `${httpClient.baseUrl}/import/wise/preview`;
-    let response = await fetch(url, { method: 'POST', headers, body: form });
+    let response = await fetchWithTimeout(url, { method: 'POST', headers, body: form }, LONG_TIMEOUT_MS);
 
     if (response.status === 401) {
       const refreshed = await httpClient.refreshToken();
       if (refreshed) {
         const newToken = await httpClient.getAuthToken();
         if (newToken) headers['Authorization'] = `Bearer ${newToken}`;
-        response = await fetch(url, { method: 'POST', headers, body: form });
+        response = await fetchWithTimeout(url, { method: 'POST', headers, body: form }, LONG_TIMEOUT_MS);
       }
     }
 

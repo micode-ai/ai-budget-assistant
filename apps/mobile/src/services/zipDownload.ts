@@ -1,4 +1,5 @@
 import { httpClient } from './http-client';
+import { DOWNLOAD_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 
 export interface ZipDownload {
   blob: Blob;
@@ -19,7 +20,7 @@ export async function downloadZip(path: string, fallbackName: string): Promise<Z
   const headers: Record<string, string> = {};
   if (token) headers['Authorization'] = `Bearer ${token}`;
   if (accountId) headers['X-Account-Id'] = accountId;
-  const response = await fetch(`${httpClient.baseUrl}${path}`, { headers });
+  const response = await fetchWithTimeout(`${httpClient.baseUrl}${path}`, { headers }, DOWNLOAD_TIMEOUT_MS);
   if (!response.ok) {
     const body = await response.json().catch(() => ({}));
     const err = new Error(body?.message || `HTTP ${response.status}`) as Error & { status?: number; code?: string };

@@ -5,6 +5,7 @@ import type {
   InboundReceiptListItem,
 } from '@budget/shared-types';
 import { httpClient } from './http-client';
+import { DOWNLOAD_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 
 /**
  * E-receipts forwarded by e-mail (ABA-644). With the server flag off every route
@@ -61,9 +62,10 @@ export const inboundMailApi = {
     if (token) headers['Authorization'] = `Bearer ${token}`;
     if (accountId) headers['X-Account-Id'] = accountId;
 
-    const response = await fetch(
+    const response = await fetchWithTimeout(
       `${httpClient.baseUrl}/inbound-receipts/${encodeURIComponent(id)}/document`,
       { headers },
+      DOWNLOAD_TIMEOUT_MS,
     );
     if (!response.ok) {
       const error = await response.json().catch(() => ({ message: 'Download failed' }));

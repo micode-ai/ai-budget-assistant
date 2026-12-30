@@ -1,4 +1,5 @@
 import { httpClient } from './http-client';
+import { DOWNLOAD_TIMEOUT_MS, fetchWithTimeout } from './requestTimeout';
 import type {
   Child,
   ChildStatementRequest,
@@ -121,11 +122,11 @@ export const childrenApi = {
     const headers: Record<string, string> = { 'Content-Type': 'application/json', 'X-Account-Id': accountId };
     if (token) headers['Authorization'] = `Bearer ${token}`;
 
-    const response = await fetch(`${httpClient.baseUrl}/children/${encodeURIComponent(childId)}/statement`, {
+    const response = await fetchWithTimeout(`${httpClient.baseUrl}/children/${encodeURIComponent(childId)}/statement`, {
       method: 'POST',
       headers,
       body: JSON.stringify(data),
-    });
+    }, DOWNLOAD_TIMEOUT_MS);
     if (!response.ok) {
       const body = await response.json().catch(() => ({}) as Record<string, unknown>);
       const err = new Error(

@@ -2,6 +2,7 @@ import { Injectable, Logger, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { Prisma } from '@prisma/client';
 import OpenAI from 'openai';
+import { createOpenAi } from '../../../common/utils/openai-client';
 import { PrismaService } from '../../../database/prisma.service';
 import { getResponseModeInstruction, AiResponseMode } from './response-mode.helper';
 import { NO_REASONING, resolveAiModel } from './model-resolver';
@@ -20,9 +21,7 @@ export class GoalPlannerService {
     private readonly configService: ConfigService,
     private readonly prisma: PrismaService,
   ) {
-    this.openai = new OpenAI({
-      apiKey: this.configService.get<string>('OPENAI_API_KEY'),
-    });
+    this.openai = createOpenAi(this.configService.get<string>('OPENAI_API_KEY'), 'chat');
   }
 
   async createGoal(accountId: string, userId: string, dto: { name: string; targetAmount: number; currencyCode: string; deadline: string }) {
