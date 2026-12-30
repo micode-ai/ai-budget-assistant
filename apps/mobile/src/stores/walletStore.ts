@@ -121,10 +121,15 @@ interface WalletState {
   adjustmentTotals: Record<string, number>;
 
   // Actions
-  refreshAdjustments: () => Promise<void>;
+  refreshAdjustments: (opts?: { totalsOnly?: boolean }) => Promise<void>;
   /** Online-only: the server computes the difference from its own balance. */
   addAdjustment: (currencyCode: string, actualBalance: number) => Promise<CreateWalletAdjustmentResult>;
   loadWallet: () => Promise<void>;
+  /**
+   * For start-up callers that only need the wallet to have been loaded: joins a running load, and does
+   * nothing once the server has answered for this account. After a write use `loadWallet`.
+   */
+  ensureWalletLoaded: () => Promise<void>;
   /** The body of `loadWallet`, without the in-flight dedupe. Call `loadWallet`. */
   _loadWalletOnce: () => Promise<void>;
   loadAccountSummaries: () => Promise<void>;
@@ -282,6 +287,14 @@ export const useWalletStore = create<WalletState>()(
       return promise;
     },
 
+    ensureWalletLoaded: () => {
+      const accountId = useAccountStore.getState().currentAccountId;
+      const { lastPullAt, lastPullAccountId } = get();
+      if (accountId && lastPullAt !== null && lastPullAccountId === accountId) return Promise.resolve();
+      if (accountId && _walletLoadInflight?.accountId === accountId) return _walletLoadInflight.promise;
+      return get().loadWallet();
+    },
+
     _loadWalletOnce: async () => {
       set({ isLoading: true, error: null });
       try {
@@ -318,14 +331,15 @@ export const useWalletStore = create<WalletState>()(
         // 4. Sync from server
         await syncWalletFromServer(set, get, accountId);
         // True-ups live only on the server; pull their totals so the offline summary matches.
-        void get().refreshAdjustments();
+        // On web the summary above is the server's own and already counts them.
+        void get().refreshAdjustments({ totalsOnly: Platform.OS === 'web' });
       } catch (e) {
         console.error('Failed to load wallet:', e);
         set({ error: 'Failed to load wallet', isLoading: false });
       }
     },
 
-    refreshAdjustments: async () => {
+    refreshAdjustments: async ({ totalsOnly = false } = {}) => {
       const accountId = useAccountStore.getState().currentAccountId;
       if (!accountId) return;
       try {
@@ -334,6 +348,7 @@ export const useWalletStore = create<WalletState>()(
         const totals = sumByCurrency(rows, (r) => r.currencyCode, (r) => r.delta);
         accountSummariesStorage.set(adjustmentKey(accountId), JSON.stringify(totals));
         set({ adjustmentTotals: totals });
+        if (totalsOnly) return;
         const summary = await get().computeWalletSummary();
         if (useAccountStore.getState().currentAccountId !== accountId) return;
         set({ walletSummary: summary });

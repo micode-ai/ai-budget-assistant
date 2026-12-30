@@ -18,6 +18,32 @@ export function isQueued(endpoint: string, method: string | undefined): boolean 
   return isRead(method) && !UNQUEUED_ROUTES.test(endpoint);
 }
 
+let writes = 0;
+
+/** Call when a write is sent and again when it settles: a read already on its way may predate it. */
+export function noteWrite(): void {
+  writes += 1;
+}
+
+/**
+ * One answer for identical reads that overlap (ABA-1116): several screens ask for the same list at start.
+ * A read asked for after a write never joins one sent before it.
+ */
+export function createReadSharing() {
+  const inFlight = new Map<string, { writes: number; answer: Promise<unknown> }>();
+  return function share<T>(key: string, send: () => Promise<T>): Promise<T> {
+    const running = inFlight.get(key);
+    if (running && running.writes === writes) return running.answer as Promise<T>;
+    const entry = { writes, answer: send() };
+    inFlight.set(key, entry);
+    const forget = () => {
+      if (inFlight.get(key) === entry) inFlight.delete(key);
+    };
+    entry.answer.then(forget, forget);
+    return entry.answer;
+  };
+}
+
 export function createLimiter(max: number) {
   let running = 0;
   const waiting: Array<() => void> = [];

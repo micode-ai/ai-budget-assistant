@@ -155,6 +155,12 @@ it arrived, so a slow large load needs the long one. A new slow route goes into 
 - **Reads go through a queue of six and are repeated once** ([ABA-1113](https://github.com/micode-ai/ai-budget-assistant/issues/1156), `services/requestQueue.ts`): after no answer,
   429, 502, 503 or 504. Writes are never repeated here (the offline queues own that) and never wait; `/ai` and `/insights`
   bypass the queue, or one slow answer would hold the screen. The wait in line is outside the request's time limit.
+- **Identical reads that overlap are one request (ABA-1116)**, keyed by address and headers (account, session), and
+  parsed per caller. A read never joins one sent before a write: `noteWrite()` runs when a write starts and when it
+  settles, uploads through `fetchWithTimeout` included, so a new way of writing past `HttpClient` must call it too.
+- **Start-up asks for the wallet with `ensureWalletLoaded()`**, which joins a running load; after a write use
+  `loadWallet()`, which always reads again. On web one load asks for `/wallet/summary` once: it is the server's own
+  figure, so the balances, exchanges and adjustments pulled after it do not change it.
 - **`refreshToken()` returns `false` only when the server refused the session**; no answer, 429 and 5xx throw.
   Returning `false` for them signed users out on a bad connection.
 - A raw `fetch` to the API goes through `fetchWithTimeout`.

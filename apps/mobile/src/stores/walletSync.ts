@@ -3,6 +3,7 @@
  * `loadWallet`. Functions accept the store's (set, get) as params so they
  * share state without a circular import, mirroring expenseSync.ts.
  */
+import { Platform } from 'react-native';
 import type { WalletBalance, CurrencyExchange, AccountTransfer, WalletSummary, Currency, SyncStatus } from '@budget/shared-types';
 import { loadAllWalletBalances, upsertWalletBalance } from '@/db/walletRepository';
 import { loadAllExchanges, insertExchange } from '@/db/currencyExchangeRepository';
@@ -21,6 +22,7 @@ interface WalletSyncState {
   walletBalances: WalletBalance[];
   exchanges: CurrencyExchange[];
   transfers: AccountTransfer[];
+  walletSummary: WalletSummary[];
 }
 
 type StoreSet = (
@@ -176,7 +178,10 @@ export async function syncWalletFromServer(
       transfers: mergedTransfers.length > 0 ? mergedTransfers : builtTransfers.filter((t) => !t.isDeleted),
     });
 
-    const updatedSummary = await get().computeWalletSummary();
+    // On web the summary is the server's own (`loadWallet` has just asked for it), and the rows above do
+    // not change it. Ask again only when that request left nothing.
+    const current = get().walletSummary;
+    const updatedSummary = Platform.OS === 'web' && current.length > 0 ? current : await get().computeWalletSummary();
     if (useAccountStore.getState().currentAccountId !== accountId) return;
     // `lastPullAt` is written HERE and nowhere else: past every account-switch
     // guard, past the `catch` that swallows a failed pull, and only once the

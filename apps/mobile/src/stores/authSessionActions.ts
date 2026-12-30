@@ -228,7 +228,7 @@ export async function initializeAction(set: AuthStoreSet): Promise<void> {
         await Promise.allSettled([
           hydrateTransactions(),
           useCategoryStore.getState().loadCategories(),
-          useWalletStore.getState().loadWallet(),
+          useWalletStore.getState().ensureWalletLoaded(),
           useBudgetStore.getState().loadBudgets(),
         ]);
       } else {

@@ -114,7 +114,8 @@ function runCycle(accountId: string | null, opts?: { force?: boolean }): Promise
       // only thing that re-fetches it on a revisit.
       //
       // Dynamic import avoids a static cycle (walletStore → authStore → here).
-      if (Platform.OS === 'web') {
+      // Without an account (the first cycle at start) there is nothing to ask about.
+      if (Platform.OS === 'web' && accountId) {
         try {
           const accountId = useAccountStore.getState().currentAccountId;
           const { useWalletStore } = await import('./walletStore');

@@ -105,14 +105,14 @@ export function useHomeScreenData() {
       // notification, a trip invite or the trip screen does not, and the focus
       // retry below skips a wallet that has pulled once — so the previous
       // account's balances stayed on the dashboard until a pull-to-refresh.
-      if (walletLoadedFor() !== currentAccountId) void loadWallet();
+      if (walletLoadedFor() !== currentAccountId) void useWalletStore.getState().ensureWalletLoaded();
       hydrateTransactions().then(() => loadDebts());
       loadProfile();
       if (currentAccountType === 'investment') {
         loadInvestmentSummary();
       }
     }
-  }, [currentAccountId, loadProfile, loadDebts, currentAccountType, loadInvestmentSummary, loadWallet]);
+  }, [currentAccountId, loadProfile, loadDebts, currentAccountType, loadInvestmentSummary]);
 
   // Refresh the alerts feed whenever the home tab regains focus (e.g. after
   // adding an expense and returning). The server creates anomaly alerts
@@ -148,7 +148,7 @@ export function useHomeScreenData() {
         void useBudgetStore.getState().loadBudgets();
       }
       if (useWalletStore.getState().lastPullAt === null) {
-        void loadWallet();
+        void useWalletStore.getState().ensureWalletLoaded();
       }
       // Same rule for categories, and the dashboard is the one screen that
       // needs it: the monthly-budget card renders category NAMES, but nothing
@@ -163,7 +163,7 @@ export function useHomeScreenData() {
 
       const t = setTimeout(() => loadAlerts(), 2500);
       return () => clearTimeout(t);
-    }, [loadAlerts, loadWallet, currentAccountId]),
+    }, [loadAlerts, currentAccountId]),
   );
 
   const monthlyBudgetSummary = getMonthlyBudgetSummary();

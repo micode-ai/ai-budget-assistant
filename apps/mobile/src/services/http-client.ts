@@ -2,7 +2,7 @@ import { secureStorage } from './secureStorage';
 import { isDemoAccountId, DemoAccountOfflineError } from '@/features/demo/demoAccount';
 import { reportApiFetchFailure, reportApiResponse } from './connectivity';
 import { clientHeaders } from '@/features/about/clientHeaders';
-import { MAX_PARALLEL_READS, createLimiter, isQueued, isRead, withOneRetry } from './requestQueue';
+import { MAX_PARALLEL_READS, createLimiter, createReadSharing, isQueued, isRead, noteWrite, withOneRetry } from './requestQueue';
 import { REFRESH_TIMEOUT_MS, requestTimeoutMs, withTimeout } from './requestTimeout';
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
@@ -40,6 +40,7 @@ export class HttpClient {
   // one shared in-flight refresh promise.
   private refreshInFlight: Promise<boolean> | null = null;
   private readonly readQueue = createLimiter(MAX_PARALLEL_READS);
+  private readonly shareRead = createReadSharing();
 
   constructor(baseUrl: string) {
     this.baseUrl = baseUrl;
@@ -112,7 +113,7 @@ export class HttpClient {
   }
 
   async request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
-    const { skipAuth = false, skipAccountScope = false, timeoutMs, ...fetchOptions } = options;
+    const { skipAuth = false, skipAccountScope = false } = options;
 
     const headers: HeadersInit = {
       'Content-Type': 'application/json',
@@ -139,6 +140,25 @@ export class HttpClient {
       }
     }
 
+    const exchange = () => this.exchange(endpoint, options, headers as Record<string, string>);
+    let text: string;
+    if (!isRead(options.method)) {
+      noteWrite();
+      text = await exchange().finally(noteWrite);
+    } else if (isQueued(endpoint, options.method) && !options.signal && options.timeoutMs === undefined) {
+      // The headers are part of the key: another account or another session is another question.
+      text = await this.shareRead(`${skipAuth} ${endpoint} ${JSON.stringify(headers)}`, exchange);
+    } else {
+      text = await exchange();
+    }
+    // Parsed per caller, so one screen changing its copy cannot change another's.
+    return text ? JSON.parse(text) : (undefined as unknown as T);
+  }
+
+  /** Sends one request, with the retry and the session refresh, and answers the body as text. */
+  private async exchange(endpoint: string, options: RequestOptions, headers: Record<string, string>): Promise<string> {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- taken out of what goes to fetch
+    const { skipAuth = false, skipAccountScope, timeoutMs, ...fetchOptions } = options;
     const url = `${this.baseUrl}${endpoint}`;
 
     // The limit covers the body too: on web `fetch` resolves at the headers.
@@ -177,7 +197,7 @@ export class HttpClient {
       if (refreshed) {
         const newToken = await this.getAuthToken();
         if (newToken) {
-          (headers as Record<string, string>)['Authorization'] = `Bearer ${newToken}`;
+          headers['Authorization'] = `Bearer ${newToken}`;
         }
         response = await send();
       } else {
@@ -210,7 +230,7 @@ export class HttpClient {
       throw apiError;
     }
 
-    return response.text ? JSON.parse(response.text) : (undefined as unknown as T);
+    return response.text;
   }
 }
 

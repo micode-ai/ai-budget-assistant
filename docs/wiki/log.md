@@ -663,6 +663,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1113](https://github.com/micode-ai/ai-budget-assistant/issues/1156) — reads run six at a time and are repeated once — `features/web-data-loading.md`.
 - 2026-12-30 · [ABA-1114](https://github.com/micode-ai/ai-budget-assistant/issues/1157) — shorter sign-up, the notification question comes after an expense — `auth.md`, `features/first-run-onboarding.md`.
 - 2026-12-30 · [ABA-1115](https://github.com/micode-ai/ai-budget-assistant/issues/1158) — a confirmed bulk edit no longer leaves its rows pending, where a later resend overwrote another device's change; the notification question no longer covers a failure alert — `features/offline-first-sync.md`.
+- 2026-12-30 · [ABA-1116](https://github.com/micode-ai/ai-budget-assistant/issues/1159) — overlapping identical reads are one request, and the start loads the wallet once — `features/web-data-loading.md`.
 
 ## Queries
 

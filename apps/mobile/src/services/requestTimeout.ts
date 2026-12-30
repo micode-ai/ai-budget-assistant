@@ -1,3 +1,5 @@
+import { isRead, noteWrite } from './requestQueue';
+
 /**
  * How long a request may take. Without a limit a stalled connection held a screen until the platform
  * gave up. The proxy cuts an API answer that has not started after 60 seconds, so waiting much longer
@@ -60,5 +62,10 @@ export async function withTimeout<T>(
 
 /** `fetch` with a limit, for the requests that do not go through `HttpClient.request`. */
 export function fetchWithTimeout(url: string, init: RequestInit, ms: number): Promise<Response> {
+  // Uploads go through here, past the client that shares overlapping reads.
+  if (!isRead(init.method)) {
+    noteWrite();
+    return withTimeout(ms, (signal) => fetch(url, { ...init, signal }), init.signal).finally(noteWrite);
+  }
   return withTimeout(ms, (signal) => fetch(url, { ...init, signal }), init.signal);
 }

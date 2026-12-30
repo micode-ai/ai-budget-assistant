@@ -148,6 +148,21 @@ describe('walletStore across an account switch', () => {
     useWalletStore.getState().reset();
     expect(walletLoadedFor()).toBeNull();
   });
+  // ABA-1116: one load asked for the balance three times, and the start loaded the wallet twice.
+  it('asks for the balance once per load, and once at start however many callers want it', async () => {
+    getWalletSummary.mockClear();
+    getWalletSummary.mockResolvedValue({ balances: pln(500) });
+    const wallet = useWalletStore.getState();
+    await Promise.all([wallet.ensureWalletLoaded(), wallet.ensureWalletLoaded()]);
+    await wallet.ensureWalletLoaded();
+    expect(getWalletSummary).toHaveBeenCalledTimes(1);
+
+    getWalletSummary.mockResolvedValue({ balances: pln(700) });
+    await wallet.loadWallet();
+    expect(getWalletSummary).toHaveBeenCalledTimes(2);
+    expect(useWalletStore.getState().walletSummary).toEqual(pln(700));
+  });
+
   // A load started after a write (a transfer, a currency change) while an older load was in flight
   // must not settle with the older, pre-write figures; a burst still costs at most two loads.
   it('runs one follow-up load for calls made while a load is in flight', async () => {
