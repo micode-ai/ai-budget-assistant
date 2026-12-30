@@ -92,6 +92,20 @@ is soft-deleted as already `synced`: the server deletes it with the transfer, wh
   (`changedDuringPush`); `updateExpenseInDb` / `updateIncomeInDb` never touch a deleted row.
 - On web the store is the only copy, so unsent rows are carried over the server's list (`keepUnsentInMemory`).
 
+**A retry of a create carries all the first push did (ABA-1107).** `stores/expenseResend.ts` builds it for a
+row with no `serverId`: receipt, lines, category split, trip shares. Native reads them from SQLite; what no
+table holds (scan token, merge target, an income's project) and, on web, all of it comes from
+`stores/unsentCreates.ts`, in memory only. A new field on the create goes there too, or an offline create loses it.
+
+- The API must accept the repeat: lines and splits are written on the update branch only when the row has none,
+  because the first push may have landed with its response lost.
+- Trip shares the server would refuse (exact shares no longer matching the amount) are left out: the refusal
+  is a 500, which would hold the whole row back on every sync.
+
+**Web remembers a delete until the server confirms it (ABA-1107).** `stores/webPendingDeletes.ts` keeps the ids
+per account in browser storage; the pull treats them, and those confirmed after the list was requested, as
+protected rows. A final refusal drops the id, so the row is shown again.
+
 **A resend says what was cleared (ABA-1102).** For a row with a `serverId` an empty field goes as `null`:
 `undefined` left the old value on the server, and the pull restored it. A new column a user can clear
 belongs in both retry payloads. The API defaults the payer on the create branch only.
@@ -181,9 +195,8 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
   clearing a category on another device never propagates — the fallback keeps the local value.
 - `useTransferQueueAutoFlush` pushes transfers, expenses and incomes when the connection returns or the app
   comes to the foreground; the other queues still wait for their screen.
-- Category splits and trip shares of an expense created offline are not resent.
-- On web, a failed create resends without its tags, project and receipt lines (they are read from SQLite), and
-  an offline delete is undone by the next pull: nothing remembers it.
+- On web an unsent row lives in memory: a page reload or an account switch before the push loses it.
+- After an app restart a retry goes without the scan token, the merge target and an income's project.
 - `http-client.ts` has no request timeout, so a stalled connection holds a load until the platform gives up.
 
 - On web a failed tag or project write is logged and not retried.
@@ -196,4 +209,4 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
 
 ABA-152 (parallel batches of 10) · ABA-157 (warn, not error) · ABA-356 (the first real test
 coverage for the handlers) · ABA-423 (budget/category changes reject instead of silently
-succeeding) · ABA-468 (the 990-line service split into per-entity handler files) · ABA-708 (account scoping on relation and line-item writes) · ABA-722 (pending-sync chip) · ABA-749 (expense push and delete retry) · [ABA-754](https://github.com/micode-ai/ai-budget-assistant/issues/792) (the same for incomes) · [ABA-1102](https://github.com/micode-ai/ai-budget-assistant/issues/1145) (pull protection, refused rows, cleared fields).
+succeeding) · ABA-468 (the 990-line service split into per-entity handler files) · ABA-708 (account scoping on relation and line-item writes) · ABA-722 (pending-sync chip) · ABA-749 (expense push and delete retry) · [ABA-754](https://github.com/micode-ai/ai-budget-assistant/issues/792) (the same for incomes) · [ABA-1102](https://github.com/micode-ai/ai-budget-assistant/issues/1145) (pull protection, refused rows, cleared fields) · [ABA-1107](https://github.com/micode-ai/ai-budget-assistant/issues/1150) (splits, shares and web deletes).

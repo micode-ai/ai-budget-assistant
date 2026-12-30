@@ -13,6 +13,8 @@ import { linkExpenseToProject, removeExpenseFromProject } from '@/db/projectRepo
 import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
 import { sendUpdate } from '@/services/encryptedWrite';
+import { forgetUnsentCreate } from './unsentCreates';
+import { rememberWebDelete, settleWebDelete } from './webPendingDeletes';
 import { useAccountStore } from './accountStore';
 import { changedDuringPush } from './pullProtection';
 import type { ExpenseState, ExpenseSet, ExpenseGet } from './expenseStore.types';
@@ -143,12 +145,18 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
       softDeleteExpenseInDb(id, new Date()).catch((e) =>
         console.error('Failed to soft-delete expense in SQLite:', e),
       );
+      const accountId = useAccountStore.getState().currentAccountId;
+      rememberWebDelete('expense', accountId, id);
+      forgetUnsentCreate(id);
 
       // Acknowledged → the soft-deleted row is done. Otherwise it stays `pending`
       // and syncPendingExpenses resends it (ABA-749).
       api
         .deleteExpense(id)
-        .then(() => markExpenseDeleteSynced(id))
+        .then(() => {
+          settleWebDelete('expense', accountId, id);
+          return markExpenseDeleteSynced(id);
+        })
         .catch((e) => console.warn('Expense delete sync deferred (offline?):', e));
     },
 

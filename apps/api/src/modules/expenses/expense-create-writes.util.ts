@@ -117,14 +117,19 @@ export async function writeCreateProject(
   });
 }
 
-/** Category splits; a split whose category does not resolve is dropped. */
+/**
+ * Category splits; a split whose category does not resolve is dropped. Like the lines, a retry
+ * resends them, so on the update branch they are written only when the row has none.
+ */
 export async function writeCreateSplits(
   tx: Prisma.TransactionClient,
   expenseId: string,
   splits: CreateExpenseDto['splits'],
+  isNew: boolean,
   resolveCategoryId: ResolveCategoryId,
 ): Promise<void> {
   if (!splits || splits.length === 0) return;
+  if (!isNew && (await tx.expenseCategorySplit.count({ where: { expenseId, isDeleted: false } })) > 0) return;
 
   const resolved = await Promise.all(
     splits.map(async (split) => {

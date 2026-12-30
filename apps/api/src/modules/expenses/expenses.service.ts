@@ -218,7 +218,7 @@ export class ExpensesService {
       resolvedItemCategoryIds = await writeCreateItems(tx, expense.id, dto.items, isNew, resolveId);
       await writeCreateTags(tx, accountId, expense.id, dto.tagIds);
       await writeCreateProject(tx, accountId, expense.id, dto.projectId);
-      await writeCreateSplits(tx, expense.id, dto.splits, resolveId);
+      await writeCreateSplits(tx, expense.id, dto.splits, isNew, resolveId);
 
       const full = await tx.expense.findUnique({
         where: { id: expense.id },

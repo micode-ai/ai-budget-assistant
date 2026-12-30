@@ -18,6 +18,8 @@ import {
 import { readIncomeSyncState, syncPendingIncomeDeletes } from './incomeSync';
 import { isRetriableSyncError, unsentOutsideStore } from './syncRetry';
 import { changedDuringPush, isTransferIncomeId, keepUnsentInMemory, protectedRowIds, settlePush, truncatedBefore } from './pullProtection';
+import { clearUnsentCreates, forgetUnsentCreate, keepUnsentCreate, unsentCreateOf } from './unsentCreates';
+import { rememberWebDelete, settleWebDelete } from './webPendingDeletes';
 import { insertIncomeTag, getTagsForIncome } from '@/db/tagRepository';
 import { getCategoryById as getCategoryFromDb, upsertCategory } from '@/db/categoryRepository';
 import { categoryPushRef } from '@/features/categories/categoryPushRef';
@@ -203,11 +205,12 @@ export const useIncomeStore = create<IncomeState>()(
 
         // 3. Pull from server → local
         try {
+          const requestedAt = Date.now();
           const serverResult = await api.getIncomes();
           if (useAccountStore.getState().currentAccountId !== accountId) return;
           // An edit or a delete the server has not acknowledged wins over the server's copy
           // (ABA-754 for deletes, ABA-1102 for edits).
-          const unsent = protectedRowIds(stateBefore, await readIncomeSyncState(accountId, []));
+          const unsent = protectedRowIds(stateBefore, await readIncomeSyncState(accountId, [], requestedAt));
           const serverIncomes = serverResult.data.filter(
             (si: any) => !unsent.has(si.clientId || si.id),
           );
@@ -446,6 +449,8 @@ export const useIncomeStore = create<IncomeState>()(
       // Id first, name only as the server's fallback (ABA-668) — see categoryPushRef.
       const category = newIncome.categoryId ? await getCategoryFromDb(newIncome.categoryId) : null;
 
+      // No local table links an income to a project, and web keeps no tags either.
+      keepUnsentCreate(id, { tagIds, projectId });
       markReadable('income', id);
       // Fire-and-forget server sync with encryption
       maybeEncrypt('income', {
@@ -475,6 +480,7 @@ export const useIncomeStore = create<IncomeState>()(
           encryptionKeyVersion,
         } as any, { accountId });
       }).then(() => {
+        forgetUnsentCreate(id);
         // Edited or deleted meanwhile: that change has not been sent, the row stays pending.
         if (changedDuringPush(newIncome, [newIncome], get().incomes)) return;
         set((state) => ({
@@ -600,12 +606,18 @@ export const useIncomeStore = create<IncomeState>()(
       softDeleteIncomeInDb(id, new Date()).catch((e) =>
         console.error('Failed to soft-delete income in SQLite:', e),
       );
+      const accountId = useAccountStore.getState().currentAccountId;
+      rememberWebDelete('income', accountId, id);
+      forgetUnsentCreate(id);
 
       // Acknowledged → the soft-deleted row is done. Otherwise it stays `pending`
       // and syncPendingIncomes resends it (ABA-754).
       api
         .deleteIncome(id)
-        .then(() => markIncomeDeleteSynced(id))
+        .then(() => {
+          settleWebDelete('income', accountId, id);
+          return markIncomeDeleteSynced(id);
+        })
         .catch((e) => console.warn('Income delete sync deferred (offline?):', e));
     },
 
@@ -627,7 +639,8 @@ export const useIncomeStore = create<IncomeState>()(
         let status: 'synced' | 'error' = 'synced';
         try {
           const tags = await getTagsForIncome(income.id);
-          const tagIds = tags.map(t => t.id);
+          const kept = income.serverId ? {} : unsentCreateOf(income.id);
+          const tagIds = tags.length > 0 ? tags.map((t) => t.id) : kept.tagIds ?? [];
           const { payload: encPayload, encryptedPayload, encryptionKeyVersion } = await maybeEncrypt('income', await withSealedValues('income', {
             description: income.description,
             notes: income.notes,
@@ -653,6 +666,7 @@ export const useIncomeStore = create<IncomeState>()(
             source: income.source,
             date: income.date instanceof Date ? income.date.toISOString() : String(income.date),
             tagIds: tagIds.length ? tagIds : undefined,
+            projectId: kept.projectId,
             isDebt: income.isDebt || undefined,
             isDebtRepayment: income.isDebtRepayment || undefined,
             debtContactName: encPayload.debtContactName || undefined,
@@ -666,6 +680,7 @@ export const useIncomeStore = create<IncomeState>()(
             encryptedPayload,
             encryptionKeyVersion,
           } as any, { accountId: income.accountId });
+          forgetUnsentCreate(income.id);
         } catch (e) {
           // Only an acknowledged push marks the row synced (ABA-754, as ABA-749 did for
           // expenses): marking it on any error meant an income whose create failed was
@@ -706,6 +721,7 @@ export const useIncomeStore = create<IncomeState>()(
       // account looked as if it had no income at all.
       _lastIncomesSyncAt = 0;
       _lastIncomesSyncedAccountId = null;
+      clearUnsentCreates();
       set({ incomes: [], isLoading: false, error: null, lastPullAt: null, lastPullAccountId: null, totalThisMonth: 0, incomeTotalsByCurrency: {} });
     },
 

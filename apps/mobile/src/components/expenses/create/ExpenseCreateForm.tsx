@@ -60,10 +60,9 @@ import { attachNewExpenseLinks } from '@/features/expenses/attachNewExpenseLinks
 import { TravelCurrencyChips } from './TravelCurrencyChips';
 import { useExpenseDraft, readResumedDraft } from '@/hooks/useExpenseDraft';
 import { expenseDraftScopeKey } from '@/stores/expenseDraftStore';
-import { insertSplit } from '@/db/splitRepository';
 import { snapshotOverBudget, hapticsAfterSave } from '@/utils/haptics';
 import { generateUUID } from '@budget/shared-utils';
-import type { Currency, ExpenseCategorySplit, ShareType } from '@budget/shared-types';
+import type { Currency, ShareType } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
@@ -496,26 +495,6 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       hapticsAfterSave(overBudgetBefore);
       // Context hints H3/H5: decided now from what the device holds; never awaited, never throws.
       queuePostSaveHints({ kind: 'expense', accountId: newExpense.accountId, id: newExpense.id, merchant: newExpense.merchant, categoryId: newExpense.categoryId }, hintsBefore);
-
-      // Save category splits locally
-      if (pendingSplits.length >= 2) {
-        const now = new Date();
-        for (const s of pendingSplits) {
-          const split: ExpenseCategorySplit = {
-            id: generateUUID(),
-            expenseId: newExpense.id,
-            categoryId: s.categoryId,
-            amount: s.amount,
-            percentage: s.percentage,
-            notes: s.notes,
-            createdAt: now,
-            updatedAt: now,
-            isDeleted: false,
-            syncVersion: 0,
-          };
-          await insertSplit(split);
-        }
-      }
 
       // Not awaited: the links wait for the expense's own create to land on the server.
       void attachNewExpenseLinks({

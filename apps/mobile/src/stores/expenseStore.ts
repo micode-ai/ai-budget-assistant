@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { subscribeWithSelector } from 'zustand/middleware';
 import type { Expense } from '@budget/shared-types';
 import { pullAndMergeExpenses, syncPendingExpenses as doSync, resetExpenseSyncThrottle } from './expenseSync';
+import { clearUnsentCreates } from './unsentCreates';
 import { useAccountStore } from './accountStore';
 import type { ExpenseState } from './expenseStore.types';
 import { createExpenseCreateAction } from './expenseCreateAction';
@@ -61,6 +62,7 @@ export const useExpenseStore = create<ExpenseState>()(
       // `resetExpenseSyncThrottle`.
       resetExpenseSyncThrottle();
       resetReceiptPartsMemo();
+      clearUnsentCreates();
       // A statement's dates belong to the account it was imported into.
       set((state) => ({ filters: { ...state.filters, statementRange: undefined } }));
       set({ expenses: [], expenseItems: {}, isLoading: false, error: null, lastPullAt: null, lastPullAccountId: null, totalThisMonth: 0, expenseTotalsByCurrency: {} });

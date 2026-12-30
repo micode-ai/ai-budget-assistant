@@ -1,7 +1,8 @@
 /**
  * `addExpense`: the SQLite-first create and its fire-and-forget push.
  */
-import type { Expense, ExpenseItem, SyncStatus, CreateExpenseDto } from '@budget/shared-types';
+import { Platform } from 'react-native';
+import type { Expense, ExpenseCategorySplit, ExpenseItem, SyncStatus, CreateExpenseDto } from '@budget/shared-types';
 import { generateUUID } from '@budget/shared-utils';
 import { changedDuringPush } from './pullProtection';
 import { insertExpense, updateExpenseInDb, setExpenseServerId, softDeleteExpenseInDb, saveReceiptImageLocally } from '@/db/expenseRepository';
@@ -15,7 +16,10 @@ import { api } from '@/services/api';
 import { maybeEncrypt } from '@/services/encryptionHelper';
 import { markReadable } from '@/services/readableRows';
 import { lineDiscountOf } from '@/features/expenses/itemDiscount';
-import { categoryPushRef, isPrivateName } from '@/features/categories/categoryPushRef';
+import { insertSplit } from '@/db/splitRepository';
+import { categoryPushRef } from '@/features/categories/categoryPushRef';
+import { childCategoryRef } from './expenseResend';
+import { forgetUnsentCreate, keepUnsentCreate } from './unsentCreates';
 import { useAccountStore } from './accountStore';
 import { useCategoryStore } from './categoryStore';
 import { useGamificationStore } from './gamificationStore';
@@ -42,8 +46,22 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
       const now = new Date();
       const accountId = useAccountStore.getState().currentAccountId || '';
 
+      const localSplits: ExpenseCategorySplit[] = (splits ?? []).map((s) => ({
+        id: generateUUID(),
+        expenseId: id,
+        categoryId: s.categoryId,
+        amount: s.amount,
+        percentage: s.percentage,
+        notes: s.notes,
+        createdAt: now,
+        updatedAt: now,
+        isDeleted: false,
+        syncVersion: 0,
+      }));
+
       const newExpense: Expense = {
         ...coreData,
+        ...(localSplits.length > 0 ? { splits: localSplits } : {}),
         id,
         localId: id,
         accountId,
@@ -61,6 +79,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
 
       // Await local SQLite writes so data is persisted before navigation
       await insertExpense(newExpense);
+      for (const split of localSplits) await insertSplit(split);
 
       // A receipt replacing the bank's (or a hand-entered) copy of the same purchase: hide that
       // row now; the server folds it into this one when the create lands and
@@ -166,11 +185,6 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
 
       // Fire-and-forget server sync
       const catStore = useCategoryStore.getState();
-      const resolveCatId = (catId: string | undefined) => {
-        if (!catId) return undefined;
-        const cat = catStore.getCategoryById(catId);
-        return (!isPrivateName(cat) && cat?.name) || catId;
-      };
       // Item-level categoryId (receipt category splits, ABA) addresses a
       // category by the client's own local id — resolved to its name the same
       // way the top-level category and each split's categoryId already are,
@@ -184,8 +198,12 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
         totalPrice: Math.max(0, item.totalPrice ?? 0),
         ...(lineDiscountOf(item) != null ? { lineDiscount: lineDiscountOf(item)! } : {}),
         sortOrder: item.sortOrder,
-        categoryId: resolveCatId(item.categoryId),
+        categoryId: childCategoryRef(item.categoryId),
       }));
+      // For the retry, should this first push fail.
+      const web = Platform.OS === 'web' ? { tagIds, projectId, splits, shares, splitType, receipt: receiptFields } : {};
+      keepUnsentCreate(id, { receiptFingerprint, scanAttestation, mergeWithExpenseId, ...web });
+
       // Mark as syncing immediately to prevent syncPendingExpenses from picking it up
       set((state) => ({
         expenses: state.expenses.map((e) =>
@@ -249,15 +267,12 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           // Part 1 and parts 2..N in ONE create: a create carrying the image
           // without parts deletes the stored parts on the server.
           ...receiptFields,
-          // Only on this first push: an offline retry through
-          // syncPendingExpenses does not carry it (ABA-603 known gap). The
-          // retry does resend the image and its parts for a row the server
-          // never acknowledged (see unackedReceiptFields).
+          // Neither is stored in SQLite: a retry carries them only while the app stays
+          // open (`unsentCreates`), after a restart it goes without.
           receiptFingerprint,
-          // Short-lived token: first push only, never stored in SQLite.
           scanAttestation,
           mergeWithExpenseId,
-          splits: splits?.length ? splits.map(s => ({ ...s, categoryId: resolveCatId(s.categoryId) || s.categoryId })) : undefined,
+          splits: splits?.length ? splits.map(s => ({ ...s, categoryId: childCategoryRef(s.categoryId) || s.categoryId })) : undefined,
           isDebt: newExpense.isDebt || undefined,
           isDebtRepayment: newExpense.isDebtRepayment || undefined,
           debtContactName: encPayload.debtContactName,
@@ -275,6 +290,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
         };
         return api.createExpense(body, { accountId });
       }).then((created) => {
+        forgetUnsentCreate(id);
         // Persist the server PK so anomaly-alert / push deep-links (which address the
         // expense by its SERVER id) can resolve this locally-created row immediately,
         // without waiting for the next full pull to backfill serverId.

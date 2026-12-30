@@ -13,10 +13,12 @@ import { loadIncomeSyncState, loadPendingIncomeDeleteIds, markIncomeDeleteSynced
 import { api } from '@/services/api';
 import { useAccountStore } from './accountStore';
 import { isTransferIncomeId, type RowSyncState } from './pullProtection';
+import { isRetriableSyncError } from './syncRetry';
+import { dropWebDelete, pendingWebDeletes, settleWebDelete, webDeleteStates } from './webPendingDeletes';
 
 /** The account's sync markers; when they cannot be read, those of the rows already loaded. */
-export async function readIncomeSyncState(accountId: string, loaded: Income[]): Promise<RowSyncState[]> {
-  if (Platform.OS === 'web') return [];
+export async function readIncomeSyncState(accountId: string, loaded: Income[], requestedAt?: number): Promise<RowSyncState[]> {
+  if (Platform.OS === 'web') return webDeleteStates('income', accountId, requestedAt);
   try {
     return (await loadIncomeSyncState(accountId)).filter((r) => !isTransferIncomeId(r.id));
   } catch (e) {
@@ -29,19 +31,23 @@ export async function readIncomeSyncState(accountId: string, loaded: Income[]): 
 const PENDING_DELETES_PER_SYNC = 20;
 
 export async function syncPendingIncomeDeletes(): Promise<void> {
-  if (Platform.OS === 'web') return; // no local store to remember a delete in
   const accountId = useAccountStore.getState().currentAccountId;
   if (!accountId) return;
-  const ids = await loadPendingIncomeDeleteIds(accountId, PENDING_DELETES_PER_SYNC);
+  const ids =
+    Platform.OS === 'web'
+      ? pendingWebDeletes('income', accountId).slice(0, PENDING_DELETES_PER_SYNC)
+      : await loadPendingIncomeDeleteIds(accountId, PENDING_DELETES_PER_SYNC);
   for (const id of ids) {
     try {
       await api.deleteIncome(id, { accountId });
     } catch (e) {
       if ((e as { status?: unknown } | null)?.status !== 404) {
+        if (Platform.OS === 'web' && !isRetriableSyncError(e)) dropWebDelete('income', accountId, id);
         console.warn('[incomeSync] income delete still pending:', e instanceof Error ? e.message : String(e));
         continue;
       }
     }
+    settleWebDelete('income', accountId, id);
     await markIncomeDeleteSynced(id).catch(() => undefined);
   }
 }

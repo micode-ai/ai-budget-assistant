@@ -36,8 +36,10 @@ import {
   getProjectById,
 } from '@/db/projectRepository';
 import { mapServerSplits } from '@/features/receipt/serverSplits';
-import { buildReceiptImageFields } from '@/features/receipt/receiptParts';
-import { readReceiptPartsStrict } from '@/db/receiptPartsRepository';
+import { categoryPushRef } from '@/features/categories/categoryPushRef';
+import { resentLinks, unackedCreateFields } from './expenseResend';
+import { forgetUnsentCreate } from './unsentCreates';
+import { dropWebDelete, pendingWebDeletes, settleWebDelete, webDeleteStates } from './webPendingDeletes';
 import { getSplitsForExpenses, replaceSplitsForExpense } from '@/db/splitRepository';
 import { upsertCategory } from '@/db/categoryRepository';
 import { api } from '@/services/api';
@@ -71,6 +73,7 @@ interface SyncableState {
   error: string | null;
   lastPullAt: number | null;
   lastPullAccountId: string | null;
+  expenseItems?: Record<string, ExpenseItem[]>;
 }
 
 type StoreSet = (
@@ -160,63 +163,6 @@ async function attachChildLinks(list: Expense[], accountId: string): Promise<voi
 // ─── syncPendingExpenses ─────────────────────────────────────────────────────
 
 /**
- * The receipt of a row the server has never acknowledged (no `serverId`): its
- * first push failed (offline), so the stored receipt image never arrived.
- * Resend it, and with it parts 2..N of a long receipt in the SAME create — the
- * API reads an image without parts as a one-image receipt and deletes stored
- * parts (`buildReceiptImageFields`). An acknowledged row is an edit retry and
- * carries no images, which leaves the server's receipt and parts untouched.
- * A PDF is resent too: the manual form can create an expense with one.
- * Any failed read (the image OR the parts) sends no image at all: part 1
- * without its parts would delete the parts on the server if the first push did
- * land. The row itself still syncs.
- */
-async function unackedReceiptFields(expense: Expense) {
-  if (expense.serverId) return {};
-  try {
-    const image = await getReceiptImageFromDb(expense.id);
-    if (!image || !(image.mimeType.startsWith('image/') || image.mimeType === 'application/pdf')) return {};
-    const parts = await readReceiptPartsStrict(expense.id);
-    return buildReceiptImageFields(image.base64, parts, image.mimeType);
-  } catch (e) {
-    console.warn('[expenseSync] receipt not attached to the retry:', e instanceof Error ? e.message : String(e));
-    return {};
-  }
-}
-
-/**
- * The lines of a receipt the server has never acknowledged (no `serverId`): its
- * first push failed, so they never arrived (ABA-749). Same shape as
- * `addExpense`'s first push, the category addressed by name for the same reason.
- * The server writes them only when the row has none, so a retry whose first push
- * did land cannot double them. An acknowledged row is an edit retry: its lines
- * are managed through the item endpoints, never resent here.
- */
-async function unackedItems(expense: Expense) {
-  if (expense.serverId) return undefined;
-  try {
-    const items = (await loadItemsByExpenseId(expense.id)).filter((i) => !i.isDeleted);
-    if (items.length === 0) return undefined;
-    const categories = useCategoryStore.getState();
-    const categoryRef = (id: string | null | undefined) =>
-      id ? categories.getCategoryById?.(id)?.name || id : undefined;
-    return items.map((item) => ({
-      description: item.description,
-      canonicalName: item.canonicalName,
-      quantity: Math.max(0, item.quantity ?? 1),
-      unitPrice: Math.max(0, item.unitPrice ?? 0),
-      totalPrice: Math.max(0, item.totalPrice ?? 0),
-      ...(lineDiscountOf(item) != null ? { lineDiscount: lineDiscountOf(item)! } : {}),
-      sortOrder: item.sortOrder,
-      categoryId: categoryRef(item.categoryId),
-    }));
-  } catch (e) {
-    console.warn('[expenseSync] receipt lines not attached to the retry:', e instanceof Error ? e.message : String(e));
-    return undefined;
-  }
-}
-
-/**
  * Deletes made while the server was unreachable (ABA-749). `deleteExpense` used
  * to send one fire-and-forget request, so an offline delete was lost and the
  * next pull brought the expense back. The soft-deleted row stays `pending` in
@@ -226,21 +172,25 @@ async function unackedItems(expense: Expense) {
 const PENDING_DELETES_PER_SYNC = 20;
 
 export async function syncPendingExpenseDeletes(): Promise<void> {
-  if (Platform.OS === 'web') return; // no local store to remember a delete in
   const accountId = useAccountStore.getState().currentAccountId;
   if (!accountId) return;
   // Bounded per pass, newest first: an install from before ABA-749 holds every
   // delete it ever made as pending, and one sync must not fire them all at the API.
-  const ids = await loadPendingExpenseDeleteIds(accountId, PENDING_DELETES_PER_SYNC);
+  const ids =
+    Platform.OS === 'web'
+      ? pendingWebDeletes('expense', accountId).slice(0, PENDING_DELETES_PER_SYNC)
+      : await loadPendingExpenseDeleteIds(accountId, PENDING_DELETES_PER_SYNC);
   for (const id of ids) {
     try {
       await api.deleteExpense(id, { accountId });
     } catch (e) {
       if ((e as { status?: unknown } | null)?.status !== 404) {
+        if (Platform.OS === 'web' && !isRetriable(e)) dropWebDelete('expense', accountId, id);
         console.warn('[expenseSync] expense delete still pending:', e instanceof Error ? e.message : String(e));
         continue;
       }
     }
+    settleWebDelete('expense', accountId, id);
     await markExpenseDeleteSynced(id).catch(() => undefined);
   }
 }
@@ -266,10 +216,7 @@ export async function syncPendingExpenses(
   for (const expense of pending) {
     let status: 'synced' | 'error' = 'synced';
     try {
-      const localTags = await getTagsForExpense(expense.id);
-      const localProjectId = await getProjectIdForExpense(expense.id);
-      const receiptFields = await unackedReceiptFields(expense);
-      const items = await unackedItems(expense);
+      const links = await resentLinks(expense);
 
       const { payload: encPayload, encryptedPayload, encryptionKeyVersion } =
         await maybeEncrypt(
@@ -295,6 +242,12 @@ export async function syncPendingExpenses(
           expense.accountId,
           { background: true },
         );
+
+      const unacked = await unackedCreateFields(
+        expense,
+        get().expenseItems?.[expense.id],
+        Number(encPayload.amount ?? expense.amount),
+      );
 
       // On a row the server already has, an empty field was cleared: `undefined` would leave the old
       // value there, and the next pull would bring it back. Encrypted values travel in the payload.
@@ -324,9 +277,9 @@ export async function syncPendingExpenses(
               name: (encPayload.locationName as string | null | undefined) ?? undefined,
             }
           : orCleared(undefined),
-        categoryId: expense.categoryId || undefined,
-        tagIds: localTags.length > 0 ? localTags.map((t) => t.id) : undefined,
-        projectId: localProjectId || undefined,
+        // Id first, the name beside it: the category may have been made offline too (ABA-668).
+        ...categoryPushRef(expense.categoryId, useCategoryStore.getState().getCategoryById?.(expense.categoryId ?? '')),
+        ...links,
         date:
           expense.date instanceof Date
             ? expense.date.toISOString()
@@ -360,11 +313,11 @@ export async function syncPendingExpenses(
         recurringId: expense.recurringId,
         recurringPeriod: expense.recurringPeriod,
         recurringEndsOn: expense.recurringEndsOn ?? undefined,
-        ...receiptFields,
-        ...(items ? { items } : {}),
+        ...unacked,
         encryptedPayload,
         encryptionKeyVersion,
       } as any, { accountId: expense.accountId });
+      forgetUnsentCreate(expense.id);
       // Capture the server PK so alert / push deep-links can resolve this row before
       // the next pull backfills it (same reason as addExpense).
       const serverPk = (created as any)?.id;
@@ -425,8 +378,8 @@ export function pullAndMergeExpenses(
 }
 
 /** The account's sync markers; when they cannot be read, those of the rows already loaded. */
-async function readSyncState(accountId: string, loaded: Expense[]): Promise<RowSyncState[]> {
-  if (Platform.OS === 'web') return [];
+async function readSyncState(accountId: string, loaded: Expense[], requestedAt?: number): Promise<RowSyncState[]> {
+  if (Platform.OS === 'web') return webDeleteStates('expense', accountId, requestedAt);
   try {
     return await loadExpenseSyncState(accountId);
   } catch (e) {
@@ -504,11 +457,12 @@ async function _doPullAndMerge(
 
     // 3. Pull from server → local
     try {
+      const requestedAt = Date.now();
       const serverResult = await api.getExpenses();
       if (useAccountStore.getState().currentAccountId !== accountId) return;
       // An edit or a delete the server has not acknowledged wins over the server's copy
       // (ABA-749 for deletes, ABA-1102 for edits).
-      const unsent = protectedRowIds(stateBefore, await readSyncState(accountId, []));
+      const unsent = protectedRowIds(stateBefore, await readSyncState(accountId, [], requestedAt));
       const serverExpenses = serverResult.data.filter(
         (se: any) => !unsent.has(se.clientId || se.id),
       );
@@ -702,7 +656,7 @@ async function _doPullAndMerge(
       );
       const pendingProjects = await getPendingEntityIds('project');
       // Read again: a large encrypted account decrypts for seconds, long enough for an edit.
-      const keep = protectedRowIds(stateBefore, await readSyncState(accountId, []));
+      const keep = protectedRowIds(stateBefore, await readSyncState(accountId, [], requestedAt));
       await withTransaction(async () => {
         for (const c of categoryUpserts.values()) {
           try { await upsertCategory(c); } catch { /* skip */ }
