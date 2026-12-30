@@ -41,6 +41,7 @@ import { AccountTransferModule } from './modules/account-transfers/account-trans
 import { InvestmentsModule } from './modules/investments/investments.module';
 import { EncryptionModule } from './modules/encryption/encryption.module';
 import { ScheduleModule } from '@nestjs/schedule';
+import { isStandby } from './common/standby';
 import { ReportsModule } from './modules/reports/reports.module';
 import { ChartsModule } from './modules/charts/charts.module';
 import { BackupsModule } from './modules/backups/backups.module';
@@ -101,7 +102,7 @@ import { McpModule } from './modules/mcp/mcp.module';
     }),
 
     // Scheduling
-    ScheduleModule.forRoot(),
+    ...(isStandby() ? [] : [ScheduleModule.forRoot()]),
 
     // Database
     DatabaseModule,

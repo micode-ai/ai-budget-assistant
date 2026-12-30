@@ -1,3 +1,4 @@
+import { isStandby } from '../../common/standby';
 import { registerCommandMenu } from './helpers/bot-commands';
 import { Injectable, Logger, OnModuleInit, OnModuleDestroy, Optional } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -96,6 +97,12 @@ export class TelegramBotService implements OnModuleInit, OnModuleDestroy {
       if (this.stopped) return;
       this.botUsername = botInfo.username || '';
       this.logger.log(`Bot username: @${this.botUsername}`);
+
+      // A deploy's standby copy can send, but leaves receiving to the main one.
+      if (isStandby()) {
+        this.onConnected();
+        return;
+      }
 
       // Register middleware and handlers
       this.registerMiddleware();

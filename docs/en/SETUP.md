@@ -509,6 +509,7 @@ The workflow:
 2. Runs the two guards described below.
 3. SSHs into the VPS and runs `scripts/deploy.sh`: git reset to that commit,
    image pull, `prisma migrate deploy` through the `migrator` service,
+   a standby copy of the API that answers during the restart,
    `up -d --force-recreate api admin`, a check that both answer, then
    `docker image prune -f` + `docker builder prune -af` to reclaim the build
    cache. With `INBOUND_MAIL_CONTAINER=true` it also starts the mail container.

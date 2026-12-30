@@ -62,6 +62,14 @@ it — if `docker-compose.prod.yml` or `.env.production` there differs from the 
 
 - **A migration must also work with the version before it** (ABA-1117): a rollback puts the old code back, never the old schema. Drop or rename a column only in a later release than the code that stopped using it.
 - **`deploy.sh` names the new images `:latest` only after the migrations**, so a failed pull or migration leaves the running version as the one a restart would start. `scripts/test-deploy.sh` runs every failure path against a fake `docker`, in the quality gate.
+- **The API answers through a deploy (ABA-1122).** `deploy.sh` runs `budget-api-standby`, a copy of the new version under the
+  same network name (`budget-api-prod`, an alias in the compose file), waits 35 s for nginx to learn its address
+  (`resolver … valid=30s`), restarts the main container, waits again and removes the copy. A copy that does not answer ends the
+  deploy with the running version untouched. Skipped when the running version does not answer.
+- **`API_STANDBY=true` means requests only** (`common/standby.ts`): no scheduler, no Telegram polling. Anything new that
+  runs by itself at start-up and must not run twice checks `isStandby()`.
+- **`proxy_connect_timeout 1s` in the server's `api.ai-budget.pl` block is part of this.** Without it a request sent to the address of the
+  removed container hangs for up to a minute instead of going to the copy (rehearsed on 2026-12-31: about 80 of 2000 requests).
 - **`:previous` changes only when the API or admin image does, and always for both** (ABA-1117). A deploy of settings alone would otherwise make it the running version, with nothing left to go back to.
 - **On SIGTERM the API finishes its requests before it closes Prisma and Redis** (`common/http/graceful-shutdown.ts`). Nest's own shutdown hooks do it in the opposite order. Its limits (12 s + 4 s) stay below `stop_grace_period: 20s`.
 

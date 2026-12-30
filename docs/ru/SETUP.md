@@ -512,6 +512,7 @@ Workflow:
    `up -d --force-recreate api admin`, проверка, что оба отвечают, затем
    `docker image prune -f` + `docker builder prune -af` — чистит build-кэш.
    При `INBOUND_MAIL_CONTAINER=true` запускает и почтовый контейнер.
+   Пока API перезапускается, отвечает запасная копия новой версии.
    Если новая версия не отвечает, снова запускаются прежние образы, а run
    завершается ошибкой. Вручную: `bash scripts/deploy.sh rollback`.
 4. Verify-step опрашивает `https://api.ai-budget.pl/api/v1/health` до 120с

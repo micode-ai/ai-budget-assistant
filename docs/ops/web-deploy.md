@@ -138,6 +138,9 @@ On the VPS:
    `conf.d` is a directory mount, so an in-place edit plus `nginx -s reload` applied it with no
    restart of the shared container.
 
+   The same block has `proxy_connect_timeout 1s;` (ABA-1122): during a deploy a request whose first
+   address is gone goes to the standby copy after a second.
+
 3. `/opt/ai-budget-web/docker-compose.yml`:
 
    ```yaml

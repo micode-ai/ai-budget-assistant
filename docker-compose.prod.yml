@@ -110,10 +110,13 @@ services:
       redis:
         condition: service_healthy
     networks:
-      - budget-network
+      budget-network:
+        # The name nginx asks for. An alias, so the standby copy of a deploy answers to it too (ABA-1122).
+        aliases:
+          - budget-api-prod
       # Private link to the inbound-mail container (ABA-644). The network exists even while
       # that service's profile is off, so the API never needs recreating to be reachable.
-      - inbound-mail-net
+      inbound-mail-net: {}
     deploy:
       resources:
         limits:

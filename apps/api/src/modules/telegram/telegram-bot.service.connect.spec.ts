@@ -39,6 +39,19 @@ describe('TelegramBotService connection', () => {
   });
   afterEach(() => jest.useRealTimers());
 
+  it('can send but does not poll in the standby copy of a deploy (ABA-1122)', async () => {
+    process.env.API_STANDBY = 'true';
+    const { svc } = build();
+    try {
+      await svc.onModuleInit();
+    } finally {
+      delete process.env.API_STANDBY;
+    }
+    expect(launch).not.toHaveBeenCalled();
+    expect(svc.getConnectionStatus().status).toBe('ok');
+    expect(svc.getBotUsername()).toBe('bot');
+  });
+
   it('connects over IPv4 only', async () => {
     const { svc } = build();
     await svc.onModuleInit();

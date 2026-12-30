@@ -5,6 +5,9 @@
 #   deploy.sh                   build them here: only for when the registry cannot be used
 #   deploy.sh rollback          go back to the version that ran before the last deploy
 #
+# While the API restarts, a standby copy of the new version answers instead of it. A new version whose
+# standby copy does not answer never touches the running one.
+#
 # A version that does not answer is replaced by the previous one. Migrations are NOT undone, so a
 # migration must work with the version before it too.
 set -euo pipefail
@@ -31,7 +34,7 @@ compose() { $DC -f "$COMPOSE_FILE" --env-file "$ENV_FILE" "$@"; }
 answers() {
   local url="http://127.0.0.1:3000/api/v1/health"
   [[ "$1" == "admin" ]] && url="http://127.0.0.1:3001/"
-  docker exec "budget-$1-prod" node -e \
+  docker exec "${2:-budget-$1-prod}" node -e \
     "require('http').get('$url', r => process.exit(r.statusCode < 400 ? 0 : 1)).on('error', () => process.exit(1))" \
     >/dev/null 2>&1
 }
@@ -45,6 +48,29 @@ wait_until_up() {
       sleep "${UP_PAUSE:-3}"
     done
   done
+}
+
+STANDBY="budget-api-standby"
+# nginx asks Docker for the addresses of the API every 30 seconds.
+SWITCH_PAUSE="${SWITCH_PAUSE:-35}"
+
+# A second API next to the running one, under the same network name. No crons and no Telegram bot in
+# it: see apps/api/src/common/standby.ts.
+start_standby() {
+  local i
+  docker rm -f "$STANDBY" >/dev/null 2>&1 || true
+  compose run -d --no-deps --use-aliases --name "$STANDBY" -e API_STANDBY=true api >/dev/null || return 1
+  for i in $(seq 1 "${UP_ATTEMPTS:-40}"); do
+    if answers api "$STANDBY"; then echo "The standby copy answers (attempt $i)."; sleep "$SWITCH_PAUSE"; return 0; fi
+    sleep "${UP_PAUSE:-3}"
+  done
+  docker logs --tail 100 "$STANDBY" || true
+  return 1
+}
+
+stop_standby() {
+  docker stop -t 20 "$STANDBY" >/dev/null 2>&1 || true
+  docker rm -f "$STANDBY" >/dev/null 2>&1 || true
 }
 
 start_apps() { compose up -d --no-build --force-recreate "${APPS[@]}"; }
@@ -148,6 +174,18 @@ if [[ -n "$IMAGE_TAG" ]]; then
   for app in api admin migrator; do docker rmi "$REGISTRY/ai-budget-$app:$IMAGE_TAG" >/dev/null || true; done
 fi
 
+# Only next to a version that answers: otherwise there is nothing to protect.
+if [[ ${#RUNNING[@]} -eq ${#APPS[@]} ]]; then
+  echo "=== Starting the standby copy ==="
+  trap stop_standby EXIT
+  if ! start_standby; then
+    # `latest` is what a restart of the server would start.
+    for i in "${!APPS[@]}"; do docker tag "${RUNNING[$i]}" "ai-budget-${APPS[$i]}:latest"; done
+    echo "ERROR: the new version does not answer, the running one was not touched" >&2
+    exit 1
+  fi
+fi
+
 # A deploy that changes neither app leaves `previous` alone: otherwise it would name the version that
 # is being started. The two are kept as a pair, so a rollback never mixes versions.
 CHANGED=""
@@ -171,6 +209,12 @@ if ! start_apps || ! wait_until_up; then
     echo "ERROR: deploy failed AND the previous version did not start" >&2
   fi
   exit 1
+fi
+
+if [[ ${#RUNNING[@]} -eq ${#APPS[@]} ]]; then
+  # The API may have a new address: nginx has to learn it before the standby copy goes.
+  sleep "$SWITCH_PAUSE"
+  stop_standby
 fi
 
 # No --force-recreate: compose recreates it only when its image or config changed, so an
