@@ -54,7 +54,8 @@ interface FocusColumnProps {
 export function FocusColumn({ ctx, onOpenSafeToSpend }: FocusColumnProps) {
   const { widgetVisibility, monthlyBudgetSummary, safeToSpendData, hasSafeToSpend, walletSummary, widgetRefreshKey } = ctx;
 
-  const { budgets, getBudgetProgress } = useBudgetStore();
+  const budgets = useBudgetStore((s) => s.budgets);
+  const getBudgetProgress = useBudgetStore((s) => s.getBudgetProgress);
   // `budgetStore.getBudgetProgress` internally reads `useExpenseStore`'s
   // expenses AND `useCategoryStore`'s categories via a plain `.getState()`
   // snapshot - not a subscription - so it can silently answer with whichever

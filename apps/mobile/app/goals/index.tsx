@@ -261,6 +261,7 @@ export default function GoalsScreen() {
           headerTintColor: theme.colors.textPrimary,
           headerRight: () => (
             <TouchableOpacity
+              accessibilityRole="button" accessibilityLabel={t('a11y.add')}
               onPress={() => router.push('/goals/new')}
               style={{ marginRight: 16 }}
             >

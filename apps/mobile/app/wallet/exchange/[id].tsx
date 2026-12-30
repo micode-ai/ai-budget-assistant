@@ -209,10 +209,10 @@ export default function ExchangeDetailScreen() {
             </View>
           ) : (
             <View style={styles.editActions}>
-              <TouchableOpacity style={styles.editButton} onPress={() => setIsEditing(true)}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} style={styles.editButton} onPress={() => setIsEditing(true)}>
                 <Ionicons name="pencil" size={22} color={theme.colors.primary} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.deleteButton} onPress={handleDelete}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} style={styles.deleteButton} onPress={handleDelete}>
                 <Ionicons name="trash" size={22} color={theme.colors.danger} />
               </TouchableOpacity>
             </View>

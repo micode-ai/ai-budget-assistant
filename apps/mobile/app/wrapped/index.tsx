@@ -299,7 +299,7 @@ export default function WrappedScreen() {
   if (error || !data || !data.hasEnoughData) {
     return (
       <SafeAreaView style={styles.centered}>
-        <TouchableOpacity style={styles.closeAbsolute} onPress={() => router.back()}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.close')} style={styles.closeAbsolute} onPress={() => router.back()}>
           <Ionicons name="close" size={28} color={styles.emptyText.color} />
         </TouchableOpacity>
         <Ionicons name="sparkles-outline" size={48} color={styles.emptyText.color} />
@@ -367,7 +367,7 @@ export default function WrappedScreen() {
       {/* Overlay chrome: close + progress dots */}
       <SafeAreaView style={styles.overlay} pointerEvents="box-none">
         <View style={styles.topBar}>
-          <TouchableOpacity onPress={() => router.back()} hitSlop={12}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.close')} onPress={() => router.back()} hitSlop={12}>
             <Ionicons name="close" size={28} color="#fff" />
           </TouchableOpacity>
           <View style={styles.dots}>

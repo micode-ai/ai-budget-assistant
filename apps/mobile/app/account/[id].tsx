@@ -259,10 +259,11 @@ export default function AccountDetailScreen() {
                     placeholderTextColor={theme.colors.textTertiary}
                     autoFocus
                   />
-                  <TouchableOpacity style={styles.saveButton} onPress={handleSave}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.save')} style={styles.saveButton} onPress={handleSave}>
                     <Ionicons name="checkmark" size={20} color={theme.colors.textInverse} />
                   </TouchableOpacity>
                   <TouchableOpacity
+                    accessibilityRole="button" accessibilityLabel={t('a11y.close')}
                     style={styles.cancelButton}
                     onPress={() => {
                       setEditMode(false);
@@ -281,7 +282,7 @@ export default function AccountDetailScreen() {
                     </Text>
                   </View>
                   {isOwner && (
-                    <TouchableOpacity onPress={() => setEditMode(true)}>
+                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} onPress={() => setEditMode(true)}>
                       <Ionicons name="pencil-outline" size={20} color={theme.colors.primary} />
                     </TouchableOpacity>
                   )}

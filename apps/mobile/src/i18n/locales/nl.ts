@@ -1,4 +1,18 @@
 export default {
+  a11y: {
+    add: 'Toevoegen',
+    close: 'Sluiten',
+    previous: 'Vorige',
+    next: 'Volgende',
+    showPassword: 'Wachtwoord tonen',
+    hidePassword: 'Wachtwoord verbergen',
+    record: 'Stem opnemen',
+    stopRecording: 'Opname stoppen',
+    send: 'Verzenden',
+    moveToAccount: 'Naar een ander account verplaatsen',
+    split: 'Met anderen delen',
+    undo: 'Ongedaan maken',
+  },
   common: {
     total: 'Totaal',
     save: 'Opslaan',

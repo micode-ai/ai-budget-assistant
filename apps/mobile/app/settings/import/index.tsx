@@ -266,7 +266,7 @@ export default function ImportHubScreen() {
                     <Ionicons name="document-text-outline" size={20} color={theme.colors.primary} />
                     <Text style={styles.rowLabel}>{m.name}</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity onPress={() => deleteMapping(m)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={() => deleteMapping(m)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
                     <Ionicons name="trash-outline" size={20} color={theme.colors.danger} />
                   </TouchableOpacity>
                 </View>
@@ -325,6 +325,7 @@ export default function ImportHubScreen() {
                   </View>
                   {batch.canRollback && (
                     <TouchableOpacity
+                      accessibilityRole="button" accessibilityLabel={t('a11y.undo')}
                       onPress={() => handleUndo(batch)}
                       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
                     >

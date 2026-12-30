@@ -54,7 +54,7 @@ export function CategorySplitSection({
       <View>
         <View style={styles.splitHeader}>
           <Text style={styles.fieldLabel}>{t('splits.title')}</Text>
-          <TouchableOpacity onPress={() => setPendingSplits([])}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={() => setPendingSplits([])}>
             <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
           </TouchableOpacity>
         </View>

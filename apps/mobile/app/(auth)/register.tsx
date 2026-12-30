@@ -193,6 +193,7 @@ export default function RegisterScreen() {
                 autoCorrect={false}
               />
               <TouchableOpacity
+                accessibilityRole="button" accessibilityLabel={t(showPassword ? 'a11y.hidePassword' : 'a11y.showPassword')}
                 style={styles.eyeButton}
                 onPress={() => setShowPassword(!showPassword)}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -217,6 +218,7 @@ export default function RegisterScreen() {
                 autoCorrect={false}
               />
               <TouchableOpacity
+                accessibilityRole="button" accessibilityLabel={t(showConfirmPassword ? 'a11y.hidePassword' : 'a11y.showPassword')}
                 style={styles.eyeButton}
                 onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}

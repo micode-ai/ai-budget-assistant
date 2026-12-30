@@ -127,11 +127,11 @@ export default function AiUsageDetailsScreen() {
     <>
       {/* Month Picker */}
       <View style={styles.monthPickerRow}>
-        <TouchableOpacity onPress={goToPrevMonth} hitSlop={8}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.previous')} onPress={goToPrevMonth} hitSlop={8}>
           <Ionicons name="chevron-back" size={22} color={theme.colors.primary} />
         </TouchableOpacity>
         <Text style={styles.monthPickerLabel}>{getMonthLabel(month, year)}</Text>
-        <TouchableOpacity onPress={goToNextMonth} hitSlop={8} disabled={isCurrentMonth}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.next')} onPress={goToNextMonth} hitSlop={8} disabled={isCurrentMonth}>
           <Ionicons name="chevron-forward" size={22} color={isCurrentMonth ? theme.colors.textDisabled : theme.colors.primary} />
         </TouchableOpacity>
       </View>

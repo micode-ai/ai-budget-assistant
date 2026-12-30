@@ -167,7 +167,7 @@ export default function GoalDetailScreen() {
           headerTintColor: theme.colors.textPrimary,
           headerRight: () => (
             <View style={{ flexDirection: 'row', gap: 12, marginRight: 16 }}>
-              <TouchableOpacity onPress={handleDelete}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={handleDelete}>
                 <Ionicons name="trash-outline" size={22} color={theme.colors.textInverse} />
               </TouchableOpacity>
             </View>

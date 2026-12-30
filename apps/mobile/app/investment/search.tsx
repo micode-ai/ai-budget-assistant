@@ -153,7 +153,7 @@ export default function AssetSearchScreen() {
             autoCorrect={false}
           />
           {query.length > 0 && (
-            <TouchableOpacity onPress={() => handleSearch('')}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.clear')} onPress={() => handleSearch('')}>
               <Ionicons name="close-circle" size={20} color={theme.colors.textTertiary} />
             </TouchableOpacity>
           )}

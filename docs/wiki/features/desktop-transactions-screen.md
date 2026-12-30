@@ -53,6 +53,9 @@ and both themes are verified by hand.
 
 ## Invariants
 
+- **`TransactionRow` is memoized** ([ABA-1111](https://github.com/micode-ai/ai-budget-assistant/issues/1154)): hovering sets state in the table, and every row redrew for
+  it. A handler or object passed to the row must keep its identity; `TransactionTable` reads the latest props from a ref.
+
 **`facetValue` is the single place that encodes what a row has.** It is shared by `facetCounts`,
 `countsForFacet` and the screen's own matcher, so a facet's count and the rows it produces cannot
 drift. Income has its own `categoryId` and `accountId`; the one field it genuinely lacks is

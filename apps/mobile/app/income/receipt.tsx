@@ -129,7 +129,7 @@ export default function ReceiptIncomeScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.closeButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.close')} onPress={() => router.back()} style={styles.closeButton}>
           <Ionicons name="close" size={28} color={theme.colors.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.title}>{t('incomeReceipt.title')}</Text>
@@ -253,10 +253,10 @@ export default function ReceiptIncomeScreen() {
             </View>
 
             <View style={styles.confirmActions}>
-              <TouchableOpacity style={styles.editButton} onPress={handleEditIncome}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} style={styles.editButton} onPress={handleEditIncome}>
                 <Ionicons name="pencil" size={24} color={theme.colors.success} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.confirmButton} onPress={handleConfirmIncome}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.save')} style={styles.confirmButton} onPress={handleConfirmIncome}>
                 <Ionicons name="checkmark" size={24} color={theme.colors.onSemantic} />
               </TouchableOpacity>
             </View>

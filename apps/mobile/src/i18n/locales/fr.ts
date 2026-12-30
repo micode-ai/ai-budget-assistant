@@ -1,4 +1,18 @@
 export default {
+  a11y: {
+    add: 'Ajouter',
+    close: 'Fermer',
+    previous: 'Précédent',
+    next: 'Suivant',
+    showPassword: 'Afficher le mot de passe',
+    hidePassword: 'Masquer le mot de passe',
+    record: 'Enregistrer la voix',
+    stopRecording: "Arrêter l'enregistrement",
+    send: 'Envoyer',
+    moveToAccount: 'Déplacer vers un autre compte',
+    split: "Partager avec d'autres",
+    undo: 'Annuler',
+  },
   common: {
     total: 'Total',
     save: 'Enregistrer',

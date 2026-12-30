@@ -34,6 +34,7 @@ export function ExpensesMobileFab(p: Props) {
     return (
       <View style={styles.fabContainer}>
         <TouchableOpacity
+          accessibilityRole="button" accessibilityLabel={t('incomes.addIncome')}
           style={[styles.fab, { backgroundColor: theme.colors.success }]}
           onPress={() => router.push('/income/new')}
           activeOpacity={0.9}
@@ -53,7 +54,7 @@ export function ExpensesMobileFab(p: Props) {
   return (
     <>
       {p.fabOpen && p.canEdit && (
-        <TouchableOpacity style={styles.fabOverlay} activeOpacity={1} onPress={p.toggleFab} />
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.close')} style={styles.fabOverlay} activeOpacity={1} onPress={p.toggleFab} />
       )}
       {p.canEdit && !p.isMultiSelect && (
         <View style={styles.fabContainer}>
@@ -72,6 +73,8 @@ export function ExpensesMobileFab(p: Props) {
               ]}
             >
               <TouchableOpacity
+                accessibilityRole="button"
+                accessibilityLabel={o.label}
                 style={[styles.fabOptionButton, o.bg ? { backgroundColor: o.bg } : null]}
                 onPress={o.onPress}
               >
@@ -82,6 +85,7 @@ export function ExpensesMobileFab(p: Props) {
           ))}
 
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t('expenses.addExpense')}
             style={styles.fab}
             onPress={p.toggleFab}
             onLongPress={p.onResumeDraft}

@@ -257,6 +257,7 @@ export default function VoiceIncomeScreen() {
             </View>
           ) : (
             <TouchableOpacity
+              accessibilityRole="button" accessibilityLabel={t(isRecording ? 'a11y.stopRecording' : 'a11y.record')}
               style={[styles.recordButton, isRecording && styles.recordButtonActive]}
               onPress={isRecording ? stopRecording : startRecording}
               activeOpacity={0.8}

@@ -95,7 +95,7 @@ export function ExpensesMobileHeader(p: Props) {
               />
             </TouchableOpacity>
           )}
-          <TouchableOpacity onPress={p.toggleSearch} style={styles.searchToggleButton}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t(p.searchVisible ? 'a11y.close' : 'common.search')} onPress={p.toggleSearch} style={styles.searchToggleButton}>
             <Ionicons
               name={p.searchVisible ? 'close' : 'search'}
               size={20}
@@ -122,7 +122,7 @@ export function ExpensesMobileHeader(p: Props) {
             clearButtonMode="never"
           />
           {p.searchQuery.length > 0 && (
-            <TouchableOpacity onPress={p.clearSearch} style={styles.searchClearButton}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.clear')} onPress={p.clearSearch} style={styles.searchClearButton}>
               <Ionicons name="close-circle" size={18} color={theme.colors.textTertiary} />
             </TouchableOpacity>
           )}

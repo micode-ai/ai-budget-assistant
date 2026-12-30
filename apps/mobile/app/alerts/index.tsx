@@ -225,7 +225,7 @@ export default function AlertsScreen() {
             <ActivityIndicator size="small" color={theme.colors.primary} style={styles.dismissBtn} />
           ) : (
             canEdit && (
-              <TouchableOpacity style={styles.dismissBtn} hitSlop={8} onPress={() => dismiss(item.id)}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.close')} style={styles.dismissBtn} hitSlop={8} onPress={() => dismiss(item.id)}>
                 <Ionicons name="close" size={18} color={theme.colors.textTertiary} />
               </TouchableOpacity>
             )

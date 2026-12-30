@@ -15,7 +15,7 @@ export function NetCapitalWidget() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
   const walletSummary = useWalletStore((s) => s.walletSummary);
   const rates = useExchangeRateStore((s) => s.rates);
   const baseCurrency = useExchangeRateStore((s) => s.baseCurrency);

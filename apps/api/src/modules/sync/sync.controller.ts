@@ -31,6 +31,8 @@ export class SyncController {
   @Get('pull')
   async pullChanges(@Req() req: AuthenticatedRequest, @Query('since') since: string) {
     const sinceDate = since ? new Date(since) : new Date(0);
+    // An unreadable date reached Prisma and failed there as a 500.
+    if (Number.isNaN(sinceDate.getTime())) throw new BadRequestException('since must be an ISO date');
     return this.syncService.pullChanges(req.accountId, req.user.id, sinceDate);
   }
 }

@@ -78,7 +78,7 @@ export default function ReceiptExpenseScreen() {
   return (
     <SafeAreaView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity onPress={close} style={styles.closeButton}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.close')} onPress={close} style={styles.closeButton}>
           <Ionicons name="close" size={28} color={theme.colors.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.title}>

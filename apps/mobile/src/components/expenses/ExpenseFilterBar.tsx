@@ -316,6 +316,7 @@ export function ExpenseFilterBar({
       {currentFilters.dateRange === 'custom' && (
         <View style={styles.monthNav}>
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t('a11y.previous')}
             onPress={goPrevMonth}
             style={[styles.monthNavBtn, { backgroundColor: theme.colors.surfaceSecondary }]}
           >
@@ -325,6 +326,7 @@ export function ExpenseFilterBar({
             {t(`analytics.months.${MONTH_KEYS[customMonth]}` as any)} {customYear}
           </Text>
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t('a11y.next')}
             onPress={goNextMonth}
             style={[styles.monthNavBtn, { backgroundColor: theme.colors.surfaceSecondary }]}
           >

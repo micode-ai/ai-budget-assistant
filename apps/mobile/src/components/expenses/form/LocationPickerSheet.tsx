@@ -174,7 +174,7 @@ export function LocationPickerSheet({ initial: current, onPick, onClose }: Props
             />
             {searching && <ActivityIndicator size="small" color={theme.colors.primary} />}
             {!searching && query.length > 0 && (
-              <TouchableOpacity onPress={() => setQuery('')}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.clear')} onPress={() => setQuery('')}>
                 <Ionicons name="close-circle" size={18} color={theme.colors.textTertiary} />
               </TouchableOpacity>
             )}

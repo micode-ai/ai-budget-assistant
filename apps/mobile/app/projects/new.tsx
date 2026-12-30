@@ -97,6 +97,7 @@ export default function NewProjectScreen() {
             <View style={styles.colorRow}>
               {PROJECT_COLORS.map(color => (
                 <TouchableOpacity
+                  accessibilityRole="button" accessibilityLabel={t('common.save')}
                   key={color}
                   style={[
                     styles.colorCircle,

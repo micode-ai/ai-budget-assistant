@@ -344,7 +344,7 @@ export default function ScenarioSimulatorScreen() {
                     value={extra.amount ? String(extra.amount) : ''}
                     onChangeText={val => handleExtraIncomeChange(extra.id, 'amount', val)}
                   />
-                  <TouchableOpacity onPress={() => handleRemoveExtraIncome(extra.id)} style={styles.removeBtn}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.clear')} onPress={() => handleRemoveExtraIncome(extra.id)} style={styles.removeBtn}>
                     <Ionicons name="close-circle" size={20} color={theme.colors.textTertiary} />
                   </TouchableOpacity>
                 </View>

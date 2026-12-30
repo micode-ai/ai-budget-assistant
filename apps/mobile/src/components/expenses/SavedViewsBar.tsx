@@ -205,10 +205,10 @@ export function SavedViewsBar({ state, snapshot, onApply, filterVisit, hintSuppr
             placeholderTextColor={theme.colors.textTertiary}
             style={[styles.input, { color: theme.colors.textPrimary, borderColor: theme.colors.borderLight, backgroundColor: theme.colors.surfaceSecondary }]}
           />
-          <Pressable onPress={commit} accessibilityRole="button" style={styles.iconBtn}>
+          <Pressable accessibilityLabel={t('common.save')} onPress={commit} accessibilityRole="button" style={styles.iconBtn}>
             <Ionicons name="checkmark" size={20} color={theme.colors.primary} />
           </Pressable>
-          <Pressable onPress={() => { setEditing(null); setHintSaveSubject(null); }} accessibilityRole="button" style={styles.iconBtn}>
+          <Pressable accessibilityLabel={t('a11y.close')} onPress={() => { setEditing(null); setHintSaveSubject(null); }} accessibilityRole="button" style={styles.iconBtn}>
             <Ionicons name="close" size={20} color={theme.colors.textTertiary} />
           </Pressable>
         </View>

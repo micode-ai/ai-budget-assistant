@@ -59,7 +59,7 @@ export function DesktopTopBar({
           placeholderTextColor={theme.colors.textTertiary}
         />
         {searchQuery.length > 0 && (
-          <Pressable onPress={() => onSearchChange('')} accessibilityRole="button">
+          <Pressable accessibilityLabel={t('common.clear')} onPress={() => onSearchChange('')} accessibilityRole="button">
             <Ionicons name="close-circle" size={16} color={theme.colors.textTertiary} />
           </Pressable>
         )}

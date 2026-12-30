@@ -46,7 +46,7 @@ export function IncomeExpensesCard({ ctx, showCounts = false }: IncomeExpensesCa
   // Same filter chain as `computeExpenseTotalsByCurrency` (this month,
   // filterConsumption-applied, not deleted) - "the same data the totals
   // come from", so the count can never disagree with the amount above it.
-  const { expenses: rawExpenses } = useExpenseStore();
+  const rawExpenses = useExpenseStore((s) => s.expenses);
   // The account's financial month — the window the totals above come from (ABA-778).
   const { anchorDay, current } = useFinancialMonth();
   const expenseCount = useMemo(() => {

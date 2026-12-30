@@ -208,10 +208,10 @@ function TransferDetailBody({ transfer }: { transfer: AccountTransfer }) {
             </View>
           ) : (
             <View style={styles.editActions}>
-              <TouchableOpacity style={styles.editButton} onPress={form.startEditing}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} style={styles.editButton} onPress={form.startEditing}>
                 <Ionicons name="pencil" size={22} color={theme.colors.primary} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.deleteButton} onPress={form.handleDelete}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} style={styles.deleteButton} onPress={form.handleDelete}>
                 <Ionicons name="trash" size={22} color={theme.colors.danger} />
               </TouchableOpacity>
             </View>

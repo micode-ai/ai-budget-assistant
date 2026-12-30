@@ -107,11 +107,12 @@ export default function CalendarScreen() {
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.content}>
         {/* Month navigation */}
         <View style={styles.monthNav}>
-          <TouchableOpacity onPress={goToPrevPeriod} hitSlop={8}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.previous')} onPress={goToPrevPeriod} hitSlop={8}>
             <Ionicons name="chevron-back" size={24} color={theme.colors.primary} />
           </TouchableOpacity>
           <Text style={styles.monthLabel}>{monthLabel}</Text>
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t('a11y.next')}
             onPress={goToNextPeriod}
             hitSlop={8}
             disabled={isCurrentPeriod}

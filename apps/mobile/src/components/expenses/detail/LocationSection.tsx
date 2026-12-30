@@ -33,7 +33,7 @@ export function LocationSection({ expense, canEdit }: Props) {
       <View style={styles.headerRow}>
         <Text style={styles.title}>{t('location.title')}</Text>
         {canEdit && hasLocation && (
-          <TouchableOpacity onPress={() => updateExpense(expense.id, { location: null })}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={() => updateExpense(expense.id, { location: null })}>
             <Ionicons name="trash-outline" size={18} color={theme.colors.danger} />
           </TouchableOpacity>
         )}

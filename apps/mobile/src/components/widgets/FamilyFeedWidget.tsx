@@ -117,7 +117,8 @@ export function FamilyFeedWidget() {
   const styles = useStyles(createStyles);
   const theme = useTheme();
   const router = useRouter();
-  const { groups, loadFeed } = useFamilyFeedStore();
+  const groups = useFamilyFeedStore((s) => s.groups);
+  const loadFeed = useFamilyFeedStore((s) => s.loadFeed);
   const currentAccountId = useAccountStore((s) => s.currentAccount()?.id);
 
   useEffect(() => {

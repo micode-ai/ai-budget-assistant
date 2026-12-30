@@ -144,7 +144,7 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
       <View style={styles.itemsCard}>
         <View style={styles.itemsHeader}>
           <Text style={styles.itemsTitle}>{t('expenseDetail.receiptItems')}</Text>
-          <TouchableOpacity onPress={openAddItem} style={styles.addItemButton}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('a11y.add')} onPress={openAddItem} style={styles.addItemButton}>
             <Ionicons name="add-circle-outline" size={24} color={theme.colors.primary} />
           </TouchableOpacity>
         </View>
@@ -177,10 +177,10 @@ export function ExpenseItemsSection({ expenseId, currencyCode }: ExpenseItemsSec
               <View style={styles.itemActions}>
                 <ItemPrice item={item} currencyCode={currencyCode} style={styles.itemTotal} />
                 <View style={styles.itemButtons}>
-                  <TouchableOpacity onPress={() => openEditItem(item)} style={styles.itemIconBtn}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} onPress={() => openEditItem(item)} style={styles.itemIconBtn}>
                     <Ionicons name="pencil-outline" size={16} color={theme.colors.primary} />
                   </TouchableOpacity>
-                  <TouchableOpacity onPress={() => handleDeleteItem(item)} style={styles.itemIconBtn}>
+                  <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={() => handleDeleteItem(item)} style={styles.itemIconBtn}>
                     <Ionicons name="trash-outline" size={16} color={theme.colors.danger} />
                   </TouchableOpacity>
                 </View>

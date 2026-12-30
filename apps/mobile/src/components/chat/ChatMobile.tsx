@@ -216,6 +216,7 @@ export function ChatMobile({ chat }: ChatMobileProps) {
 
         <View style={styles.inputContainer}>
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t(chat.isRecording ? 'a11y.stopRecording' : 'a11y.record')}
             style={[styles.voiceButton, chat.isRecording && styles.voiceButtonActive]}
             onPress={chat.handleVoicePress}
             onLongPress={chat.handleVoiceLongPress}
@@ -256,6 +257,7 @@ export function ChatMobile({ chat }: ChatMobileProps) {
           />
 
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t('a11y.send')}
             style={[
               styles.sendButton,
               (!chat.inputText.trim() || chat.isLoading) && styles.sendButtonDisabled,

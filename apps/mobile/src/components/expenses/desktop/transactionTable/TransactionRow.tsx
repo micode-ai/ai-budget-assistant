@@ -1,5 +1,6 @@
 import { HIDDEN_AMOUNT, isHiddenExpense } from '@/features/expenses/privateExpense';
 import { useAuthStore } from '@/stores/authStore';
+import { memo } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -36,8 +37,11 @@ interface Props {
   onOpenRowMenu: (row: LedgerRow, anchor: { x: number; y: number }) => void;
 }
 
-/** One ledger row: checkbox, description, category + badges, attribution, amount, "⋯". */
-export function TransactionRow({
+/**
+ * One ledger row: checkbox, description, category + badges, attribution, amount, "⋯". Memoized: moving
+ * the mouse sets state in the table, and every row used to redraw for it.
+ */
+export const TransactionRow = memo(function TransactionRow({
   row,
   dateLabel,
   categoryById,
@@ -235,4 +239,4 @@ export function TransactionRow({
       )}
     </Pressable>
   );
-}
+});

@@ -1,4 +1,19 @@
 export default {
+  // Read aloud by screen readers for buttons that show only an icon.
+  a11y: {
+    add: 'Add',
+    close: 'Close',
+    previous: 'Previous',
+    next: 'Next',
+    showPassword: 'Show password',
+    hidePassword: 'Hide password',
+    record: 'Record voice',
+    stopRecording: 'Stop recording',
+    send: 'Send',
+    moveToAccount: 'Move to another account',
+    split: 'Split with others',
+    undo: 'Undo',
+  },
   common: {
     total: 'Total',
     save: 'Save',

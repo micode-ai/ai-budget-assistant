@@ -33,18 +33,22 @@ export interface UseSafeToSpendResult {
  * Zero AI cost — fully deterministic.
  */
 export function useSafeToSpend(): UseSafeToSpendResult {
-  const { safeToSpend, safeToSpendLoading, loadSafeToSpend } = useInsightsStore();
-  const { expenses: rawExpenses } = useExpenseStore();
+  const safeToSpend = useInsightsStore((s) => s.safeToSpend);
+  const safeToSpendLoading = useInsightsStore((s) => s.safeToSpendLoading);
+  const loadSafeToSpend = useInsightsStore((s) => s.loadSafeToSpend);
+  const rawExpenses = useExpenseStore((s) => s.expenses);
   // Split-receivable debt rows are a receivable already carried by the original
   // receipt, not upcoming obligations — exclude them from the offline formula.
   const expenses = useMemo(() => filterConsumption(rawExpenses), [rawExpenses]);
-  const { incomes: rawIncomes } = useIncomeStore();
+  const rawIncomes = useIncomeStore((s) => s.incomes);
   // Split-receivable incomes are kept out of income totals too (task H1).
   const incomes = useMemo(() => filterIncomeConsumption(rawIncomes), [rawIncomes]);
-  const { walletSummary, walletBalances, adjustmentTotals } = useWalletStore();
-  const { goals } = useGoalStore();
-  const { user } = useAuthStore();
-  const { rates } = useExchangeRateStore();
+  const walletSummary = useWalletStore((s) => s.walletSummary);
+  const walletBalances = useWalletStore((s) => s.walletBalances);
+  const adjustmentTotals = useWalletStore((s) => s.adjustmentTotals);
+  const goals = useGoalStore((s) => s.goals);
+  const user = useAuthStore((s) => s.user);
+  const rates = useExchangeRateStore((s) => s.rates);
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const subscriptions = useUserSubscriptionStore((s) => s.subscriptions);
 

@@ -138,6 +138,7 @@ export default function DebtsScreen() {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
       <TouchableOpacity
+        accessibilityRole="button" accessibilityLabel={t('a11y.add')}
         style={[styles.fab, { bottom: 90 + insets.bottom }]}
         activeOpacity={0.85}
         onPress={() => setShowAddSheet(true)}

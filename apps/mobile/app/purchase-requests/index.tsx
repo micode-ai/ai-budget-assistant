@@ -107,6 +107,7 @@ export default function PurchaseRequestsScreen() {
       )}
 
       <TouchableOpacity
+        accessibilityRole="button" accessibilityLabel={t('a11y.add')}
         style={[styles.fab, { backgroundColor: theme.colors.primary, bottom: 24 + insets.bottom }]}
         onPress={() => router.push('/purchase-requests/new')}
       >

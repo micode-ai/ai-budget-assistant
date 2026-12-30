@@ -122,10 +122,10 @@ export default function ProjectDetailScreen() {
           title: project.name,
           headerRight: canEdit ? () => (
             <View style={{ flexDirection: 'row', gap: 16, marginRight: 16 }}>
-              <TouchableOpacity onPress={() => openEdit(project)} hitSlop={8}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} onPress={() => openEdit(project)} hitSlop={8}>
                 <Ionicons name="pencil-outline" size={22} color={theme.colors.textInverse} />
               </TouchableOpacity>
-              <TouchableOpacity onPress={handleDelete} hitSlop={8}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={handleDelete} hitSlop={8}>
                 <Ionicons name="trash-outline" size={22} color={theme.colors.textInverse} />
               </TouchableOpacity>
             </View>

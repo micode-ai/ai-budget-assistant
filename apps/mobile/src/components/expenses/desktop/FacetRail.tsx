@@ -206,13 +206,13 @@ export function FacetRail({
           ))}
           {period === 'custom' && (
             <View style={styles.monthNav}>
-              <Pressable onPress={goPrevMonth} accessibilityRole="button" style={styles.monthNavBtn}>
+              <Pressable accessibilityLabel={t('a11y.previous')} onPress={goPrevMonth} accessibilityRole="button" style={styles.monthNavBtn}>
                 <Ionicons name="chevron-back" size={16} color={theme.colors.primary} />
               </Pressable>
               <Text style={styles.monthNavLabel}>
                 {t(`analytics.months.${MONTH_KEYS[customMonth]}` as any)} {customYear}
               </Text>
-              <Pressable onPress={goNextMonth} accessibilityRole="button" style={styles.monthNavBtn}>
+              <Pressable accessibilityLabel={t('a11y.next')} onPress={goNextMonth} accessibilityRole="button" style={styles.monthNavBtn}>
                 <Ionicons name="chevron-forward" size={16} color={theme.colors.primary} />
               </Pressable>
             </View>

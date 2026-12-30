@@ -657,6 +657,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1108](https://github.com/micode-ai/ai-budget-assistant/issues/1151) — request limits in the app, OpenAI limits in the API; a failed session refresh no longer signs out — `features/web-data-loading.md`, `features/api-cross-cutting-utilities.md`.
 - 2026-12-30 · [ABA-1109](https://github.com/micode-ai/ai-budget-assistant/issues/1152) — the web deploy waits for the mobile checks; a crash stays inside its dashboard card — `features/web-build-and-hosting.md`, `features/client-error-reporting.md`.
 - 2026-12-30 · [ABA-1110](https://github.com/micode-ai/ai-budget-assistant/issues/1153) — every daily cron has its own minute; admin live stats run only for an open dashboard — `features/api-cross-cutting-utilities.md`, `admin-dashboard.md`.
+- 2026-12-30 · [ABA-1111](https://github.com/micode-ai/ai-budget-assistant/issues/1154) — store selectors on the dashboard, a memoized desktop table row, names for icon buttons — `features/shared-ui-primitives.md`, `features/desktop-transactions-screen.md`.
 
 ## Queries
 

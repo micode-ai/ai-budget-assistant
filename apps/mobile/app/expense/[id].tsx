@@ -354,7 +354,7 @@ export default function ExpenseDetailScreen() {
         {!isEditing && <View style={styles.actionsContainer}>
             <View style={styles.editActions}>
               {canEdit && (
-                <TouchableOpacity style={styles.iconButton} onPress={() => setIsEditing(true)}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.edit')} style={styles.iconButton} onPress={() => setIsEditing(true)}>
                   <Ionicons name="pencil" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
@@ -376,11 +376,12 @@ export default function ExpenseDetailScreen() {
                   <Ionicons name="share-outline" size={22} color={theme.colors.primary} />
                 </TouchableOpacity>
               )}
-              <TouchableOpacity style={[styles.iconButton, styles.iconButtonSecondary]} onPress={handleCopy}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.duplicate')} style={[styles.iconButton, styles.iconButtonSecondary]} onPress={handleCopy}>
                 <Ionicons name="copy-outline" size={22} color={theme.colors.secondary} />
               </TouchableOpacity>
               {canEdit && movable && moveTargets.length > 0 && (
                 <TouchableOpacity
+                  accessibilityRole="button" accessibilityLabel={t('a11y.moveToAccount')}
                   style={styles.iconButton}
                   onPress={() => setShowMovePicker(true)}
                   disabled={isMoving}
@@ -396,6 +397,7 @@ export default function ExpenseDetailScreen() {
                   more than a button that silently does not exist. */}
               {canEdit && !expense.isSplitReceivable && !mirrorOwned && (
                 <TouchableOpacity
+                  accessibilityRole="button" accessibilityLabel={t('a11y.split')}
                   style={styles.iconButton}
                   onPress={() =>
                     router.push({
@@ -410,7 +412,7 @@ export default function ExpenseDetailScreen() {
                 </TouchableOpacity>
               )}
               {canEdit && (
-                <TouchableOpacity style={[styles.iconButton, styles.iconButtonDanger]} onPress={handleDelete}>
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} style={[styles.iconButton, styles.iconButtonDanger]} onPress={handleDelete}>
                   <Ionicons name="trash" size={22} color={theme.colors.danger} />
                 </TouchableOpacity>
               )}

@@ -283,6 +283,7 @@ export default function InvestmentDashboardScreen() {
       {holdings && holdings.length > 0 && (
         <View style={styles.fabContainer}>
           <TouchableOpacity
+            accessibilityRole="button" accessibilityLabel={t('a11y.add')}
             style={styles.fab}
             onPress={() => router.push('/investment/search')}
             activeOpacity={0.9}

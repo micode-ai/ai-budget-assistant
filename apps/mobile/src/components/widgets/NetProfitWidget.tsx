@@ -114,16 +114,16 @@ export function NetProfitWidget({
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { user } = useAuthStore();
-  const { expenses: rawExpenses } = useExpenseStore();
+  const user = useAuthStore((s) => s.user);
+  const rawExpenses = useExpenseStore((s) => s.expenses);
   // Split-receivable debt rows are bookkeeping for a receivable, not consumption —
   // the original receipt already carries the outflow. Net profit is a cash-flow
   // surface, so it excludes them too (see docs/superpowers/specs/2026-07-24-receipt-split-guest-link-design.md).
   const expenses = useMemo(() => filterConsumption(rawExpenses), [rawExpenses]);
-  const { incomes: rawIncomes } = useIncomeStore();
+  const rawIncomes = useIncomeStore((s) => s.incomes);
   // Split-receivable incomes are kept out of income totals too (task H1).
   const incomes = useMemo(() => filterIncomeConsumption(rawIncomes), [rawIncomes]);
-  const { rates } = useExchangeRateStore();
+  const rates = useExchangeRateStore((s) => s.rates);
   const displayCurrency = user?.currencyCode || useExchangeRateStore.getState().baseCurrency || 'USD';
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const intlLocale = useMemo(() => getIntlLocale(), [i18n.language]);

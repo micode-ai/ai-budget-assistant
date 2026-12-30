@@ -30,6 +30,9 @@ arrives. It pulses gently and holds still when the OS asks for reduced motion.
 
 ## Invariants
 
+**A button that shows only an icon has an `accessibilityLabel`** ([ABA-1111](https://github.com/micode-ai/ai-budget-assistant/issues/1154)): shared names are in the
+`a11y` strings, plus `common.edit/delete/save/clear`. The main screens are covered, others are not yet.
+
 **Every enabled Button variant passes WCAG AA** on its own fill (or on `surface`/`background` for the
 unfilled ones), in both themes and for every preset accent. `buttonColors` is pure so the test can check
 all combinations without rendering; a variant added there must keep that test green.

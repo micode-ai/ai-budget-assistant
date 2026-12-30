@@ -268,6 +268,7 @@ export function ChatDesktop({ chat }: ChatDesktopProps) {
         <View style={styles.composerBar}>
           <View style={[styles.composerRow, { width: columnWidth }]}>
             <TouchableOpacity
+              accessibilityRole="button" accessibilityLabel={t(chat.isRecording ? 'a11y.stopRecording' : 'a11y.record')}
               style={[styles.voiceButton, chat.isRecording && styles.voiceButtonActive]}
               onPress={chat.handleVoicePress}
               onLongPress={chat.handleVoiceLongPress}
@@ -305,6 +306,7 @@ export function ChatDesktop({ chat }: ChatDesktopProps) {
             />
 
             <TouchableOpacity
+              accessibilityRole="button" accessibilityLabel={t('a11y.send')}
               style={[
                 styles.sendButton,
                 (!chat.inputText.trim() || chat.isLoading) && styles.sendButtonDisabled,

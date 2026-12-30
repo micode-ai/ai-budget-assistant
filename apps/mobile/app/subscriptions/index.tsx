@@ -357,6 +357,7 @@ export default function SubscriptionsScreen() {
 
       {canEdit && (
         <TouchableOpacity
+          accessibilityRole="button" accessibilityLabel={t('a11y.add')}
           style={[styles.fab, { bottom: 24 }]}
           onPress={() => router.push('/subscriptions/new' as any)}
           activeOpacity={0.8}

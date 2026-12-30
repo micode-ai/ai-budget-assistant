@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
@@ -179,6 +179,21 @@ export function TransactionTable({
     { enabled: keyboardNavEnabled && canEdit, description: canEdit ? t('shortcuts.toggleRow') : undefined }
   );
 
+  // `TransactionRow` is memoized, so its handlers keep one identity and read the latest props here.
+  const latest = useRef({ onSelectRow, onOpenRowMenu, handleCheckboxPress });
+  useEffect(() => {
+    latest.current = { onSelectRow, onOpenRowMenu, handleCheckboxPress };
+  });
+  const handleRowPress = useCallback((r: LedgerRow) => {
+    // A plain click also moves the keyboard cursor here.
+    setFocusedRowId(rowId(r));
+    latest.current.onSelectRow(r);
+  }, []);
+  const pressCheckbox = useCallback<typeof handleCheckboxPress>((...args) => latest.current.handleCheckboxPress(...args), []);
+  const openRowMenu = useCallback<typeof onOpenRowMenu>((...args) => latest.current.onOpenRowMenu(...args), []);
+  const handleHoverOut = useCallback((id: string) => setHoveredId((current) => (current === id ? null : current)), []);
+  const handleControlBlur = useCallback((id: string) => setFocusedControlId((current) => (current === id ? null : current)), []);
+
   const toggleSort = (key: SortKey) => {
     if (sortKey === key) {
       setSortDir((d) => (d === 'asc' ? 'desc' : 'asc'));
@@ -262,17 +277,13 @@ export function TransactionTable({
                       checked={row.kind === 'expense' && selectedIds.has(id)}
                       hasSelection={hasSelection}
                       keyboardFocused={keyboardNavEnabled && focusedRowId === id}
-                      onPress={(r) => {
-                        // A plain click also moves the keyboard cursor here.
-                        setFocusedRowId(rowId(r));
-                        onSelectRow(r);
-                      }}
+                      onPress={handleRowPress}
                       onHoverIn={setHoveredId}
-                      onHoverOut={(hid) => setHoveredId((current) => (current === hid ? null : current))}
-                      onCheckboxPress={handleCheckboxPress}
+                      onHoverOut={handleHoverOut}
+                      onCheckboxPress={pressCheckbox}
                       onControlFocus={setFocusedControlId}
-                      onControlBlur={(cid) => setFocusedControlId((cur) => (cur === cid ? null : cur))}
-                      onOpenRowMenu={onOpenRowMenu}
+                      onControlBlur={handleControlBlur}
+                      onOpenRowMenu={openRowMenu}
                     />
                   );
                 })}

@@ -27,7 +27,7 @@ export function FatFinderCard() {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { user } = useAuthStore();
+  const user = useAuthStore((s) => s.user);
 
   const fatFinderReport = useInsightsStore((s) => s.fatFinderReport);
   const fatFinderLoading = useInsightsStore((s) => s.fatFinderLoading);

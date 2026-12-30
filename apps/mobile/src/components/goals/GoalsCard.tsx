@@ -13,8 +13,10 @@ export function GoalsCard() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { goals, isLoading, loadGoals } = useGoalStore();
-  const { user } = useAuthStore();
+  const goals = useGoalStore((s) => s.goals);
+  const isLoading = useGoalStore((s) => s.isLoading);
+  const loadGoals = useGoalStore((s) => s.loadGoals);
+  const user = useAuthStore((s) => s.user);
   const currency = user?.currencyCode || 'USD';
 
   useEffect(() => {
