@@ -18,9 +18,9 @@ describe('inReportWindow', () => {
 describe('computeActivationReport', () => {
   it('counts D1/D7 activation only over signups old enough for the window', () => {
     const signups = [
-      { userId: 'fast', createdAt: daysAgo(30), lastSyncAt: daysAgo(1) },
-      { userId: 'slow', createdAt: daysAgo(30), lastSyncAt: daysAgo(1) },
-      { userId: 'fresh', createdAt: new Date(NOW.getTime() - 2 * 60 * 60 * 1000), lastSyncAt: null },
+      { userId: 'fast', createdAt: daysAgo(30), lastSyncAt: daysAgo(1), isVerified: true },
+      { userId: 'slow', createdAt: daysAgo(30), lastSyncAt: daysAgo(1), isVerified: true },
+      { userId: 'fresh', createdAt: new Date(NOW.getTime() - 2 * 60 * 60 * 1000), lastSyncAt: null, isVerified: true },
     ];
     const firstTx = new Map([
       ['fast', { at: new Date(daysAgo(30).getTime() + 60 * 60 * 1000), source: 'ocr' }],
@@ -42,24 +42,25 @@ describe('computeActivationReport', () => {
 
   it('splits never-activated users into "came back" and "never returned"', () => {
     const signups = [
-      { userId: 'gone', createdAt: daysAgo(10), lastSyncAt: new Date(daysAgo(10).getTime() + 60_000) },
-      { userId: 'nullSync', createdAt: daysAgo(10), lastSyncAt: null },
-      { userId: 'lurker', createdAt: daysAgo(10), lastSyncAt: daysAgo(2) },
+      { userId: 'gone', createdAt: daysAgo(10), lastSyncAt: new Date(daysAgo(10).getTime() + 60_000), isVerified: true },
+      { userId: 'nullSync', createdAt: daysAgo(10), lastSyncAt: null, isVerified: false },
+      { userId: 'lurker', createdAt: daysAgo(10), lastSyncAt: daysAgo(2), isVerified: true },
       // Too young to judge — not counted as never-returned.
-      { userId: 'today', createdAt: new Date(NOW.getTime() - 60_000), lastSyncAt: null },
+      { userId: 'today', createdAt: new Date(NOW.getTime() - 60_000), lastSyncAt: null, isVerified: true },
     ];
     const { summary } = computeActivationReport(signups, new Map(), new Map(), NOW);
     expect(summary.neverActivated).toBe(4);
     expect(summary.neverReturned).toBe(2);
+    expect(summary.neverVerified).toBe(1);
     expect(summary.medianHoursToFirst).toBeNull();
   });
 
   it('groups by first-transaction channel with W4 retention over eligible users', () => {
     const reg = new Date('2026-09-07T10:00:00Z'); // a Monday; week 4 = 2026-10-05..10-12
     const signups = [
-      { userId: 'a', createdAt: reg, lastSyncAt: NOW },
-      { userId: 'b', createdAt: reg, lastSyncAt: NOW },
-      { userId: 'c', createdAt: reg, lastSyncAt: NOW },
+      { userId: 'a', createdAt: reg, lastSyncAt: NOW, isVerified: true },
+      { userId: 'b', createdAt: reg, lastSyncAt: NOW, isVerified: true },
+      { userId: 'c', createdAt: reg, lastSyncAt: NOW, isVerified: true },
     ];
     const activeDays = new Map([
       ['a', new Set(['2026-09-07', '2026-10-06'])], // weeks 0 and 4
@@ -81,8 +82,8 @@ describe('computeActivationReport', () => {
   it('builds per-week cohorts and a pooled curve that stays null for unfinished weeks', () => {
     const reg = daysAgo(9); // the week before NOW's week
     const signups = [
-      { userId: 'a', createdAt: reg, lastSyncAt: NOW },
-      { userId: 'b', createdAt: reg, lastSyncAt: NOW },
+      { userId: 'a', createdAt: reg, lastSyncAt: NOW, isVerified: true },
+      { userId: 'b', createdAt: reg, lastSyncAt: NOW, isVerified: true },
     ];
     const activeDays = new Map([['a', new Set([day(reg)])]]);
     const firstTx = new Map([['a', { at: reg, source: 'manual' }]]);
@@ -106,8 +107,8 @@ describe('AdminActivationService', () => {
     const prisma = {
       user: {
         findMany: jest.fn().mockResolvedValue([
-          { id: 'u1', email: 'Owner@Team.io', createdAt: recent, lastSyncAt: null },
-          { id: 'u2', email: 'someone@x.io', createdAt: recent, lastSyncAt: null },
+          { id: 'u1', email: 'Owner@Team.io', createdAt: recent, lastSyncAt: null, isVerified: true },
+          { id: 'u2', email: 'someone@x.io', createdAt: recent, lastSyncAt: null, isVerified: true },
         ]),
       },
       $queryRaw: jest

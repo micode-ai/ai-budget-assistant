@@ -13,6 +13,7 @@ import type { SubscriptionTier } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
 import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
 import { openBilling } from '@/features/plans/openBilling';
+import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -69,8 +70,16 @@ export default function SubscriptionScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Filter plans based on current tier
+  const availablePlans = plans.filter((plan) => {
+    if (tier === 'free') return true;
+    if (tier === 'pro') return plan.tier === 'business';
+    return false;
+  });
+  const checkout = usePlanFunnel('plans_screen', availablePlans.length > 0);
+
   const handleUpgrade = async (priceEnvKey: string) => {
-    const result = await openBilling(
+    const result = await checkout(
       () => createCheckout(priceEnvKey),
       (url) => WebBrowser.openAuthSessionAsync(url, 'budget://subscription'),
     );
@@ -92,13 +101,6 @@ export default function SubscriptionScreen() {
     loadSubscription();
     loadUsage();
   };
-
-  // Filter plans based on current tier
-  const availablePlans = plans.filter((plan) => {
-    if (tier === 'free') return true;
-    if (tier === 'pro') return plan.tier === 'business';
-    return false;
-  });
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>

@@ -16,7 +16,11 @@ export type TelemetryFlow =
   | 'import_report'
   | 'capture_suggestion'
   | 'gazetka'
-  | 'price_sharing';
+  | 'price_sharing'
+  | 'paywall'
+  | 'plans_welcome'
+  | 'plans_screen'
+  | 'checkout';
 
 export type TelemetryStatus = 'started' | 'completed' | 'failed' | 'abandoned';
 

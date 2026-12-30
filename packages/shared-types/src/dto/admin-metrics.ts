@@ -94,6 +94,8 @@ export interface ActivationSummary {
   neverActivated: number;
   /** Never activated AND never seen again more than 24 h after signing up. */
   neverReturned: number;
+  /** Never activated AND the e-mail was never confirmed, so they never got into the app. */
+  neverVerified: number;
 }
 
 export interface ActivationCohortRow {

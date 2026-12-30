@@ -652,6 +652,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1102](https://github.com/micode-ai/ai-budget-assistant/issues/1145) — a pull could delete or overwrite offline changes (refused rows, unsent edits, an app closed mid-push, the 10,000-row cap); the rules now live in `stores/pullProtection.ts` — `features/offline-first-sync.md`.
 - 2026-12-30 · [ABA-1103](https://github.com/micode-ai/ai-budget-assistant/issues/1146) — upgrade screens: the yearly discount is computed, the Pro list names only gated features, a payment page that fails to open says so — `features/upgrade-paywall.md`.
 - 2026-12-30 · [ABA-1104](https://github.com/micode-ai/ai-budget-assistant/issues/1147) — sign-up suggests the currency from the time zone, and Google sign-up sends it with the referral code (it always created USD accounts) — `auth.md`.
+- 2026-12-30 · [ABA-1105](https://github.com/micode-ai/ai-budget-assistant/issues/1148) — payment funnel events (plans shown, tapped, payment page opened), unconfirmed sign-ups in Activation, subscriptions in the weekly digest — `features/web-telemetry.md`, `features/growth-digest.md`, `admin-dashboard.md`.
 
 ## Queries
 

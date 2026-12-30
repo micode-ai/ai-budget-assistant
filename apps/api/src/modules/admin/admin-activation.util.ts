@@ -22,6 +22,7 @@ export interface ActivationSignup {
   userId: string;
   createdAt: Date;
   lastSyncAt: Date | null;
+  isVerified: boolean;
 }
 
 export interface FirstTransaction {
@@ -72,6 +73,7 @@ export function computeActivationReport(
     medianHoursToFirst: null,
     neverActivated: 0,
     neverReturned: 0,
+    neverVerified: 0,
   };
   const hoursToFirst: number[] = [];
   const cohorts = new Map<string, ActivationCohortRow>();
@@ -112,6 +114,7 @@ export function computeActivationReport(
 
     if (!first) {
       summary.neverActivated++;
+      if (!s.isVerified) summary.neverVerified++;
       const seenLater = s.lastSyncAt != null && s.lastSyncAt.getTime() - reg >= DAY_MS;
       if (age >= DAY_MS && !seenLater) summary.neverReturned++;
       continue;

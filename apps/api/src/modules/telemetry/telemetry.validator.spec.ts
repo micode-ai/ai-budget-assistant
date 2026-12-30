@@ -121,6 +121,10 @@ describe('sanitizeEvents', () => {
     expect(out[0].props).toEqual({ flow: 'expense_manual', status: 'completed' });
   });
 
+  it.each(['paywall', 'plans_welcome', 'plans_screen', 'checkout'])('keeps the payment funnel flow %s', (flow) => {
+    expect(sanitizeEvents([{ name: 'action', props: { flow, status: 'started' } }])[0].props).toEqual({ flow, status: 'started' });
+  });
+
   it('drops an allow-listed key whose value is not one of its enumerated values', () => {
     const out = sanitizeEvents([
       { name: 'action', props: { flow: 'buying_a_boat', status: 'completed' } },

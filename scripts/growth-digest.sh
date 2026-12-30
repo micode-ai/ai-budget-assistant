@@ -39,6 +39,21 @@ SELECT coalesce(acquisition_source, '(none)') || ': ' || count(*)
 FROM real_users WHERE created_at >= now() - interval '7 days'
 GROUP BY coalesce(acquisition_source, '(none)') ORDER BY count(*) DESC, 1;
 
+SELECT '== E-mail not confirmed, of last 7 days signups ==';
+WITH real_users AS (SELECT * FROM users WHERE NOT (lower(email) = ANY (string_to_array(:'internal', ','))))
+SELECT count(*) FILTER (WHERE NOT is_verified) || ' of ' || count(*)
+FROM real_users WHERE created_at >= now() - interval '7 days';
+
+-- Only rows with a Stripe subscription: a tier granted by an admin is not a customer.
+SELECT '== Subscriptions (Stripe) ==';
+WITH real_users AS (SELECT * FROM users WHERE NOT (lower(email) = ANY (string_to_array(:'internal', ','))))
+SELECT 'paying ' || count(*) FILTER (WHERE s.status = 'active')
+    || ' | in trial ' || count(*) FILTER (WHERE s.status = 'trialing')
+    || ' | payment failed ' || count(*) FILTER (WHERE s.status = 'past_due')
+    || E'\ntrials started in 7 days ' || count(*) FILTER (WHERE s.trial_start >= now() - interval '7 days')
+FROM subscriptions s JOIN real_users u ON u.id = s.user_id
+WHERE s.tier <> 'free' AND s.stripe_subscription_id IS NOT NULL;
+
 SELECT '== Activation, cohort that signed up 8-14 days ago ==';
 WITH real_users AS (SELECT * FROM users WHERE NOT (lower(email) = ANY (string_to_array(:'internal', ',')))),
 first_tx AS (

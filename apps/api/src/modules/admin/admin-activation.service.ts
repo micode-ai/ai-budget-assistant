@@ -26,7 +26,7 @@ export class AdminActivationService {
     const internalEmails = params.includeInternal ? [] : parseAdminEmails();
 
     const [users, dayRows, firstRows] = await Promise.all([
-      this.prisma.user.findMany({ select: { id: true, email: true, createdAt: true, lastSyncAt: true } }),
+      this.prisma.user.findMany({ select: { id: true, email: true, createdAt: true, lastSyncAt: true, isVerified: true } }),
       // One row per user per UTC day with a transaction — bounded by users × days,
       // not by transaction volume. `created_at` is a UTC timestamp, so date() is the UTC day.
       this.prisma.$queryRaw<Array<{ user_id: string; day: string }>>`
@@ -53,7 +53,7 @@ export class AdminActivationService {
         continue;
       }
       if (!inReportWindow(u.createdAt, params.weeks, now)) continue;
-      signups.push({ userId: u.id, createdAt: u.createdAt, lastSyncAt: u.lastSyncAt });
+      signups.push({ userId: u.id, createdAt: u.createdAt, lastSyncAt: u.lastSyncAt, isVerified: u.isVerified });
     }
 
     const activeDays = new Map<string, Set<string>>();

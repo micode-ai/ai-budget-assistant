@@ -9,7 +9,7 @@ import { useSubscriptionStore } from '@/stores/subscriptionStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
-import { openBilling } from '@/features/plans/openBilling';
+import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -42,8 +42,10 @@ export default function WelcomeScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const checkout = usePlanFunnel('plans_welcome', plans.length > 0);
+
   const handleUpgrade = async (priceEnvKey: string) => {
-    const result = await openBilling(
+    const result = await checkout(
       () => createCheckout(priceEnvKey),
       (url) => WebBrowser.openAuthSessionAsync(url, 'budget://subscription/success'),
     );

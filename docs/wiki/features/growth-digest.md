@@ -10,6 +10,7 @@ This is a plain-text weekly report sent to the ops Telegram channel. It covers s
 ## Key concepts
 - Signups and transactions compare the last 7 days with the 7 before. The activity lines do not: `users.last_sync_at` keeps only the latest activity, so they show users active in the last 7 days and users gone quiet (last seen 8-14 days ago).
 - Internal accounts are left out of every figure. They are the `ADMIN_EMAILS` list, read from `.env.production` on the box. This matches the admin Activation and Telemetry pages.
+- **Unconfirmed e-mails and subscriptions** ([ABA-1105](https://github.com/micode-ai/ai-budget-assistant/issues/1148)): how many of the week's sign-ups never entered the code, and how many are paying, in trial or past due. Only rows with a `stripe_subscription_id` count, since a tier an admin granted is not a customer.
 - Transactions are counted from `created_at` on `expenses` and `incomes`, excluding soft-deleted rows. They are split into three lines: **logged (not imported)**, **imported**, and **users who imported**. A row counts as imported when `source = 'import'`, or it has an `import_batch_id`, or it has an `external_ref`.
 
 ## Invariants
@@ -25,3 +26,4 @@ This is a plain-text weekly report sent to the ops Telegram channel. It covers s
 - ABA-740 added the digest.
 - [ABA-840](https://github.com/micode-ai/ai-budget-assistant/issues/878) split imported rows from the transactions total.
 - [ABA-1077](https://github.com/micode-ai/ai-budget-assistant/issues/1120) labelled the two activity figures, which had read as growth.
+- ABA-1105 added unconfirmed e-mails and subscriptions.

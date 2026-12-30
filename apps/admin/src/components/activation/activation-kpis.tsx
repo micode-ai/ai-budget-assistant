@@ -40,8 +40,8 @@ export function ActivationKpis({ s }: { s: ActivationSummary }) {
       <Stat
         label="Never activated"
         value={String(s.neverActivated)}
-        sub={`${s.neverReturned} never came back after day 1`}
-        hint="Signed up but never logged a transaction. Never came back = not seen more than 24 h after signup (Last Active), among signups at least a day old: they left on day one, before trying anything. The rest returned at least once and still logged nothing."
+        sub={`${s.neverVerified} never confirmed the e-mail · ${s.neverReturned} never came back after day 1`}
+        hint="Signed up but never logged a transaction. Never confirmed the e-mail = stuck at the code screen, so they never got into the app. Never came back = not seen more than 24 h after signup (Last Active), among signups at least a day old: they left on day one, before trying anything. The rest returned at least once and still logged nothing."
       />
     </div>
   );

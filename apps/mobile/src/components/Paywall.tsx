@@ -7,7 +7,7 @@ import { useStyles, type Theme } from '@/theme';
 import { getLegalUrls } from '@/constants/legal';
 import { fontFamilies } from '@/theme/typography';
 import { yearlyDiscountPercent } from '@/features/plans/planFeatures';
-import { openBilling } from '@/features/plans/openBilling';
+import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
 
 interface PaywallProps {
   feature: string;
@@ -33,8 +33,10 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
 
   const discount = plan ? yearlyDiscountPercent(plan) : null;
 
+  const checkout = usePlanFunnel('paywall', true);
+
   const handleUpgrade = (priceEnvKey: string) =>
-    openBilling(() => createCheckout(priceEnvKey), (url) => Linking.openURL(url));
+    checkout(() => createCheckout(priceEnvKey), (url) => Linking.openURL(url));
 
   return (
     <View style={styles.container}>

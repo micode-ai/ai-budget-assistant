@@ -75,4 +75,5 @@ insights were free before this and became Pro-only, which is a positioning chang
 ## History
 
 ABA-265/266 (shared paywall, tier gating) · ABA-314 (the P2002 upsert race) ·
-ABA-1103 (real discount, real plan bullets, visible checkout errors).
+ABA-1103 (real discount, real plan bullets, visible checkout errors) ·
+ABA-1105 (payment funnel events, see [web-telemetry](web-telemetry.md)).

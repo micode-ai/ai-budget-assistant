@@ -44,6 +44,13 @@ iPhone install card is shown, `completed` on a standalone iOS launch — the rat
 of the guide. `capture_suggestion` (ABA-682): `started` when the one-time faster-capture suggestion appears,
 `completed` when one of its options is chosen — see [faster-capture-suggestion](faster-capture-suggestion.md).
 
+**The payment funnel ([ABA-1105](https://github.com/micode-ai/ai-budget-assistant/issues/1148))** goes through `features/plans/usePlanFunnel.ts`. `paywall` (upgrade sheet),
+`plans_welcome` (after sign-up) and `plans_screen` (Manage Plan): `started` = plans shown, `completed` =
+a plan tapped, once per mount. `checkout`, per attempt: `completed` = the payment page opened,
+`failed` = it did not. **`checkout completed` is not a payment**; payments are read from
+`subscriptions` ([growth-digest](growth-digest.md)). Sign-up has no client events, because nothing is
+recorded before login: it is measured from `users` (admin Activation, `neverVerified`).
+
 **The native transport.** Events queue in memory and are persisted in MMKV (`telemetry-queue`) —
 debounced to one write per 2 s, and written synchronously on every flush and on background — so an
 app killed in the background sends them on the next launch. Entries read back from storage are
