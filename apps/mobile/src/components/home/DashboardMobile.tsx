@@ -6,6 +6,7 @@ import { NewBadgeModal } from '@/components/gamification/NewBadgeModal';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
 import { useHomeScreenData } from '@/hooks/useHomeScreenData';
 import { HomeHeroHeader } from '@/components/home/HomeHeroHeader';
+import { WidgetBoundary } from '@/components/home/WidgetBoundary';
 import { HomeQuickActionStrip } from '@/components/home/HomeQuickActionStrip';
 import { SafeToSpendSheet } from '@/components/home/SafeToSpendSheet';
 import { InvestmentCard, renderHomeWidget, type HomeWidgetContext } from '@/components/home/HomeWidgetSwitch';
@@ -192,7 +193,7 @@ export function DashboardMobile() {
         />
         {(() => {
           const investmentEl = currentAccountType === 'investment' && investmentSummary ? (
-            <InvestmentCard key="investment" ctx={widgetCtx} />
+            <WidgetBoundary key="investment"><InvestmentCard ctx={widgetCtx} /></WidgetBoundary>
           ) : null;
 
           // De-dupe at the render site: a duplicate key in the stored order

@@ -27,6 +27,10 @@ in-memory mock, `useBiometric` is a no-op. `expo-notifications`,
 `react-native-android-widget` and `expo-screen-orientation` are guarded by `Platform.OS === 'web'`
 or a platform file.
 
+**A red suite stops the deploy (ABA-1109).** `web-deploy.yml` calls `mobile-quality.yml` (lint, typecheck, unit
+tests) and its deploy job needs it, which adds about five minutes to every push, documentation included.
+`mobile-quality.yml` has no trigger on `development`: the deploy already runs it there.
+
 **Two containers, one reverse proxy.** `ai-budget-app-prod` serves the SPA at
 `app.ai-budget.pl` from `/opt/ai-budget-app/html`; `ai-budget-web-prod` serves the apex
 `ai-budget.pl` (marketing landing, blog, help) from `/opt/ai-budget-web/html`. Both sit behind the

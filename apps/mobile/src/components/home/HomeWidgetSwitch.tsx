@@ -10,6 +10,7 @@ import { DebtsCard } from './widgets/DebtsCard';
 import { WalletsSection } from './widgets/WalletsSection';
 import { ForYouCard } from './widgets/ForYouCard';
 
+import { WidgetBoundary } from './WidgetBoundary';
 import type { HomeWidgetContext } from './HomeWidgetContext';
 export type { HomeWidgetContext } from './HomeWidgetContext';
 
@@ -30,6 +31,12 @@ export { InvestmentCard };
  * (ABA — HomeWidgetSwitch regrowth fix) — add a new widget there, not here.
  */
 export function renderHomeWidget(key: WidgetKey, ctx: HomeWidgetContext) {
+  const card = homeWidget(key, ctx);
+  // `null` stays `null`: the callers skip it, so a hidden widget takes no slot.
+  return card ? <WidgetBoundary key={key}>{card}</WidgetBoundary> : null;
+}
+
+function homeWidget(key: WidgetKey, ctx: HomeWidgetContext) {
   const { widgetVisibility, monthlyBudgetSummary, widgetRefreshKey, currentAccountType, safeToSpendData, hasSafeToSpend } = ctx;
 
   switch (key) {

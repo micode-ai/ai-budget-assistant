@@ -1,6 +1,10 @@
 name: Mobile Quality Checks
 
+# web-deploy.yml calls this and deploys only when it is green. No `push: development` trigger here on
+# purpose: that push already runs it through the deploy.
 on:
+  workflow_call:
+  workflow_dispatch:
   pull_request:
     paths:
       - 'apps/mobile/**'
@@ -9,7 +13,7 @@ on:
       - 'package.json'
       - 'package-lock.json'
   push:
-    branches: [main, development]
+    branches: [main]
     paths:
       - 'apps/mobile/**'
       - 'packages/shared-types/**'

@@ -15,6 +15,7 @@ import { resolveMonthlyBudgetSegments } from '@/features/dashboard/monthlyBudget
 import { resolveMonthlyBudgetProjection } from '@/features/dashboard/monthlyBudgetProjection';
 import { shouldShowSafeToSpendRow } from '@/features/dashboard/safeToSpendRow';
 import type { HomeWidgetContext } from '@/components/home/HomeWidgetContext';
+import { WidgetBoundary } from '@/components/home/WidgetBoundary';
 import { AttentionPanel } from './AttentionPanel';
 import { fontFamilies } from '@/theme/typography';
 
@@ -140,7 +141,7 @@ export function FocusColumn({ ctx, onOpenSafeToSpend }: FocusColumnProps) {
   // self-resolving, so it empties itself, and a global toggle would let a
   // user hide an invitation that is waiting on them). Hiding every widget
   // must therefore not also hide a person waiting for an answer.
-  const attention = <AttentionPanel canEdit={ctx.canEdit} />;
+  const attention = <WidgetBoundary><AttentionPanel canEdit={ctx.canEdit} /></WidgetBoundary>;
 
   if (!showHero && !showIncomeExpenses && !showMonthlyBudget && !showWallets) {
     return (
@@ -155,23 +156,27 @@ export function FocusColumn({ ctx, onOpenSafeToSpend }: FocusColumnProps) {
     <View>
       {attention}
       {showHero && (
-        <NetProfitWidget
-          refreshKey={widgetRefreshKey}
-          showRangeChips
-          compact
-          safeToSpend={
-            showSafeToSpendRow
-              ? { data: safeToSpendData, hasEnoughData: hasSafeToSpend, onPress: onOpenSafeToSpend }
-              : undefined
-          }
-          dataReady={ctx.readiness?.transactions}
-        />
+        <WidgetBoundary>
+          <NetProfitWidget
+            refreshKey={widgetRefreshKey}
+            showRangeChips
+            compact
+            safeToSpend={
+              showSafeToSpendRow
+                ? { data: safeToSpendData, hasEnoughData: hasSafeToSpend, onPress: onOpenSafeToSpend }
+                : undefined
+            }
+            dataReady={ctx.readiness?.transactions}
+          />
+        </WidgetBoundary>
       )}
-      {showIncomeExpenses && <IncomeExpensesCard ctx={ctx} showCounts />}
+      {showIncomeExpenses && <WidgetBoundary><IncomeExpensesCard ctx={ctx} showCounts /></WidgetBoundary>}
       {showMonthlyBudget && (
-        <MonthlyBudgetCard ctx={ctx} segments={segments} projection={budgetProjection} />
+        <WidgetBoundary>
+          <MonthlyBudgetCard ctx={ctx} segments={segments} projection={budgetProjection} />
+        </WidgetBoundary>
       )}
-      {showWallets && <WalletsSection ctx={ctx} />}
+      {showWallets && <WidgetBoundary><WalletsSection ctx={ctx} /></WidgetBoundary>}
     </View>
   );
 }

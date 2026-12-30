@@ -10,8 +10,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # A red lint, typecheck or unit test stops the deploy, as in deploy.yml.
+  quality:
+    name: Quality
+    uses: ./.github/workflows/mobile-quality.yml
+
   deploy-web:
     name: Build & deploy static web app
+    needs: quality
     runs-on: ubuntu-latest
     environment: production
     env:

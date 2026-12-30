@@ -3,6 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { InvestmentCard, renderHomeWidget } from '@/components/home/HomeWidgetSwitch';
+import { WidgetBoundary } from '@/components/home/WidgetBoundary';
 import { FirstWeekCard } from '@/components/home/FirstWeekCard';
 import { BackupReminderCard } from '@/components/home/BackupReminderCard';
 import {
@@ -142,7 +143,7 @@ export function DashboardRail({
   const railKeys = [...new Set(widgetOrder)].filter((key) => !FOCUS_COLUMN_KEYS.has(key));
 
   const investmentEl =
-    currentAccountType === 'investment' && investmentSummary ? <InvestmentCard key="investment" ctx={ctx} /> : null;
+    currentAccountType === 'investment' && investmentSummary ? <WidgetBoundary key="investment"><InvestmentCard ctx={ctx} /></WidgetBoundary> : null;
 
   // Rendered exactly as `DashboardMobile` renders them: the one widget that
   // used to need a `{ desktop: true }` option here (`financialHealth`, whose

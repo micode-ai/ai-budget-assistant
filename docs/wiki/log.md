@@ -655,6 +655,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1105](https://github.com/micode-ai/ai-budget-assistant/issues/1148) — payment funnel events (plans shown, tapped, payment page opened), unconfirmed sign-ups in Activation, subscriptions in the weekly digest — `features/web-telemetry.md`, `features/growth-digest.md`, `admin-dashboard.md`.
 - 2026-12-30 · [ABA-1107](https://github.com/micode-ai/ai-budget-assistant/issues/1150) — an offline create is resent with its split, shares and, on web, everything else; web remembers unconfirmed deletes — `features/offline-first-sync.md`.
 - 2026-12-30 · [ABA-1108](https://github.com/micode-ai/ai-budget-assistant/issues/1151) — request limits in the app, OpenAI limits in the API; a failed session refresh no longer signs out — `features/web-data-loading.md`, `features/api-cross-cutting-utilities.md`.
+- 2026-12-30 · [ABA-1109](https://github.com/micode-ai/ai-budget-assistant/issues/1152) — the web deploy waits for the mobile checks; a crash stays inside its dashboard card — `features/web-build-and-hosting.md`, `features/client-error-reporting.md`.
 
 ## Queries
 

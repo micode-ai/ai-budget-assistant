@@ -47,6 +47,10 @@ navigation ref (which never re-renders `RootNavigator`) and stores `getCurrentRo
 module variable. By the time `ErrorBoundary.componentDidCatch` runs, the crash has already unmounted
 the navigator it would ask.
 
+**A dashboard card has its own boundary (ABA-1109).** `components/home/WidgetBoundary.tsx` wraps every card on
+phone and desktop: it reports like the root one, but only that card turns into "Error / Retry". A card added
+outside `renderHomeWidget` needs wrapping by hand.
+
 **A fatal global error waits up to 1.5 s for its report.** In a release build RN's own fatal handler
 kills the process, so calling it straight away would mean the one report we most need never leaves
 the device. A non-fatal error calls the previous handler immediately.
