@@ -234,7 +234,7 @@ See whether a utility bill went up because you used more or because the price ro
 
 - **Last Synced** — shows when your data was last synced with the server (e.g., "5 min ago" or "Never")
 - **Sync Now** — tap to manually trigger a data sync
-- **Waiting to sync** — if changes made offline have not uploaded for a while, a chip shows how many are waiting. Tap it to see what they are and to sync now. It disappears once everything is backed up.
+- **Waiting to sync** — if changes made offline have not uploaded for a while, a chip shows how many are waiting. Tap it to see what they are and to sync now. It disappears once everything is backed up. A red chip means the server did not accept some entries: they stay on your phone. Open the entry and correct it, or tap the chip to try again.
 
 > **Note:** The app works offline. Your data saves to your device and automatically syncs when you're back online. Use **Sync Now** to force an immediate sync.
 

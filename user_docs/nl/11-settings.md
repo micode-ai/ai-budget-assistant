@@ -234,7 +234,7 @@ Zie of een energierekening hoger werd doordat je meer verbruikte of doordat de p
 
 - **Laatst gesynchroniseerd** — toont wanneer je gegevens voor het laatst met de server zijn gesynchroniseerd (bijv. "5 min geleden" of "Nooit")
 - **Nu synchroniseren** — tik om handmatig een gegevenssynchronisatie te starten
-- **Wacht op synchronisatie** — als offline gemaakte wijzigingen een tijd niet zijn geüpload, toont een label hoeveel er wachten. Tik erop voor details en om direct te synchroniseren. Het verdwijnt zodra alles is veiliggesteld.
+- **Wacht op synchronisatie** — als offline gemaakte wijzigingen een tijd niet zijn geüpload, toont een label hoeveel er wachten. Tik erop voor details en om direct te synchroniseren. Het verdwijnt zodra alles is veiliggesteld. Een rood label betekent dat de server sommige items niet heeft geaccepteerd: ze blijven op je telefoon. Open het item en verbeter het, of tik op het label om het opnieuw te proberen.
 
 > **Opmerking:** De app werkt offline. Je gegevens worden op je apparaat opgeslagen en automatisch gesynchroniseerd zodra je weer online bent. Gebruik **Nu synchroniseren** om een onmiddellijke synchronisatie te forceren.
 

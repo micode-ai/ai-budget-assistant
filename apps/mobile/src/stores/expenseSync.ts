@@ -18,6 +18,7 @@ import {
   setExpenseServerId,
   getReceiptImageFromDb,
   loadPendingExpenseDeleteIds,
+  loadExpenseSyncState,
   loadUnsentExpenses,
   markExpenseDeleteSynced,
 } from '@/db/expenseRepository';
@@ -47,7 +48,8 @@ import { drainEntityQueue } from './entityQueue';
 import { encryptionSource, withSealedValues } from '@/services/encryptedWrite';
 import { parseServerLocation } from '@/utils/location';
 import { useAccountStore } from './accountStore';
-import { isRetriableSyncError as isRetriable, unsentOutsideStore } from './syncRetry';
+import { FIRST_PUSH_MS, isRetriableSyncError as isRetriable, unsentOutsideStore } from './syncRetry';
+import { changedDuringPush, protectedRowIds, settlePush, keepUnsentInMemory, truncatedBefore, type RowSyncState } from './pullProtection';
 import { useCategoryStore } from './categoryStore';
 import { useProjectStore } from './projectStore';
 import { createAccountScopedInflight } from './accountScopedInflight';
@@ -246,6 +248,8 @@ export async function syncPendingExpenseDeletes(): Promise<void> {
 export async function syncPendingExpenses(
   _set: StoreSet,
   get: StoreGet,
+  /** Also resend rows the server refused before: only when the user asked for a sync. */
+  opts?: { retryRefused?: boolean },
 ): Promise<void> {
   // Tags and projects first: a pending expense may name one the server does not have yet.
   const currentAccountId = useAccountStore.getState().currentAccountId;
@@ -253,11 +257,14 @@ export async function syncPendingExpenses(
 
   const inStore = get().expenses;
   const pending = [
-    ...inStore.filter((e) => e.syncStatus === 'pending' && !e.isDeleted),
-    ...(await unsentOutsideStore(inStore, loadUnsentExpenses)),
+    ...inStore.filter(
+      (e) => (e.syncStatus === 'pending' || (opts?.retryRefused && e.syncStatus === 'error')) && !e.isDeleted,
+    ),
+    ...(await unsentOutsideStore(inStore, (before) => loadUnsentExpenses(before, opts?.retryRefused))),
   ];
 
   for (const expense of pending) {
+    let status: 'synced' | 'error' = 'synced';
     try {
       const localTags = await getTagsForExpense(expense.id);
       const localProjectId = await getProjectIdForExpense(expense.id);
@@ -289,6 +296,11 @@ export async function syncPendingExpenses(
           { background: true },
         );
 
+      // On a row the server already has, an empty field was cleared: `undefined` would leave the old
+      // value there, and the next pull would bring it back. Encrypted values travel in the payload.
+      const orCleared = <T,>(v: T | null | undefined): T | null | undefined =>
+        v ?? (expense.serverId && !encryptedPayload ? null : undefined);
+
       const created = await api.createExpense({
         localId: expense.localId || expense.id,
         amount: encPayload.amount,
@@ -299,9 +311,9 @@ export async function syncPendingExpenses(
         depositAmount: expense.depositAmount,
         tipAmount: expense.tipAmount,
         currencyCode: expense.currencyCode,
-        description: encPayload.description,
-        notes: encPayload.notes,
-        merchant: encPayload.merchant,
+        description: orCleared(encPayload.description),
+        notes: orCleared(encPayload.notes),
+        merchant: orCleared(encPayload.merchant),
         // For E2EE accounts the encrypted plaintext comes back zeroed (numbers) /
         // nulled (strings) — use encPayload values directly, never fall back to the
         // plaintext name (that would leak an encrypted field).
@@ -311,7 +323,7 @@ export async function syncPendingExpenses(
               lng: (encPayload.locationLng as number | undefined) ?? expense.location.lng,
               name: (encPayload.locationName as string | null | undefined) ?? undefined,
             }
-          : undefined,
+          : orCleared(undefined),
         categoryId: expense.categoryId || undefined,
         tagIds: localTags.length > 0 ? localTags.map((t) => t.id) : undefined,
         projectId: localProjectId || undefined,
@@ -319,11 +331,13 @@ export async function syncPendingExpenses(
           expense.date instanceof Date
             ? expense.date.toISOString()
             : String(expense.date),
+        time: orCleared(expense.time),
         source: expense.source,
-        worthIt: expense.worthIt ?? undefined,
-        paymentMethod: expense.paymentMethod ?? undefined,
-        paymentCard: expense.paymentCard ?? undefined,
-        isCleared: expense.isCleared || undefined,
+        worthIt: orCleared(expense.worthIt),
+        paymentMethod: orCleared(expense.paymentMethod),
+        paymentCard: orCleared(expense.paymentCard),
+        isCleared: expense.isCleared ?? undefined,
+        paidByUserId: expense.paidByUserId ?? undefined,
         isPrivate: expense.isPrivate,
         privateUntil: expense.privateUntil,
         isDebt: expense.isDebt || undefined,
@@ -365,20 +379,24 @@ export async function syncPendingExpenses(
     } catch (e) {
       // Only an acknowledged push marks the row synced (ABA-749): marking it on any
       // error meant an expense whose create failed was never retried and never
-      // reached the server. A refusal (4xx) will not change on retry, so that row
-      // is let go, as before — loudly now.
+      // reached the server. A refusal (4xx) will not change on a silent retry, so the
+      // row becomes `error`: the sync chip shows it and "Sync now" resends it. Marking
+      // it synced made the next pull delete it, the server not having it (ABA-1102).
       if (isRetriable(e)) {
         console.warn('[expenseSync] expense push deferred (offline?):', e instanceof Error ? e.message : String(e));
         continue;
       }
       console.warn('[expenseSync] expense push refused by the server:', e instanceof Error ? e.message : String(e));
+      status = 'error';
     }
+    // Edited or deleted while this push was in flight: that change still has to go.
+    if (changedDuringPush(expense, inStore, get().expenses)) continue;
     _set((state) => ({
       expenses: state.expenses.map((e) =>
-        e.id === expense.id ? { ...e, syncStatus: 'synced' as SyncStatus } : e,
+        e.id === expense.id ? { ...e, syncStatus: status as SyncStatus } : e,
       ),
     }));
-    updateExpenseInDb(expense.id, {}, new Date(), 'synced').catch(() => {});
+    await updateExpenseInDb(expense.id, {}, new Date(), status).catch(() => {});
   }
 
   // After the creates: a delete of a row whose create is still in flight must not
@@ -404,6 +422,17 @@ export function pullAndMergeExpenses(
   return _loadExpensesInflight(useAccountStore.getState().currentAccountId, () =>
     _doPullAndMerge(set, get, opts),
   );
+}
+
+/** The account's sync markers; when they cannot be read, those of the rows already loaded. */
+async function readSyncState(accountId: string, loaded: Expense[]): Promise<RowSyncState[]> {
+  if (Platform.OS === 'web') return [];
+  try {
+    return await loadExpenseSyncState(accountId);
+  } catch (e) {
+    console.warn('[expenseSync] sync state unreadable:', e instanceof Error ? e.message : String(e));
+    return loaded.map((r) => ({ id: r.id, syncStatus: r.syncStatus, updatedAt: new Date(r.updatedAt).getTime() }));
+  }
 }
 
 async function _doPullAndMerge(
@@ -465,26 +494,25 @@ async function _doPullAndMerge(
     if (recent && !opts?.force && stampIsOurs) return;
 
     // 2. Sync pending local → server
-    syncPendingExpenses(set, get);
+    //    Awaited (bounded): a list requested beside the push still held the old values.
+    await settlePush(
+      syncPendingExpenses(set, get, { retryRefused: opts?.force }),
+      () => useAccountStore.getState().currentAccountId !== accountId,
+    );
+    if (useAccountStore.getState().currentAccountId !== accountId) return;
+    const stateBefore = await readSyncState(accountId, localExpenses);
 
     // 3. Pull from server → local
     try {
       const serverResult = await api.getExpenses();
       if (useAccountStore.getState().currentAccountId !== accountId) return;
-      // A delete the server has not acknowledged yet wins over the server's copy:
-      // without this the pull re-inserted an expense the user deleted offline (ABA-749).
-      // Best effort: an unreadable list must not cost the whole pull.
-      let pendingDeleteIds = new Set<string>();
-      if (Platform.OS !== 'web') {
-        try {
-          pendingDeleteIds = new Set(await loadPendingExpenseDeleteIds(accountId));
-        } catch (e) {
-          console.warn('[expenseSync] pending deletes unreadable:', e instanceof Error ? e.message : String(e));
-        }
-      }
+      // An edit or a delete the server has not acknowledged wins over the server's copy
+      // (ABA-749 for deletes, ABA-1102 for edits).
+      const unsent = protectedRowIds(stateBefore, await readSyncState(accountId, []));
       const serverExpenses = serverResult.data.filter(
-        (se: any) => !pendingDeleteIds.has(se.clientId || se.id),
+        (se: any) => !unsent.has(se.clientId || se.id),
       );
+      const cutOffAt = truncatedBefore(serverResult);
 
       // ── PHASE A: build local lookup + dedup category/project maps ──
       const localById = new Map<string, Expense>();
@@ -673,6 +701,8 @@ async function _doPullAndMerge(
         serverExpenses.map((se: any) => se.clientId || se.id),
       );
       const pendingProjects = await getPendingEntityIds('project');
+      // Read again: a large encrypted account decrypts for seconds, long enough for an edit.
+      const keep = protectedRowIds(stateBefore, await readSyncState(accountId, []));
       await withTransaction(async () => {
         for (const c of categoryUpserts.values()) {
           try { await upsertCategory(c); } catch { /* skip */ }
@@ -686,12 +716,14 @@ async function _doPullAndMerge(
           } catch { /* skip */ }
         }
         for (const e of builtExpenses) {
+          if (keep.has(e.id)) continue;
           await upsertExpense(e);
           if (e.isPrivate && isHiddenExpense(e, currentUserId())) await scrubHiddenExpense(e.id);
         }
         for (let i = 0; i < serverExpenses.length; i++) {
           const se = serverExpenses[i];
           const expense = builtExpenses[i];
+          if (keep.has(expense.id)) continue;
 
           if (se.items && Array.isArray(se.items) && se.items.length > 0) {
             const localItems = await loadItemsByExpenseId(expense.id);
@@ -816,7 +848,16 @@ async function _doPullAndMerge(
         }
         // Soft-delete locals that the server no longer returns
         for (const local of localExpenses) {
-          if (local.syncStatus === 'synced' && !serverIdSet.has(local.id)) {
+          if (local.syncStatus !== 'synced' || serverIdSet.has(local.id) || keep.has(local.id)) continue;
+          // Past the end of a capped list: its absence says nothing.
+          if (cutOffAt !== null && new Date(local.date).getTime() <= cutOffAt) continue;
+          if (!local.serverId) {
+            // `addExpense` stores the row as synced while its first push runs, so a row with no
+            // server id was never acknowledged: the app was closed mid-push. Send it again.
+            if (Date.now() - new Date(local.updatedAt).getTime() > FIRST_PUSH_MS) {
+              await updateExpenseInDb(local.id, {}, new Date(local.updatedAt), 'pending');
+            }
+          } else {
             // Already gone on the server: nothing to resend.
             await softDeleteExpenseInDb(local.id, new Date(), 'synced');
           }
@@ -872,8 +913,15 @@ async function _doPullAndMerge(
       await attachChildLinks(merged, accountId);
 
       // Web (no real SQLite): fall back to freshly-built server rows.
+      // Its unsent rows live only in the store, so they are carried over.
       const finalExpenses =
-        merged.length > 0 ? merged : builtExpenses.filter((e) => !e.isDeleted);
+        merged.length > 0
+          ? merged
+          : keepUnsentInMemory(
+              builtExpenses.filter((e) => !e.isDeleted && !keep.has(e.id)),
+              Platform.OS === 'web' ? get().expenses.filter((e) => e.accountId === accountId && !e.isDeleted) : [],
+              (e) => e.syncStatus !== 'synced' || !e.serverId,
+            );
 
       set({ expenses: finalExpenses, lastPullAt: Date.now(), lastPullAccountId: accountId });
       builtExpenses.forEach((e, i) => noteReadable('expense', e.id, decryptedAll[i]));

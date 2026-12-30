@@ -2502,7 +2502,7 @@ Descubre si una factura de suministros subió porque consumiste más o porque su
 
 - **Ultima sincronizacion** — muestra cuando se sincronizaron tus datos por ultima vez con el servidor (por ejemplo, "Hace 5 min" o "Nunca")
 - **Sincronizar ahora** — toca para activar manualmente una sincronizacion de datos
-- **Pendiente de sincronizar** — si los cambios hechos sin conexión no se han subido durante un tiempo, un indicador muestra cuántos esperan. Tócalo para ver cuáles son y sincronizar ahora. Desaparece cuando todo está respaldado.
+- **Pendiente de sincronizar** — si los cambios hechos sin conexión no se han subido durante un tiempo, un indicador muestra cuántos esperan. Tócalo para ver cuáles son y sincronizar ahora. Desaparece cuando todo está respaldado. Si el indicador es rojo, el servidor no ha aceptado algunos registros: se quedan en tu teléfono. Abre el registro y corrígelo, o toca el indicador para volver a intentarlo.
 
 > **Nota:** La aplicacion funciona sin conexion. Tus datos se guardan en tu dispositivo y se sincronizan automaticamente cuando vuelves a estar en linea. Usa **Sincronizar ahora** para forzar una sincronizacion inmediata.
 

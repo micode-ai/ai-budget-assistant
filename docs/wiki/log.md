@@ -649,6 +649,7 @@ Newest last within each section.
 - 2026-12-28 · [ABA-1079](https://github.com/micode-ai/ai-budget-assistant/issues/1122) — the app was absent from German Play searches; the listing now uses the words people type, and the default listing had kept an older German text than the custom one · features/marketing-site.md
 - 2026-12-29 · [ABA-1081](https://github.com/micode-ai/ai-budget-assistant/issues/1124) — the expense edit form is one draft until Save, with children, pet, car and project in one Concerns block; online links are saved after the expense update because a reading is priced from the stored amount — `features/expense-detail-editing.md`.
 - 2026-12-29 · [ABA-1082](https://github.com/micode-ai/ai-budget-assistant/issues/1125) — the expense create form uses the edit form's parts and can name a pet, a car and a reading, saved once the expense reaches the server; the place picker became a sheet because a desktop dialog covered its route — `features/expense-detail-editing.md`.
+- 2026-12-30 · [ABA-1102](https://github.com/micode-ai/ai-budget-assistant/issues/1145) — a pull could delete or overwrite offline changes (refused rows, unsent edits, an app closed mid-push, the 10,000-row cap); the rules now live in `stores/pullProtection.ts` — `features/offline-first-sync.md`.
 
 ## Queries
 

@@ -2529,7 +2529,7 @@ Descubra se uma conta de consumo subiu porque você consumiu mais ou porque o pr
 
 - **Última sincronização** — mostra quando seus dados foram sincronizados com o servidor pela última vez (por exemplo, “há 5 min” ou “Nunca”)
 - **Sincronizar agora** — toque para iniciar a sincronização manualmente
-- **Aguardando sincronização** — se alterações feitas sem conexão ainda não foram enviadas há algum tempo, um indicador mostra quantas estão esperando. Toque nele para ver quais são e sincronizar na hora. Ele some assim que tudo estiver salvo no servidor.
+- **Aguardando sincronização** — se alterações feitas sem conexão ainda não foram enviadas há algum tempo, um indicador mostra quantas estão esperando. Toque nele para ver quais são e sincronizar na hora. Ele some assim que tudo estiver salvo no servidor. Um indicador vermelho significa que o servidor não aceitou alguns registros: eles ficam no seu celular. Abra o registro e corrija, ou toque no indicador para tentar de novo.
 
 > **Observação:** O app funciona sem internet. Seus dados ficam salvos no aparelho e são sincronizados automaticamente quando você voltar a ficar online. Use **Sincronizar agora** para forçar uma sincronização imediata.
 

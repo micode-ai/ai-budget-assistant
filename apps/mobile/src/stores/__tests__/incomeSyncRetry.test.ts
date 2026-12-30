@@ -1,7 +1,7 @@
 /**
  * ABA-754 — the income offline retry, the mirror of ABA-749's expense one.
- * - A push marks the row synced only when the server acknowledged it (or refused
- *   it with a 4xx); a transport failure, 5xx or 429 leaves it pending.
+ * - A push marks the row synced only when the server acknowledged it; a 4xx refusal
+ *   marks it `error` (ABA-1102); a transport failure, 5xx or 429 leaves it pending.
  * - A delete made offline stays pending in SQLite and is resent until the server
  *   confirms it (or no longer has the income); the pull does not re-insert it.
  */
@@ -14,6 +14,8 @@ jest.mock('@/db/incomeRepository', () => ({
   updateIncomeInDb: jest.fn().mockResolvedValue(undefined),
   softDeleteIncomeInDb: jest.fn().mockResolvedValue(undefined),
   setIncomeChildBenefit: jest.fn().mockResolvedValue(undefined),
+  loadIncomeSyncState: jest.fn().mockResolvedValue([]),
+  loadUnsentIncomes: jest.fn().mockResolvedValue([]),
   loadPendingIncomeDeleteIds: jest.fn().mockResolvedValue([]),
   markIncomeDeleteSynced: jest.fn().mockResolvedValue(undefined),
 }));
@@ -127,14 +129,33 @@ describe('syncPendingIncomes — a push is synced only when acknowledged', () =>
     expect(useIncomeStore.getState().incomes[0].syncStatus).toBe('pending');
   });
 
-  it('lets a 4xx refusal go, since no retry would change it', async () => {
+  it('marks a 4xx refusal as failed, not synced: a pull would delete it', async () => {
     mockApi.createIncome.mockRejectedValueOnce(httpError(400));
     useIncomeStore.setState({ incomes: [pendingIncome()] });
 
     await useIncomeStore.getState().syncPendingIncomes();
 
+    expect(useIncomeStore.getState().incomes[0].syncStatus).toBe('error');
+    expect(mockRepo.updateIncomeInDb).toHaveBeenCalledWith('inc-1', {}, expect.any(Date), 'error');
+
+    await useIncomeStore.getState().syncPendingIncomes({ retryRefused: true });
     expect(useIncomeStore.getState().incomes[0].syncStatus).toBe('synced');
-    expect(mockRepo.updateIncomeInDb).toHaveBeenCalledWith('inc-1', {}, expect.any(Date), 'synced');
+  });
+
+  it('never sends the income of a transfer: the transfer creates it on the server', async () => {
+    useIncomeStore.setState({ incomes: [pendingIncome({ id: 'transfer-income-t1' })] });
+
+    await useIncomeStore.getState().syncPendingIncomes({ retryRefused: true });
+
+    expect(mockApi.createIncome).not.toHaveBeenCalled();
+  });
+
+  it('sends a cleared note as null on a row the server has, and leaves it out on a new one', async () => {
+    useIncomeStore.setState({ incomes: [pendingIncome({ serverId: 'srv-1' }), pendingIncome({ id: 'inc-2' })] });
+
+    await useIncomeStore.getState().syncPendingIncomes();
+
+    expect(mockApi.createIncome.mock.calls.map(([b]) => (b as any).notes)).toEqual([null, undefined]);
   });
 
   it('marks an acknowledged push synced', async () => {
@@ -201,7 +222,7 @@ describe('deleteIncome', () => {
 
 describe('the pull and pending deletes', () => {
   it('does not re-insert an income whose delete has not reached the server', async () => {
-    mockRepo.loadPendingIncomeDeleteIds.mockResolvedValue(['inc-del']);
+    mockRepo.loadIncomeSyncState.mockResolvedValue([{ id: 'inc-del', syncStatus: 'pending', updatedAt: 1 }]);
     mockApi.getIncomes.mockResolvedValueOnce({
       data: [
         { id: 'srv-del', clientId: 'inc-del', accountId: 'acc-1', amount: 5, currencyCode: 'PLN', date: '2026-01-01', createdAt: '2026-01-01', updatedAt: '2026-01-01' },
@@ -213,7 +234,34 @@ describe('the pull and pending deletes', () => {
 
     const upserted = mockRepo.upsertIncome.mock.calls.map((c) => (c[0] as { id: string }).id);
     expect(upserted).toEqual(['inc-keep']);
-    mockRepo.loadPendingIncomeDeleteIds.mockResolvedValue([]);
+    mockRepo.loadIncomeSyncState.mockResolvedValue([]);
+  });
+
+  it('keeps an edit the server does not have yet, instead of the server copy', async () => {
+    mockRepo.loadIncomeSyncState.mockResolvedValue([{ id: 'inc-1', syncStatus: 'pending', updatedAt: 1 }]);
+    mockApi.getIncomes.mockResolvedValueOnce({
+      data: [{ id: 'srv-1', clientId: 'inc-1', accountId: 'acc-1', amount: 5, currencyCode: 'PLN', date: '2026-01-01', createdAt: '2026-01-01', updatedAt: '2026-01-01' }],
+    } as never);
+
+    await useIncomeStore.getState().loadIncomes({ force: true });
+
+    expect(mockRepo.upsertIncome).not.toHaveBeenCalled();
+    mockRepo.loadIncomeSyncState.mockResolvedValue([]);
+  });
+
+  it('does not delete rows past the end of a capped list', async () => {
+    mockRepo.loadAllIncomes.mockResolvedValueOnce([
+      pendingIncome({ id: 'older', syncStatus: 'synced', date: new Date('2020-01-01') }),
+      pendingIncome({ id: 'gone', syncStatus: 'synced', date: new Date('2026-02-01') }),
+    ]);
+    mockApi.getIncomes.mockResolvedValueOnce({
+      data: [{ id: 's', clientId: 'c', accountId: 'acc-1', amount: 5, currencyCode: 'PLN', date: '2026-01-01', createdAt: '2026-01-01', updatedAt: '2026-01-01' }],
+      pagination: { total: 2 },
+    } as never);
+
+    await useIncomeStore.getState().loadIncomes({ force: true });
+
+    expect(mockRepo.softDeleteIncomeInDb.mock.calls.map((c) => c[0])).toEqual(['gone']);
   });
 
   it('marks a row the server no longer returns as an already-synced delete', async () => {

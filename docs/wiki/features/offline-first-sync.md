@@ -57,8 +57,8 @@ hydrate cycle in the background.
 
 **An expense is `synced` only when the server acknowledged it (ABA-749).** `syncPendingExpenses`
 used to mark the row synced on any error, so an expense whose create failed never reached the
-server. Now a transport failure, timeout, 429 or 5xx leaves it `pending`; only a 4xx refusal (which
-no retry would change) lets it go. A row the server never acknowledged (no `serverId`) resends its
+server. Now a transport failure, timeout, 401, 429 or 5xx leaves it `pending`; any other 4xx refusal makes it
+`error` (ABA-1102, below). A row the server never acknowledged (no `serverId`) resends its
 receipt lines with it, and the API writes lines on the upsert's update branch only when the row has
 none — the first push may have landed with only its response lost.
 
@@ -73,6 +73,34 @@ an acknowledged push (the retry test is the shared `stores/syncRetry.ts`), and `
 (`stores/incomeSync.ts`) resends pending income deletes at the end of every pass, the pull skipping
 them, with its own baseline migration (`income_pending_deletes_baseline`). A transfer's linked income
 is soft-deleted as already `synced`: the server deletes it with the transfer, whose own queue retries.
+
+**A pull never overwrites or deletes a row the server does not have in its current form (ABA-1102).**
+`stores/pullProtection.ts` holds the rules for expenses and incomes alike:
+
+- The push is awaited before the list is requested, at most 10 seconds (`settlePush`), and the wait
+  ends on an account switch. A list requested beside the push still holds the old values.
+- `protectedRowIds` compares the rows' sync markers read before the request with those read at the
+  merge: a row that is not `synced`, or was written in between, is skipped with its lines, splits and tags.
+- **A refused row is `error`, never `synced`.** The next pull deletes a `synced` row the server does not
+  list, so marking a refusal synced lost it. The chip shows `error` rows; only a forced load resends
+  them (`retryRefused`), and an edit makes the row `pending` again.
+- **A `synced` expense with no `serverId` was never acknowledged**: `addExpense` stores the row as synced
+  while its first push runs. Absent from the list, it goes back to `pending` instead of being deleted.
+- The list is capped, newest first. When `pagination.total` exceeds the rows returned, a local row at or
+  before the oldest returned date is not deleted (`truncatedBefore`).
+- An answer to a push settles the row only if it was not edited or deleted meanwhile
+  (`changedDuringPush`); `updateExpenseInDb` / `updateIncomeInDb` never touch a deleted row.
+- On web the store is the only copy, so unsent rows are carried over the server's list (`keepUnsentInMemory`).
+
+**A resend says what was cleared (ABA-1102).** For a row with a `serverId` an empty field goes as `null`:
+`undefined` left the old value on the server, and the pull restored it. A new column a user can clear
+belongs in both retry payloads. The API defaults the payer on the create branch only.
+
+**A successful online edit is marked `synced`** when it was the row's only unsent change. Left pending,
+the whole row was sent again later, over newer changes from another device.
+
+**The income of a counted transfer (`transfer-income-…`) is never pushed or protected.** The server creates
+it with the transfer and refuses it on `POST /incomes`, whose `localId` must be a UUID.
 
 **A failed push while offline is logged with `console.warn`, never `console.error`.** It is an
 *expected* outcome: the row stays `pending` and re-syncs later. RN's dev LogBox renders any
@@ -151,8 +179,12 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
 
 - `pullChanges`' merge writes `categoryId: serverCategoryId || localExpense?.categoryId`, so
   clearing a category on another device never propagates — the fallback keeps the local value.
-- The queue is pumped by specific screens rather than a connectivity listener, so a queued write can
-  wait for the next visit to the right screen (documented for account transfers in particular).
+- `useTransferQueueAutoFlush` pushes transfers, expenses and incomes when the connection returns or the app
+  comes to the foreground; the other queues still wait for their screen.
+- Category splits and trip shares of an expense created offline are not resent.
+- On web, a failed create resends without its tags, project and receipt lines (they are read from SQLite), and
+  an offline delete is undone by the next pull: nothing remembers it.
+- `http-client.ts` has no request timeout, so a stalled connection holds a load until the platform gives up.
 
 - On web a failed tag or project write is logged and not retried.
 - A queued tag or project change that fails with 500 is dropped after ten drains (a rename onto a taken name is the usual cause).
@@ -164,4 +196,4 @@ The pure rule is `features/syncStatus/pendingSyncSummary.ts`. Tap offers "Sync n
 
 ABA-152 (parallel batches of 10) · ABA-157 (warn, not error) · ABA-356 (the first real test
 coverage for the handlers) · ABA-423 (budget/category changes reject instead of silently
-succeeding) · ABA-468 (the 990-line service split into per-entity handler files) · ABA-708 (account scoping on relation and line-item writes) · ABA-722 (pending-sync chip) · ABA-749 (expense push and delete retry) · [ABA-754](https://github.com/micode-ai/ai-budget-assistant/issues/792) (the same for incomes).
+succeeding) · ABA-468 (the 990-line service split into per-entity handler files) · ABA-708 (account scoping on relation and line-item writes) · ABA-722 (pending-sync chip) · ABA-749 (expense push and delete retry) · [ABA-754](https://github.com/micode-ai/ai-budget-assistant/issues/792) (the same for incomes) · [ABA-1102](https://github.com/micode-ai/ai-budget-assistant/issues/1145) (pull protection, refused rows, cleared fields).

@@ -234,7 +234,7 @@ Perceba se uma fatura de serviços subiu porque consumiu mais ou porque o preço
 
 - **Última sincronização** — mostra quando os dados foram sincronizados com o servidor pela última vez (por exemplo, «há 5 min» ou «Nunca»)
 - **Sincronizar agora** — toque para iniciar manualmente a sincronização
-- **A aguardar sincronização** — se as alterações feitas sem ligação ainda não tiverem sido enviadas há algum tempo, um indicador mostra quantas estão em espera. Toque nele para ver quais são e sincronizar de imediato. Desaparece assim que tudo estiver salvaguardado.
+- **A aguardar sincronização** — se as alterações feitas sem ligação ainda não tiverem sido enviadas há algum tempo, um indicador mostra quantas estão em espera. Toque nele para ver quais são e sincronizar de imediato. Desaparece assim que tudo estiver salvaguardado. Um indicador vermelho significa que o servidor não aceitou alguns registos: ficam no seu telemóvel. Abra o registo e corrija-o, ou toque no indicador para tentar de novo.
 
 > **Nota:** A aplicação funciona sem ligação à internet. Os dados ficam guardados no dispositivo e são sincronizados automaticamente quando voltar a estar online. Use **Sincronizar agora** para forçar uma sincronização imediata.
 

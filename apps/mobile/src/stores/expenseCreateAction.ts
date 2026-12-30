@@ -3,6 +3,7 @@
  */
 import type { Expense, ExpenseItem, SyncStatus, CreateExpenseDto } from '@budget/shared-types';
 import { generateUUID } from '@budget/shared-utils';
+import { changedDuringPush } from './pullProtection';
 import { insertExpense, updateExpenseInDb, setExpenseServerId, softDeleteExpenseInDb, saveReceiptImageLocally } from '@/db/expenseRepository';
 import { saveReceiptPartsLocally } from '@/db/receiptPartsRepository';
 import { buildReceiptImageFields } from '@/features/receipt/receiptParts';
@@ -205,7 +206,10 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
         locationLng: newExpense.location?.lng,
       }, accountId, { patient: true }).then(({ payload: encPayload, encryptedPayload, encryptionKeyVersion }) => {
         // Not before: the unlock question may stay open, and a row stored as synced is never resent.
-        updateExpenseInDb(id, {}, new Date(), 'synced').catch(() => {});
+        // Not after an edit either: this push carries the values from before it.
+        if (!changedDuringPush(newExpense, [newExpense], get().expenses)) {
+          updateExpenseInDb(id, {}, new Date(), 'synced').catch(() => {});
+        }
         const body: CreateBody = {
           localId: id,
           amount: encPayload.amount,

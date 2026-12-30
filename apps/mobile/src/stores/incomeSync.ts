@@ -8,9 +8,22 @@
  * server no longer has it, which is the same outcome.
  */
 import { Platform } from 'react-native';
-import { loadPendingIncomeDeleteIds, markIncomeDeleteSynced } from '@/db/incomeRepository';
+import type { Income } from '@budget/shared-types';
+import { loadIncomeSyncState, loadPendingIncomeDeleteIds, markIncomeDeleteSynced } from '@/db/incomeRepository';
 import { api } from '@/services/api';
 import { useAccountStore } from './accountStore';
+import { isTransferIncomeId, type RowSyncState } from './pullProtection';
+
+/** The account's sync markers; when they cannot be read, those of the rows already loaded. */
+export async function readIncomeSyncState(accountId: string, loaded: Income[]): Promise<RowSyncState[]> {
+  if (Platform.OS === 'web') return [];
+  try {
+    return (await loadIncomeSyncState(accountId)).filter((r) => !isTransferIncomeId(r.id));
+  } catch (e) {
+    console.warn('[incomeSync] sync state unreadable:', e instanceof Error ? e.message : String(e));
+    return loaded.map((r) => ({ id: r.id, syncStatus: r.syncStatus, updatedAt: new Date(r.updatedAt).getTime() }));
+  }
+}
 
 /** Bounded per pass, newest first, as for expenses. */
 const PENDING_DELETES_PER_SYNC = 20;

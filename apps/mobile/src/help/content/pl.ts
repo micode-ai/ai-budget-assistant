@@ -2504,7 +2504,7 @@ Sprawdź, czy rachunek za media wzrósł, bo zużyłeś więcej, czy dlatego, ż
 
 - **Ostatnia synchronizacja** — pokazuje, kiedy dane zostaly ostatnio zsynchronizowane z serwerem (np. "5 min temu" lub "Nigdy")
 - **Synchronizuj teraz** — dotknij, aby recznie wywolac synchronizacje danych
-- **Czeka na synchronizację** — jeśli zmiany wprowadzone offline od dłuższego czasu nie zostały wysłane, znacznik pokazuje, ile ich czeka. Dotknij go, aby zobaczyć szczegóły i zsynchronizować od razu. Znika, gdy wszystko jest zapisane na serwerze.
+- **Czeka na synchronizację** — jeśli zmiany wprowadzone offline od dłuższego czasu nie zostały wysłane, znacznik pokazuje, ile ich czeka. Dotknij go, aby zobaczyć szczegóły i zsynchronizować od razu. Znika, gdy wszystko jest zapisane na serwerze. Czerwony znacznik oznacza, że serwer nie przyjął niektórych wpisów: zostają one na telefonie. Otwórz wpis i popraw go albo dotknij znacznika, aby spróbować ponownie.
 
 > **Uwaga:** Aplikacja dziala offline. Dane zapisuja sie na urzadzeniu i synchronizuja automatycznie po przywroceniu polaczenia. Uzyj **Synchronizuj teraz**, aby wymusic natychmiastowa synchronizacje.
 

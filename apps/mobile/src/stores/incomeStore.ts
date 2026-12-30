@@ -12,12 +12,12 @@ import {
   updateIncomeInDb,
   softDeleteIncomeInDb,
   setIncomeChildBenefit,
-  loadPendingIncomeDeleteIds,
   loadUnsentIncomes,
   markIncomeDeleteSynced,
 } from '@/db/incomeRepository';
-import { syncPendingIncomeDeletes } from './incomeSync';
+import { readIncomeSyncState, syncPendingIncomeDeletes } from './incomeSync';
 import { isRetriableSyncError, unsentOutsideStore } from './syncRetry';
+import { changedDuringPush, isTransferIncomeId, keepUnsentInMemory, protectedRowIds, settlePush, truncatedBefore } from './pullProtection';
 import { insertIncomeTag, getTagsForIncome } from '@/db/tagRepository';
 import { getCategoryById as getCategoryFromDb, upsertCategory } from '@/db/categoryRepository';
 import { categoryPushRef } from '@/features/categories/categoryPushRef';
@@ -93,7 +93,8 @@ interface IncomeState {
   deleteIncome: (id: string) => void;
   setFilters: (filters: Partial<IncomeFilters>) => void;
 
-  syncPendingIncomes: () => Promise<void>;
+  /** `retryRefused` also resends rows the server refused before (the user asked for a sync). */
+  syncPendingIncomes: (opts?: { retryRefused?: boolean }) => Promise<void>;
 
   getFilteredIncomes: () => Income[];
 
@@ -192,26 +193,25 @@ export const useIncomeStore = create<IncomeState>()(
         if (recent && !opts?.force && stampIsOurs) return;
 
         // 2. Sync pending local → server
-        get().syncPendingIncomes();
+        //    Awaited (bounded): a list requested beside the push still held the old values.
+        await settlePush(
+          get().syncPendingIncomes({ retryRefused: opts?.force }),
+          () => useAccountStore.getState().currentAccountId !== accountId,
+        );
+        if (useAccountStore.getState().currentAccountId !== accountId) return;
+        const stateBefore = await readIncomeSyncState(accountId, localIncomes);
 
         // 3. Pull from server → local
         try {
           const serverResult = await api.getIncomes();
           if (useAccountStore.getState().currentAccountId !== accountId) return;
-          // A delete the server has not acknowledged yet wins over the server's copy:
-          // without this the pull re-inserted an income deleted offline (ABA-754).
-          // Best effort: an unreadable list must not cost the whole pull.
-          let pendingDeleteIds = new Set<string>();
-          if (Platform.OS !== 'web') {
-            try {
-              pendingDeleteIds = new Set(await loadPendingIncomeDeleteIds(accountId));
-            } catch (e) {
-              console.warn('[incomeStore] pending deletes unreadable:', e instanceof Error ? e.message : String(e));
-            }
-          }
+          // An edit or a delete the server has not acknowledged wins over the server's copy
+          // (ABA-754 for deletes, ABA-1102 for edits).
+          const unsent = protectedRowIds(stateBefore, await readIncomeSyncState(accountId, []));
           const serverIncomes = serverResult.data.filter(
-            (si: any) => !pendingDeleteIds.has(si.clientId || si.id),
+            (si: any) => !unsent.has(si.clientId || si.id),
           );
+          const cutOffAt = truncatedBefore(serverResult);
 
           // -------- PHASE A: build local lookup + dedup category map --------
           const localById = new Map<string, Income>();
@@ -306,16 +306,20 @@ export const useIncomeStore = create<IncomeState>()(
 
           // -------- PHASE D: single SQLite transaction for ALL writes --------
           const serverIdSet = new Set<string>(serverIncomes.map((si: any) => si.clientId || si.id));
+          // Read again: a large encrypted account decrypts for seconds, long enough for an edit.
+          const keep = protectedRowIds(stateBefore, await readIncomeSyncState(accountId, []));
           await withTransaction(async () => {
               for (const c of categoryUpserts.values()) {
                 try { await upsertCategory(c); } catch { /* skip */ }
               }
               for (const inc of builtIncomes) {
+                if (keep.has(inc.id)) continue;
                 await upsertIncome(inc);
               }
               for (let i = 0; i < serverIncomes.length; i++) {
                 const si = serverIncomes[i];
                 const incomeId = builtIncomes[i].id;
+                if (keep.has(incomeId)) continue;
                 if (si.incomeTags && Array.isArray(si.incomeTags) && si.incomeTags.length > 0) {
                   const localTags = await getTagsForIncome(incomeId);
                   if (localTags.length === 0) {
@@ -339,10 +343,11 @@ export const useIncomeStore = create<IncomeState>()(
                 }
               }
               for (const local of localIncomes) {
-                if (local.syncStatus === 'synced' && !serverIdSet.has(local.id)) {
-                  // Already gone on the server: nothing to resend.
-                  await softDeleteIncomeInDb(local.id, new Date(), 'synced');
-                }
+                if (local.syncStatus !== 'synced' || serverIdSet.has(local.id) || keep.has(local.id)) continue;
+                // Past the end of a capped list: its absence says nothing.
+                if (cutOffAt !== null && new Date(local.date).getTime() <= cutOffAt) continue;
+                // Already gone on the server: nothing to resend.
+                await softDeleteIncomeInDb(local.id, new Date(), 'synced');
               }
             });
 
@@ -353,7 +358,7 @@ export const useIncomeStore = create<IncomeState>()(
               const target = mappedBenefitChild(serverIncomes[i]);
               if (target === undefined) continue;
               const local = localById.get(builtIncomes[i].id);
-              if (local?.syncStatus === 'pending') continue;
+              if (keep.has(builtIncomes[i].id)) continue;
               if ((local?.childBenefitChildId ?? null) !== target) {
                 await setIncomeChildBenefit(builtIncomes[i].id, target);
               }
@@ -372,7 +377,15 @@ export const useIncomeStore = create<IncomeState>()(
           if (useAccountStore.getState().currentAccountId !== accountId) return;
           // Web (no real SQLite): the read-back is empty, so fall back to the
           // freshly-built server rows instead of dropping everything.
-          const finalIncomes = merged.length > 0 ? merged : builtIncomes.filter((i) => !i.isDeleted);
+          // Its unsent rows live only in the store, so they are carried over.
+          const finalIncomes =
+            merged.length > 0
+              ? merged
+              : keepUnsentInMemory(
+                  builtIncomes.filter((i) => !i.isDeleted && !keep.has(i.id)),
+                  Platform.OS === 'web' ? get().incomes.filter((i) => i.accountId === accountId && !i.isDeleted) : [],
+                  (i) => i.syncStatus !== 'synced',
+                );
           set({ incomes: finalIncomes, lastPullAt: Date.now(), lastPullAccountId: accountId });
           builtIncomes.forEach((inc, i) => noteReadable('income', inc.id, decryptedAll[i]));
           setLastSyncTime(Date.now());
@@ -462,11 +475,14 @@ export const useIncomeStore = create<IncomeState>()(
           encryptionKeyVersion,
         } as any, { accountId });
       }).then(() => {
+        // Edited or deleted meanwhile: that change has not been sent, the row stays pending.
+        if (changedDuringPush(newIncome, [newIncome], get().incomes)) return;
         set((state) => ({
           incomes: state.incomes.map((i) =>
             i.id === id ? { ...i, syncStatus: 'synced' as SyncStatus } : i
           ),
         }));
+        updateIncomeInDb(id, {}, new Date(), 'synced').catch(() => {});
       }).catch((e) =>
         // Expected when offline — the row stays 'pending' and syncPendingIncomes
         // retries on reconnect. warn (not error) so RN LogBox doesn't red-screen.
@@ -480,6 +496,7 @@ export const useIncomeStore = create<IncomeState>()(
     },
 
     updateIncome: (id, updates) => {
+      const wasSynced = get().incomes.find((i) => i.id === id)?.syncStatus === 'synced';
       set((state) => ({
         incomes: state.incomes.map((i) =>
           i.id === id
@@ -487,7 +504,8 @@ export const useIncomeStore = create<IncomeState>()(
                 ...i,
                 ...updates,
                 updatedAt: new Date(),
-                syncStatus: i.syncStatus === 'synced' ? 'pending' : i.syncStatus,
+                // Also a refused row: the correction may be what the server wanted.
+                syncStatus: 'pending' as SyncStatus,
               }
             : i
         ),
@@ -517,6 +535,14 @@ export const useIncomeStore = create<IncomeState>()(
               api.updateIncome(id, body),
             ),
           )
+          .then(() => {
+            // Only this edit was unsent, and the server has it now.
+            if (!wasSynced || changedDuringPush(updatedIncome, [updatedIncome], get().incomes)) return;
+            set((state) => ({
+              incomes: state.incomes.map((i) => (i.id === id ? { ...i, syncStatus: 'synced' as SyncStatus } : i)),
+            }));
+            updateIncomeInDb(id, {}, new Date(), 'synced').catch(() => {});
+          })
           .catch((e) =>
             // Expected offline; local SQLite already updated + marked pending.
             console.warn('Income update sync deferred (offline?):', e),
@@ -588,14 +614,17 @@ export const useIncomeStore = create<IncomeState>()(
         filters: { ...state.filters, ...filters },
       })),
 
-    syncPendingIncomes: async () => {
+    syncPendingIncomes: async (opts) => {
       const inStore = get().incomes;
       const pending = [
-        ...inStore.filter((i) => i.syncStatus === 'pending' && !i.isDeleted),
-        ...(await unsentOutsideStore(inStore, loadUnsentIncomes)),
-      ];
+        ...inStore.filter(
+          (i) => (i.syncStatus === 'pending' || (opts?.retryRefused && i.syncStatus === 'error')) && !i.isDeleted,
+        ),
+        ...(await unsentOutsideStore(inStore, (before) => loadUnsentIncomes(before, opts?.retryRefused))),
+      ].filter((i) => !isTransferIncomeId(i.id));
 
       for (const income of pending) {
+        let status: 'synced' | 'error' = 'synced';
         try {
           const tags = await getTagsForIncome(income.id);
           const tagIds = tags.map(t => t.id);
@@ -611,13 +640,17 @@ export const useIncomeStore = create<IncomeState>()(
           );
 
           const childBenefitChildId = await serverChildRef(income.accountId, income.childBenefitChildId ?? null);
+          // On a row the server already has, an empty field was cleared (see expenseSync.ts).
+          const orCleared = <T,>(v: T | null | undefined): T | null | undefined =>
+            v ?? (income.serverId && !encryptedPayload ? null : undefined);
           await api.createIncome({
             localId: income.localId || income.id,
             amount: encPayload.amount,
             currencyCode: income.currencyCode,
-            description: encPayload.description,
-            notes: encPayload.notes,
+            description: orCleared(encPayload.description),
+            notes: orCleared(encPayload.notes),
             ...categoryRef,
+            source: income.source,
             date: income.date instanceof Date ? income.date.toISOString() : String(income.date),
             tagIds: tagIds.length ? tagIds : undefined,
             isDebt: income.isDebt || undefined,
@@ -636,20 +669,24 @@ export const useIncomeStore = create<IncomeState>()(
         } catch (e) {
           // Only an acknowledged push marks the row synced (ABA-754, as ABA-749 did for
           // expenses): marking it on any error meant an income whose create failed was
-          // never retried and never reached the server. A 4xx refusal will not change
-          // on retry, so that row is let go — loudly.
+          // never retried and never reached the server. A 4xx refusal becomes `error`:
+          // shown by the sync chip, resent by "Sync now". Marked synced, it was deleted
+          // by the next pull, the server not having it (ABA-1102).
           if (isRetriableSyncError(e)) {
             console.warn('[incomeStore] income push deferred (offline?):', e instanceof Error ? e.message : String(e));
             continue;
           }
           console.warn('[incomeStore] income push refused by the server:', e instanceof Error ? e.message : String(e));
+          status = 'error';
         }
+        // Edited or deleted while this push was in flight: that change still has to go.
+        if (changedDuringPush(income, inStore, get().incomes)) continue;
         set((state) => ({
           incomes: state.incomes.map((i) =>
-            i.id === income.id ? { ...i, syncStatus: 'synced' as SyncStatus } : i
+            i.id === income.id ? { ...i, syncStatus: status as SyncStatus } : i
           ),
         }));
-        updateIncomeInDb(income.id, {}, new Date(), 'synced').catch(() => {});
+        await updateIncomeInDb(income.id, {}, new Date(), status).catch(() => {});
       }
 
       // After the creates: a delete of a row whose create is still in flight must not

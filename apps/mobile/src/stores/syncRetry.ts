@@ -7,7 +7,7 @@ import { Platform } from 'react-native';
  * Shared by the expense and income retry paths so both decide alike.
  */
 /** A row younger than this may still be on its way in its first push. */
-const FIRST_PUSH_MS = 60_000;
+export const FIRST_PUSH_MS = 60_000;
 
 /**
  * Unsent rows the store does not hold: those of other accounts and, for expenses, planned ones. The
@@ -33,5 +33,5 @@ export function isRetriableSyncError(e: unknown): boolean {
   // The owner can still restore or unarchive the account, so the row waits instead of being let go.
   const code = (e as { code?: unknown }).code;
   if (code === 'ACCOUNT_DELETED' || code === 'ACCOUNT_ARCHIVED') return true;
-  return status >= 500 || status === 408 || status === 429;
+  return status >= 500 || status === 401 || status === 408 || status === 429;
 }

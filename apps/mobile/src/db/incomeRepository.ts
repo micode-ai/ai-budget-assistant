@@ -1,3 +1,4 @@
+import type { RowSyncState } from '@/stores/pullProtection';
 import { executeSql } from './client';
 import type { Income, Currency, SyncStatus } from '@budget/shared-types';
 
@@ -238,7 +239,8 @@ export async function updateIncomeInDb(
   params.push(id);
 
   await executeSql(
-    `UPDATE incomes SET ${setClauses.join(', ')} WHERE id = ?`,
+    // Never a deleted row: a late answer to its push would mark the pending delete as sent (ABA-1102).
+    `UPDATE incomes SET ${setClauses.join(', ')} WHERE id = ? AND is_deleted = 0`,
     params,
   );
 }
@@ -279,9 +281,10 @@ export async function softDeleteIncomeInDb(
 }
 
 /** Every live income not sent yet, of any account. `before` leaves out a row whose first push may still be in flight. */
-export async function loadUnsentIncomes(before: number): Promise<Income[]> {
+export async function loadUnsentIncomes(before: number, retryRefused = false): Promise<Income[]> {
+  const statuses = retryRefused ? "'pending', 'error'" : "'pending'";
   const rows = await executeSql<IncomeRow>(
-    "SELECT * FROM incomes WHERE is_deleted = 0 AND sync_status = 'pending' AND updated_at < ? ORDER BY updated_at",
+    `SELECT * FROM incomes WHERE is_deleted = 0 AND sync_status IN (${statuses}) AND updated_at < ? ORDER BY updated_at`,
     [before],
   );
   return rows.map(rowToIncome);
@@ -299,6 +302,15 @@ export async function loadPendingIncomeDeleteIds(accountId: string, limit?: numb
     limit ? [accountId, limit] : [accountId],
   );
   return rows.map((r) => r.id);
+}
+
+/** Sync marker of every row of the account, deleted ones included — what a pull may overwrite (`pullProtection.ts`). */
+export async function loadIncomeSyncState(accountId: string): Promise<RowSyncState[]> {
+  const rows = await executeSql<{ id: string; sync_status: string; updated_at: number }>(
+    'SELECT id, sync_status, updated_at FROM incomes WHERE account_id = ?',
+    [accountId],
+  );
+  return rows.map((r) => ({ id: r.id, syncStatus: r.sync_status, updatedAt: Number(r.updated_at) }));
 }
 
 /** The server holds this delete: stop resending it. */

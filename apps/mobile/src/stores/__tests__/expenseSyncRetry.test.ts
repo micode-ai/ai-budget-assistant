@@ -167,13 +167,50 @@ describe('syncPendingExpenses — only an acknowledged push is synced', () => {
     expect(s.current().syncStatus).toBe('pending');
   });
 
-  it('lets go of a row the server refuses (4xx), as retrying would not change it', async () => {
+  it('marks a row the server refuses (4xx) as failed, not synced: a pull would delete it', async () => {
     mockApi.createExpense.mockRejectedValueOnce(httpError(400));
     const s = storeWith(makePendingExpense());
 
     await syncPendingExpenses(s.set as any, s.get as any);
 
+    expect(s.current().syncStatus).toBe('error');
+    expect(repo.updateExpenseInDb).toHaveBeenCalledWith('exp-1', {}, expect.any(Date), 'error');
+  });
+
+  it('resends a refused row only when the user asks for a sync', async () => {
+    const s = storeWith(makePendingExpense({ syncStatus: 'error' }));
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+    expect(mockApi.createExpense).not.toHaveBeenCalled();
+
+    await syncPendingExpenses(s.set as any, s.get as any, { retryRefused: true });
+    expect(mockApi.createExpense).toHaveBeenCalledTimes(1);
     expect(s.current().syncStatus).toBe('synced');
+  });
+
+  it('keeps a row pending when it was edited while its push was in flight', async () => {
+    const s = storeWith(makePendingExpense({ updatedAt: new Date(1000) }));
+    mockApi.createExpense.mockImplementationOnce(async () => {
+      s.set((st: any) => ({ expenses: st.expenses.map((e: any) => ({ ...e, amount: 99, updatedAt: new Date(2000) })) }));
+      return { id: 'srv-1' } as any;
+    });
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+
+    expect(s.current()).toMatchObject({ amount: 99, syncStatus: 'pending' });
+    expect(repo.updateExpenseInDb).not.toHaveBeenCalled();
+  });
+
+  it('does not settle a delete made while the push was in flight', async () => {
+    const s = storeWith(makePendingExpense());
+    mockApi.createExpense.mockImplementationOnce(async () => {
+      s.set(() => ({ expenses: [] }));
+      return { id: 'srv-1' } as any;
+    });
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+
+    expect(repo.updateExpenseInDb).not.toHaveBeenCalled();
   });
 
   it('marks the row synced when the push lands', async () => {
@@ -183,6 +220,27 @@ describe('syncPendingExpenses — only an acknowledged push is synced', () => {
 
     expect(s.current().syncStatus).toBe('synced');
     expect(repo.updateExpenseInDb).toHaveBeenCalledWith('exp-1', {}, expect.any(Date), 'synced');
+  });
+});
+
+describe('syncPendingExpenses — an edit made offline', () => {
+  it('sends the time, and a cleared field as null, for a row the server has', async () => {
+    const s = storeWith(makePendingExpense({ serverId: 'srv-1', time: '12:30', isCleared: false, paidByUserId: 'u-2' }));
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+
+    expect(mockApi.createExpense.mock.calls[0][0]).toMatchObject({
+      time: '12:30', notes: null, merchant: null, location: null, isCleared: false, paidByUserId: 'u-2',
+    });
+  });
+
+  it('sends no nulls for a row the server never had', async () => {
+    const s = storeWith(makePendingExpense());
+
+    await syncPendingExpenses(s.set as any, s.get as any);
+
+    const body = mockApi.createExpense.mock.calls[0][0] as any;
+    expect([body.notes, body.merchant, body.location, body.time]).toEqual([undefined, undefined, undefined, undefined]);
   });
 });
 

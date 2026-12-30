@@ -192,6 +192,8 @@ export class ExpensesService {
       };
       const updateData = {
         ...columns,
+        // The default payer is for a new row: a resend that names none must not reassign it (ABA-1102).
+        paidByUserId: dto.paidByUserId,
         privateUntil: privateUntilColumn(dto.isPrivate === false ? null : dto.privateUntil),
         isDeleted: false,
       };

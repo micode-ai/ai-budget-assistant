@@ -236,6 +236,9 @@ describe('create — trip expense shares', () => {
     const secondUpsertArgs = upsertMock.mock.calls[1][0];
     expect(secondUpsertArgs.update.paidByUserId).toBe('bob');
     expect(expense.paidByUserId).toBe('bob');
+    // ABA-1102: a resend that names no payer leaves the stored one alone; only a new row defaults it.
+    expect(upsertMock.mock.calls[0][0].update.paidByUserId).toBeUndefined();
+    expect(upsertMock.mock.calls[0][0].create.paidByUserId).toBe('alice');
   });
 });
 

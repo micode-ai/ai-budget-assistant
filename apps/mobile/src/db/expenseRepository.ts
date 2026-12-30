@@ -1,3 +1,4 @@
+import type { RowSyncState } from '@/stores/pullProtection';
 import { executeSql } from './client';
 import type { Expense, Currency, SyncStatus, ExpenseSource, RecurringPeriod } from '@budget/shared-types';
 
@@ -364,7 +365,8 @@ export async function updateExpenseInDb(
   params.push(id);
 
   await executeSql(
-    `UPDATE expenses SET ${setClauses.join(', ')} WHERE id = ?`,
+    // Never a deleted row: a late answer to its push would mark the pending delete as sent (ABA-1102).
+    `UPDATE expenses SET ${setClauses.join(', ')} WHERE id = ? AND is_deleted = 0`,
     params,
   );
 }
@@ -578,10 +580,11 @@ export async function softDeleteExpenseByServerId(serverId: string, updatedAt: D
  * Every live expense not sent yet, of any account and planned ones too, that the list in memory does
  * not hold. `before` leaves out a row whose first push may still be in flight.
  */
-export async function loadUnsentExpenses(before: number): Promise<Expense[]> {
+export async function loadUnsentExpenses(before: number, retryRefused = false): Promise<Expense[]> {
+  const statuses = retryRefused ? "'pending', 'error'" : "'pending'";
   const cols = await getExpenseListColumns();
   const rows = await executeSql<ExpenseRow>(
-    `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND sync_status = 'pending' AND updated_at < ? ORDER BY updated_at`,
+    `SELECT ${cols} FROM expenses WHERE is_deleted = 0 AND sync_status IN (${statuses}) AND updated_at < ? ORDER BY updated_at`,
     [before],
   );
   return rows.map(rowToExpense);
@@ -599,6 +602,15 @@ export async function loadPendingExpenseDeleteIds(accountId: string, limit?: num
     limit ? [accountId, limit] : [accountId],
   );
   return rows.map((r) => r.id);
+}
+
+/** Sync marker of every row of the account, deleted ones included — what a pull may overwrite (`pullProtection.ts`). */
+export async function loadExpenseSyncState(accountId: string): Promise<RowSyncState[]> {
+  const rows = await executeSql<{ id: string; sync_status: string; updated_at: number }>(
+    'SELECT id, sync_status, updated_at FROM expenses WHERE account_id = ?',
+    [accountId],
+  );
+  return rows.map((r) => ({ id: r.id, syncStatus: r.sync_status, updatedAt: Number(r.updated_at) }));
 }
 
 /** The server holds this delete: stop resending it. */

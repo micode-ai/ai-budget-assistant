@@ -25,7 +25,7 @@ export function waitForServerCreate(
       const e = useExpenseStore.getState().expenses.find((x) => x.id === expenseId);
       if (!e) return null;
       if (e.serverId) return e.serverId;
-      if (e.syncStatus === 'pending') return null;
+      if (e.syncStatus === 'pending' || e.syncStatus === 'error') return null;
       return undefined;
     };
     const now = settled();

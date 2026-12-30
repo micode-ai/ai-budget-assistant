@@ -14,6 +14,7 @@ import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
 import { sendUpdate } from '@/services/encryptedWrite';
 import { useAccountStore } from './accountStore';
+import { changedDuringPush } from './pullProtection';
 import type { ExpenseState, ExpenseSet, ExpenseGet } from './expenseStore.types';
 
 type Actions = Pick<
@@ -30,6 +31,7 @@ type Actions = Pick<
 export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Actions {
   return {
     updateExpense: (id, updates) => {
+      const wasSynced = get().expenses.find((e) => e.id === id)?.syncStatus === 'synced';
       set((state) => ({
         expenses: state.expenses.map((e) =>
           e.id === id
@@ -37,7 +39,8 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
                 ...e,
                 ...updates,
                 updatedAt: new Date(),
-                syncStatus: e.syncStatus === 'synced' ? 'pending' : e.syncStatus,
+                // Also a refused row: the correction may be what the server wanted.
+                syncStatus: 'pending' as const,
               }
             : e
         ),
@@ -81,7 +84,17 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
         return sendUpdate('expense', updates, updatedExpense, updatedExpense.accountId, (body) =>
           api.updateExpense(id, body),
         ).then(
-          () => true,
+          () => {
+            // Only this edit was unsent, and the server has it now. Left pending, the whole row
+            // would be sent again later, over anything another device changed meanwhile.
+            if (wasSynced && !changedDuringPush(updatedExpense, [updatedExpense], get().expenses)) {
+              set((state) => ({
+                expenses: state.expenses.map((e) => (e.id === id ? { ...e, syncStatus: 'synced' as const } : e)),
+              }));
+              updateExpenseInDb(id, {}, new Date(), 'synced').catch(() => {});
+            }
+            return true;
+          },
           (e) => {
             console.warn('Expense update sync deferred (offline?):', e);
             return false;
