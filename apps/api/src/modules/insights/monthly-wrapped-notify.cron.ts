@@ -54,7 +54,7 @@ export class MonthlyWrappedNotifyCron {
     private readonly ledger: InsightNotificationLedger,
   ) {}
 
-  @Cron('0 9 * * *')
+  @Cron('12 9 * * *')
   async handleMonthlyWrapped(now: Date = new Date()) {
     let sent = 0;
 

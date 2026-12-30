@@ -73,3 +73,8 @@ Start at `apps/admin/src/app/<page>/page.tsx` for any page-level change, and `ap
 
 ## History
 ABA-175 (admin service split) · ABA-202 (sortable users table, app-version detail dialog) · ABA-389 ("Last Active") · ABA-420 (communications tab split) · ABA-647 (groups metrics page) · ABA-730 (default Last Active sort, nulls last, Expenses column) · ABA-731 (activation & retention page) · ABA-813 (App column: version and platform each user last ran, see [last-active-tracking](features/last-active-tracking.md)) · ABA-926 (`aria-hidden` declared after an upstream Radix release broke the image build) · ABA-936 (`@radix-ui/number`, `@radix-ui/primitive` declared for the same reason).
+
+## Live stats (ABA-1110)
+
+`AdminGateway` computes `admin:stats` every 30 seconds only while a socket is in the admin room, and
+`admin:subscribe` joins the room only after `handleConnection` has checked the token.

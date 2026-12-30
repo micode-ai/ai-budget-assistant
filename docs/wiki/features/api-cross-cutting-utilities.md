@@ -31,6 +31,8 @@ and two retries.
 - An OpenAI client always has a timeout: made by `createOpenAi`, or with its own explicit one
   (`openai-client.spec.ts` fails otherwise).
 - A fire-and-forget `.catch` always logs, through `logFireAndForget` (`Logger.warn`), never an empty `.catch(() => {})`.
+- **A daily or weekly cron takes a free minute** (ABA-1110): up to eight started together and competed for one
+  small connection pool. `cron-slots.spec.ts` fails on a shared minute.
 - New cron or batch code that scans an unbounded table uses `paginateById`, not a bare `findMany`.
 - `CacheService.incrementWindow` is the only `CacheService` method that throws on a Redis error, so a
   security rate limit fails closed.
@@ -38,4 +40,4 @@ and two retries.
 ## History
 
 ABA-151 (cache, throttler storage) · ABA-416 (`incrementWindow`) · ABA-457 (cron pagination) ·
-ABA-461 (fire-and-forget) · ABA-808 (auth rate limits moved to Redis) · [ABA-1108](https://github.com/micode-ai/ai-budget-assistant/issues/1151) (OpenAI limits).
+ABA-461 (fire-and-forget) · ABA-808 (auth rate limits moved to Redis) · [ABA-1108](https://github.com/micode-ai/ai-budget-assistant/issues/1151) (OpenAI limits) · [ABA-1110](https://github.com/micode-ai/ai-budget-assistant/issues/1153) (cron minutes).

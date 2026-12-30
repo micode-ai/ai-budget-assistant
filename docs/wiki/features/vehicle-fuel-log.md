@@ -128,7 +128,7 @@ the expense amount over the litres, as in the app).
 ## Renewal reminders (ABA-827)
 
 A vehicle carries optional `nextInsuranceDate`, `nextInspectionDate`, `nextServiceDate` and `nextServiceOdometer`, set through `PATCH /vehicles/:id`.
-`VehicleRenewalCron` (08:00 UTC, `paginateById`) pushes 14 and 2 days before each date and once when the latest fill-up odometer is within 500 km of
+`VehicleRenewalCron` (08:08 UTC, `paginateById`) pushes 14 and 2 days before each date and once when the latest fill-up odometer is within 500 km of
 the target. Pure rules: `vehicle-renewal.util.ts`; copy: `notifications/vehicle-renewal-i18n.ts` (11 locales). The odometer nudge is deduped by
 `serviceOdometerNudgedFor`, stamped before the push.
 

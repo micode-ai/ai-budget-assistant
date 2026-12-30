@@ -14,7 +14,7 @@ export class LeafletPruneCron {
 
   constructor(private readonly prisma: PrismaService) {}
 
-  @Cron('30 3 * * *')
+  @Cron('36 3 * * *')
   async prune(): Promise<void> {
     const { count } = await this.prisma.leaflet.deleteMany({
       where: { kind: 'personal', expiresAt: { lt: new Date() } },

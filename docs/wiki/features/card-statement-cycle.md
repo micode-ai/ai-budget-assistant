@@ -13,7 +13,7 @@ statement's amount. Paying the card stays an ordinary account transfer.
 ## Entry points
 
 - `apps/api/src/modules/card-cycles/` — `GET/PUT/DELETE /card-cycles`, `CardCyclesService`,
-  `CardCycleReminderCron` (daily 09:00 UTC)
+  `CardCycleReminderCron` (daily 09:03 UTC)
 - `apps/api/src/common/utils/card-cycle.ts` ↔ `packages/shared-utils/src/formatting/card-cycle.ts`
 - `apps/api/prisma/migrations/20261126120000_card_cycle_settings`
 - `apps/mobile/src/components/wallet/CardCycleSection.tsx`

@@ -2915,7 +2915,7 @@ be silently final. The push (`rate_watch_hit`, localized in every app language) 
 `{ fromCurrency, toCurrency, watchId, targetRate }` and deep-links to the mobile Exchange screen with that pair
 preselected.
 
-A daily job (`0 3 * * *`) deletes alerts that fired more than 90 days ago.
+A daily job (`3 3 * * *`) deletes alerts that fired more than 90 days ago.
 
 ---
 

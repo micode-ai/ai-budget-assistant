@@ -28,7 +28,7 @@ A merchant charged monthly that is not tracked yet is offered here, prefilled, b
 **`monthlyEquivalent` and `daysUntilRenewal` are computed at query time**, never stored
 (yearly ÷ 12, quarterly ÷ 3, weekly × 52/12).
 
-**Two daily crons.** 08:00 UTC `handleDueRenewals` books due renewals; 09:00 UTC sends a
+**Two daily crons.** 08:04 UTC `handleDueRenewals` books due renewals; 09:09 UTC sends a
 `subscription_renewal` reminder to every account member three days ahead, gated by
 `user.notifySubscriptionRenewals`.
 

@@ -21,7 +21,7 @@ export class CardCycleReminderCron {
   ) {}
 
   /** Daily 09:00 UTC: a push 3 days before the due date with the closed statement amount. */
-  @Cron('0 9 * * *')
+  @Cron('3 9 * * *')
   async handleReminders() {
     const today = new Date();
     const pages = paginateById(

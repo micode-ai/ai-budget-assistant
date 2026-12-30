@@ -41,7 +41,7 @@ export class GroupReminderCron {
   ) {}
 
   /** 17:00 UTC daily. No parameters: the cron library passes its own argument to the tick. */
-  @Cron('0 17 * * *')
+  @Cron('4 17 * * *')
   async handleGroupReminders(): Promise<number> {
     return this.run(new Date());
   }

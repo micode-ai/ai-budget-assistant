@@ -19,7 +19,7 @@ export class OAuthTokenCleanupCron {
   constructor(private readonly prisma: PrismaService) {}
 
   /** Daily 03:30 server time. Logs counts only, never token material. */
-  @Cron('30 3 * * *')
+  @Cron('39 3 * * *')
   async handleCleanup(): Promise<void> {
     const cutoff = new Date(Date.now() - DAY_MS);
     const expired = await this.purge({ expiresAt: { lt: cutoff } });

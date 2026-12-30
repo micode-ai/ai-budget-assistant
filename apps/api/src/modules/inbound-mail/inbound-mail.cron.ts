@@ -54,7 +54,7 @@ export class InboundMailCron {
    * the flag off: it only ever removes stored mail, so turning the feature off
    * must not strand documents past their retention.
    */
-  @Cron('30 3 * * *')
+  @Cron('33 3 * * *')
   async purgeExpired(): Promise<void> {
     const now = new Date();
     const pages = paginateById((cursor) =>

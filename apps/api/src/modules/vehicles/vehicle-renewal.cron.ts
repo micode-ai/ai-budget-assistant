@@ -22,7 +22,7 @@ export class VehicleRenewalCron {
     private readonly notifications: NotificationsService,
   ) {}
 
-  @Cron('0 8 * * *')
+  @Cron('8 8 * * *')
   async run(): Promise<void> {
     const today = new Date();
     const pages = paginateById(

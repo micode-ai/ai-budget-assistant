@@ -8,7 +8,7 @@ export class ReferralQualificationCron {
 
   constructor(private readonly referralsService: ReferralsService) {}
 
-  @Cron('0 3 * * *')
+  @Cron('12 3 * * *')
   async handleQualification() {
     this.logger.log('Starting referral qualification check...');
     try {

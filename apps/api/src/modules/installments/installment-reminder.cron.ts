@@ -28,7 +28,7 @@ export class InstallmentReminderCron {
     private readonly notificationsService: NotificationsService,
   ) {}
 
-  @Cron('0 9 * * *')
+  @Cron('6 9 * * *')
   async handleReminders(now: Date = new Date()) {
     const today = parseDateOnly(now.toISOString().slice(0, 10));
     for (const days of SERVICE_DAYS) await this.notify(new Date(today.getTime() + days * DAY_MS), days);

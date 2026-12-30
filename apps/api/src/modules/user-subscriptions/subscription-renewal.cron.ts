@@ -47,7 +47,7 @@ export class SubscriptionRenewalCron {
    * a long-overdue subscription catches up one period per day instead of
    * creating a burst of expenses at once.
    */
-  @Cron('0 8 * * *')
+  @Cron('4 8 * * *')
   async handleDueRenewals() {
     this.logger.log('Running subscription auto-charge cron...');
 
@@ -147,7 +147,7 @@ export class SubscriptionRenewalCron {
     this.logger.log(`Subscription auto-charge complete — created ${charged} expense(s)`);
   }
 
-  @Cron('0 9 * * *')
+  @Cron('9 9 * * *')
   async handleRenewalReminders() {
     this.logger.log('Running subscription renewal reminder cron...');
 

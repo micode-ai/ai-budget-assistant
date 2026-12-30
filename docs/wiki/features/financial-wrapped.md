@@ -82,7 +82,7 @@ FINANCIAL month. The yearly deck stays a calendar year by design.
 - **`savings` only when the month had income**, and with `savedVsLastYear: null`: a month with no
   income would read as "you spent more than you earned" by the whole spend. No `biggest_month` and
   no `personal_inflation` — neither means anything inside one month.
-- **The push** (`MonthlyWrappedNotifyCron`, daily `0 9 * * *` since ABA-782): users with
+- **The push** (`MonthlyWrappedNotifyCron`, daily `12 9 * * *` since ABA-782): users with
   `notifyMonthlyWrapped`, a push token and a `defaultAccountId`, streamed with `paginateById`; each
   batch loads its default accounts' anchors in one query, and only users whose period turned over
   that day are notified (`periodEndedYesterday`: the 1st for a calendar account, the anchor day

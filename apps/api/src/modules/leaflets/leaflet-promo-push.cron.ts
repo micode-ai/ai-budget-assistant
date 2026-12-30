@@ -46,7 +46,7 @@ export class LeafletPromoPushCron {
     private readonly notifications: NotificationsService,
   ) {}
 
-  @Cron('0 9 * * *')
+  @Cron('24 9 * * *')
   async handle(): Promise<void> {
     try {
       await this.run(new Date());

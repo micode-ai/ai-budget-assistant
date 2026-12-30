@@ -72,6 +72,7 @@ export class AdminGateway implements OnGatewayConnection, OnGatewayDisconnect {
         return;
       }
 
+      client.data.isAdmin = true;
       await client.join(ADMIN_ROOM);
       this.logger.log(`Admin connected (${client.id})`);
     } catch {
@@ -85,8 +86,9 @@ export class AdminGateway implements OnGatewayConnection, OnGatewayDisconnect {
 
   @SubscribeMessage('admin:subscribe')
   handleSubscribe(@ConnectedSocket() client: Socket, @MessageBody() _data: unknown) {
-    client.join(ADMIN_ROOM);
-    return { event: 'admin:subscribed', data: { ok: true } };
+    // This message can arrive while `handleConnection` is still checking the token.
+    if (client.data.isAdmin) client.join(ADMIN_ROOM);
+    return { event: 'admin:subscribed', data: { ok: !!client.data.isAdmin } };
   }
 
   // ─── Periodic stats broadcast ─────────────────────
@@ -97,6 +99,10 @@ export class AdminGateway implements OnGatewayConnection, OnGatewayDisconnect {
     if (!room) return;
 
     try {
+      // `in()` always answers, even for an empty room: without this the stats were computed every
+      // 30 seconds, day and night, for nobody.
+      if ((await room.fetchSockets()).length === 0) return;
+
       const [health, overview] = await Promise.all([
         this.adminService.getSystemHealth(),
         this.adminAnalyticsService.getAnalyticsOverview(),

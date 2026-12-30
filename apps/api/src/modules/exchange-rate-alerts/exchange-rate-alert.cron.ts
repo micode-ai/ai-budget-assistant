@@ -78,7 +78,7 @@ export class ExchangeRateAlertCron {
    * MAX_ACTIVE_WATCHES only bounds the active set; a fired one-shot watch's isActive:false
    * row would otherwise accumulate forever.
    */
-  @Cron('0 3 * * *')
+  @Cron('3 3 * * *')
   async cleanupOldHistory(): Promise<void> {
     const cutoff = new Date(Date.now() - RATE_WATCH_HISTORY_RETENTION_DAYS * 24 * 60 * 60 * 1000);
     try {

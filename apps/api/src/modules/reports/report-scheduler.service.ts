@@ -119,7 +119,7 @@ export class ReportSchedulerService {
   } as const;
 
   // Runs every day at 08:00 UTC — process weekly emails
-  @Cron('0 8 * * *')
+  @Cron('12 8 * * *')
   async processWeeklyEmails() {
     const today = new Date().getDay(); // 0=Sun, 1=Mon, ...
     let processed = 0;
@@ -208,7 +208,7 @@ export class ReportSchedulerService {
 
   // Runs daily at 09:00 UTC; an account's digest goes out on the day its month
   // turns over — the 1st, or the anchor day of a financial month (ABA-791).
-  @Cron('0 9 * * *')
+  @Cron('21 9 * * *')
   async processMonthlyDigests(now: Date = new Date()) {
     const TIER_HIERARCHY: Record<string, number> = { free: 0, pro: 1, business: 2 };
     let processed = 0;
@@ -269,7 +269,7 @@ export class ReportSchedulerService {
   }
 
   // Cleanup expired reports — runs daily at 03:00 UTC
-  @Cron('0 3 * * *')
+  @Cron('23 3 * * *')
   async cleanupExpiredReports() {
     const result = await this.prisma.generatedReport.deleteMany({
       where: { expiresAt: { lt: new Date() } },

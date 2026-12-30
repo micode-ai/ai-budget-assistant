@@ -25,7 +25,7 @@ export class TripSettleUpReminderCron {
    * reminder type in that gate) — this cron calls `sendToUser` for every
    * member unconditionally and lets the shared gate decide.
    */
-  @Cron('0 9 * * *')
+  @Cron('18 9 * * *')
   async handleTripEndings() {
     this.logger.log('Running trip settle-up reminder cron...');
 

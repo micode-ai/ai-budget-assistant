@@ -96,7 +96,7 @@ export class InflationShieldNotifyCron {
     }
   }
 
-  @Cron('0 3 * * *')
+  @Cron('9 3 * * *')
   async cleanupOldLogs() {
     try {
       const deleted = await this.ledger.deleteOlderThan(LOG_RETENTION_DAYS);

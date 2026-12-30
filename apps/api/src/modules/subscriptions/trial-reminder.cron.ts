@@ -23,7 +23,7 @@ export class TrialReminderCron {
    * Runs daily at 10:00 UTC.
    * Sends T-3 reminder to trials ending in 3 days and T-1 reminder to trials ending tomorrow.
    */
-  @Cron('0 10 * * *')
+  @Cron('8 10 * * *')
   async handleTrialReminder() {
     const now = new Date();
 

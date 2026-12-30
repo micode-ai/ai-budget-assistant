@@ -10,7 +10,7 @@ purchase request, with emoji reactions. Personal accounts have no feed.
 ## Entry points
 
 - `apps/api/src/modules/family-feed/` — `recordEvent`, `getFeed`, `groupEvents`,
-  `cleanupOldEvents` (cron `0 3 * * *`)
+  `cleanupOldEvents` (cron `6 3 * * *`)
 - Writers: `expenses/expense-created-hooks.service.ts` (`EXPENSE_ADDED`), `incomes/incomes.service.ts`
   (`INCOME_ADDED`), `purchase-requests/purchase-requests.service.ts` (created / approved /
   purchased / rejected)

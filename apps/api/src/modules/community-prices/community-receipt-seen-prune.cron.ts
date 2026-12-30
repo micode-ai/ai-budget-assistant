@@ -17,7 +17,7 @@ export class CommunityReceiptSeenPruneCron {
   constructor(private readonly prisma: PrismaService) {}
 
   /** Sundays 03:30 UTC. */
-  @Cron('30 3 * * 0')
+  @Cron('42 3 * * 0')
   async prune(now: Date = new Date()): Promise<number> {
     try {
       const cutoff = new Date(now.getTime() - RECEIPT_SEEN_RETENTION_WEEKS * 7 * 24 * 60 * 60 * 1000);

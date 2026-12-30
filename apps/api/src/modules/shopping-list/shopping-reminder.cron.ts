@@ -29,7 +29,7 @@ export class ShoppingReminderCron {
     return Number.isFinite(v) && v >= 0 ? Math.floor(v) : 2;
   }
 
-  @Cron('0 10 * * *')
+  @Cron('4 10 * * *')
   async handleShoppingReminders() {
     const since = new Date(Date.now() - 60 * 86_400_000);
     const accounts = await this.prisma.account.findMany({
@@ -109,7 +109,7 @@ export class ShoppingReminderCron {
     }
   }
 
-  @Cron('0 3 * * *')
+  @Cron('26 3 * * *')
   async cleanupOldLogs() {
     try {
       const deleted = await this.ledger.deleteOlderThan(LOG_RETENTION_DAYS);

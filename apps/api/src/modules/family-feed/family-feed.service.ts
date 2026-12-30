@@ -194,7 +194,7 @@ export class FamilyFeedService {
   }
 
   // Runs daily at 03:00 UTC — delete events older than familyFeedRetentionDays (from system_config, default 5)
-  @Cron('0 3 * * *')
+  @Cron('6 3 * * *')
   async pruneOldEvents(): Promise<void> {
     const cfg = await this.prisma.systemConfig.findUnique({ where: { key: 'familyFeedRetentionDays' } });
     const days = Math.max(1, parseInt(cfg?.value ?? '5', 10) || 5);

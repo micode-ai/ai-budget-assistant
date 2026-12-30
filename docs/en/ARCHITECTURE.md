@@ -2159,7 +2159,7 @@ Three pure, unit-tested functions drive the intelligence (no AI cost):
 - **`predictRestock`** (`shopping-list/restock-predictor.ts`) — median gap between purchases of a canonical product (≥3 points) → free `GET /shopping-list/suggestions`, which returns only products that are due and not on a list yet.
 - **`detectDeals`** (`shopping-list/deal-detector.ts`) — a store's recent unit price ≥15% below the product's 90-day average within a 14-day window → free `GET /shopping-list/deals`.
 
-A daily cron (`shopping-reminder.cron.ts`, `0 10 * * *`) pushes the top due restock (`shopping_reminder`) and the top price drop (`shopping_deal`) per account, each gated by its own preference (`notifyShoppingReminders` / `notifyShoppingDeals`). Archived and deleted accounts are skipped, a restock is announced once per purchase cycle and a deal once per product, store and week (`shopping_notification_log`), and pushes of the same kind are at least `SHOPPING_REMINDER_MIN_GAP_DAYS` (default 2) days apart. A second cron (`0 3 * * *`) cleans the log.
+A daily cron (`shopping-reminder.cron.ts`, `4 10 * * *`) pushes the top due restock (`shopping_reminder`) and the top price drop (`shopping_deal`) per account, each gated by its own preference (`notifyShoppingReminders` / `notifyShoppingDeals`). Archived and deleted accounts are skipped, a restock is announced once per purchase cycle and a deal once per product, store and week (`shopping_notification_log`), and pushes of the same kind are at least `SHOPPING_REMINDER_MIN_GAP_DAYS` (default 2) days apart. A second cron (`0 3 * * *`) cleans the log.
 
 ### Database Tables
 
