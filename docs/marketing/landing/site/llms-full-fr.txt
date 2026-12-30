@@ -3451,13 +3451,13 @@ URL: https://ai-budget.pl/help/fr/getting-started/
 3. Entrez votre adresse **E-mail**
 4. Creez un **Mot de passe** (minimum 8 caracteres, doit inclure une lettre majuscule A-Z, une lettre minuscule a-z et un chiffre 0-9)
 5. Confirmez votre mot de passe
-6. Selectionnez votre **Devise** preferee (USD, EUR, PLN, GBP, UAH, RUB ou BYN)
+6. Selectionnez votre **Devise** preferee. L'application propose celle du lieu où vous êtes ; les 15 devises prises en charge sont affichées
 7. Selectionnez votre **Langue** preferee (English, Deutsch, Espanol, Francais, Polski, Pyccкий, Yкpaїнcькa, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
 8. Appuyez sur **Creer un compte**
 9. Vérifiez votre e-mail pour un **code de vérification à 6 chiffres**
 10. Entrez le code dans l'application et appuyez sur **Vérifier**
 
-> **Plus rapide : Continuer avec Google.** Sur l'écran d'inscription, appuyez sur **Continuer avec Google** et choisissez votre compte Google — votre compte est créé instantanément (aucun code de vérification par e-mail requis) et vous êtes connecté directement. Vous pouvez modifier votre devise et votre nom plus tard dans les Paramètres.
+> **Plus rapide : Continuer avec Google.** Sur l'écran d'inscription, appuyez sur **Continuer avec Google** et choisissez votre compte Google — votre compte est créé instantanément (aucun code de vérification par e-mail requis) et vous êtes connecté directement. La devise est celle du lieu où vous êtes. Vous pouvez modifier votre devise et votre nom plus tard dans les Paramètres.
 
 ## Se connecter
 
@@ -5821,7 +5821,7 @@ Voyez si une facture d'énergie a augmenté parce que vous avez consommé davant
 
 - **Derniere synchronisation** — indique quand vos donnees ont ete synchronisees pour la derniere fois avec le serveur (par ex. "il y a 5 min" ou "Jamais")
 - **Synchroniser maintenant** — appuyez pour declencher manuellement une synchronisation des donnees
-- **En attente de synchronisation** — si des modifications faites hors ligne ne sont pas envoyées depuis un moment, une pastille indique combien attendent. Appuyez dessus pour les voir et synchroniser maintenant. Elle disparaît une fois tout sauvegardé.
+- **En attente de synchronisation** — si des modifications faites hors ligne ne sont pas envoyées depuis un moment, une pastille indique combien attendent. Appuyez dessus pour les voir et synchroniser maintenant. Elle disparaît une fois tout sauvegardé. Une pastille rouge signifie que le serveur a refusé certaines entrées : elles restent sur votre téléphone. Ouvrez l'entrée et corrigez-la, ou appuyez sur la pastille pour réessayer.
 
 > **Note :** L'application fonctionne hors ligne. Vos donnees sont enregistrees sur votre appareil et se synchronisent automatiquement lorsque vous etes de nouveau en ligne. Utilisez **Synchroniser maintenant** pour forcer une synchronisation immediate.
 
@@ -5912,6 +5912,7 @@ Avec des limites plus élevées :
 - **Jusqu'a 5 comptes** — gerez vos finances personnelles, partagees et professionnelles
 - **Jusqu'a 5 membres par compte** — collaborez avec votre famille ou votre equipe
 - **Fonctionnalites IA avancees** — Histoire des depenses, Fat Finder et Apercus IA
+- **Relevés PDF lus par l'IA** et **comparaison du prix du panier** entre magasins
 
 ### Essai gratuit de 7 jours
 Essayez le plan Pro gratuitement pendant 7 jours. Annulez a tout moment avant la fin de l'essai pour eviter les frais.
@@ -5922,6 +5923,7 @@ Sans limites :
 - **Requetes IA illimitees**
 - **Comptes illimites**
 - **Membres illimites**
+- **Rapport hebdomadaire par e-mail**
 
 ## Utilisation de l'IA
 

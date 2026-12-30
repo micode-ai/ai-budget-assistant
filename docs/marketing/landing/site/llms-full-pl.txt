@@ -4922,13 +4922,13 @@ URL: https://ai-budget.pl/help/pl/getting-started/
 3. Wprowadz adres **E-mail**
 4. Utworz **Haslo** (minimum 8 znakow, musi zawierac wielka litere A-Z, mala litere a-z i cyfre 0-9)
 5. Potwierdz haslo w polu **Potwierdz haslo**
-6. Wybierz preferowana **Walute** (USD, EUR, PLN, GBP, UAH, RUB lub BYN)
+6. Wybierz preferowana **Walute**. Aplikacja podpowiada walutę miejsca, w którym jesteś; na liście jest wszystkich 15 obsługiwanych walut
 7. Wybierz preferowany **Jezyk** (English, Deutsch, Espanol, Francais, Polski, Russkij, Ukrainska, Беларуская, Nederlands, Português (Portugal) lub Português (Brasil))
 8. Dotknij **Utwórz konto**
 9. Sprawdź swoją pocztę — otrzymasz **6-cyfrowy kod weryfikacyjny**
 10. Wprowadź kod w aplikacji i naciśnij **Zweryfikuj**
 
-> **Szybciej: Kontynuuj z Google.** Na ekranie rejestracji dotknij **Kontynuuj z Google** i wybierz swoje konto Google — konto zostanie utworzone natychmiast (bez kodu weryfikacyjnego na e-mail) i od razu się zalogujesz. Walutę i imię możesz zmienić później w Ustawieniach.
+> **Szybciej: Kontynuuj z Google.** Na ekranie rejestracji dotknij **Kontynuuj z Google** i wybierz swoje konto Google — konto zostanie utworzone natychmiast (bez kodu weryfikacyjnego na e-mail) i od razu się zalogujesz. Waluta zostanie ustawiona według miejsca, w którym jesteś. Walutę i imię możesz zmienić później w Ustawieniach.
 
 ## Logowanie
 
@@ -7296,7 +7296,7 @@ Sprawdź, czy rachunek za media wzrósł, bo zużyłeś więcej, czy dlatego, ż
 
 - **Ostatnia synchronizacja** — pokazuje, kiedy dane zostaly ostatnio zsynchronizowane z serwerem (np. "5 min temu" lub "Nigdy")
 - **Synchronizuj teraz** — dotknij, aby recznie wywolac synchronizacje danych
-- **Czeka na synchronizację** — jeśli zmiany wprowadzone offline od dłuższego czasu nie zostały wysłane, znacznik pokazuje, ile ich czeka. Dotknij go, aby zobaczyć szczegóły i zsynchronizować od razu. Znika, gdy wszystko jest zapisane na serwerze.
+- **Czeka na synchronizację** — jeśli zmiany wprowadzone offline od dłuższego czasu nie zostały wysłane, znacznik pokazuje, ile ich czeka. Dotknij go, aby zobaczyć szczegóły i zsynchronizować od razu. Znika, gdy wszystko jest zapisane na serwerze. Czerwony znacznik oznacza, że serwer nie przyjął niektórych wpisów: zostają one na telefonie. Otwórz wpis i popraw go albo dotknij znacznika, aby spróbować ponownie.
 
 > **Uwaga:** Aplikacja dziala offline. Dane zapisuja sie na urzadzeniu i synchronizuja automatycznie po przywroceniu polaczenia. Uzyj **Synchronizuj teraz**, aby wymusic natychmiastowa synchronizacje.
 
@@ -7387,6 +7387,7 @@ Ze zwiększonymi limitami:
 - **Do 5 kont** — zarzadzaj finansami osobistymi, wspolnymi i firmowymi
 - **Do 5 czlonkow na konto** — wspolpracuj z rodzina lub zespolem
 - **Zaawansowane funkcje AI** — Historia wydatkow, Fat Finder i Wnioski AI
+- **Wyciągi PDF odczytywane przez AI** i **porównanie cen koszyka** między sklepami
 
 ### 7-dniowy bezplatny okres probny
 Wyprobuj Pro za darmo przez 7 dni. Anuluj w dowolnym momencie przed koncem okresu probnego, aby uniknac oplat.
@@ -7397,6 +7398,7 @@ Bez limitów:
 - **Nieograniczone zapytania AI**
 - **Nieograniczone konta**
 - **Nieograniczeni czlonkowie**
+- **Cotygodniowy raport e-mailem**
 
 ## Uzycie AI
 

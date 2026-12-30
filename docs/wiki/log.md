@@ -658,6 +658,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1109](https://github.com/micode-ai/ai-budget-assistant/issues/1152) — the web deploy waits for the mobile checks; a crash stays inside its dashboard card — `features/web-build-and-hosting.md`, `features/client-error-reporting.md`.
 - 2026-12-30 · [ABA-1110](https://github.com/micode-ai/ai-budget-assistant/issues/1153) — every daily cron has its own minute; admin live stats run only for an open dashboard — `features/api-cross-cutting-utilities.md`, `admin-dashboard.md`.
 - 2026-12-30 · [ABA-1111](https://github.com/micode-ai/ai-budget-assistant/issues/1154) — store selectors on the dashboard, a memoized desktop table row, names for icon buttons — `features/shared-ui-primitives.md`, `features/desktop-transactions-screen.md`.
+- 2026-12-30 · [ABA-1106](https://github.com/micode-ai/ai-budget-assistant/issues/1149) — the pricing page lists only what Pro and Business really add, in 11 languages — `features/marketing-site.md`.
 
 ## Queries
 

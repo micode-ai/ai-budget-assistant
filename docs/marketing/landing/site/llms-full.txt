@@ -3566,13 +3566,13 @@ URL: https://ai-budget.pl/help/en/getting-started/
 3. Enter your **Email** address
 4. Create a **Password** (minimum 8 characters, must include an uppercase letter A-Z, a lowercase letter a-z, and a number 0-9)
 5. Confirm your password
-6. Select your preferred **Currency** (USD, EUR, PLN, GBP, UAH, RUB, or BYN)
+6. Select your preferred **Currency**. The app suggests the one used where you are; all 15 supported currencies are listed
 7. Select your preferred **Language** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) or Português (Brasil))
 8. Tap **Create Account**
 9. Check your email for a **6-digit verification code**
 10. Enter the code in the app and tap **Verify**
 
-> **Faster: Continue with Google.** On the Sign Up screen, tap **Continue with Google** and choose your Google account — your account is created instantly (no email verification code needed) and you're signed straight in. You can change your currency and name later in Settings.
+> **Faster: Continue with Google.** On the Sign Up screen, tap **Continue with Google** and choose your Google account — your account is created instantly (no email verification code needed) and you're signed straight in. Your currency is set to the one used where you are. You can change your currency and name later in Settings.
 
 ## Signing In
 
@@ -5964,7 +5964,7 @@ See whether a utility bill went up because you used more or because the price ro
 
 - **Last Synced** — shows when your data was last synced with the server (e.g., "5 min ago" or "Never")
 - **Sync Now** — tap to manually trigger a data sync
-- **Waiting to sync** — if changes made offline have not uploaded for a while, a chip shows how many are waiting. Tap it to see what they are and to sync now. It disappears once everything is backed up.
+- **Waiting to sync** — if changes made offline have not uploaded for a while, a chip shows how many are waiting. Tap it to see what they are and to sync now. It disappears once everything is backed up. A red chip means the server did not accept some entries: they stay on your phone. Open the entry and correct it, or tap the chip to try again.
 
 > **Note:** The app works offline. Your data saves to your device and automatically syncs when you're back online. Use **Sync Now** to force an immediate sync.
 
@@ -6055,6 +6055,7 @@ Everything in Free, with higher limits:
 - **Up to 5 accounts** — manage personal, shared, and business finances
 - **Up to 5 members per account** — collaborate with family or team
 - **Advanced AI features** — Spending Story, Fat Finder, and AI Insights
+- **PDF statements read by AI** and **basket price comparison** between stores
 
 ### 7-Day Free Trial
 Try Pro free for 7 days. Cancel anytime before the trial ends to avoid charges.
@@ -6065,6 +6066,7 @@ Everything in Pro, with no limits:
 - **Unlimited AI requests**
 - **Unlimited accounts**
 - **Unlimited members**
+- **Weekly report by e-mail**
 
 ## AI Usage
 

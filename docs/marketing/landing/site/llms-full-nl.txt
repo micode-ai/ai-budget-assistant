@@ -3464,13 +3464,13 @@ URL: https://ai-budget.pl/help/nl/getting-started/
 3. Voer je **E-mailadres** in
 4. Maak een **Wachtwoord** aan (minimaal 8 tekens, moet een hoofdletter A-Z, een kleine letter a-z en een cijfer 0-9 bevatten)
 5. Bevestig je wachtwoord
-6. Selecteer je voorkeurs **Valuta** (USD, EUR, PLN, GBP, UAH, RUB of BYN)
+6. Selecteer je voorkeurs **Valuta**. De app stelt de valuta voor van de plaats waar je bent; alle 15 ondersteunde valuta's staan in de lijst
 7. Selecteer je voorkeurs **Taal** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) of Português (Brasil))
 8. Tik op **Account aanmaken**
 9. Controleer je e-mail op een **6-cijferige verificatiecode**
 10. Voer de code in de app in en tik op **Verifiëren**
 
-> **Sneller: Doorgaan met Google.** Tik op het registratiescherm op **Doorgaan met Google** en kies je Google-account — je account wordt direct aangemaakt (geen verificatiecode per e-mail nodig) en je bent meteen ingelogd. Je kunt later in Instellingen je valuta en naam wijzigen.
+> **Sneller: Doorgaan met Google.** Tik op het registratiescherm op **Doorgaan met Google** en kies je Google-account — je account wordt direct aangemaakt (geen verificatiecode per e-mail nodig) en je bent meteen ingelogd. De valuta wordt die van de plaats waar je bent. Je kunt later in Instellingen je valuta en naam wijzigen.
 
 ## Inloggen
 
@@ -5847,7 +5847,7 @@ Zie of een energierekening hoger werd doordat je meer verbruikte of doordat de p
 
 - **Laatst gesynchroniseerd** — toont wanneer je gegevens voor het laatst met de server zijn gesynchroniseerd (bijv. "5 min geleden" of "Nooit")
 - **Nu synchroniseren** — tik om handmatig een gegevenssynchronisatie te starten
-- **Wacht op synchronisatie** — als offline gemaakte wijzigingen een tijd niet zijn geüpload, toont een label hoeveel er wachten. Tik erop voor details en om direct te synchroniseren. Het verdwijnt zodra alles is veiliggesteld.
+- **Wacht op synchronisatie** — als offline gemaakte wijzigingen een tijd niet zijn geüpload, toont een label hoeveel er wachten. Tik erop voor details en om direct te synchroniseren. Het verdwijnt zodra alles is veiliggesteld. Een rood label betekent dat de server sommige items niet heeft geaccepteerd: ze blijven op je telefoon. Open het item en verbeter het, of tik op het label om het opnieuw te proberen.
 
 > **Opmerking:** De app werkt offline. Je gegevens worden op je apparaat opgeslagen en automatisch gesynchroniseerd zodra je weer online bent. Gebruik **Nu synchroniseren** om een onmiddellijke synchronisatie te forceren.
 
@@ -5928,7 +5928,7 @@ Je startabonnement bevat:
 - **50 AI-verzoeken per maand**
 - **3 persoonlijke accounts**
 - **1 lid** (jij)
-- **Alle functies** — geen functionele beperkingen
+- **Basisfuncties** — uitgaven bijhouden, AI-chat, spraakinvoer, bonnen scannen (geavanceerde AI-functies vereisen Pro)
 
 ## Pro-abonnement
 
@@ -5936,6 +5936,8 @@ Alles in Gratis, met hogere limieten:
 - **300 AI-verzoeken per maand**
 - **Tot 5 accounts** — beheer persoonlijke, gedeelde en zakelijke financiën
 - **Tot 5 leden per account** — werk samen met familie of team
+- **Geavanceerde AI-functies** — Uitgavenverhaal, Fat Finder en AI-inzichten
+- **PDF-afschriften gelezen door AI** en **prijsvergelijking van je mandje** tussen winkels
 
 ### Gratis proefperiode van 7 dagen
 Probeer Pro 7 dagen gratis. Annuleer op elk moment voordat de proefperiode afloopt om kosten te voorkomen.
@@ -5946,6 +5948,7 @@ Alles in Pro, zonder limieten:
 - **Onbeperkte AI-verzoeken**
 - **Onbeperkte accounts**
 - **Onbeperkte leden**
+- **Wekelijks rapport per e-mail**
 
 ## AI-gebruik
 

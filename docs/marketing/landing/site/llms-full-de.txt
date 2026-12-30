@@ -4056,13 +4056,13 @@ URL: https://ai-budget.pl/help/de/getting-started/
 3. Gib deine **E-Mail**-Adresse ein
 4. Erstelle ein **Passwort** (mindestens 8 Zeichen, muss einen Grossbuchstaben A-Z, einen Kleinbuchstaben a-z und eine Zahl 0-9 enthalten)
 5. Bestatige dein Passwort
-6. Wahle deine bevorzugte **Wahrung** (USD, EUR, PLN, GBP, UAH, RUB oder BYN)
+6. Wahle deine bevorzugte **Wahrung**. Die App schlägt die Währung deines Aufenthaltsorts vor; alle 15 unterstützten Währungen stehen zur Wahl
 7. Wahle deine bevorzugte **Sprache** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) oder Português (Brasil))
 8. Tippe auf **Konto erstellen**
 9. Überprüfen Sie Ihre E-Mail auf einen **6-stelligen Verifizierungscode**
 10. Geben Sie den Code in der App ein und tippen Sie auf **Verifizieren**
 
-> **Schneller: Mit Google fortfahren.** Tippe auf dem Registrierungsbildschirm auf **Mit Google fortfahren** und wähle dein Google-Konto — dein Konto wird sofort erstellt (kein E-Mail-Verifizierungscode nötig) und du bist direkt eingeloggt. Währung und Name kannst du später in den Einstellungen ändern.
+> **Schneller: Mit Google fortfahren.** Tippe auf dem Registrierungsbildschirm auf **Mit Google fortfahren** und wähle dein Google-Konto — dein Konto wird sofort erstellt (kein E-Mail-Verifizierungscode nötig) und du bist direkt eingeloggt. Als Währung wird die deines Aufenthaltsorts eingestellt. Währung und Name kannst du später in den Einstellungen ändern.
 
 ## Anmelden
 
@@ -6427,7 +6427,7 @@ Erkenne, ob eine Nebenkostenrechnung gestiegen ist, weil du mehr verbraucht hast
 
 - **Zuletzt synchronisiert** — zeigt, wann deine Daten zuletzt mit dem Server synchronisiert wurden (z.B. "Vor 5 Min." oder "Nie")
 - **Jetzt synchronisieren** — tippe, um eine Datensynchronisierung manuell auszulosen
-- **Wartet auf Synchronisierung** — wenn offline vorgenommene Änderungen längere Zeit nicht hochgeladen wurden, zeigt ein Chip an, wie viele warten. Tippe darauf, um Details zu sehen und sofort zu synchronisieren. Er verschwindet, sobald alles gesichert ist.
+- **Wartet auf Synchronisierung** — wenn offline vorgenommene Änderungen längere Zeit nicht hochgeladen wurden, zeigt ein Chip an, wie viele warten. Tippe darauf, um Details zu sehen und sofort zu synchronisieren. Er verschwindet, sobald alles gesichert ist. Ein roter Chip bedeutet, dass der Server einige Einträge nicht angenommen hat: Sie bleiben auf deinem Handy. Öffne den Eintrag und korrigiere ihn, oder tippe auf den Chip, um es erneut zu versuchen.
 
 > **Hinweis:** Die App funktioniert offline. Deine Daten werden auf deinem Gerat gespeichert und automatisch synchronisiert, wenn du wieder online bist. Verwende **Jetzt synchronisieren**, um eine sofortige Synchronisierung zu erzwingen.
 
@@ -6518,6 +6518,7 @@ Mit höheren Limits:
 - **Bis zu 5 Konten** — personliche, gemeinsame und geschaftliche Finanzen verwalten
 - **Bis zu 5 Mitglieder pro Konto** — mit Familie oder Team zusammenarbeiten
 - **Erweiterte KI-Funktionen** — Ausgabengeschichte, Fat Finder und KI-Einblicke
+- **PDF-Kontoauszüge per KI** und **Warenkorb-Preisvergleich** zwischen Geschäften
 
 ### 7-tagige kostenlose Testversion
 Probiere Pro 7 Tage kostenlos aus. Kundige jederzeit vor Ende der Testversion, um Kosten zu vermeiden.
@@ -6528,6 +6529,7 @@ Ohne Limits:
 - **Unbegrenzte KI-Anfragen**
 - **Unbegrenzte Konten**
 - **Unbegrenzte Mitglieder**
+- **Wöchentlicher Bericht per E-Mail**
 
 ## KI-Nutzung
 
