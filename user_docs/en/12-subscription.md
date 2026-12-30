@@ -83,8 +83,10 @@ Tap **View Details** on the subscription screen to see a detailed breakdown of y
 
 1. Go to **Settings** > **Manage Plan**
 2. View your current plan and status
-3. Tap **Upgrade** to switch to Pro or Business
+3. **In a browser:** Tap **Upgrade** to switch to Pro or Business
 4. View available plans and pricing
+
+**In the phone app:** You can change or cancel your plan on our website, app.ai-budget.pl. Sign in there with the same account and open Settings, then Manage Plan.
 
 ### Subscription Statuses
 
@@ -100,13 +102,13 @@ Tap **View Details** on the subscription screen to see a detailed breakdown of y
 ## FAQ
 
 - **Q: What happens when I run out of AI requests?**
-  **A:** When you hit your monthly limit in AI Chat, an upgrade screen appears right in the chat, showing the Pro plans and a 7-day free trial. You can start the trial or upgrade for more requests, or simply wait until your limit resets at the start of next month.
+  **A:** When you hit your monthly limit in AI Chat, an upgrade screen appears right in the chat, showing the Pro plans and a 7-day free trial. You can start the trial or upgrade for more requests, or simply wait until your limit resets at the start of next month. The upgrade screen in the phone app has no prices or payment; those are on the website.
 
 - **Q: Can I downgrade from Pro to Free?**
   **A:** Yes, you can cancel your subscription at any time. You'll retain Pro features until the end of your billing period.
 
 - **Q: Is there a yearly plan option?**
-  **A:** Pricing options are shown in the Manage Plan screen within the app.
+  **A:** Pricing options are shown in the Manage Plan screen within the app. The upgrade screen in the phone app has no prices or payment; those are on the website.
 
 ---
 

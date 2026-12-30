@@ -1965,6 +1965,7 @@ export default {
     limitReachedBody: "You've reached your free AI limit for this month. Upgrade to Pro for more AI requests and premium features.",
     checkoutFailed: 'Could not open the payment page',
     checkoutFailedBody: 'Check your connection and try again.',
+    onWebsite: 'You can change or cancel your plan on our website, app.ai-budget.pl. Sign in there with the same account and open Settings, then Manage Plan.',
     startTrial: 'Start your 7-day free trial',
     aiRequests: 'AI requests',
     usageThisMonth: 'Usage This Month',

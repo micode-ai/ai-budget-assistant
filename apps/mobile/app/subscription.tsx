@@ -1,8 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { showAlert } from '@/utils/alert';
-import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
+import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +13,8 @@ import { fontFamilies } from '@/theme/typography';
 import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
 import { openBilling } from '@/features/plans/openBilling';
 import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
+import { canPurchaseHere, openBillingPage, waitForPaidPlan } from '@/features/plans/purchasePlatform';
+import { PlansOnWebsiteNote } from '@/components/plans/PlansOnWebsiteNote';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -78,29 +79,26 @@ export default function SubscriptionScreen() {
   });
   const checkout = usePlanFunnel('plans_screen', availablePlans.length > 0);
 
-  const handleUpgrade = async (priceEnvKey: string) => {
-    const result = await checkout(
-      () => createCheckout(priceEnvKey),
-      (url) => WebBrowser.openAuthSessionAsync(url, 'budget://subscription'),
-    );
-    if (!result) return;
-    // Browser closed — reload subscription data
-    await loadSubscription();
-    await loadUsage();
-    if (result.type === 'success') {
-      showAlert(t('subscription.upgraded'), t('subscription.upgradeSuccess'));
-    }
-  };
+  const canPurchase = canPurchaseHere();
 
-  const handleManage = async () => {
-    const result = await openBilling(openPortal, (url) =>
-      WebBrowser.openAuthSessionAsync(url, 'budget://subscription'),
-    );
-    if (!result) return;
-    // Browser closed — reload subscription data
-    loadSubscription();
-    loadUsage();
-  };
+  // Back from Stripe on the web build.
+  const { checkout: checkoutResult } = useLocalSearchParams<{ checkout?: string }>();
+  const handledReturn = useRef(false);
+  useEffect(() => {
+    if (!canPurchase || checkoutResult !== 'success' || handledReturn.current) return;
+    handledReturn.current = true;
+    router.setParams({ checkout: undefined });
+    void waitForPaidPlan(loadSubscription, () => useSubscriptionStore.getState().isPaid()).then((paid) => {
+      if (!paid) return;
+      void loadUsage();
+      showAlert(t('subscription.upgraded'), t('subscription.upgradeSuccess'));
+    });
+  }, [canPurchase, checkoutResult, loadSubscription, loadUsage, t]);
+
+  const handleUpgrade = (priceEnvKey: string) =>
+    checkout(() => createCheckout(priceEnvKey), openBillingPage);
+
+  const handleManage = () => openBilling(openPortal, openBillingPage);
 
   return (
     <SafeAreaView style={styles.container} edges={[]}>
@@ -131,7 +129,7 @@ export default function SubscriptionScreen() {
               </Text>
             )}
 
-            {tier !== 'free' && (
+            {canPurchase && tier !== 'free' && (
               <TouchableOpacity
                 style={styles.manageButton}
                 onPress={handleManage}
@@ -144,6 +142,8 @@ export default function SubscriptionScreen() {
             )}
           </View>
         </View>
+
+        {!canPurchase && <PlansOnWebsiteNote style={styles.section} />}
 
         {/* Usage */}
         {tier !== 'business' && (
@@ -213,10 +213,10 @@ export default function SubscriptionScreen() {
                     <Text style={styles.planName}>{plan.name}</Text>
                   </View>
 
-                  <View style={styles.planPricing}>
+                  {canPurchase && <View style={styles.planPricing}>
                     <Text style={styles.planPriceMain}>{plan.monthly.display}</Text>
                     <Text style={styles.planPricePeriod}>/{t('subscription.month')}</Text>
-                  </View>
+                  </View>}
 
                   {plan.tier === 'business' && (
                     <Text style={styles.includesText}>
@@ -231,7 +231,7 @@ export default function SubscriptionScreen() {
                     </View>
                   ))}
 
-                  <View style={styles.planButtons}>
+                  {canPurchase && <View style={styles.planButtons}>
                     <TouchableOpacity
                       style={styles.planButton}
                       onPress={() => handleUpgrade(plan.monthly.priceEnvKey)}
@@ -250,9 +250,9 @@ export default function SubscriptionScreen() {
                         {plan.yearly.display}/{t('subscription.year')}{discount !== null ? ` (-${discount}%)` : ''}
                       </Text>
                     </TouchableOpacity>
-                  </View>
+                  </View>}
 
-                  <Text style={styles.trialText}>{t('subscription.trial')}</Text>
+                  {canPurchase && <Text style={styles.trialText}>{t('subscription.trial')}</Text>}
                 </View>
               );
             })}

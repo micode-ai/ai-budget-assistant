@@ -1958,6 +1958,7 @@ export default {
     limitReachedBody: "Você atingiu seu limite gratuito de IA deste mês. Faça upgrade para o Pro para ter mais solicitações de IA e recursos premium.",
     checkoutFailed: 'Não foi possível abrir a página de pagamento',
     checkoutFailedBody: 'Verifique sua conexão e tente novamente.',
+    onWebsite: 'Você pode mudar ou cancelar seu plano no nosso site, app.ai-budget.pl. Entre com a mesma conta e abra Configurações e depois Gerenciar plano.',
     startTrial: 'Comece seu teste grátis de 7 dias',
     aiRequests: 'Solicitações de IA',
     usageThisMonth: 'Uso este mês',

@@ -1960,6 +1960,7 @@ export default {
     limitReachedBody: 'Je hebt je gratis AI-limiet voor deze maand bereikt. Upgrade naar Pro voor meer AI-verzoeken en premiumfuncties.',
     checkoutFailed: 'Kan de betaalpagina niet openen',
     checkoutFailedBody: 'Controleer je verbinding en probeer het opnieuw.',
+    onWebsite: 'Je kunt je plan wijzigen of opzeggen op onze website, app.ai-budget.pl. Log daar in met hetzelfde account en open Instellingen en daarna Plan beheren.',
     startTrial: 'Start je gratis proefperiode van 7 dagen',
     aiRequests: 'AI-verzoeken',
     usageThisMonth: 'Gebruik deze maand',

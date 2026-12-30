@@ -83,8 +83,10 @@ Toque em **Ver detalhes** na tela da assinatura para ver um detalhamento do seu 
 
 1. Vá em **Configurações** > **Gerenciar plano**
 2. Veja seu plano atual e o status dele
-3. Toque em **Fazer upgrade** para mudar para o Pro ou o Business
+3. **No navegador:** Toque em **Fazer upgrade** para mudar para o Pro ou o Business
 4. Veja os planos disponíveis e os preços
+
+**No app do celular:** Você pode mudar ou cancelar seu plano no nosso site, app.ai-budget.pl. Entre com a mesma conta e abra Configurações e depois Gerenciar plano.
 
 ### Status da assinatura
 
@@ -100,13 +102,13 @@ Toque em **Ver detalhes** na tela da assinatura para ver um detalhamento do seu 
 ## Perguntas frequentes
 
 - **P: O que acontece quando minhas solicitações de IA acabam?**
-  **R:** Quando você atinge o limite mensal no Chat de IA, uma tela de upgrade aparece no próprio chat, mostrando os planos Pro e um período de teste grátis de 7 dias. Você pode iniciar o teste ou fazer upgrade para ter mais solicitações, ou simplesmente esperar o limite ser zerado no início do mês seguinte.
+  **R:** Quando você atinge o limite mensal no Chat de IA, uma tela de upgrade aparece no próprio chat, mostrando os planos Pro e um período de teste grátis de 7 dias. Você pode iniciar o teste ou fazer upgrade para ter mais solicitações, ou simplesmente esperar o limite ser zerado no início do mês seguinte. No app do celular, a tela de upgrade não mostra preços nem pagamento; eles ficam no site.
 
 - **P: Posso voltar do Pro para o Free?**
   **R:** Sim, você pode cancelar sua assinatura a qualquer momento. Os recursos do Pro continuam disponíveis até o fim do período de cobrança.
 
 - **P: Existe opção de plano anual?**
-  **R:** As opções de preço aparecem na tela Gerenciar plano, dentro do app.
+  **R:** As opções de preço aparecem na tela Gerenciar plano, dentro do app. No app do celular, a tela de upgrade não mostra preços nem pagamento; eles ficam no site.
 
 ---
 

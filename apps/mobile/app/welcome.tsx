@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
-import * as WebBrowser from 'expo-web-browser';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
@@ -10,6 +9,8 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 import { PLAN_FEATURES, yearlyDiscountPercent } from '@/features/plans/planFeatures';
 import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
+import { canPurchaseHere, openBillingPage } from '@/features/plans/purchasePlatform';
+import { PlansOnWebsiteNote } from '@/components/plans/PlansOnWebsiteNote';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -44,13 +45,10 @@ export default function WelcomeScreen() {
 
   const checkout = usePlanFunnel('plans_welcome', plans.length > 0);
 
-  const handleUpgrade = async (priceEnvKey: string) => {
-    const result = await checkout(
-      () => createCheckout(priceEnvKey),
-      (url) => WebBrowser.openAuthSessionAsync(url, 'budget://subscription/success'),
-    );
-    if (result) router.replace('/(tabs)');
-  };
+  const canPurchase = canPurchaseHere();
+
+  const handleUpgrade = (priceEnvKey: string) =>
+    checkout(() => createCheckout(priceEnvKey), openBillingPage);
 
   const handleContinueFree = () => {
     router.replace('/(tabs)');
@@ -90,6 +88,7 @@ export default function WelcomeScreen() {
         {plans.length > 0 && (
           <View style={styles.plansSection}>
             <Text style={styles.sectionTitle}>{t('welcome.wantMore')}</Text>
+            {!canPurchase && <PlansOnWebsiteNote style={styles.websiteNote} />}
 
             {plans.map((plan) => {
               const color = PLAN_COLORS[plan.tier] || theme.colors.primary;
@@ -104,10 +103,10 @@ export default function WelcomeScreen() {
                     <Text style={styles.planName}>{plan.name}</Text>
                   </View>
 
-                  <View style={styles.planPricing}>
+                  {canPurchase && <View style={styles.planPricing}>
                     <Text style={styles.planPriceMain}>{plan.monthly.display}</Text>
                     <Text style={styles.planPricePeriod}>/{t('subscription.month')}</Text>
-                  </View>
+                  </View>}
 
                   {localFeatures.map((feature) => (
                     <View key={feature.key} style={styles.planFeatureRow}>
@@ -118,7 +117,7 @@ export default function WelcomeScreen() {
                     </View>
                   ))}
 
-                  <View style={styles.planButtons}>
+                  {canPurchase && <View style={styles.planButtons}>
                     <TouchableOpacity
                       style={styles.planButton}
                       onPress={() => handleUpgrade(plan.monthly.priceEnvKey)}
@@ -137,9 +136,9 @@ export default function WelcomeScreen() {
                         {plan.yearly.display}/{t('subscription.year')}{discount !== null ? ` (-${discount}%)` : ''}
                       </Text>
                     </TouchableOpacity>
-                  </View>
+                  </View>}
 
-                  <Text style={styles.trialText}>{t('subscription.trial')}</Text>
+                  {canPurchase && <Text style={styles.trialText}>{t('subscription.trial')}</Text>}
                 </View>
               );
             })}
@@ -218,6 +217,7 @@ const createStyles = (theme: Theme) => ({
 
   // Plans section
   plansSection: { marginBottom: 24 },
+  websiteNote: { marginBottom: 16 },
   planCard: {
     padding: 20,
     backgroundColor: theme.colors.surface,

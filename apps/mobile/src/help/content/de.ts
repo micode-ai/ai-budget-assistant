@@ -2643,8 +2643,10 @@ Tippen Sie auf **Details anzeigen** auf dem Abonnement-Bildschirm, um eine detai
 
 1. Gehe zu **Einstellungen** > **Plan verwalten**
 2. Sieh deinen aktuellen Plan und Status
-3. Tippe auf **Upgrade**, um auf Pro oder Business zu wechseln
+3. **Im Browser:** Tippe auf **Upgrade**, um auf Pro oder Business zu wechseln
 4. Sieh verfugbare Plane und Preise
+
+**In der Handy-App:** Deinen Plan kannst du auf unserer Website app.ai-budget.pl ändern oder kündigen. Melde dich dort mit demselben Konto an und öffne Einstellungen, dann Plan verwalten.
 
 ### Abonnementstatus
 
@@ -2660,13 +2662,13 @@ Tippen Sie auf **Details anzeigen** auf dem Abonnement-Bildschirm, um eine detai
 ## FAQ
 
 - **F: Was passiert, wenn mir die KI-Anfragen ausgehen?**
-  **A:** Wenn du dein monatliches Limit im KI-Chat erreichst, erscheint direkt im Chat ein Upgrade-Bildschirm mit den Pro-Tarifen und einer 7-tagigen kostenlosen Testversion. Du kannst die Testversion starten oder upgraden, um mehr KI-Anfragen zu erhalten, oder einfach warten, bis sich dein Limit zu Beginn des nachsten Monats zurucksetzt.
+  **A:** Wenn du dein monatliches Limit im KI-Chat erreichst, erscheint direkt im Chat ein Upgrade-Bildschirm mit den Pro-Tarifen und einer 7-tagigen kostenlosen Testversion. Du kannst die Testversion starten oder upgraden, um mehr KI-Anfragen zu erhalten, oder einfach warten, bis sich dein Limit zu Beginn des nachsten Monats zurucksetzt. In der Handy-App zeigt der Upgrade-Bildschirm keine Preise und keine Zahlung; beides findest du auf der Website.
 
 - **F: Kann ich von Pro auf Free herabstufen?**
   **A:** Ja, du kannst dein Abonnement jederzeit kundigen. Du behaltst die Pro-Funktionen bis zum Ende deines Abrechnungszeitraums.
 
 - **F: Gibt es eine Jahresplanoption?**
-  **A:** Die Preisoptionen werden im Plan verwalten-Bildschirm innerhalb der App angezeigt.
+  **A:** Die Preisoptionen werden im Plan verwalten-Bildschirm innerhalb der App angezeigt. In der Handy-App zeigt der Upgrade-Bildschirm keine Preise und keine Zahlung; beides findest du auf der Website.
 
 ---
 

@@ -2646,8 +2646,10 @@ Dotknij **Zobacz szczegóły** na ekranie subskrypcji, aby zobaczyć szczegóło
 
 1. Przejdz do **Ustawienia** > **Zarzadzaj planem**
 2. Przegladaj swoj biezacy plan i status
-3. Dotknij **Ulepsz**, aby przejsc na Pro lub Business
+3. **W przeglądarce:** Dotknij **Ulepsz**, aby przejsc na Pro lub Business
 4. Przegladaj dostepne plany i ceny
+
+**W aplikacji na telefonie:** Plan możesz zmienić lub anulować na naszej stronie app.ai-budget.pl. Zaloguj się tam na to samo konto i otwórz Ustawienia, a potem Zarządzaj planem.
 
 ### Statusy subskrypcji
 
@@ -2663,13 +2665,13 @@ Dotknij **Zobacz szczegóły** na ekranie subskrypcji, aby zobaczyć szczegóło
 ## FAQ
 
 - **P: Co sie stanie, gdy wyczerpia mi sie zapytania AI?**
-  **O:** Gdy osiagniesz miesieczny limit w Czacie AI, bezposrednio w czacie pojawi sie ekran ulepszenia z planami Pro i 7-dniowym bezplatnym okresem probnym. Mozesz rozpoczac okres probny lub ulepszyc plan, aby uzyskac wiecej zapytan, albo po prostu poczekac na reset limitu na poczatku nastepnego miesiaca.
+  **O:** Gdy osiagniesz miesieczny limit w Czacie AI, bezposrednio w czacie pojawi sie ekran ulepszenia z planami Pro i 7-dniowym bezplatnym okresem probnym. Mozesz rozpoczac okres probny lub ulepszyc plan, aby uzyskac wiecej zapytan, albo po prostu poczekac na reset limitu na poczatku nastepnego miesiaca. W aplikacji na telefonie ekran ulepszenia nie pokazuje cen ani płatności; znajdziesz je na stronie.
 
 - **P: Czy moge przejsc z Pro na Free?**
   **O:** Tak, mozesz anulowac subskrypcje w dowolnym momencie. Zachowasz funkcje Pro do konca okresu rozliczeniowego.
 
 - **P: Czy jest opcja planu rocznego?**
-  **O:** Opcje cenowe sa wyswietlane na ekranie Zarzadzaj planem w aplikacji.
+  **O:** Opcje cenowe sa wyswietlane na ekranie Zarzadzaj planem w aplikacji. W aplikacji na telefonie ekran ulepszenia nie pokazuje cen ani płatności; znajdziesz je na stronie.
 
 ---
 

@@ -1960,6 +1960,7 @@ export default {
     limitReachedBody: 'Du hast dein kostenloses KI-Limit für diesen Monat erreicht. Upgrade auf Pro für mehr KI-Anfragen und Premium-Funktionen.',
     checkoutFailed: 'Zahlungsseite konnte nicht geöffnet werden',
     checkoutFailedBody: 'Prüfe deine Verbindung und versuche es erneut.',
+    onWebsite: 'Deinen Plan kannst du auf unserer Website app.ai-budget.pl ändern oder kündigen. Melde dich dort mit demselben Konto an und öffne Einstellungen, dann Plan verwalten.',
     startTrial: 'Starte deine 7-tägige kostenlose Testphase',
     aiRequests: 'KI-Anfragen',
     usageThisMonth: 'Nutzung diesen Monat',

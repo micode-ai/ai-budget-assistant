@@ -82,8 +82,10 @@ Tik op **Details bekijken** op het abonnementsscherm om een gedetailleerd overzi
 
 1. Ga naar **Instellingen** > **Abonnement beheren**
 2. Bekijk je huidige abonnement en status
-3. Tik op **Upgraden** om over te schakelen naar Pro of Business
+3. **In een browser:** Tik op **Upgraden** om over te schakelen naar Pro of Business
 4. Bekijk de beschikbare abonnementen en prijzen
+
+**In de telefoon-app:** Je kunt je plan wijzigen of opzeggen op onze website, app.ai-budget.pl. Log daar in met hetzelfde account en open Instellingen en daarna Plan beheren.
 
 ### Abonnementsstatussen
 
@@ -99,13 +101,13 @@ Tik op **Details bekijken** op het abonnementsscherm om een gedetailleerd overzi
 ## Veelgestelde vragen
 
 - **V: Wat gebeurt er als ik door mijn AI-verzoeken heen ben?**
-  **A:** Je ziet een melding "AI-limiet bereikt". Je kunt wachten tot volgende maand voor een reset, of je abonnement upgraden voor meer verzoeken.
+  **A:** Je ziet een melding "AI-limiet bereikt". Je kunt wachten tot volgende maand voor een reset, of je abonnement upgraden voor meer verzoeken. In de telefoon-app toont het upgradescherm geen prijzen of betaling; die staan op de website.
 
 - **V: Kan ik downgraden van Pro naar Gratis?**
   **A:** Ja, je kunt je abonnement op elk moment annuleren. Je behoudt de Pro-functies tot het einde van je factureringsperiode.
 
 - **V: Is er een jaarabonnement?**
-  **A:** Prijsopties worden getoond op het scherm Abonnement beheren in de app.
+  **A:** Prijsopties worden getoond op het scherm Abonnement beheren in de app. In de telefoon-app toont het upgradescherm geen prijzen of betaling; die staan op de website.
 
 ---
 

@@ -8,6 +8,8 @@ import { getLegalUrls } from '@/constants/legal';
 import { fontFamilies } from '@/theme/typography';
 import { yearlyDiscountPercent } from '@/features/plans/planFeatures';
 import { usePlanFunnel } from '@/features/plans/usePlanFunnel';
+import { canPurchaseHere, openBillingPage } from '@/features/plans/purchasePlatform';
+import { PlansOnWebsiteNote } from '@/components/plans/PlansOnWebsiteNote';
 
 interface PaywallProps {
   feature: string;
@@ -36,7 +38,8 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
   const checkout = usePlanFunnel('paywall', true);
 
   const handleUpgrade = (priceEnvKey: string) =>
-    checkout(() => createCheckout(priceEnvKey), (url) => Linking.openURL(url));
+    checkout(() => createCheckout(priceEnvKey), openBillingPage);
+  const canPurchase = canPurchaseHere();
 
   return (
     <View style={styles.container}>
@@ -50,12 +53,16 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
 
       <Text style={styles.message}>{feature}</Text>
 
-      <View style={styles.trialBadge}>
-        <Ionicons name="gift-outline" size={16} color="#F5A623" />
-        <Text style={styles.trialBadgeText}>{t('subscription.startTrial')}</Text>
-      </View>
+      {canPurchase ? (
+        <View style={styles.trialBadge}>
+          <Ionicons name="gift-outline" size={16} color="#F5A623" />
+          <Text style={styles.trialBadgeText}>{t('subscription.startTrial')}</Text>
+        </View>
+      ) : (
+        <PlansOnWebsiteNote style={styles.websiteNote} />
+      )}
 
-      {plan && (
+      {canPurchase && plan && (
         <View style={styles.plans}>
           <TouchableOpacity
             style={styles.plan}
@@ -85,7 +92,7 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
         </View>
       )}
 
-      <Text style={styles.legalText}>
+      {canPurchase && <Text style={styles.legalText}>
         {t('legal.bySubscribing')}{' '}
         <Text
           style={styles.legalLink}
@@ -100,7 +107,7 @@ export function Paywall({ feature, requiredTier, onDismiss }: PaywallProps) {
         >
           {t('legal.privacyPolicy')}
         </Text>
-      </Text>
+      </Text>}
 
       {onDismiss && (
         <TouchableOpacity onPress={onDismiss} style={styles.dismissButton}>
@@ -203,6 +210,7 @@ const createStyles = (theme: Theme) => ({
     fontFamily: fontFamilies.bold,
     color: theme.colors.primary,
   },
+  websiteNote: { alignSelf: 'stretch' as const, marginBottom: 16 },
   dismissButton: {
     paddingVertical: 8,
   },

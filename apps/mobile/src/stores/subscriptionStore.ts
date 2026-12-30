@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import { api, getApiBaseUrl } from '../services/api';
+import { api } from '../services/api';
+import { planReturnUrl } from '../features/plans/purchasePlatform';
 import type { SubscriptionTier, SubscriptionStatus, PlanDto } from '@budget/shared-types';
 
 interface SubscriptionState {
@@ -126,13 +127,10 @@ export const useSubscriptionStore = create<SubscriptionState>()((set, get) => ({
   createCheckout: async (priceEnvKey: string) => {
     set({ isLoading: true, error: null });
     try {
-      const base = getApiBaseUrl();
-      const successUrl = `${base}/subscriptions/redirect?target=${encodeURIComponent('budget://subscription/success')}`;
-      const cancelUrl = `${base}/subscriptions/redirect?target=${encodeURIComponent('budget://subscription/cancel')}`;
       const result = await api.createCheckoutSession(
         priceEnvKey,
-        successUrl,
-        cancelUrl,
+        planReturnUrl('success'),
+        planReturnUrl('cancel'),
       );
       set({ isLoading: false });
       return result.url;
@@ -148,9 +146,7 @@ export const useSubscriptionStore = create<SubscriptionState>()((set, get) => ({
   openPortal: async () => {
     set({ isLoading: true, error: null });
     try {
-      const base = getApiBaseUrl();
-      const returnUrl = `${base}/subscriptions/redirect?target=${encodeURIComponent('budget://subscription')}`;
-      const result = await api.createPortalSession(returnUrl);
+      const result = await api.createPortalSession(planReturnUrl());
       set({ isLoading: false });
       return result.url;
     } catch (error) {

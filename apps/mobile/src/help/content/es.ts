@@ -2644,8 +2644,10 @@ Toca **Ver detalles** en la pantalla de suscripción para ver un desglose detall
 
 1. Ve a **Ajustes** > **Gestionar plan**
 2. Consulta tu plan actual y estado
-3. Toca **Mejorar** para cambiar a Pro o Business
+3. **En el navegador:** Toca **Mejorar** para cambiar a Pro o Business
 4. Consulta los planes disponibles y precios
+
+**En la app del móvil:** Puedes cambiar o cancelar tu plan en nuestro sitio web, app.ai-budget.pl. Inicia sesión allí con la misma cuenta y abre Ajustes y luego Gestionar plan.
 
 ### Estados de suscripcion
 
@@ -2661,13 +2663,13 @@ Toca **Ver detalles** en la pantalla de suscripción para ver un desglose detall
 ## Preguntas frecuentes
 
 - **P: Que pasa cuando se agotan mis solicitudes IA?**
-  **R:** Cuando alcanzas tu limite mensual en el Chat IA, aparece directamente en el chat una pantalla de mejora con los planes Pro y una prueba gratuita de 7 dias. Puedes iniciar la prueba o mejorar tu plan para obtener mas solicitudes, o simplemente esperar hasta que tu limite se reinicie al comienzo del proximo mes.
+  **R:** Cuando alcanzas tu limite mensual en el Chat IA, aparece directamente en el chat una pantalla de mejora con los planes Pro y una prueba gratuita de 7 dias. Puedes iniciar la prueba o mejorar tu plan para obtener mas solicitudes, o simplemente esperar hasta que tu limite se reinicie al comienzo del proximo mes. En la app del móvil, la pantalla de mejora no muestra precios ni pago; están en el sitio web.
 
 - **P: Puedo bajar de Pro a Gratuito?**
   **R:** Si, puedes cancelar tu suscripcion en cualquier momento. Conservaras las funciones Pro hasta el final de tu periodo de facturacion.
 
 - **P: Existe una opcion de plan anual?**
-  **R:** Las opciones de precios se muestran en la pantalla de Gestionar plan dentro de la aplicacion.
+  **R:** Las opciones de precios se muestran en la pantalla de Gestionar plan dentro de la aplicacion. En la app del móvil, la pantalla de mejora no muestra precios ni pago; están en el sitio web.
 
 ---
 

@@ -1974,6 +1974,7 @@ export default {
     limitReachedBody: 'Wykorzystałeś darmowy limit AI w tym miesiącu. Przejdź na Pro, aby mieć więcej zapytań AI i funkcje premium.',
     checkoutFailed: 'Nie udało się otworzyć strony płatności',
     checkoutFailedBody: 'Sprawdź połączenie i spróbuj ponownie.',
+    onWebsite: 'Plan możesz zmienić lub anulować na naszej stronie app.ai-budget.pl. Zaloguj się tam na to samo konto i otwórz Ustawienia, a potem Zarządzaj planem.',
     startTrial: 'Rozpocznij 7-dniowy darmowy okres próbny',
     aiRequests: 'Zapytania AI',
     usageThisMonth: 'Wykorzystanie w tym miesiącu',

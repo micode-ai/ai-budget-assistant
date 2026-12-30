@@ -45,6 +45,19 @@ and `trial-reminder.cron` warns three days and one day before the trial ends.
 
 ## Invariants
 
+**Plans are bought on the web build only ([ABA-1123](https://github.com/micode-ai/ai-budget-assistant/issues/1166)).** `canPurchaseHere()` in
+`features/plans/purchasePlatform.ts` is false in the native app. There the sheet, the plans screen and
+the welcome screen show no price, no trial offer, no checkout and no customer portal, only
+`PlansOnWebsiteNote`: plain text naming the website. Google Play allows an app without Play Billing to
+say that ([policy FAQ](https://support.google.com/googleplay/android-developer/answer/10281818)), but
+not to link to a page that leads to a payment. So never make the note a link, a button or a copy
+action. E-mail may link to the plans page, the app may not.
+
+**Stripe returns the browser to `/subscription` on the same origin**, in the same tab. The old
+`budget://` return had nothing to open on a computer. `?checkout=success` re-reads the plan a few times,
+because the webhook can land later; the note re-reads it when the native app comes back to the front.
+`GET /subscriptions/redirect` stays for app versions released before this.
+
 **One modal, mounted once.** Features call `show()`; none mounts its own paywall. Duplicated
 per-screen modals are what this replaced.
 
@@ -69,6 +82,8 @@ insights were free before this and became Pro-only, which is a positioning chang
 
 ## Known gaps
 
+- A purchase started from the phone is not measurable: `plans_*` and `paywall` report `started` on native, and
+  the checkout happens later in a browser.
 - Because each caller opts in, a new tier-gated endpoint shows the user a generic error until its
   caller is taught to call `show()`.
 
@@ -76,4 +91,5 @@ insights were free before this and became Pro-only, which is a positioning chang
 
 ABA-265/266 (shared paywall, tier gating) · ABA-314 (the P2002 upsert race) ·
 ABA-1103 (real discount, real plan bullets, visible checkout errors) ·
+ABA-1123 (purchases on the web build only) ·
 ABA-1105 (payment funnel events, see [web-telemetry](web-telemetry.md)).

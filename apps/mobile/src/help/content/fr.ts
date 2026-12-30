@@ -2642,8 +2642,10 @@ Appuyez sur **Voir les détails** sur l'écran d'abonnement pour voir une ventil
 
 1. Allez dans **Parametres** > **Gerer le plan**
 2. Consultez votre plan actuel et son statut
-3. Appuyez sur **Ameliorer** pour passer au plan Pro ou Business
+3. **Dans un navigateur:** Appuyez sur **Ameliorer** pour passer au plan Pro ou Business
 4. Consultez les plans disponibles et les tarifs
+
+**Dans l'application mobile:** Vous pouvez changer ou annuler votre plan sur notre site web, app.ai-budget.pl. Connectez-vous avec le même compte, puis ouvrez Paramètres et Gérer le plan.
 
 ### Statuts d'abonnement
 
@@ -2659,13 +2661,13 @@ Appuyez sur **Voir les détails** sur l'écran d'abonnement pour voir une ventil
 ## FAQ
 
 - **Q : Que se passe-t-il lorsque j'ai epuise mes requetes IA ?**
-  **R :** Lorsque vous atteignez votre limite mensuelle dans le Chat IA, un ecran de mise a niveau apparait directement dans le chat, affichant les plans Pro et un essai gratuit de 7 jours. Vous pouvez demarrer l'essai ou passer a un plan superieur pour obtenir plus de requetes, ou simplement attendre que votre limite se reinitialise au debut du mois suivant.
+  **R :** Lorsque vous atteignez votre limite mensuelle dans le Chat IA, un ecran de mise a niveau apparait directement dans le chat, affichant les plans Pro et un essai gratuit de 7 jours. Vous pouvez demarrer l'essai ou passer a un plan superieur pour obtenir plus de requetes, ou simplement attendre que votre limite se reinitialise au debut du mois suivant. Dans l'application mobile, l'écran de mise à niveau n'affiche ni prix ni paiement ; ils se trouvent sur le site web.
 
 - **Q : Puis-je passer du plan Pro au plan Gratuit ?**
   **R :** Oui, vous pouvez annuler votre abonnement a tout moment. Vous conserverez les fonctionnalites Pro jusqu'a la fin de votre periode de facturation.
 
 - **Q : Existe-t-il une option de plan annuel ?**
-  **R :** Les options tarifaires sont affichees dans l'ecran Gerer le plan de l'application.
+  **R :** Les options tarifaires sont affichees dans l'ecran Gerer le plan de l'application. Dans l'application mobile, l'écran de mise à niveau n'affiche ni prix ni paiement ; ils se trouvent sur le site web.
 
 ---
 
