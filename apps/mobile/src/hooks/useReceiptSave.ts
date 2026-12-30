@@ -302,6 +302,8 @@ export function useReceiptSave({
       let exited = false;
       // One question per save: the price-sharing offer, when due, takes the rating ask's place.
       const askOnDone = () => {
+        // The fuel log may still fail and say so; a question on top would hide that alert.
+        if (fuelLog) return;
         if (!offerPriceSharing(scannedReceipt.scanAttestation)) {
           void offerNotifications().then((offered) => {
             if (!offered) void maybeAskForReview();

@@ -99,7 +99,7 @@ export const incomesApi = {
   },
 
   bulkUpdateIncomes(data: { ids: string[]; categoryId?: string | null }) {
-    return httpClient.request<{ updated: number }>('/incomes/bulk', {
+    return httpClient.request<{ updated: number; complete?: boolean }>('/incomes/bulk', {
       method: 'PATCH',
       body: JSON.stringify(data),
     });

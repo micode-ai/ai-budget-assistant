@@ -54,7 +54,7 @@ describe('ExpenseBulkService.bulkUpdate id resolution', () => {
     expect(upd.where.id.in).toEqual(['server-1', 'server-2']);
     expect(upd.data.isDeleted).toBe(true);
 
-    expect(res).toEqual({ updated: 2 });
+    expect(res).toEqual({ updated: 2, complete: true });
   });
 
   it('returns {updated:0} and performs no update when nothing matches', async () => {
@@ -62,8 +62,15 @@ describe('ExpenseBulkService.bulkUpdate id resolution', () => {
 
     const res = await service.bulkUpdate('acc-1', { ids: ['unknown'], isDeleted: true });
 
-    expect(res).toEqual({ updated: 0 });
+    expect(res).toEqual({ updated: 0, complete: false });
     expect(tx.expense.updateMany).not.toHaveBeenCalled();
+  });
+
+  it('says the edit is incomplete when a tag is not known here', async () => {
+    const known = makeService([{ id: 'e1' }], [{ id: 't1' }]);
+    await expect(known.service.bulkUpdate('acc-1', { ids: ['e1'], tagIds: ['t1'] })).resolves.toEqual({ updated: 1, complete: true });
+    const partly = makeService([{ id: 'e1' }], [{ id: 't1' }]);
+    await expect(partly.service.bulkUpdate('acc-1', { ids: ['e1'], tagIds: ['t1', 'offline-tag'] })).resolves.toEqual({ updated: 1, complete: false });
   });
 
   it('resolves tagIds by clientId and links the resolved server ids', async () => {

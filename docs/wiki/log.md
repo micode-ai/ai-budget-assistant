@@ -662,6 +662,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1112](https://github.com/micode-ai/ai-budget-assistant/issues/1155) — the web app shows a splash at once, woff2 fonts, old chunks kept for 14 days — `features/web-build-and-hosting.md`.
 - 2026-12-30 · [ABA-1113](https://github.com/micode-ai/ai-budget-assistant/issues/1156) — reads run six at a time and are repeated once — `features/web-data-loading.md`.
 - 2026-12-30 · [ABA-1114](https://github.com/micode-ai/ai-budget-assistant/issues/1157) — shorter sign-up, the notification question comes after an expense — `auth.md`, `features/first-run-onboarding.md`.
+- 2026-12-30 · [ABA-1115](https://github.com/micode-ai/ai-budget-assistant/issues/1158) — a confirmed bulk edit no longer leaves its rows pending, where a later resend overwrote another device's change; the notification question no longer covers a failure alert — `features/offline-first-sync.md`.
 
 ## Queries
 

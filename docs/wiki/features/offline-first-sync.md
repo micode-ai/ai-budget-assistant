@@ -141,6 +141,10 @@ hydrate runs, it queues one forced follow-up cycle behind it, shared by every fo
 arrives meanwhile. Handing back the in-flight promise dropped the force, so pull-to-refresh or
 "Sync now" during a background hydrate pulled nothing new (ABA-626).
 
+- **A bulk edit releases its rows once the server confirms the whole group (ABA-1115).** Rows left `pending` are
+  skipped by every pull and later resent whole, over what another device changed since. `bulkAcknowledge.ts` marks
+  them `synced` only when `updated` equals the number sent, `complete` is true (no category or tag was unknown to the
+  server), the row had nothing else unsent and was not edited meanwhile. Otherwise they stay queued.
 - **Every push write is scoped through the caller's account.** Relation rows carry no `accountId`,
   so a link delete matches `{ id, <parent>: { accountId } }` and a link create first checks that
   every referenced expense, income, tag, project or category (or a system category) is in the

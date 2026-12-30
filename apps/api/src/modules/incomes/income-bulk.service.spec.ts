@@ -41,7 +41,7 @@ describe('IncomeBulkService.bulkUpdate id resolution', () => {
     expect(upd.where.id.in).toEqual(['server-1', 'server-2']);
     expect(upd.where.accountId).toBe('acc-1');
 
-    expect(res).toEqual({ updated: 2 });
+    expect(res).toEqual({ updated: 2, complete: true });
   });
 
   it('returns {updated:0} and performs no update when nothing matches', async () => {
@@ -49,7 +49,7 @@ describe('IncomeBulkService.bulkUpdate id resolution', () => {
 
     const res = await service.bulkUpdate('acc-1', { ids: ['unknown'] });
 
-    expect(res).toEqual({ updated: 0 });
+    expect(res).toEqual({ updated: 0, complete: false });
     expect(prisma.income.updateMany).not.toHaveBeenCalled();
   });
 
@@ -106,7 +106,8 @@ describe('IncomeBulkService.bulkUpdate category resolution', () => {
     const cacheService: any = { del: jest.fn() };
     const service = new IncomeBulkService(prisma, cacheService);
 
-    await service.bulkUpdate('acc-1', { ids: ['inc-1'], categoryId: '22222222-2222-2222-2222-222222222222' });
+    const res = await service.bulkUpdate('acc-1', { ids: ['inc-1'], categoryId: '22222222-2222-2222-2222-222222222222' });
+    expect(res).toEqual({ updated: 1, complete: false });
 
     const data = prisma.income.updateMany.mock.calls[0][0].data;
     expect(data).not.toHaveProperty('categoryId');

@@ -17,6 +17,7 @@ import {
 } from '@/db/incomeRepository';
 import { readIncomeSyncState, syncPendingIncomeDeletes } from './incomeSync';
 import { isRetriableSyncError, unsentOutsideStore } from './syncRetry';
+import { acknowledgeBulk, soleUnsentEdits } from './bulkAcknowledge';
 import { changedDuringPush, isTransferIncomeId, keepUnsentInMemory, protectedRowIds, settlePush, truncatedBefore } from './pullProtection';
 import { clearUnsentCreates, forgetUnsentCreate, keepUnsentCreate, unsentCreateOf } from './unsentCreates';
 import { rememberWebDelete, settleWebDelete } from './webPendingDeletes';
@@ -559,6 +560,20 @@ export const useIncomeStore = create<IncomeState>()(
     bulkUpdateIncomes: async (ids, patch, options) => {
       const { incomes } = get();
       const now = new Date();
+      const sole = soleUnsentEdits(incomes, ids);
+      const settle = (result: { updated: number; complete?: boolean } | undefined) => {
+        if (!result?.complete || result.updated !== ids.length) return;
+        const sent = acknowledgeBulk(get().incomes, sole, now);
+        if (sent.size === 0) return;
+        set((state) => ({
+          incomes: state.incomes.map((i) => (sent.has(i.id) ? { ...i, syncStatus: 'synced' as SyncStatus } : i)),
+        }));
+        for (const id of sent) {
+          updateIncomeInDb(id, {}, new Date(), 'synced').catch((e) =>
+            console.warn('Could not mark a bulk-edited income as sent:', e),
+          );
+        }
+      };
 
       set({
         incomes: incomes.map((i) =>
@@ -588,9 +603,9 @@ export const useIncomeStore = create<IncomeState>()(
       // otherwise invisible until the next reload. Mirrors
       // `expenseStore.bulkUpdateExpenses`.
       if (options?.awaitServer) {
-        await api.bulkUpdateIncomes({ ids, categoryId: patch.categoryId });
+        settle(await api.bulkUpdateIncomes({ ids, categoryId: patch.categoryId }));
       } else {
-        api.bulkUpdateIncomes({ ids, categoryId: patch.categoryId }).catch((e: any) =>
+        api.bulkUpdateIncomes({ ids, categoryId: patch.categoryId }).then(settle).catch((e: any) =>
           console.warn('[incomeStore] bulkUpdate server error:', e?.message || e)
         );
       }

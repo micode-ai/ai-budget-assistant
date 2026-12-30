@@ -19,6 +19,7 @@ const storage = () => (mmkv ??= new MMKV({ id: 'notification-offer' }));
  * and Android stops showing it after two refusals.
  *
  * Resolves to whether the question is going to appear, so a caller does not put another one on top.
+ * On Android a new alert replaces the one on screen: do not call it while a follow-up may still report an error.
  * Never throws: it must not affect the save that triggered it.
  */
 export async function offerNotifications(): Promise<boolean> {
@@ -31,9 +32,9 @@ export async function offerNotifications(): Promise<boolean> {
     if (!shouldOfferNotifications({ granted: status === 'granted', canAskAgain, timesOffered, lastOfferedAt, now: Date.now() })) {
       return false;
     }
-    store.set('times', timesOffered + 1);
-    store.set('lastAt', Date.now());
     setTimeout(() => {
+      store.set('times', timesOffered + 1);
+      store.set('lastAt', Date.now());
       showAlert(i18n.t('notificationOffer.title'), i18n.t('notificationOffer.body'), [
         { text: i18n.t('notificationOffer.later'), style: 'cancel' },
         { text: i18n.t('notificationOffer.allow'), onPress: () => void registerForPushNotifications({ ask: true }) },

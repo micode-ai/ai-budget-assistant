@@ -60,7 +60,7 @@ export const expensesApi = {
   },
 
   bulkUpdateExpenses(data: { ids: string[]; categoryId?: string | null; tagIds?: string[]; projectId?: string | null; isDeleted?: boolean }) {
-    return httpClient.request<{ updated: number }>('/expenses/bulk', {
+    return httpClient.request<{ updated: number; complete?: boolean }>('/expenses/bulk', {
       method: 'PATCH',
       body: JSON.stringify(data),
     });

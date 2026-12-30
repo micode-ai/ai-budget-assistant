@@ -535,7 +535,9 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       // over the same screen: two sheets on one save is how a prompt earns a
       // one-star answer. Throttles itself; a no-op on web.
       if (!useCaptureSuggestionStore.getState().isPending) {
-        void offerNotifications().then((offered) => {
+        // Links still being saved may report a failure, and a question on top would hide that alert.
+        const linksPending = childSelection.selected.length > 0 || [car, pet, reading].some((d) => d.values !== null);
+        void (linksPending ? Promise.resolve(false) : offerNotifications()).then((offered) => {
           if (!offered) void maybeAskForReview({ minTransactions: MIN_TRANSACTIONS_AFTER_MANUAL_SAVE });
         });
       }

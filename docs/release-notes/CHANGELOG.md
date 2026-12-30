@@ -16,6 +16,7 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
   loading data no longer overwrites changes that have not been sent (ABA-1102).
 - An expense created offline is sent with its category split and the members' shares. On the web, tags, the project
   and the receipt are kept too, and a deletion made offline stays deleted (ABA-1107).
+- Changing many entries at once no longer overwrites a later change from another device (ABA-1115).
 
 **Reliability**
 

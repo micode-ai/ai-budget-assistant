@@ -51,7 +51,11 @@ export class ExpenseBulkService {
     return { updated: res.count };
   }
 
-  async bulkUpdate(accountId: string, dto: BulkUpdateExpensesDto): Promise<{ updated: number }> {
+  /**
+   * `complete` is false when a category or tag was not known here and was left out. The device then
+   * keeps its rows queued, and the resend (which also carries the names) finishes the job.
+   */
+  async bulkUpdate(accountId: string, dto: BulkUpdateExpensesDto): Promise<{ updated: number; complete: boolean }> {
     const { ids, categoryId, tagIds, projectId, isDeleted } = dto;
 
     // IDs from the mobile client may be server PKs OR local clientIds (offline-first).
@@ -67,7 +71,7 @@ export class ExpenseBulkService {
       select: { id: true, merchant: true, isPrivate: true },
     });
     const ownedIds = owned.map((e) => e.id);
-    if (ownedIds.length === 0) return { updated: 0 };
+    if (ownedIds.length === 0) return { updated: 0, complete: false };
 
     // Resolved before any write, so an unknown project applies nothing at all.
     // `undefined` = leave the links alone, `null` = remove from the project.
@@ -87,6 +91,7 @@ export class ExpenseBulkService {
 
     const now = new Date();
     const updateData: Record<string, any> = { updatedAt: now };
+    let complete = true;
 
     if (isDeleted === true) {
       updateData.isDeleted = true;
@@ -100,6 +105,7 @@ export class ExpenseBulkService {
           // writing `null` over the existing category of every selected row -
           // this path patches up to 500 expenses in one statement (ABA-566).
           if (resolved) updateData.categoryId = resolved;
+          else complete = false;
         }
       }
     }
@@ -141,6 +147,7 @@ export class ExpenseBulkService {
           select: { id: true },
         });
         const validTagIds = validTags.map((t) => t.id);
+        if (validTagIds.length < new Set(tagIds).size) complete = false;
 
         // Only NEW links count toward Tag.usageCount (as in TagsService.addToExpense):
         // a live link is left alone, a soft-deleted one is re-activated and counts once.
@@ -198,6 +205,6 @@ export class ExpenseBulkService {
     void applyPetCategoryRules(this.prisma, accountId).catch(
       logFireAndForget(this.logger, 'ExpenseBulkService.applyPetCategoryRules'),
     );
-    return { updated: ownedIds.length };
+    return { updated: ownedIds.length, complete };
   }
 }

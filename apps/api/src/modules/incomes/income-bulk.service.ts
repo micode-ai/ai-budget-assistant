@@ -19,7 +19,7 @@ export class IncomeBulkService {
     private readonly cacheService: CacheService,
   ) {}
 
-  async bulkUpdate(accountId: string, dto: BulkUpdateIncomesDto): Promise<{ updated: number }> {
+  async bulkUpdate(accountId: string, dto: BulkUpdateIncomesDto): Promise<{ updated: number; complete: boolean }> {
     const { ids, categoryId } = dto;
 
     // IDs from the mobile client may be server PKs OR local clientIds
@@ -35,10 +35,12 @@ export class IncomeBulkService {
       select: { id: true },
     });
     const ownedIds = owned.map((i) => i.id);
-    if (ownedIds.length === 0) return { updated: 0 };
+    if (ownedIds.length === 0) return { updated: 0, complete: false };
 
     const now = new Date();
     const updateData: Record<string, any> = { updatedAt: now };
+    // As in ExpenseBulkService: false when the category was not known here and was left out.
+    let complete = true;
 
     if (categoryId !== undefined) {
       if (categoryId === null) {
@@ -49,6 +51,7 @@ export class IncomeBulkService {
         // blanking the existing category of every selected row — same
         // defensive posture as ExpenseBulkService (ABA-566).
         if (resolved) updateData.categoryId = resolved;
+        else complete = false;
       }
     }
 
@@ -59,6 +62,6 @@ export class IncomeBulkService {
 
     await this.cacheService.del(ucKey(accountId));
 
-    return { updated: ownedIds.length };
+    return { updated: ownedIds.length, complete };
   }
 }

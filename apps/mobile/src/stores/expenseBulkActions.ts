@@ -7,6 +7,7 @@ import { updateExpenseInDb, softDeleteExpenseInDb, bulkRenameMerchant, bulkMerge
 import { insertExpenseTag } from '@/db/tagRepository';
 import { addExpenseToProject, setProjectForExpenses } from '@/db/projectRepository';
 import { api } from '@/services/api';
+import { acknowledgeBulk, soleUnsentEdits } from './bulkAcknowledge';
 import { useAccountStore } from './accountStore';
 import { chunkAssignIds } from '@/features/projects/bulkAssignProject';
 import type { ExpenseState, ExpenseSet, ExpenseGet } from './expenseStore.types';
@@ -22,10 +23,24 @@ type Actions = Pick<
 >;
 
 export function createExpenseBulkActions(set: ExpenseSet, get: ExpenseGet): Actions {
+  const markSent = (ids: string[], editedAt: Date) => {
+    const sent = acknowledgeBulk(get().expenses, ids, editedAt);
+    if (sent.size === 0) return;
+    set((state) => ({
+      expenses: state.expenses.map((e) => (sent.has(e.id) ? { ...e, syncStatus: 'synced' as SyncStatus } : e)),
+    }));
+    for (const id of sent) {
+      updateExpenseInDb(id, {}, new Date(), 'synced').catch((e) =>
+        console.warn('Could not mark a bulk-edited expense as sent:', e),
+      );
+    }
+  };
+
   return {
     markCleared: (ids) => {
       const idSet = new Set(ids);
       const now = new Date();
+      const sole = soleUnsentEdits(get().expenses, ids);
       set((state) => ({
         expenses: state.expenses.map((e) =>
           idSet.has(e.id)
@@ -40,7 +55,11 @@ export function createExpenseBulkActions(set: ExpenseSet, get: ExpenseGet): Acti
         );
       }
       return api.markExpensesCleared(ids).then(
-        () => true,
+        (result) => {
+          // It counts only the rows it changed, so one already ticked on the server keeps the group queued.
+          if (result?.updated === ids.length) markSent(sole, now);
+          return true;
+        },
         (e) => {
           console.warn('Cleared-through sync deferred (offline?):', e);
           return false;
@@ -51,6 +70,7 @@ export function createExpenseBulkActions(set: ExpenseSet, get: ExpenseGet): Acti
     bulkUpdateExpenses: async (ids, patch, options) => {
       const { expenses } = get();
       const now = new Date();
+      const sole = patch.isDeleted ? [] : soleUnsentEdits(expenses, ids);
 
       set({
         expenses: expenses
@@ -108,9 +128,12 @@ export function createExpenseBulkActions(set: ExpenseSet, get: ExpenseGet): Acti
       // "done" — on web there is no SQLite to fall back on, so a lost write is
       // otherwise invisible until the next reload.
       if (options?.awaitServer) {
-        await api.bulkUpdateExpenses({ ids, ...patch });
+        const result = await api.bulkUpdateExpenses({ ids, ...patch });
+        if (result?.complete && result.updated === ids.length) markSent(sole, now);
       } else {
-        api.bulkUpdateExpenses({ ids, ...patch }).catch((e: unknown) =>
+        api.bulkUpdateExpenses({ ids, ...patch }).then((result) => {
+          if (result?.complete && result.updated === ids.length) markSent(sole, now);
+        }).catch((e: unknown) =>
           console.warn('[expenseStore] bulkUpdate server error:', (e as { message?: string } | null)?.message || e)
         );
       }
