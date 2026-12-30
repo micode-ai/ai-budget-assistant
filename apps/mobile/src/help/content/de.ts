@@ -502,7 +502,7 @@ Tags helfen dir, Ausgaben mit benutzerdefinierten Labels zu organisieren:
 
 Verknupfe Ausgaben mit Projekten fur gruppierte Verfolgung:
 - Wahle ein vorhandenes Projekt (z.B. **Urlaub**)
-- Tippe auf **+**, um ein neues Projekt zu erstellen
+- Tippe auf **Projekt erstellen**, um ein neues Projekt anzulegen, ohne die Ausgabe zu schließen: Es ist sofort ausgewählt
 - Sieh die Gesamtausgaben pro Projekt im Projektebereich
 - Andere oder entferne das Projekt spater — offne die Ausgabe, tippe auf **Bearbeiten** und wahle ein anderes Projekt oder tippe auf **Loschen**
 - Viele frühere Ausgaben auf einmal zuordnen: markiere sie in der Transaktionsliste und wähle **Projekt festlegen**, oder öffne das Projekt und tippe auf **Ausgaben hinzufügen**, um aus Ausgaben ohne Projekt zu wählen
@@ -598,7 +598,7 @@ Tippe auf eine beliebige Ausgabe, um die vollstandigen Details anzuzeigen:
 
 ### Eine Ausgabe bearbeiten
 
-Tippe auf **Bearbeiten**, um das Formular zu öffnen. **Betrifft** zeigt an einer Stelle, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt. Tippe auf einen Namen, um ihn auszuwählen; bei Haustier und Auto öffnet sich darunter die Kostenart. Unter **Hinzufügen** findest du, was die Ausgabe noch nicht hat: Standort, Verbrauch, Wiederholung, Dokumente. Gespeichert wird erst mit **Speichern**, und **Abbrechen** verwirft die Änderungen. Ausnahme sind Dokumente: Eine Datei wird sofort nach der Auswahl hochgeladen. Haustier, Auto und Verbrauch brauchen eine Internetverbindung; konnten sie nicht gespeichert werden, sagt dir die App Bescheid und das Formular bleibt offen.
+Tippe auf **Bearbeiten**, um das Formular zu öffnen. **Betrifft** zeigt an einer Stelle, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt. Tippe auf einen Namen, um ihn auszuwählen; bei Haustier und Auto öffnet sich darunter die Kostenart. Unter **Hinzufügen** findest du, was die Ausgabe noch nicht hat: Tags, Standort, Verbrauch, Wiederholung, Dokumente. Gespeichert wird erst mit **Speichern**, und **Abbrechen** verwirft die Änderungen. Ausnahme sind Dokumente: Eine Datei wird sofort nach der Auswahl hochgeladen. Haustier, Auto und Verbrauch brauchen eine Internetverbindung; konnten sie nicht gespeichert werden, sagt dir die App Bescheid und das Formular bleibt offen.
 
 ## Einkommensdetails
 

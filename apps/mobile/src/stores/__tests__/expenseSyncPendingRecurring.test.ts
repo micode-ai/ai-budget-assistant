@@ -39,7 +39,7 @@ jest.mock('../../db/expenseItemRepository', () => ({
   upsertExpenseItem: jest.fn().mockResolvedValue(undefined),
 }));
 
-jest.mock('../../db/tagRepository', () => ({
+jest.mock('../../db/tagRepository', () => ({ getRemovedTagIds: jest.fn().mockResolvedValue([]), getExpenseTagIndex: jest.fn().mockResolvedValue(new Map()), 
   insertExpenseTag: jest.fn().mockResolvedValue(undefined),
   getTagsForExpense: jest.fn().mockResolvedValue([]),
 }));

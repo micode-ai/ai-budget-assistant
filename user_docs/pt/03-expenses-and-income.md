@@ -124,7 +124,7 @@ As etiquetas ajudam a organizar as despesas com rótulos personalizados:
 
 Associe despesas a projetos para as acompanhar em conjunto:
 - Selecione um projeto existente (por exemplo, **Férias**)
-- Toque em **+** para criar um novo projeto
+- Toque em **Criar projeto** para criar um novo sem sair da despesa: fica logo escolhido
 - Veja os totais gastos por projeto na secção Projetos
 - Mude ou remova o projeto mais tarde — abra a despesa, toque em **Editar** e escolha outro projeto ou toque em **Limpar**
 - Adicione várias despesas antigas de uma vez: selecione-as na lista de transações e escolha **Definir projeto**, ou abra o projeto e toque em **Adicionar despesas** para escolher entre as despesas sem projeto
@@ -220,7 +220,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 
 ### Editar uma despesa
 
-Toque em **Editar** para abrir o formulário. **Diz respeito a** mostra num só lugar para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto. Toque num nome para o escolher; para um animal ou um carro, o tipo de despesa abre por baixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é guardado até tocar em **Guardar**, e **Cancelar** anula as alterações. Os documentos são a exceção: o ficheiro é enviado assim que o escolhe. O animal, o carro e o consumo precisam de ligação à Internet; se não foi possível guardá-los, a aplicação avisa e o formulário continua aberto.
+Toque em **Editar** para abrir o formulário. **Diz respeito a** mostra num só lugar para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto. Toque num nome para o escolher; para um animal ou um carro, o tipo de despesa abre por baixo. Em **Adicionar** está o que a despesa ainda não tem: etiquetas, localização, consumo, repetição, documentos. Nada é guardado até tocar em **Guardar**, e **Cancelar** anula as alterações. Os documentos são a exceção: o ficheiro é enviado assim que o escolhe. O animal, o carro e o consumo precisam de ligação à Internet; se não foi possível guardá-los, a aplicação avisa e o formulário continua aberto.
 
 ## Detalhes da receita
 

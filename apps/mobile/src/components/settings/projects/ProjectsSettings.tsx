@@ -3,11 +3,9 @@ import {
   View,
   Text,
   TouchableOpacity,
-  TextInput,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
-import { parseAmount } from '@/utils/amount';
-import { SheetDialog } from '@/components/SheetDialog';
+import { CreateProjectDialog } from '@/components/projects/CreateProjectDialog';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
@@ -15,23 +13,8 @@ import { useProjectStore } from '@/stores/projectStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { Project } from '@budget/shared-types';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { readableOn } from '@/theme/deriveAccent';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 import { fontFamilies } from '@/theme/typography';
-
-/**
- * Stable accessible-name id for the create sheet's title, wired to the
- * desktop dialog's `aria-labelledby`. A fixed id is safe for the same reason
- * `TagsSettings.tsx`'s and `CategoriesSettings.tsx`'s are: only one instance
- * is ever mounted at a time.
- */
-const PROJECT_SHEET_TITLE_ID = 'project-sheet-title';
-
-const PROJECT_COLORS = [
-  '#6366F1', '#EF4444', '#F59E0B', '#10B981', '#3B82F6',
-  '#8B5CF6', '#EC4899', '#14B8A6', '#F97316', '#6B7280',
-  '#FF6B6B', '#4ECDC4',
-];
 
 /**
  * The projects screen's body: the active/archived project lists, plus the
@@ -67,15 +50,7 @@ const PROJECT_COLORS = [
  * That decision was made once, for both stores, in wave 4's first task — it is
  * inherited here, not re-litigated.
  *
- * The create `Modal` is now a `SheetDialog`, for the same reason as
- * `TagsSettings.tsx`: in a pane a raw `Modal` slides up the full width of the
- * window from its bottom edge, covering the list being created into.
- * `keyboardAvoiding` is kept (this sheet has three `TextInput`s). The same
- * `padBottom`/`insetFloor` pair reproduces this screen's own prior
- * `Math.max(insets.bottom, 24) + 16` exactly, so this screen no longer reads a
- * safe-area inset of its own. `scrimColor="rgba(0,0,0,0.4)"` is passed for the
- * same reason as `TagsSettings.tsx`: it is the literal backdrop colour this
- * screen already used, not `SheetDialog`'s themed default.
+ * Creating is the shared `CreateProjectDialog`.
  *
  * The one outbound push — a row opening `/projects/[id]` — is untouched: that
  * route is not extracted, not moved, and gets no dialog. Its only edit/delete
@@ -87,54 +62,13 @@ export function ProjectsSettings() {
   const styles = useStyles(createStyles);
   const canEdit = useAccountStore((s) => s.canEdit());
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
-  const { loadProjects, getActiveProjects, getArchivedProjects, createProject, deleteProject } =
+  const { loadProjects, getActiveProjects, getArchivedProjects, deleteProject } =
     useProjectStore();
 
   const [modalVisible, setModalVisible] = useState(false);
-  const [name, setName] = useState('');
-  const [description, setDescription] = useState('');
-  const [selectedColor, setSelectedColor] = useState(PROJECT_COLORS[0]);
-  const [budget, setBudget] = useState('');
-  const [isSaving, setIsSaving] = useState(false);
-
   useEffect(() => {
     loadProjects();
   }, [currentAccountId]);
-
-  const openCreate = () => {
-    setName('');
-    setDescription('');
-    setSelectedColor(PROJECT_COLORS[0]);
-    setBudget('');
-    setModalVisible(true);
-  };
-
-  const closeModal = () => {
-    setModalVisible(false);
-    setName('');
-    setDescription('');
-    setSelectedColor(PROJECT_COLORS[0]);
-    setBudget('');
-  };
-
-  const handleCreate = async () => {
-    const trimmed = name.trim();
-    if (!trimmed) { showAlert(t('common.error'), t('projects.projectName')); return; }
-    setIsSaving(true);
-    try {
-      await createProject({
-        name: trimmed,
-        description: description.trim() || undefined,
-        color: selectedColor,
-        budget: budget ? parseAmount(budget) : undefined,
-      });
-      closeModal();
-    } catch {
-      showAlert(t('common.error'), t('common.retry'));
-    } finally {
-      setIsSaving(false);
-    }
-  };
 
   const handleDelete = (project: Project) => {
     showAlert(t('projects.deleteProject'), t('projects.confirmDelete'), [
@@ -150,7 +84,7 @@ export function ProjectsSettings() {
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>{title}</Text>
           {showAdd && canEdit && (
-            <TouchableOpacity onPress={openCreate} hitSlop={8}>
+            <TouchableOpacity onPress={() => setModalVisible(true)} hitSlop={8}>
               <Ionicons name="add-circle-outline" size={24} color={theme.colors.primary} />
             </TouchableOpacity>
           )}
@@ -209,77 +143,7 @@ export function ProjectsSettings() {
         {renderSection(t('projects.archivedProjects'), archived, false)}
       </SettingsScreenScroll>
 
-      <SheetDialog
-        visible={modalVisible}
-        onClose={closeModal}
-        titleId={PROJECT_SHEET_TITLE_ID}
-        keyboardAvoiding
-        padBottom={theme.spacing[4]}
-        insetFloor={theme.spacing[6]}
-        scrimColor="rgba(0,0,0,0.4)"
-      >
-        <Text nativeID={PROJECT_SHEET_TITLE_ID} style={styles.modalTitle}>
-          {t('projects.createProject')}
-        </Text>
-
-        <TextInput
-          style={styles.input}
-          value={name}
-          onChangeText={setName}
-          placeholder={t('projects.projectName')}
-          placeholderTextColor={theme.colors.textTertiary}
-          autoFocus
-          maxLength={100}
-        />
-        <TextInput
-          style={[styles.input, { minHeight: 72, textAlignVertical: 'top' }]}
-          value={description}
-          onChangeText={setDescription}
-          placeholder={t('projects.description')}
-          placeholderTextColor={theme.colors.textTertiary}
-          multiline
-          maxLength={300}
-        />
-        <TextInput
-          style={styles.input}
-          value={budget}
-          onChangeText={setBudget}
-          placeholder={t('projects.budget')}
-          placeholderTextColor={theme.colors.textTertiary}
-          keyboardType="decimal-pad"
-        />
-
-        <View style={styles.colorGrid}>
-          {PROJECT_COLORS.map((color) => (
-            <TouchableOpacity
-              key={color}
-              style={[
-                styles.colorCircle,
-                { backgroundColor: color },
-                selectedColor === color && styles.colorCircleSelected,
-              ]}
-              onPress={() => setSelectedColor(color)}
-            >
-              {selectedColor === color && (
-                <Ionicons name="checkmark" size={16} color={readableOn(selectedColor)} />
-              )}
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        <View style={styles.actions}>
-          <TouchableOpacity style={styles.cancelButton} onPress={closeModal}>
-            <Text style={styles.cancelText}>{t('common.cancel')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={[styles.saveButton, isSaving && styles.saveButtonDisabled]}
-            onPress={handleCreate}
-            disabled={isSaving || !name.trim()}
-          >
-            <Text style={styles.saveText}>{t('projects.createProject')}</Text>
-          </TouchableOpacity>
-        </View>
-      </SheetDialog>
+      {modalVisible && <CreateProjectDialog onClose={() => setModalVisible(false)} />}
     </>
   );
 }
@@ -321,39 +185,4 @@ const createStyles = (theme: Theme) => ({
     ...theme.textStyles.body, color: theme.colors.textTertiary,
     textAlign: 'center' as const, paddingVertical: theme.spacing[4],
   },
-  modalTitle: { ...theme.textStyles.h3, color: theme.colors.textPrimary, marginBottom: theme.spacing[4] },
-  input: {
-    backgroundColor: theme.colors.surfaceSecondary,
-    borderRadius: theme.borderRadius.lg,
-    padding: theme.spacing[4],
-    fontFamily: fontFamilies.regular,
-    fontSize: 16, color: theme.colors.textPrimary, marginBottom: theme.spacing[3],
-  },
-  colorGrid: {
-    flexDirection: 'row' as const, flexWrap: 'wrap' as const,
-    gap: theme.spacing[2.5], marginBottom: theme.spacing[6],
-  },
-  colorCircle: {
-    width: 36, height: 36, borderRadius: 18,
-    alignItems: 'center' as const, justifyContent: 'center' as const,
-  },
-  colorCircleSelected: {
-    borderWidth: 3, borderColor: '#fff',
-    shadowColor: '#000', shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25, shadowRadius: 4, elevation: 4,
-  },
-  actions: { flexDirection: 'row' as const, gap: theme.spacing[3] },
-  cancelButton: {
-    flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5], borderRadius: theme.borderRadius.lg,
-    borderWidth: 1, borderColor: theme.colors.border,
-  },
-  cancelText: { fontSize: 16, fontFamily: fontFamilies.medium, color: theme.colors.textSecondary },
-  saveButton: {
-    flex: 1, alignItems: 'center' as const, justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[3.5], borderRadius: theme.borderRadius.lg,
-    backgroundColor: theme.colors.primary,
-  },
-  saveButtonDisabled: { opacity: 0.6 },
-  saveText: { fontSize: 16, fontFamily: fontFamilies.semiBold, color: theme.colors.textInverse },
 });

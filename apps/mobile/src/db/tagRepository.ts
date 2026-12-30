@@ -118,7 +118,9 @@ export async function insertExpenseTag(expenseTag: {
   await executeSql(
     `INSERT INTO expense_tags (
       id, expense_id, tag_id, created_at, updated_at, is_deleted, sync_version
-    ) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(expense_id, tag_id) DO UPDATE SET
+      updated_at = excluded.updated_at, is_deleted = excluded.is_deleted`,
     [
       expenseTag.id,
       expenseTag.expenseId,
@@ -147,6 +149,37 @@ export async function removeExpenseTag(expenseId: string, tagId: string): Promis
     'UPDATE expense_tags SET is_deleted = 1, updated_at = ? WHERE expense_id = ? AND tag_id = ?',
     [Date.now(), expenseId, tagId],
   );
+}
+
+/** Tags taken off here that the server may still hold: `removeExpenseTag` leaves the row behind as the note. */
+export async function getRemovedTagIds(expenseId: string): Promise<string[]> {
+  const rows = await executeSql<{ tag_id: string }>(
+    'SELECT tag_id FROM expense_tags WHERE expense_id = ? AND is_deleted = 1',
+    [expenseId],
+  );
+  return rows.map((r) => r.tag_id);
+}
+
+/** The server knows about the removals. */
+export async function forgetRemovedTags(expenseId: string): Promise<void> {
+  await executeSql('DELETE FROM expense_tags WHERE expense_id = ? AND is_deleted = 1', [expenseId]);
+}
+
+/** Every link the device holds, removed ones included: expense id -> tag ids (a removed one as `-id`). */
+export async function getExpenseTagIndex(): Promise<Map<string, Set<string>>> {
+  const rows = await executeSql<{ expense_id: string; tag_id: string; is_deleted: number }>(
+    'SELECT expense_id, tag_id, is_deleted FROM expense_tags',
+  );
+  const index = new Map<string, Set<string>>();
+  for (const r of rows) {
+    const ids = index.get(r.expense_id) ?? new Set<string>();
+    index.set(r.expense_id, ids.add(r.is_deleted ? `-${r.tag_id}` : r.tag_id));
+  }
+  return index;
+}
+
+export async function deleteExpenseTags(expenseId: string): Promise<void> {
+  await executeSql('DELETE FROM expense_tags WHERE expense_id = ?', [expenseId]);
 }
 
 export async function insertIncomeTag(incomeTag: {

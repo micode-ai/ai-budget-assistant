@@ -130,7 +130,11 @@ async function sharesOf(expense: Expense, kept: UnsentCreate, sentAmount: number
 export async function resentLinks(expense: Expense): Promise<{ tagIds?: string[]; projectId?: string }> {
   const tags = await getTagsForExpense(expense.id);
   const projectId = (await getProjectIdForExpense(expense.id)) || expense.projectId || undefined;
-  const tagIds = tags.length > 0 ? tags.map((t) => t.id) : unsentCreateOf(expense.id).tagIds;
+  // On web the row itself holds the tags, edits included.
+  const tagIds =
+    tags.length > 0
+      ? tags.map((t) => t.id)
+      : (Platform.OS === 'web' ? expense.tagIds : undefined) ?? unsentCreateOf(expense.id).tagIds;
   return { tagIds: tagIds?.length ? tagIds : undefined, projectId };
 }
 

@@ -502,7 +502,7 @@ Tags help you organize expenses with custom labels:
 
 Link expenses to projects for grouped tracking:
 - Select an existing project (e.g., **Vacation**)
-- Tap **+** to create a new project
+- Tap **Create Project** to make a new one without leaving the expense: it is chosen at once
 - View project spending totals in the Projects section
 - Change or remove the project later — open the expense, tap **Edit**, then pick a different project or tap **Clear**
 - Add many past expenses at once: select them in the transaction list and choose **Set project**, or open the project and tap **Add expenses** to pick from expenses that are in no project
@@ -598,7 +598,7 @@ Tap any expense to view its full details:
 
 ### Editing an expense
 
-Tap **Edit** to open the form. **Concerns** shows in one place whom or what the cost is for: a child, a pet, a car or a project. Tap a name to choose it; for a pet or a car the kind of cost opens below. Under **Add** you will find what this expense does not have yet: location, consumption, repeat, documents. Nothing is stored until you tap **Save**, and **Cancel** undoes your changes. Documents are the exception: a file is uploaded as soon as you pick it. The pet, car and consumption need an internet connection; if they could not be saved, the app tells you and the form stays open.
+Tap **Edit** to open the form. **Concerns** shows in one place whom or what the cost is for: a child, a pet, a car or a project. Tap a name to choose it; for a pet or a car the kind of cost opens below. Under **Add** you will find what this expense does not have yet: tags, location, consumption, repeat, documents. Nothing is stored until you tap **Save**, and **Cancel** undoes your changes. Documents are the exception: a file is uploaded as soon as you pick it. The pet, car and consumption need an internet connection; if they could not be saved, the app tells you and the form stays open.
 
 ## Income Details
 

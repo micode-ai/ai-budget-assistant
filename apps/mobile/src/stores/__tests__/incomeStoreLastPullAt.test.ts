@@ -23,7 +23,7 @@ jest.mock('@/db/incomeRepository', () => ({
   softDeleteIncomeInDb: jest.fn().mockResolvedValue(undefined),
 }));
 
-jest.mock('@/db/tagRepository', () => ({
+jest.mock('@/db/tagRepository', () => ({ getRemovedTagIds: jest.fn().mockResolvedValue([]), getExpenseTagIndex: jest.fn().mockResolvedValue(new Map()), 
   insertIncomeTag: jest.fn().mockResolvedValue(undefined),
   getTagsForIncome: jest.fn().mockResolvedValue([]),
 }));

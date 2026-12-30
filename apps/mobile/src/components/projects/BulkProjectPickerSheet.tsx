@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useStyles, useTheme } from '@/theme';
 import { Button } from '@/components/shared/Button';
@@ -10,6 +9,7 @@ import { useProjectStore } from '@/stores/projectStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { formatTotals, planProjectAssign } from '@/features/projects/bulkAssignProject';
 import { projectLabel } from '@/utils/entityLabel';
+import { CreateProjectDialog } from './CreateProjectDialog';
 import { createStyles } from './projectSheetStyles';
 
 interface Props {
@@ -32,6 +32,7 @@ export function BulkProjectPickerSheet({ selectedIds, onConfirm, onClose }: Prop
   const expenses = useExpenseStore((s) => s.expenses);
   // `undefined` = still choosing; `null` = "remove from project".
   const [target, setTarget] = useState<string | null | undefined>(undefined);
+  const [creating, setCreating] = useState(false);
 
   // Only when there are none: a reload blanks the list on web for a moment and may
   // swap a new project's local id for the server's while it is being picked.
@@ -97,10 +98,7 @@ export function BulkProjectPickerSheet({ selectedIds, onConfirm, onClose }: Prop
         {active.length === 0 && (
           <TouchableOpacity
             style={styles.row}
-            onPress={() => {
-              onClose();
-              router.push('/projects/new');
-            }}
+            onPress={() => setCreating(true)}
             accessibilityRole="button"
           >
             <Ionicons name="add-circle-outline" size={18} color={theme.colors.primary} />
@@ -114,6 +112,7 @@ export function BulkProjectPickerSheet({ selectedIds, onConfirm, onClose }: Prop
           </TouchableOpacity>
         )}
       </ScrollView>
+      {creating && <CreateProjectDialog onClose={() => setCreating(false)} onCreated={(p) => setTarget(p.id)} />}
     </>
   );
 }

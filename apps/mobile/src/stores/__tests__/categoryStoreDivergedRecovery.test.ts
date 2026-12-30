@@ -131,7 +131,7 @@ jest.mock('@/db/expenseItemRepository', () => ({
   insertExpenseItem: jest.fn(), upsertExpenseItem: jest.fn(), updateExpenseItemInDb: jest.fn(),
   softDeleteExpenseItemInDb: jest.fn(), deduplicateItemsByExpenseId: jest.fn(),
 }));
-jest.mock('@/db/tagRepository', () => ({ insertExpenseTag: jest.fn(), getTagsForExpense: jest.fn() }));
+jest.mock('@/db/tagRepository', () => ({ getRemovedTagIds: jest.fn().mockResolvedValue([]), getExpenseTagIndex: jest.fn().mockResolvedValue(new Map()),  insertExpenseTag: jest.fn(), getTagsForExpense: jest.fn() }));
 jest.mock('@/db/projectRepository', () => ({
   addExpenseToProject: jest.fn(), removeExpenseFromProject: jest.fn(), getProjectIdForExpense: jest.fn(),
 }));

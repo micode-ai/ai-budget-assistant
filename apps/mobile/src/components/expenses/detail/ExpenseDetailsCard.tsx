@@ -3,6 +3,7 @@ import {
   View,
   Text,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { parseAmount } from '@/utils/amount';
@@ -12,6 +13,7 @@ import { router } from 'expo-router';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useProjectStore } from '@/stores/projectStore';
+import { useTagStore } from '@/stores/tagStore';
 import { getTagsForExpense } from '@/db/tagRepository';
 import { getSplitsForExpense, insertSplit, deleteAllSplitsForExpense } from '@/db/splitRepository';
 import { api } from '@/services/api';
@@ -130,7 +132,16 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
     // Splits and tags
     const [splits, setSplits] = useState<ExpenseCategorySplit[]>([]);
     const [showSplitEditor, setShowSplitEditor] = useState(false);
-    const [expenseTags, setExpenseTags] = useState<Tag[]>([]);
+    // Native reads the links from SQLite; on web the row carries them.
+    const [storedTags, setStoredTags] = useState<Tag[]>([]);
+    const allTags = useTagStore((s) => s.tags);
+    const expenseTags =
+      Platform.OS === 'web' ? allTags.filter((tag) => expense.tagIds?.includes(tag.id)) : storedTags;
+    /** null = untouched, so a save does not send tags nobody changed. */
+    const [editTagIds, setEditTagIds] = useState<string[] | null>(null);
+    useEffect(() => {
+      if (isEditing && useTagStore.getState().tags.length === 0) void useTagStore.getState().loadTags();
+    }, [isEditing]);
 
     // Trip expense shares (Group Trip Wallet): state + edit-cancel revert live in the hook.
     const trip = useTripExpenseShareFields(expense.id, isTripAccount, isEditing);
@@ -163,7 +174,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
     }, [isEditing, consumeMoveTheRest]);
 
     useEffect(() => {
-      getTagsForExpense(expense.id).then(setExpenseTags).catch(() => {});
+      getTagsForExpense(expense.id).then(setStoredTags).catch(() => {});
       // Local table first, the expense's own server-supplied splits second.
       // On web `executeSql` resolves to `[]` by design, so without the
       // fallback this card can never show a category breakdown there — which
@@ -182,6 +193,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
         setEditDescription(expense?.description || '');
         setEditCategory(expense?.categoryId || '');
         setEditProjectId(expense?.projectId ?? null);
+        setEditTagIds(null);
         setEditMerchant(expense?.merchant || '');
         setEditDate(expense?.date ? new Date(expense.date) : new Date());
         setEditLocation(undefined);
@@ -279,6 +291,7 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
             merchant: editMerchant.trim() === '' ? '' : editMerchant.trim(),
             date: editDate,
             ...(editLocation !== undefined ? { location: editLocation } : {}),
+            ...(editTagIds ? { tagIds: editTagIds } : {}),
             ...(startingRecurring
               ? {
                   isRecurring: true,
@@ -289,6 +302,8 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
               : {}),
             ...(isTripAccount ? { splitType: trip.splitType, shares: trip.shares } : {}),
           }, mirrorOwned));
+
+          if (editTagIds) setStoredTags(useTagStore.getState().tags.filter((tag) => editTagIds.includes(tag.id)));
 
           detailHint.afterSave({
             expense: { id: expense.id, serverId: expense.serverId, clientId: expense.clientId },
@@ -416,6 +431,8 @@ export const ExpenseDetailsCard = forwardRef<ExpenseDetailsCardHandle, ExpenseDe
           onCategoryChange={setEditCategory}
           projectId={editProjectId}
           onProjectChange={setEditProjectId}
+          tagIds={editTagIds ?? (Platform.OS === 'web' ? expense.tagIds ?? [] : storedTags.map((tag) => tag.id))}
+          onTagsChange={setEditTagIds}
           location={editLocation === undefined ? savedLocation : editLocation}
           onLocationChange={setEditLocation}
           childSelection={childSelection}

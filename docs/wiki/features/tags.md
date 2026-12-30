@@ -17,7 +17,9 @@ learned the device's id for them, so no server-side tag link ever matched.
 - Schema: `Tag.clientId` (migration `20260530000000_add_tag_client_id`),
   `@@unique([accountId, name])`, `@@unique([accountId, clientId])`
 - `apps/mobile/src/stores/tagStore.ts` — `createTag`, `syncFromServer`, `loadTags`
-- Tests: `apps/api/src/modules/tags/tags.service.spec.ts`
+- `apps/mobile/src/stores/expenseTags.ts` — the tags of an existing expense: edit, offline removal, pull
+- Tests: `apps/api/src/modules/tags/tags.service.spec.ts`,
+  `apps/mobile/src/stores/__tests__/expenseTags.test.ts`
 
 ## Key concepts
 
@@ -35,7 +37,24 @@ resolved server PKs into the junction, adjusting `usageCount` as they go.
 **The Expenses tab loads tags on mount** (`useExpensesScreenData` → `loadTags()`); without it the
 bulk tag picker was empty.
 
+**Where a device keeps the links.** A phone reads them from SQLite `expense_tags`. The web has no SQLite, so
+there the row itself carries `tagIds`, filled by the pull; in-memory `tagIds` on a phone may be partial.
+
 ## Invariants
+
+**A create-upsert only ever adds tags, so a removal needs its own request.** The offline retry of an edited
+expense goes through `POST /expenses`. A removed link therefore stays in SQLite as `is_deleted = 1` (a map in
+memory on web) until `resendRemovedTags` has sent the set without it.
+
+**The pull takes the server's set for a row with nothing unsent, removals included** (`adoptServerTags`). It
+used to fill in only an empty row, so a tag removed on the web stayed on the phone for good. Hence every local
+tag change must mark its expense `pending`, a bulk "Add tag" too, or the next pull undoes it.
+
+**A link is stored under `tag.clientId ?? tag.id`**, the id `tagStore` gives the tag. Stored under the server
+id, a link to a tag made on this device matched nothing (ABA-1118).
+
+**A new tag is sent before the expense that names it** (`drainEntityQueue` first): the server skips a link to a
+tag it does not have.
 
 **Creating a tag with the name of a deleted one restores that row and gives it the new `clientId`**
 (`tags.service.create`). Returning it still deleted made the device's new tag invisible everywhere
@@ -59,5 +78,5 @@ by `tagStore.syncFromServer` on its next pull, since a synced tag of that name n
 
 ## History
 
-ABA-1071 (offline queue, see [offline-first-sync](offline-first-sync.md)) · ABA-167 (clientId reconciliation, idempotent create, local tag links on bulk) · ABA-419
+[ABA-1118](https://github.com/micode-ai/ai-budget-assistant/issues/1160) (tags editable on a saved expense, removals synced) · ABA-1071 (offline queue, see [offline-first-sync](offline-first-sync.md)) · ABA-167 (clientId reconciliation, idempotent create, local tag links on bulk) · ABA-419
 (`tags.service.spec.ts`, and the `update`/`remove` raw-param fix it caught).

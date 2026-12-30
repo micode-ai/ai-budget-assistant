@@ -27,7 +27,7 @@ import {
   setExpenseItemDetails,
   upsertExpenseItem,
 } from '@/db/expenseItemRepository';
-import { insertExpenseTag, getTagsForExpense } from '@/db/tagRepository';
+import { getExpenseTagIndex } from '@/db/tagRepository';
 import {
   addExpenseToProject,
   getProjectIdForExpense,
@@ -39,6 +39,7 @@ import { mapServerSplits } from '@/features/receipt/serverSplits';
 import { categoryPushRef } from '@/features/categories/categoryPushRef';
 import { resentLinks, unackedCreateFields } from './expenseResend';
 import { forgetUnsentCreate } from './unsentCreates';
+import { adoptServerTags, resendRemovedTags, serverTagIds } from './expenseTags';
 import { dropWebDelete, pendingWebDeletes, settleWebDelete, webDeleteStates } from './webPendingDeletes';
 import { getSplitsForExpenses, replaceSplitsForExpense } from '@/db/splitRepository';
 import { upsertCategory } from '@/db/categoryRepository';
@@ -318,6 +319,7 @@ export async function syncPendingExpenses(
         encryptionKeyVersion,
       } as any, { accountId: expense.accountId });
       forgetUnsentCreate(expense.id);
+      await resendRemovedTags(expense, created);
       // Capture the server PK so alert / push deep-links can resolve this row before
       // the next pull backfills it (same reason as addExpense).
       const serverPk = (created as any)?.id;
@@ -609,6 +611,7 @@ async function _doPullAndMerge(
           time: decrypted.time ?? undefined,
           location: parseServerLocation(decrypted),
           projectId: serverProjectId || kept?.projectId,
+          tagIds: serverTagIds(se.expenseTags),
           source: decrypted.source || 'manual',
           isRecurring: decrypted.isRecurring || false,
           recurringId: decrypted.recurringId ?? undefined,
@@ -674,6 +677,7 @@ async function _doPullAndMerge(
           await upsertExpense(e);
           if (e.isPrivate && isHiddenExpense(e, currentUserId())) await scrubHiddenExpense(e.id);
         }
+        const tagIndex = await getExpenseTagIndex();
         for (let i = 0; i < serverExpenses.length; i++) {
           const se = serverExpenses[i];
           const expense = builtExpenses[i];
@@ -748,31 +752,7 @@ async function _doPullAndMerge(
             );
           }
 
-          if (
-            se.expenseTags &&
-            Array.isArray(se.expenseTags) &&
-            se.expenseTags.length > 0
-          ) {
-            const localTags = await getTagsForExpense(expense.id);
-            if (localTags.length === 0) {
-              const now = new Date();
-              for (const et of se.expenseTags) {
-                const tagId = et.tagId ?? et.tag?.id;
-                if (!tagId) continue;
-                try {
-                  await insertExpenseTag({
-                    id: et.id,
-                    expenseId: expense.id,
-                    tagId,
-                    createdAt: et.createdAt ? new Date(et.createdAt) : now,
-                    updatedAt: et.updatedAt ? new Date(et.updatedAt) : now,
-                    isDeleted: et.isDeleted || false,
-                    syncVersion: et.syncVersion ?? 0,
-                  });
-                } catch { /* duplicate */ }
-              }
-            }
-          }
+          await adoptServerTags(expense.id, se.expenseTags, tagIndex.get(expense.id));
 
           if (
             se.projectExpenses &&

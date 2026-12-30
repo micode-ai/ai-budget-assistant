@@ -100,9 +100,8 @@ export function createExpenseBulkActions(set: ExpenseSet, get: ExpenseGet): Acti
           const updates: Parameters<typeof updateExpenseInDb>[1] = {};
           // `null` clears the category: passed through as is, `Expense` just does not type it.
           if (patch.categoryId !== undefined) updates.categoryId = patch.categoryId as string | undefined;
-          if (Object.keys(updates).length > 0) {
-            await updateExpenseInDb(id, updates, now, 'pending');
-          }
+          // Also for tags alone: unmarked, the next pull would drop a tag the server never got.
+          await updateExpenseInDb(id, updates, now, 'pending');
           if (patch.tagIds && patch.tagIds.length > 0) {
             for (const tagId of patch.tagIds) {
               try {

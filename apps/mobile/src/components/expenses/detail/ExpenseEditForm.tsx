@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { Currency, Expense } from '@budget/shared-types';
 import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
+import { TagPicker } from '@/components/TagPicker';
 import { RecurringExpenseFields } from '@/components/expenses/RecurringExpenseFields';
 import {
   AddMoreCard,
@@ -41,6 +42,8 @@ interface Props {
   onCategoryChange: (v: string) => void;
   projectId: string | null;
   onProjectChange: (v: string | null) => void;
+  tagIds: string[];
+  onTagsChange: (v: string[]) => void;
   location: EditLocation;
   onLocationChange: (v: EditLocation) => void;
   childSelection: ExpenseChildSelection;
@@ -67,6 +70,8 @@ export function ExpenseEditForm(props: Props) {
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
   const [pickingPlace, setPickingPlace] = useState(false);
+  const [tagsOpen, setTagsOpen] = useState(false);
+  const showTags = tagsOpen || props.tagIds.length > 0;
 
   return (
     <View style={styles.form}>
@@ -112,6 +117,26 @@ export function ExpenseEditForm(props: Props) {
         onProjectChange={props.onProjectChange}
       />
 
+      {showTags && (
+        <FormCard
+          title={t('tags.title')}
+          onRemove={() => {
+            props.onTagsChange([]);
+            setTagsOpen(false);
+          }}
+        >
+          <TagPicker
+            selectedTagIds={props.tagIds}
+            onTagsChange={(ids) => {
+              // Taking the last tag off must not close the picker under the pointer.
+              setTagsOpen(true);
+              props.onTagsChange(ids);
+            }}
+            description={props.description}
+          />
+        </FormCard>
+      )}
+
       <LocationCard
         location={location}
         onChange={props.onLocationChange}
@@ -133,6 +158,12 @@ export function ExpenseEditForm(props: Props) {
 
       <AddMoreCard
         chips={[
+          !showTags && {
+            key: 'tags',
+            icon: 'pricetag-outline',
+            label: t('tags.title'),
+            onPress: () => setTagsOpen(true),
+          },
           !location && {
             key: 'location',
             icon: 'location-outline',

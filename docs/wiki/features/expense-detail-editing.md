@@ -35,7 +35,9 @@ the scan confirm card.
 projectId | null)` updates memory, the local join table, and the server through
 `api.updateExpense(id, { projectId })`. Server-side, `update()` soft-deletes the existing link and
 upserts the new one; an explicit `null` clears. `UpdateExpenseDto.projectId` is `string | null`.
-Both the create and the edit form offer projects inside the Concerns block.
+Both the create and the edit form offer projects inside the Concerns block. "Create project" there opens
+`apps/mobile/src/components/projects/CreateProjectDialog.tsx` over the form and selects the new project;
+the bulk picker and the projects settings use the same dialog.
 
 **Changing the currency relabels, it never converts.** The edit-mode amount row is
 `[amount input][currency chip]`; the chip opens the `SUPPORTED_CURRENCIES` picker and the value goes
@@ -90,6 +92,12 @@ chosen on nearly every new expense. The place picker is a sheet, `form/LocationP
 route: a desktop dialog is an RN `Modal` and covers any route pushed under it.
 
 ## Invariants
+
+**Nothing inside the form pushes a route.** The desktop detail is an RN `Modal`: a page opened from it
+lands underneath. "Create project" did exactly that (ABA-1118); there is no `projects/new` route any more.
+
+**Tags go inside the ordinary update** (`updateExpense(id, { tagIds })`, the whole set) and only when
+touched. How a removal survives being offline: [tags](tags.md).
 
 **Nothing in the edit form writes before Save.** Car, pet, reading and location used to write at once
 beside a visible Cancel. Documents are the one exception: a file uploads when picked.
@@ -213,3 +221,4 @@ ABA-379 (expense currency editable; income followed under tech-debt `income-curr
 suggestion's pairing rules rewritten) · receipt zoom viewer ([ABA-700](https://github.com/micode-ai/ai-budget-assistant/issues/733)). · [ABA-885](https://github.com/micode-ai/ai-budget-assistant/issues/925) (edit a saved category split, not only delete it). · [ABA-886](https://github.com/micode-ai/ai-budget-assistant/issues/926) (a hand-edited line moves the total, in one transaction with the line; `totalPrice` finally sent).
 · [ABA-1081](https://github.com/micode-ai/ai-budget-assistant/issues/1124) (one Concerns block; the whole form is a draft until Save).
 · [ABA-1082](https://github.com/micode-ai/ai-budget-assistant/issues/1125) (the create form on the same parts; the place picker is a sheet).
+· [ABA-1118](https://github.com/micode-ai/ai-budget-assistant/issues/1160) (tags on a saved expense; "Create project" is a dialog).

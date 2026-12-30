@@ -85,7 +85,7 @@ jest.mock('@/db/syncMetadataRepository', () => ({
   getLastSyncTime: jest.fn().mockResolvedValue(null),
 }));
 
-jest.mock('@/db/client', () => ({
+jest.mock('@/db/client', () => ({ executeSql: jest.fn().mockResolvedValue([]),
   withTransaction: jest.fn(async (fn: () => Promise<void>) => {
     await fn();
   }),

@@ -13,6 +13,8 @@ import { linkExpenseToProject, removeExpenseFromProject } from '@/db/projectRepo
 import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
 import { sendUpdate } from '@/services/encryptedWrite';
+import { drainEntityQueue } from './entityQueue';
+import { saveExpenseTags, settleRemovedTags } from './expenseTags';
 import { forgetUnsentCreate } from './unsentCreates';
 import { rememberWebDelete, settleWebDelete } from './webPendingDeletes';
 import { useAccountStore } from './accountStore';
@@ -33,7 +35,8 @@ type Actions = Pick<
 export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Actions {
   return {
     updateExpense: (id, updates) => {
-      const wasSynced = get().expenses.find((e) => e.id === id)?.syncStatus === 'synced';
+      const before = get().expenses.find((e) => e.id === id);
+      const wasSynced = before?.syncStatus === 'synced';
       set((state) => ({
         expenses: state.expenses.map((e) =>
           e.id === id
@@ -83,10 +86,24 @@ export function createExpenseCrudActions(set: ExpenseSet, get: ExpenseGet): Acti
             );
         }
 
-        return sendUpdate('expense', updates, updatedExpense, updatedExpense.accountId, (body) =>
-          api.updateExpense(id, body),
-        ).then(
+        // Tags live in a join table. A tag made a moment ago goes to the server first: it skips
+        // a link to a tag it does not have.
+        const { tagIds } = updates;
+        const tagsSaved = tagIds
+          ? saveExpenseTags(id, tagIds, before?.tagIds)
+              .catch((e) => console.error('Failed to save expense tags in SQLite:', e))
+              .then(() => drainEntityQueue(updatedExpense.accountId))
+          : null;
+        const push = () =>
+          sendUpdate('expense', updates, updatedExpense, updatedExpense.accountId, (body) =>
+            api.updateExpense(id, body),
+          );
+
+        return (tagsSaved ? tagsSaved.then(push) : push()).then(
           () => {
+            if (tagIds && !changedDuringPush(updatedExpense, [updatedExpense], get().expenses)) {
+              settleRemovedTags(id).catch(() => {});
+            }
             // Only this edit was unsent, and the server has it now. Left pending, the whole row
             // would be sent again later, over anything another device changed meanwhile.
             if (wasSynced && !changedDuringPush(updatedExpense, [updatedExpense], get().expenses)) {

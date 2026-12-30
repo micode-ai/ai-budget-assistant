@@ -124,7 +124,7 @@ Tagi pomagaja organizowac wydatki za pomoca niestandardowych etykiet:
 
 Lacz wydatki z projektami w celu grupowego sledzenia:
 - Wybierz istniejacy projekt (np. **Wakacje**)
-- Dotknij **+**, aby utworzyc nowy projekt
+- Dotknij **Utwórz projekt**, aby dodać nowy bez zamykania wydatku: zostanie od razu wybrany
 - Przegladaj sumy wydatkow projektu w sekcji Projekty
 - Zmien lub usun projekt pozniej — otworz wydatek, dotknij **Edytuj**, a nastepnie wybierz inny projekt lub dotknij **Wyczysc**
 - Dodawaj wiele wcześniejszych wydatków naraz: zaznacz je na liście transakcji i wybierz **Ustaw projekt** albo otwórz projekt i dotknij **Dodaj wydatki**, aby wybrać spośród wydatków bez projektu
@@ -220,7 +220,7 @@ Dotknij dowolny wydatek, aby zobaczyc jego pelne szczegoly:
 
 ### Edycja wydatku
 
-Dotknij **Edytuj**, aby otworzyć formularz. Blok **Dotyczy** pokazuje w jednym miejscu, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu. Dotknij nazwy, aby ją wybrać; przy zwierzęciu i samochodzie poniżej otworzy się rodzaj kosztu. W części **Dodaj** znajdziesz to, czego wydatek jeszcze nie ma: lokalizację, zużycie, powtarzanie, dokumenty. Zmiany zapisują się dopiero po dotknięciu **Zapisz**, a **Anuluj** je cofa. Wyjątkiem są dokumenty: plik jest wysyłany od razu po wybraniu. Zwierzę, samochód i zużycie wymagają internetu; jeśli nie uda się ich zapisać, aplikacja o tym powie, a formularz pozostanie otwarty.
+Dotknij **Edytuj**, aby otworzyć formularz. Blok **Dotyczy** pokazuje w jednym miejscu, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu. Dotknij nazwy, aby ją wybrać; przy zwierzęciu i samochodzie poniżej otworzy się rodzaj kosztu. W części **Dodaj** znajdziesz to, czego wydatek jeszcze nie ma: tagi, lokalizację, zużycie, powtarzanie, dokumenty. Zmiany zapisują się dopiero po dotknięciu **Zapisz**, a **Anuluj** je cofa. Wyjątkiem są dokumenty: plik jest wysyłany od razu po wybraniu. Zwierzę, samochód i zużycie wymagają internetu; jeśli nie uda się ich zapisać, aplikacja o tym powie, a formularz pozostanie otwarty.
 
 ## Szczegoly przychodu
 

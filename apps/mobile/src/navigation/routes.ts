@@ -115,7 +115,6 @@ export const APP_ROUTES: readonly AppRoute[] = [
   { name: 'income/[id]', titleKey: 'nav.incomeDetails' },
   { name: 'income/categorize', titleKey: 'categorize.titleIncome' },
   { name: 'projects/index', titleKey: 'projects.title', header: 'settings' },
-  { name: 'projects/new', titleKey: 'projects.createProject', modal: true },
   { name: 'projects/[id]', titleKey: 'projects.title' },
   { name: 'tags/manage', titleKey: 'tags.title', header: 'settings' },
   { name: 'shopping-list/index', titleKey: 'shoppingList.title' },

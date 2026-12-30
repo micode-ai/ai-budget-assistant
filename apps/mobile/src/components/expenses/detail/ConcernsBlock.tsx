@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
-import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useProjectStore } from '@/stores/projectStore';
 import { FormChip } from '@/components/shared/FormChip';
+import { CreateProjectDialog } from '@/components/projects/CreateProjectDialog';
 import type { ExpenseChildSelection } from '@/hooks/useExpenseChildSelection';
 import type { PetCostDraft } from '@/hooks/usePetCostDraft';
 import type { VehicleCostDraft } from '@/hooks/useVehicleCostDraft';
@@ -34,6 +34,7 @@ export function ConcernsBlock({ childSelection, pet, car, projectId, onProjectCh
   const projects = useProjectStore((s) => s.projects);
   const [showAll, setShowAll] = useState(false);
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [creatingProject, setCreatingProject] = useState(false);
 
   const { kids, selected, onChange } = childSelection;
   // An archived child stays visible only on the expense that already names it.
@@ -125,10 +126,13 @@ export function ConcernsBlock({ childSelection, pet, car, projectId, onProjectCh
             <FormChip
               icon="add"
               label={t('projects.createProject')}
-              onPress={() => router.push('/projects/new')}
+              onPress={() => setCreatingProject(true)}
             />
           </View>
         </View>
+      )}
+      {creatingProject && (
+        <CreateProjectDialog onClose={() => setCreatingProject(false)} onCreated={(p) => onProjectChange(p.id)} />
       )}
       {chosenPet && (
         <View style={styles.panel}>

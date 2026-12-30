@@ -18,9 +18,8 @@ import { ProjectsSettings } from '@/components/settings/projects/ProjectsSetting
  *
  * The `<Stack.Screen>` title stays here, a sibling of `SettingsRoute`, rather
  * than moving into the extracted body — wave 3's ruling on where a route's own
- * chrome belongs. `app/projects/[id].tsx` and `app/projects/new.tsx` are
- * untouched: neither is extracted, and `[id]`'s own `<Stack.Screen>` header
- * carries its only edit/delete affordances.
+ * chrome belongs. `app/projects/[id].tsx` is
+ * not extracted: its own `<Stack.Screen>` header carries its only edit/delete affordances.
  */
 export default function ProjectsScreen() {
   const { t } = useTranslation();

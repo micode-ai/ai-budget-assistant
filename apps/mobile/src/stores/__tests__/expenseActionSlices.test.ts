@@ -16,16 +16,23 @@ jest.mock('../../db/expenseItemRepository', () => ({
 jest.mock('../../db/projectRepository', () => ({}));
 jest.mock('../../db/tripExpenseShareRepository', () => ({}));
 jest.mock('../../services/api', () => ({
-  api: { deleteExpense: jest.fn(), deleteExpenseItem: jest.fn(), moveExpense: jest.fn() },
+  api: { updateExpense: jest.fn(), deleteExpense: jest.fn(), deleteExpenseItem: jest.fn(), moveExpense: jest.fn() },
 }));
 jest.mock('../accountStore', () => ({
   useAccountStore: { getState: () => ({ canEdit: () => true }) },
 }));
+const mockTagOrder: string[] = [];
+jest.mock('../expenseTags', () => ({
+  saveExpenseTags: jest.fn(async () => void mockTagOrder.push('stored')),
+  settleRemovedTags: jest.fn(async () => {}),
+}));
+jest.mock('../entityQueue', () => ({ drainEntityQueue: jest.fn(async () => void mockTagOrder.push('new tags sent')) }));
 jest.mock('../childStore', () => ({ useChildStore: { getState: () => ({}) } }));
 
 import type { Expense, ExpenseItem } from '@budget/shared-types';
 import { markExpenseDeleteSynced, softDeleteExpenseInDb, updateExpenseInDb, moveExpenseAccountInDb } from '../../db/expenseRepository';
 import { api } from '../../services/api';
+import { saveExpenseTags, settleRemovedTags } from '../expenseTags';
 import { createExpenseCrudActions } from '../expenseCrudActions';
 import { createExpenseItemActions } from '../expenseItemActions';
 import type { ExpenseGet, ExpenseSet, ExpenseState } from '../expenseStore.types';
@@ -47,6 +54,19 @@ function fakeStore(initial: Partial<ExpenseState>) {
 beforeEach(() => jest.clearAllMocks());
 
 describe('expenseCrudActions', () => {
+  it('saves edited tags in the same request, after a tag made a moment ago has been sent', async () => {
+    (api.updateExpense as jest.Mock).mockImplementation(async () => void mockTagOrder.push('expense sent'));
+    const { set, get } = fakeStore({ expenses: [{ ...row, tagIds: ['a'] }] });
+
+    await expect(createExpenseCrudActions(set, get).updateExpense('e1', { tagIds: ['b'] })).resolves.toBe(true);
+
+    expect(mockTagOrder).toEqual(['stored', 'new tags sent', 'expense sent']);
+    expect(saveExpenseTags).toHaveBeenCalledWith('e1', ['b'], ['a']);
+    expect(api.updateExpense).toHaveBeenCalledWith('e1', { tagIds: ['b'] });
+    expect(settleRemovedTags).toHaveBeenCalledWith('e1');
+    expect(get().expenses[0]).toMatchObject({ tagIds: ['b'], syncStatus: 'synced' });
+  });
+
   it('keeps a delete pending when the server cannot be reached', async () => {
     jest.spyOn(console, 'warn').mockImplementation(() => {});
     (api.deleteExpense as jest.Mock).mockRejectedValue(new Error('offline'));

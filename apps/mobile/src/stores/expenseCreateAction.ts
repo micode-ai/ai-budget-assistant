@@ -10,6 +10,7 @@ import { saveReceiptPartsLocally } from '@/db/receiptPartsRepository';
 import { buildReceiptImageFields } from '@/features/receipt/receiptParts';
 import { insertExpenseItems, replaceItemsForExpense } from '@/db/expenseItemRepository';
 import { insertExpenseTag } from '@/db/tagRepository';
+import { drainEntityQueue } from './entityQueue';
 import { addExpenseToProject } from '@/db/projectRepository';
 import * as tripExpenseShareRepository from '@/db/tripExpenseShareRepository';
 import { api } from '@/services/api';
@@ -66,6 +67,7 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
         localId: id,
         accountId,
         projectId,
+        tagIds,
         createdAt: now,
         updatedAt: now,
         syncStatus: 'pending' as SyncStatus,
@@ -288,6 +290,8 @@ export function createExpenseCreateAction(set: ExpenseSet, get: ExpenseGet): Act
           encryptedPayload,
           encryptionKeyVersion,
         };
+        // A tag made in this very form goes first: the server skips a link to a tag it does not have.
+        if (tagIds?.length) return drainEntityQueue(accountId).then(() => api.createExpense(body, { accountId }));
         return api.createExpense(body, { accountId });
       }).then((created) => {
         forgetUnsentCreate(id);

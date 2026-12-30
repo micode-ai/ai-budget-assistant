@@ -502,7 +502,7 @@ Les etiquettes vous aident a organiser les depenses avec des libelles personnali
 
 Associez des depenses a des projets pour un suivi groupe :
 - Selectionnez un projet existant (par ex. **Vacances**)
-- Appuyez sur **+** pour creer un nouveau projet
+- Appuyez sur **Créer un projet** pour en créer un sans quitter la dépense : il est aussitôt choisi
 - Consultez les totaux de depenses par projet dans la section Projets
 - Modifiez ou retirez le projet plus tard : ouvrez la depense, appuyez sur **Modifier**, puis choisissez un autre projet ou appuyez sur **Effacer**
 - Ajoutez plusieurs dépenses passées d’un coup : sélectionnez-les dans la liste des transactions et choisissez **Choisir un projet**, ou ouvrez le projet et touchez **Ajouter des dépenses** pour choisir parmi les dépenses sans projet
@@ -598,7 +598,7 @@ Appuyez sur une depense pour afficher ses details complets :
 
 ### Modifier une dépense
 
-Touchez **Modifier** pour ouvrir le formulaire. **Concerne** indique au même endroit pour qui ou pour quoi est la dépense : un enfant, un animal, une voiture ou un projet. Touchez un nom pour le choisir ; pour un animal ou une voiture, le type de dépense s’ouvre en dessous. Sous **Ajouter** se trouve ce que la dépense n’a pas encore : lieu, consommation, répétition, documents. Rien n’est enregistré avant **Enregistrer**, et **Annuler** annule vos modifications. Les documents font exception : un fichier est envoyé dès que vous le choisissez. L’animal, la voiture et la consommation nécessitent une connexion ; s’ils n’ont pas pu être enregistrés, l’application vous le signale et le formulaire reste ouvert.
+Touchez **Modifier** pour ouvrir le formulaire. **Concerne** indique au même endroit pour qui ou pour quoi est la dépense : un enfant, un animal, une voiture ou un projet. Touchez un nom pour le choisir ; pour un animal ou une voiture, le type de dépense s’ouvre en dessous. Sous **Ajouter** se trouve ce que la dépense n’a pas encore : tags, lieu, consommation, répétition, documents. Rien n’est enregistré avant **Enregistrer**, et **Annuler** annule vos modifications. Les documents font exception : un fichier est envoyé dès que vous le choisissez. L’animal, la voiture et la consommation nécessitent une connexion ; s’ils n’ont pas pu être enregistrés, l’application vous le signale et le formulaire reste ouvert.
 
 ## Details d'un revenu
 

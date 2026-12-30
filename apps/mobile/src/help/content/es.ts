@@ -502,7 +502,7 @@ Las etiquetas te ayudan a organizar gastos con etiquetas personalizadas:
 
 Vincula gastos a proyectos para un seguimiento agrupado:
 - Selecciona un proyecto existente (por ejemplo, **Vacaciones**)
-- Toca **+** para crear un nuevo proyecto
+- Toca **Crear proyecto** para crear uno nuevo sin salir del gasto: queda elegido al momento
 - Consulta los totales de gasto del proyecto en la seccion de Proyectos
 - Cambia o quita el proyecto mas tarde: abre el gasto, toca **Editar** y elige otro proyecto o toca **Borrar**
 - Añade muchos gastos anteriores a la vez: selecciónalos en la lista de transacciones y elige **Asignar proyecto**, o abre el proyecto y toca **Añadir gastos** para elegir entre los gastos sin proyecto
@@ -598,7 +598,7 @@ Toca cualquier gasto para ver sus detalles completos:
 
 ### Editar un gasto
 
-Toca **Editar** para abrir el formulario. **Corresponde a** muestra en un solo lugar para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto. Toca un nombre para elegirlo; para una mascota o un coche, el tipo de gasto se abre debajo. En **Añadir** está lo que el gasto todavía no tiene: ubicación, consumo, repetición, documentos. Nada se guarda hasta que tocas **Guardar**, y **Cancelar** deshace los cambios. La excepción son los documentos: el archivo se sube en cuanto lo eliges. La mascota, el coche y el consumo necesitan conexión; si no se pudieron guardar, la app te avisa y el formulario sigue abierto.
+Toca **Editar** para abrir el formulario. **Corresponde a** muestra en un solo lugar para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto. Toca un nombre para elegirlo; para una mascota o un coche, el tipo de gasto se abre debajo. En **Añadir** está lo que el gasto todavía no tiene: etiquetas, ubicación, consumo, repetición, documentos. Nada se guarda hasta que tocas **Guardar**, y **Cancelar** deshace los cambios. La excepción son los documentos: el archivo se sube en cuanto lo eliges. La mascota, el coche y el consumo necesitan conexión; si no se pudieron guardar, la app te avisa y el formulario sigue abierto.
 
 ## Detalles del ingreso
 

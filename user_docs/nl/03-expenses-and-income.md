@@ -124,7 +124,7 @@ Tags helpen je uitgaven te ordenen met aangepaste labels:
 
 Koppel uitgaven aan projecten om ze gegroepeerd bij te houden:
 - Selecteer een bestaand project (bijv. **Vakantie**)
-- Tik op **+** om een nieuw project te maken
+- Tik op **Project aanmaken** om een nieuw project te maken zonder de uitgave te sluiten: het is meteen gekozen
 - Bekijk projectuitgaventotalen in de sectie Projecten
 - Wijzig of verwijder het project later — open de uitgave, tik op **Bewerken** en kies een ander project of tik op **Wissen**
 - Voeg veel eerdere uitgaven in één keer toe: selecteer ze in de transactielijst en kies **Project instellen**, of open het project en tik op **Uitgaven toevoegen** om te kiezen uit uitgaven zonder project
@@ -220,7 +220,7 @@ Tik op een uitgave om de volledige details te bekijken:
 
 ### Een uitgave bewerken
 
-Tik op **Bewerken** om het formulier te openen. **Betreft** laat op één plek zien voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project. Tik op een naam om die te kiezen; bij een huisdier of auto opent het soort kosten eronder. Onder **Toevoegen** staat wat de uitgave nog niet heeft: locatie, verbruik, herhaling, documenten. Er wordt pas iets opgeslagen als je op **Opslaan** tikt, en **Annuleren** maakt je wijzigingen ongedaan. Documenten zijn de uitzondering: een bestand wordt meteen na het kiezen geüpload. Voor huisdier, auto en verbruik is internet nodig; als ze niet konden worden opgeslagen, meldt de app dat en blijft het formulier open.
+Tik op **Bewerken** om het formulier te openen. **Betreft** laat op één plek zien voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project. Tik op een naam om die te kiezen; bij een huisdier of auto opent het soort kosten eronder. Onder **Toevoegen** staat wat de uitgave nog niet heeft: tags, locatie, verbruik, herhaling, documenten. Er wordt pas iets opgeslagen als je op **Opslaan** tikt, en **Annuleren** maakt je wijzigingen ongedaan. Documenten zijn de uitzondering: een bestand wordt meteen na het kiezen geüpload. Voor huisdier, auto en verbruik is internet nodig; als ze niet konden worden opgeslagen, meldt de app dat en blijft het formulier open.
 
 ## Inkomstendetails
 
