@@ -660,6 +660,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1111](https://github.com/micode-ai/ai-budget-assistant/issues/1154) — store selectors on the dashboard, a memoized desktop table row, names for icon buttons — `features/shared-ui-primitives.md`, `features/desktop-transactions-screen.md`.
 - 2026-12-30 · [ABA-1106](https://github.com/micode-ai/ai-budget-assistant/issues/1149) — the pricing page lists only what Pro and Business really add, in 11 languages — `features/marketing-site.md`.
 - 2026-12-30 · [ABA-1112](https://github.com/micode-ai/ai-budget-assistant/issues/1155) — the web app shows a splash at once, woff2 fonts, old chunks kept for 14 days — `features/web-build-and-hosting.md`.
+- 2026-12-30 · [ABA-1113](https://github.com/micode-ai/ai-budget-assistant/issues/1156) — reads run six at a time and are repeated once — `features/web-data-loading.md`.
 
 ## Queries
 

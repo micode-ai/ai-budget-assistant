@@ -2,6 +2,7 @@ import { secureStorage } from './secureStorage';
 import { isDemoAccountId, DemoAccountOfflineError } from '@/features/demo/demoAccount';
 import { reportApiFetchFailure, reportApiResponse } from './connectivity';
 import { clientHeaders } from '@/features/about/clientHeaders';
+import { MAX_PARALLEL_READS, createLimiter, isQueued, isRead, withOneRetry } from './requestQueue';
 import { REFRESH_TIMEOUT_MS, requestTimeoutMs, withTimeout } from './requestTimeout';
 
 const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:3000/api/v1';
@@ -38,6 +39,7 @@ export class HttpClient {
   // N redundant network calls per expiry. All concurrent callers now await
   // one shared in-flight refresh promise.
   private refreshInFlight: Promise<boolean> | null = null;
+  private readonly readQueue = createLimiter(MAX_PARALLEL_READS);
 
   constructor(baseUrl: string) {
     this.baseUrl = baseUrl;
@@ -140,7 +142,7 @@ export class HttpClient {
     const url = `${this.baseUrl}${endpoint}`;
 
     // The limit covers the body too: on web `fetch` resolves at the headers.
-    const send = () =>
+    const sendOnce = () =>
       withTimeout(
         timeoutMs ?? requestTimeoutMs(endpoint, fetchOptions.body),
         async (signal) => {
@@ -149,6 +151,12 @@ export class HttpClient {
         },
         fetchOptions.signal,
       );
+    // The wait in line is outside the time limit, and a pause before the retry holds no place in it.
+    const sendInTurn = () => (isQueued(endpoint, fetchOptions.method) ? this.readQueue(sendOnce) : sendOnce());
+    const send = () =>
+      isRead(fetchOptions.method)
+        ? withOneRetry(sendInTurn, { cancelled: () => fetchOptions.signal?.aborted ?? false })
+        : sendInTurn();
 
     let response: Awaited<ReturnType<typeof send>>;
     try {

@@ -152,14 +152,17 @@ it arrived, so a slow large load needs the long one. A new slow route goes into 
 - **The proxy cuts an API answer that has not started after 60 seconds** (nginx's default, nothing sets it), so
   a receipt read longer than that fails for the user whatever the app allows, while the server finishes and pays.
 - A timeout error carries no `status`: the offline queues treat it as "no answer" and keep the row.
+- **Reads go through a queue of six and are repeated once** ([ABA-1113](https://github.com/micode-ai/ai-budget-assistant/issues/1156), `services/requestQueue.ts`): after no answer,
+  429, 502, 503 or 504. Writes are never repeated here (the offline queues own that) and never wait; `/ai` and `/insights`
+  bypass the queue, or one slow answer would hold the screen. The wait in line is outside the request's time limit.
 - **`refreshToken()` returns `false` only when the server refused the session**; no answer, 429 and 5xx throw.
   Returning `false` for them signed users out on a bad connection.
 - A raw `fetch` to the API goes through `fetchWithTimeout`.
 
 ## Known gaps
 
-- The dashboard still fires more than twenty endpoints at once on a cold start. The raised ceiling
-  makes it survivable, not reasonable; batching or staggering is the real fix.
+- The dashboard still asks for more than twenty endpoints on a cold start, now six at a time. One endpoint for
+  the whole first screen would be the real fix.
 - The 429 path is deployed but has never been observed firing.
 - On web, the wallet figure after an add-exchange/transfer/initial-balance comes from the server and
   can lag one refresh behind a fire-and-forget write.
