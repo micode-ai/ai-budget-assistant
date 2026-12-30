@@ -8,6 +8,32 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.66.0 - 2026-12-31
+
+**Expenses**
+
+- **Tags on a saved expense**: open the expense, edit it and set, add or remove tags. Before, tags could be chosen only
+  when the expense was created (ABA-1118).
+- A project is created in a dialog over the expense, and the new project is selected at once. The same dialog is in
+  Settings → Projects (ABA-1118).
+
+**Bank notifications and receipts**
+
+- **A receipt and the bank notification of the same purchase no longer make two expenses** when the notification comes
+  second and the shop, amount and currency are the same. A second real purchase of the same amount stays, and a shop
+  named differently still gives a merge suggestion (ABA-1119).
+
+**Speed**
+
+- The app asks the server for the same data once at start: 38-39 requests on the web instead of 50 (ABA-1116).
+- The web app downloads 1.5 MB instead of 2.05 MB on the first visit (ABA-1120).
+
+**Under the hood**
+
+- The API keeps answering during an update, and a new version that does not start never replaces the running one
+  (ABA-1117, ABA-1122).
+- Slow database queries are recorded (ABA-1121).
+
 ## 1.65.0 - 2026-12-30
 
 **Sync**
