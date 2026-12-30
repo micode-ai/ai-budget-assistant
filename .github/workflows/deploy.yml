@@ -24,11 +24,53 @@ jobs:
     name: Quality
     uses: ./.github/workflows/api-quality.yml
 
+  # Built here, not on the VPS: its 4 GB are shared with production, and a build took nine of the
+  # deploy's ten minutes.
+  images:
+    name: Image (${{ matrix.app }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - { app: api, file: docker/Dockerfile.api, target: runner, cache: api }
+          - { app: migrator, file: docker/Dockerfile.api, target: migrator, cache: migrator }
+          - { app: admin, file: docker/Dockerfile.admin, target: runner, cache: admin }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.file }}
+          target: ${{ matrix.target }}
+          push: true
+          provenance: false
+          tags: ghcr.io/micode-ai/ai-budget-${{ matrix.app }}:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          # Public addresses, baked into the admin bundle; the API image ignores them.
+          build-args: |
+            NEXT_PUBLIC_API_URL=https://api.ai-budget.pl/api/v1
+            NEXT_PUBLIC_SOCKET_URL=https://api.ai-budget.pl
+          cache-from: type=gha,scope=${{ matrix.cache }}
+          cache-to: type=gha,scope=${{ matrix.cache }},mode=max
+
   deploy:
     name: Deploy to Hetzner VPS
-    needs: quality
+    needs: [quality, images]
     runs-on: ubuntu-latest
     environment: production
+    permissions:
+      contents: read
+      packages: read
 
     steps:
       - name: Checkout
@@ -49,15 +91,28 @@ jobs:
 
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
+        env:
+          IMAGE_TAG: ${{ github.sha }}
+          GHCR_USER: ${{ github.actor }}
+          # Valid for this job only, so nothing lasting is stored on the server.
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
+          envs: IMAGE_TAG,GHCR_USER,GHCR_TOKEN
           host: ${{ secrets.SSH_HOST }}
           username: ${{ secrets.SSH_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script_stop: true
           command_timeout: 10m
           script: |
+            set -e
             cd /opt/ai-budget
-            bash scripts/deploy.sh
+            export DOCKER_CONFIG="$(mktemp -d)"
+            trap 'rm -rf "$DOCKER_CONFIG"' EXIT
+            printf '%s' "$GHCR_TOKEN" | docker login ghcr.io -u "$GHCR_USER" --password-stdin
+            # Before the script starts: bash reads it while it runs, so it must not replace itself.
+            git fetch origin
+            git reset --hard "$IMAGE_TAG"
+            IMAGE_TAG="$IMAGE_TAG" bash scripts/deploy.sh
 
       - name: Verify deployment
         uses: appleboy/ssh-action@v1.2.0
@@ -85,3 +140,18 @@ jobs:
             docker ps -a --filter name=budget
             docker logs --tail 100 budget-api-prod || true
             exit 1
+
+  alert:
+    name: Alert on failure
+    needs: [quality, images, deploy]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Notify Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.OPS_TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.OPS_TELEGRAM_CHAT_ID }}
+          TEXT: "Deploy failed (checks: ${{ needs.quality.result }}, images: ${{ needs.images.result }}, server: ${{ needs.deploy.result }}). ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: |
+          curl -sS --fail-with-body "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" --data-urlencode "text=${TEXT}" > /dev/null

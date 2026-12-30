@@ -1,4 +1,12 @@
 #!/usr/bin/env bash
+# Deploys the API and the admin dashboard on the VPS.
+#
+#   IMAGE_TAG=<sha> deploy.sh   pull the images GitHub Actions built (what deploy.yml does)
+#   deploy.sh                   build them here: only for when the registry cannot be used
+#   deploy.sh rollback          go back to the version that ran before the last deploy
+#
+# A version that does not answer is replaced by the previous one. Migrations are NOT undone, so a
+# migration must work with the version before it too.
 set -euo pipefail
 
 APP_DIR="/opt/ai-budget"
@@ -12,6 +20,53 @@ else
 fi
 
 cd "$APP_DIR"
+
+REGISTRY="${REGISTRY:-ghcr.io/micode-ai}"
+IMAGE_TAG="${IMAGE_TAG:-}"
+APPS=(api admin)
+
+compose() { $DC -f "$COMPOSE_FILE" --env-file "$ENV_FILE" "$@"; }
+
+# Asks from inside the container, so the proxy and DNS play no part in the answer.
+answers() {
+  local url="http://127.0.0.1:3000/api/v1/health"
+  [[ "$1" == "admin" ]] && url="http://127.0.0.1:3001/"
+  docker exec "budget-$1-prod" node -e \
+    "require('http').get('$url', r => process.exit(r.statusCode < 400 ? 0 : 1)).on('error', () => process.exit(1))" \
+    >/dev/null 2>&1
+}
+
+wait_until_up() {
+  local i app
+  for app in "${APPS[@]}"; do
+    for i in $(seq 1 "${UP_ATTEMPTS:-40}"); do
+      if answers "$app"; then echo "$app answers (attempt $i)."; break; fi
+      if [[ $i -eq "${UP_ATTEMPTS:-40}" ]]; then echo "ERROR: $app does not answer" >&2; return 1; fi
+      sleep "${UP_PAUSE:-3}"
+    done
+  done
+}
+
+start_apps() { compose up -d --no-build --force-recreate "${APPS[@]}"; }
+
+rollback() {
+  local app
+  for app in "${APPS[@]}"; do
+    if ! docker image inspect "ai-budget-$app:previous" >/dev/null 2>&1; then
+      echo "ERROR: no previous image of $app, nothing to go back to" >&2
+      return 1
+    fi
+  done
+  for app in "${APPS[@]}"; do docker tag "ai-budget-$app:previous" "ai-budget-$app:latest"; done
+  start_apps
+  wait_until_up
+}
+
+if [[ "${1:-}" == "rollback" ]]; then
+  echo "=== Going back to the previous version ==="
+  rollback
+  exit 0
+fi
 
 # Inbound e-mail container (ABA-644). It sits behind the `inbound-mail` compose profile, so the
 # regular deploy never starts it and host port 25 stays closed. It is built/started here ONLY
@@ -33,13 +88,30 @@ fi
 
 echo "=== Pulling latest code ==="
 git fetch origin
-git reset --hard origin/development
+# The commit the images were built from, not whatever was pushed since.
+git reset --hard "${IMAGE_TAG:-origin/development}"
 
 echo "=== Cleaning up stale containers ==="
 docker container prune -f 2>/dev/null || true
 
-echo "=== Building containers ==="
-$DC -f "$COMPOSE_FILE" --env-file "$ENV_FILE" --profile migrate build api admin migrator
+echo "=== Remembering the running version ==="
+for app in "${APPS[@]}"; do
+  # Only a version that answers is worth going back to.
+  if answers "$app"; then
+    docker tag "$(docker inspect --format '{{.Image}}' "budget-$app-prod")" "ai-budget-$app:previous"
+  else
+    echo "WARNING: $app does not answer now, the earlier 'previous' image is kept"
+  fi
+done
+
+if [[ -n "$IMAGE_TAG" ]]; then
+  echo "=== Pulling images $IMAGE_TAG ==="
+  for app in api admin migrator; do docker pull -q "$REGISTRY/ai-budget-$app:$IMAGE_TAG"; done
+  docker tag "$REGISTRY/ai-budget-migrator:$IMAGE_TAG" ai-budget-migrator:latest
+else
+  echo "=== Building containers ==="
+  compose --profile migrate build api admin migrator
+fi
 if inbound_mail_enabled; then
   echo "=== Building inbound-mail (INBOUND_MAIL_CONTAINER=true) ==="
   $DC -f "$COMPOSE_FILE" --env-file "$ENV_FILE" --profile inbound-mail build inbound-mail
@@ -68,7 +140,23 @@ echo "=== Running database migrations ==="
 $DC -f "$COMPOSE_FILE" --env-file "$ENV_FILE" --profile migrate run --rm migrator
 
 echo "=== Starting application services ==="
-$DC -f "$COMPOSE_FILE" --env-file "$ENV_FILE" up -d --force-recreate api admin
+if [[ -n "$IMAGE_TAG" ]]; then
+  # After the migrations: when one fails, `latest` still names the running version.
+  for app in "${APPS[@]}"; do docker tag "$REGISTRY/ai-budget-$app:$IMAGE_TAG" "ai-budget-$app:latest"; done
+  # Drops the registry names only; the images stay under their local ones.
+  for app in api admin migrator; do docker rmi "$REGISTRY/ai-budget-$app:$IMAGE_TAG" >/dev/null || true; done
+fi
+
+if ! start_apps || ! wait_until_up; then
+  docker logs --tail 100 budget-api-prod || true
+  echo "=== The new version does not answer, going back ===" >&2
+  if rollback; then
+    echo "ERROR: deploy failed, the previous version is running again" >&2
+  else
+    echo "ERROR: deploy failed AND the previous version did not start" >&2
+  fi
+  exit 1
+fi
 
 # No --force-recreate: compose recreates it only when its image or config changed, so an
 # unrelated deploy does not drop in-flight SMTP sessions (senders would just retry, but why).
@@ -78,9 +166,6 @@ if inbound_mail_enabled; then
 else
   echo "inbound-mail not enabled (INBOUND_MAIL_CONTAINER != true) - port 25 stays closed."
 fi
-
-echo "=== Waiting for services to start ==="
-sleep 10
 
 echo "=== Connecting shared nginx to budget network ==="
 if docker ps -q -f name=accounting-nginx | grep -q .; then

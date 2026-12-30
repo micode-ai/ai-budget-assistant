@@ -46,6 +46,8 @@ jobs:
       - run: npx prisma generate
         working-directory: apps/api
 
+      - run: bash scripts/test-deploy.sh
+
       - run: npx turbo typecheck --filter=@budget/api --filter=admin --filter=@budget/inbound-mail
 
       # Check mode: the API's `lint` script passes --fix, which would rewrite the

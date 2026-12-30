@@ -14,6 +14,7 @@ import { setupPublicDocs } from './modules/public-api/docs/openapi';
 import { DCR_REGISTER_PATH, registerBodyLimit } from './modules/oauth/register-body-limit';
 import { MCP_PATH, mcpBodyLimit } from './modules/mcp/mcp-body-limit';
 import { SMALL_BODY_PATHS, smallBodyLimit } from './common/http/small-body-limit';
+import { createShutdown } from './common/http/graceful-shutdown';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule, { bodyParser: false });
@@ -91,6 +92,11 @@ async function bootstrap() {
   if (process.env.SENTRY_DSN) {
     Sentry.setupExpressErrorHandler(app.getHttpAdapter().getInstance());
   }
+
+  // Without a handler Node, as the container's first process, ignores SIGTERM: Docker waited ten
+  // seconds on every deploy and then killed it in the middle of its requests.
+  const shutdown = createShutdown(app.getHttpServer(), () => app.close());
+  process.once('SIGTERM', () => void shutdown().finally(() => process.exit(0)));
 
   const port = process.env.PORT || 3000;
   await app.listen(port, '0.0.0.0');

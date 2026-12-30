@@ -504,12 +504,16 @@ The workflow:
 
 1. Runs `api-quality.yml`: lint, typecheck and unit tests of the API, admin and
    inbound-mail packages. A red result stops the deploy.
+   At the same time it builds the API, migrator and admin images and pushes them
+   to `ghcr.io/micode-ai`, tagged with the commit.
 2. Runs the two guards described below.
-3. SSHs into the VPS and runs `scripts/deploy.sh`: git reset to
-   `origin/development`, image build, `prisma migrate deploy` through the
-   `migrator` service, `up -d --force-recreate api admin`, then
+3. SSHs into the VPS and runs `scripts/deploy.sh`: git reset to that commit,
+   image pull, `prisma migrate deploy` through the `migrator` service,
+   `up -d --force-recreate api admin`, a check that both answer, then
    `docker image prune -f` + `docker builder prune -af` to reclaim the build
    cache. With `INBOUND_MAIL_CONTAINER=true` it also starts the mail container.
+   If the new version does not answer, the previous images are started again and
+   the run fails. By hand: `bash scripts/deploy.sh rollback`.
 4. Verify-step polls `https://api.ai-budget.pl/api/v1/health` for up to 120s
    and fails the run with log dump if the service does not become healthy.
 
@@ -538,8 +542,8 @@ Do not re-enable the snap version. The system data root is
 ### Disk hygiene
 
 `scripts/deploy.sh` already runs `docker image prune -f` + `docker builder prune -af`
-on every deploy, because images are built on the VPS and the build cache grows
-quickly. Manual cleanup is rarely needed:
+on every deploy, because every deploy leaves the images of an older version behind.
+The running version and the one before it are kept. Manual cleanup is rarely needed:
 
 ```bash
 journalctl --vacuum-size=500M    # cap journal logs (~2-3 GB savings)

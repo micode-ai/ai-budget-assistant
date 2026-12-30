@@ -504,12 +504,16 @@ Workflow:
 
 1. Запускает `api-quality.yml`: линтинг, проверка типов и юнит-тесты пакетов
    API, admin и inbound-mail. Если что-то не прошло, деплой останавливается.
+   Одновременно собирает образы API, migrator и admin и отправляет их в
+   `ghcr.io/micode-ai` с меткой коммита.
 2. Выполняет две проверки, описанные ниже.
-3. По SSH на VPS запускает `scripts/deploy.sh`: git reset до
-   `origin/development`, сборка образов, `prisma migrate deploy` через сервис
-   `migrator`, `up -d --force-recreate api admin`, затем
+3. По SSH на VPS запускает `scripts/deploy.sh`: git reset до этого коммита,
+   загрузка образов, `prisma migrate deploy` через сервис `migrator`,
+   `up -d --force-recreate api admin`, проверка, что оба отвечают, затем
    `docker image prune -f` + `docker builder prune -af` — чистит build-кэш.
    При `INBOUND_MAIL_CONTAINER=true` запускает и почтовый контейнер.
+   Если новая версия не отвечает, снова запускаются прежние образы, а run
+   завершается ошибкой. Вручную: `bash scripts/deploy.sh rollback`.
 4. Verify-step опрашивает `https://api.ai-budget.pl/api/v1/health` до 120с
    и валит run с дампом логов, если сервис не стал healthy.
 
@@ -537,7 +541,8 @@ snap обратно. Системный data-root — `/var/lib/docker`, его 
 ### Гигиена диска
 
 `scripts/deploy.sh` уже выполняет `docker image prune -f` + `docker builder prune -af`
-на каждом деплое, потому что образы собираются на VPS и build-кэш быстро растёт.
+на каждом деплое, потому что после каждого остаются образы старой версии.
+Работающая версия и предыдущая сохраняются.
 Ручная чистка нужна редко:
 
 ```bash

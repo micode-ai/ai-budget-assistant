@@ -55,6 +55,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.api
       target: migrator
+    image: ai-budget-migrator:latest
     container_name: budget-migrator
     environment:
       DATABASE_URL: "postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-ai_budget}?schema=public"
@@ -70,8 +71,11 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile.api
+    # Built in GitHub Actions; scripts/deploy.sh gives the pulled image this name.
+    image: ai-budget-api:latest
     container_name: budget-api-prod
     restart: unless-stopped
+    stop_grace_period: 20s
     logging:
       driver: json-file
       options:
@@ -111,6 +115,7 @@ services:
         NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.ai-budget.pl/api/v1}
         NEXT_PUBLIC_SOCKET_URL: ${NEXT_PUBLIC_SOCKET_URL:-}
         NEXT_PUBLIC_BASE_PATH: ""
+    image: ai-budget-admin:latest
     container_name: budget-admin-prod
     restart: unless-stopped
     logging:
