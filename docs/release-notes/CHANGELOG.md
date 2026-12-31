@@ -8,6 +8,38 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.66.2 - 2026-12-31
+
+**Signing in**
+
+- **After signing in on a phone the account is open at once**, with its categories and edit rights. Before, the app had
+  no current account until it was restarted, and it forgot which account was used last (ABA-1130).
+
+**Bank notifications (Android)**
+
+- After a saved expense the app offers, once, to record card payments from bank notifications. The text is read only on
+  the phone (ABA-1127).
+- **Every recorded payment is confirmed**: a message in the open app or a silent notification in the background. A tap
+  opens the expense (ABA-1127).
+- Automatic recording turns on by itself after the permission is given in the system settings, and a bank notification
+  no longer opens Google's location window (ABA-1127).
+
+**Receipts**
+
+- The first saved receipt ends on a screen that shows the products, the discounts and the category, with a button to
+  scan another one. It appears once, on the phone and on the web (ABA-1126).
+
+**Shared budget**
+
+- **The free plan allows two people in one account**, the owner included. The limit is also checked when an invitation is
+  accepted (ABA-1125).
+- The first-week list has an optional line for inviting a partner (ABA-1125).
+
+**Recurring payments**
+
+- **Payments due on the 29th, 30th or 31st keep their day.** In a shorter month they fall on its last day and then return
+  to their own; before, one short month moved them for good (ABA-1129).
+
 ## 1.66.1 - 2026-12-31
 
 **Plans**
