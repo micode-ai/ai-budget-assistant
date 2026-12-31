@@ -1,5 +1,14 @@
 import { ExpenseRecurringCron, currentOccurrence } from './expense-recurring.cron';
 
+// A fixed mid-month day: `monthsAgo` counts from today, and on a 31st "a month ago" does not exist,
+// so these cases failed (and blocked every deploy) on such days.
+beforeAll(() => {
+  jest.useFakeTimers({ now: new Date(2026, 5, 15, 12), doNotFake: ['nextTick', 'setImmediate', 'setTimeout', 'setInterval'] });
+});
+afterAll(() => {
+  jest.useRealTimers();
+});
+
 const day = (offset: number) => {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
