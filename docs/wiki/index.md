@@ -93,6 +93,7 @@ the section you came for — it states what must not break and why. A missing se
 - [merchant-category-rules](features/merchant-category-rules.md) — learning a merchant's category
   from a manual edit or a bulk recategorization, and applying it at import and categorize time
 - [batch-receipt-scanning](features/batch-receipt-scanning.md) — the session count and the non-blocking checkpoint every fifteen receipts
+- [first-receipt-result](features/first-receipt-result.md) — what the first saved receipt shows, once per user
 
 ### Web, marketing site and growth
 - [android-launcher-shortcuts](features/android-launcher-shortcuts.md) — long-press app icon shortcuts: add expense, scan receipt, voice.

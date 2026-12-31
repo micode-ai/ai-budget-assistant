@@ -4537,6 +4537,14 @@ export default {
     releaseNotesLabel: 'Что нового',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Ваш первый чек сохранён',
+    itemsTitle: 'Что куплено',
+    noItemsTitle: 'Сохранена только сумма',
+    noItemsBody: 'Не удалось прочитать товары в этом чеке. В следующий раз снимите чек целиком и при хорошем свете.',
+    nextHint: 'Когда наберётся несколько чеков из одного магазина, приложение покажет товары, которые стоят дороже обычного.',
+  },
   captureSuggestion: {
     title: 'Быстрые способы добавить расход',
     body: 'Вы вводите расходы вручную. Любой из этих способов сделает это за вас:',

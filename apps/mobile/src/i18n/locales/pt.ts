@@ -4512,6 +4512,14 @@ export default {
     actionLater: 'Mais tarde',
     releaseNotesLabel: 'Novidades',
   },
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'O seu primeiro talão está guardado',
+    itemsTitle: 'O que comprou',
+    noItemsTitle: 'Só o total foi guardado',
+    noItemsBody: 'Não foi possível ler os artigos deste talão. Da próxima vez, fotografe o talão inteiro e com boa luz.',
+    nextHint: 'Depois de alguns talões da mesma loja, a aplicação mostra os artigos que custam mais do que o habitual.',
+  },
   captureSuggestion: {
     title: 'Formas mais rápidas de adicionar despesas',
     body: 'Tem introduzido as despesas à mão. Qualquer uma destas opções pode fazer isso por si:',

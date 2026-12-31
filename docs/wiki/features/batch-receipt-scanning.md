@@ -27,7 +27,8 @@ fifteen receipts, so a long session has a sense of progress and a natural place 
 records the save and returns `{ count, isCheckpoint }`, then shows the result alert with
 `receipt.scanAnother` (back to capture, no navigation) and `common.done` (leave). On a checkpoint
 the alert's copy changes to `receipt.sessionCapTitle` / `sessionCapBody`; the two actions stay
-exactly the same. Once at least one receipt is saved, the capture view shows a pill with the count,
+exactly the same. The very first receipt of a user shows
+[first-receipt-result](first-receipt-result.md) instead of the alert. Once at least one receipt is saved, the capture view shows a pill with the count,
 visible just as the user is about to scan the next one.
 
 **The count is plain component state.** `useReceiptScanSession` keeps it in `useState` with a

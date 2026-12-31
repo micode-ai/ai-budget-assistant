@@ -4537,6 +4537,14 @@ export default {
     releaseNotesLabel: 'Co nowego',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Twój pierwszy paragon jest zapisany',
+    itemsTitle: 'Co kupiono',
+    noItemsTitle: 'Zapisaliśmy tylko sumę',
+    noItemsBody: 'Nie udało się odczytać pozycji z tego paragonu. Następnym razem zadbaj o dobre światło i o to, żeby było widać cały paragon.',
+    nextHint: 'Po kilku paragonach z tego samego sklepu aplikacja pokaże produkty, które kosztują więcej niż zwykle.',
+  },
   captureSuggestion: {
     title: 'Szybsze sposoby dodawania wydatków',
     body: 'Wpisujesz wydatki ręcznie. Każdy z tych sposobów zrobi to za Ciebie:',

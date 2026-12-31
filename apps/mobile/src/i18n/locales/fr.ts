@@ -4517,6 +4517,14 @@ export default {
     releaseNotesLabel: 'Nouveautés',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Votre premier reçu est enregistré',
+    itemsTitle: 'Ce que vous avez acheté',
+    noItemsTitle: 'Seul le total est enregistré',
+    noItemsBody: 'Les articles de ce reçu n’ont pas pu être lus. La prochaine fois, veillez à ce que le reçu soit visible en entier et bien éclairé.',
+    nextHint: 'Après quelques reçus du même magasin, l’application vous signale les articles plus chers que d’habitude.',
+  },
   captureSuggestion: {
     title: 'Des façons plus rapides d’ajouter des dépenses',
     body: 'Vous saisissez vos dépenses à la main. Chacune de ces options le fait pour vous :',

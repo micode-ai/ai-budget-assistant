@@ -807,6 +807,8 @@ Heb je een week aan papieren bonnen verzameld? Na het opslaan van een bon krijg 
 - **Nog een scannen** — gaat direct terug naar de camera zonder het scherm te verlaten, zodat je een hele stapel achter elkaar kunt afhandelen
 - **Klaar** — rondt af en brengt je terug naar waar je begon
 
+Na je allereerste bon zie je in plaats daarvan een kort overzicht: wat je hebt gekocht, de kortingen en de categorie.
+
 Terwijl je scant, laat een kleine teller zien hoeveel bonnen je deze sessie al hebt opgeslagen. Elke 15 bonnen geeft de app een vriendelijke herinnering dat je door kunt gaan of een pauze kunt nemen — je voortgang is sowieso al opgeslagen. De teller wordt gereset zodra je het scherm verlaat; hij is er alleen om je een gevoel van voortgang te geven tijdens één sessie.
 
 ### Lange bon in meerdere foto's

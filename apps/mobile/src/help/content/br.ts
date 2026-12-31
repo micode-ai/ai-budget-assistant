@@ -807,6 +807,8 @@ Acumulou uma semana de recibos de papel? Depois de salvar um, a mensagem de conf
 - **Escanear outro** — volta direto para a câmera sem sair da tela, para você dar conta de uma pilha inteira em sequência
 - **Concluído** — encerra e leva você de volta para onde começou
 
+Depois do seu primeiro recibo, aparece no lugar disso um breve resumo: o que você comprou, os descontos e a categoria.
+
 Enquanto você escaneia, um pequeno contador mostra quantos recibos você salvou nesta sessão. A cada 15 recibos, o app mostra um lembrete amigável de que você pode continuar ou fazer uma pausa — seu progresso já está salvo de qualquer forma. O contador zera quando você sai da tela; ele serve só para dar uma noção de progresso durante uma sessão.
 
 ### Recibo comprido em várias fotos

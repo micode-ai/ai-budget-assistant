@@ -807,6 +807,8 @@ Hast du eine Woche Papierbelege gesammelt? Nach dem Speichern bietet die Bestät
 - **Weiteren scannen** — springt direkt zurück zur Kamera, ohne den Bildschirm zu verlassen, damit du einen ganzen Stapel hintereinander abarbeiten kannst
 - **Fertig** — schließt ab und bringt dich zurück, wo du gestartet bist
 
+Nach deinem allerersten Beleg siehst du stattdessen eine kurze Übersicht: was du gekauft hast, die Rabatte und die Kategorie.
+
 Während du scannst, zeigt ein kleiner Zähler, wie viele Belege du in dieser Sitzung bereits gespeichert hast. Alle 15 Belege meldet sich die App mit einer freundlichen Erinnerung, dass du weitermachen oder eine Pause einlegen kannst — dein Fortschritt ist so oder so schon gespeichert. Der Zähler setzt sich zurück, sobald du den Bildschirm verlässt; er dient nur dazu, dir während einer Sitzung ein Gefühl für den Fortschritt zu geben.
 
 ### Langer Beleg in mehreren Fotos

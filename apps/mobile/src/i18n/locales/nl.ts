@@ -4517,6 +4517,14 @@ export default {
     releaseNotesLabel: 'Wat is er nieuw',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Je eerste bon is opgeslagen',
+    itemsTitle: 'Wat je hebt gekocht',
+    noItemsTitle: 'Alleen het totaal is opgeslagen',
+    noItemsBody: 'De producten op deze bon konden niet worden gelezen. Zorg er de volgende keer voor dat de hele bon zichtbaar en goed belicht is.',
+    nextHint: 'Na een paar bonnen van dezelfde winkel laat de app zien welke producten meer kosten dan normaal.',
+  },
   captureSuggestion: {
     title: 'Snellere manieren om uitgaven toe te voegen',
     body: 'Je typt je uitgaven met de hand in. Elk van deze manieren doet dat voor je:',

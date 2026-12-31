@@ -122,6 +122,8 @@ Funciona igual tanto si escaneas desde la aplicación como desde los bots de Tel
 - **Escanear otro** — vuelve directamente a la cámara sin salir de la pantalla, para que puedas resolver toda una pila uno tras otro
 - **Listo** — termina y te devuelve a donde empezaste
 
+Tras tu primer recibo verás en su lugar un breve resumen: lo que compraste, los descuentos y la categoría.
+
 Mientras escaneas, un pequeño contador muestra cuántos recibos has guardado en esta sesión. Cada 15 recibos, la app te avisa con un recordatorio amistoso de que puedes seguir o tomar un descanso — tu progreso ya está guardado de cualquier forma. El contador se reinicia al salir de la pantalla; solo está para darte una sensación de progreso durante una sesión.
 
 ### Recibo largo en varias fotos

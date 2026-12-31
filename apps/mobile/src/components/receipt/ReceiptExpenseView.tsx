@@ -20,6 +20,8 @@ import { useExpenseStore } from '@/stores/expenseStore';
 import { resolveExistingMerchant } from '@/utils/merchant';
 import ReceiptCaptureView from '@/components/receipt/ReceiptCaptureView';
 import ReceiptConfirmCard from '@/components/receipt/ReceiptConfirmCard';
+import { FirstReceiptResult, type FirstReceiptActions } from '@/components/receipt/FirstReceiptResult';
+import type { FirstReceiptResult as FirstReceiptData } from '@/features/receipt/firstReceipt';
 import ReceiptPartsCapture from '@/components/receipt/ReceiptPartsCapture';
 import { partsTotalsMismatch } from '@/features/receipt/receiptParts';
 import ItemCategorySheet from '@/components/receipt/ItemCategorySheet';
@@ -155,6 +157,8 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
   const { t } = useTranslation();
   const styles = useStyles(createStyles);
   const [showConfirm, setShowConfirm] = useState(false);
+  /** ABA-1126: the result of the user's first saved receipt, drawn in place of the confirm card. */
+  const [firstReceipt, setFirstReceipt] = useState<{ result: FirstReceiptData; actions: FirstReceiptActions } | null>(null);
   const [saveImage, setSaveImage] = useState(true);
   const [userPrompt, setUserPrompt] = useState('');
   const [merchant, setMerchant] = useState('');
@@ -271,8 +275,9 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
    * screen is untouched.
    */
   useEffect(() => {
-    onDirtyChange?.(showConfirm);
-  }, [showConfirm, onDirtyChange]);
+    // On the first-receipt result the scan is already saved: closing loses nothing.
+    onDirtyChange?.(showConfirm && !firstReceipt);
+  }, [showConfirm, firstReceipt, onDirtyChange]);
 
   // ── Offline queue ───────────────────────────────────────────────────────
   const [activeQueuedId, setActiveQueuedId] = useState(queuedId);
@@ -528,6 +533,7 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
 
   const handleReset = () => {
     reset();
+    setFirstReceipt(null);
     setPartsMode(false);
     setShowConfirm(false);
     setSaveImage(false);
@@ -680,6 +686,10 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
       : undefined,
     onDone,
     onEdit,
+    onFirstReceipt:
+      shareMode || inbound || activeQueuedId
+        ? undefined
+        : (result, actions) => setFirstReceipt({ result, actions }),
     queue: activeQueuedId
       ? {
           hasNext: !!nextQueued,
@@ -723,8 +733,15 @@ export function ReceiptExpenseView({ onDone, onEdit, onDirtyChange, onOpenExpens
   };
 
   return (
-    <KeyboardAwareScreen style={styles.scrollView} contentContainerStyle={styles.content}>
-      {!showConfirm ? (
+    // The key remounts the scroll view, so the result opens at its top, not where "save" was tapped.
+    <KeyboardAwareScreen
+      key={firstReceipt ? 'first-receipt' : 'scan'}
+      style={styles.scrollView}
+      contentContainerStyle={styles.content}
+    >
+      {firstReceipt ? (
+        <FirstReceiptResult result={firstReceipt.result} {...firstReceipt.actions} />
+      ) : !showConfirm ? (
         <ReceiptCaptureView
           isProcessing={isProcessing}
           imageUri={imageUri}

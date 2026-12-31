@@ -122,6 +122,8 @@ Caught up on a week of paper receipts? After you save one, the confirmation prom
 - **Scan Another** — jumps straight back to the camera without leaving the screen, so you can clear a whole stack back-to-back
 - **Done** — finishes and returns you to where you started
 
+After your very first receipt you see a short summary instead: what you bought, the discounts and the category.
+
 While you're scanning, a small counter shows how many receipts you've saved this session. Every 15 receipts, the app checks in with a friendly reminder that you can keep going or take a break — your progress is already saved either way. The counter resets once you leave the screen; it's just there to give you a sense of progress during one sitting.
 
 ### Long Receipt in Several Photos

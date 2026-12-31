@@ -4517,6 +4517,14 @@ export default {
     releaseNotesLabel: 'Novedades',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Tu primer recibo está guardado',
+    itemsTitle: 'Lo que compraste',
+    noItemsTitle: 'Solo se guardó el total',
+    noItemsBody: 'No se pudieron leer los artículos de este recibo. La próxima vez, procura que se vea el recibo entero y con buena luz.',
+    nextHint: 'Tras unos cuantos recibos de la misma tienda, la aplicación te avisa de los artículos que cuestan más de lo habitual.',
+  },
   captureSuggestion: {
     title: 'Formas más rápidas de añadir gastos',
     body: 'Estás escribiendo tus gastos a mano. Cualquiera de estas opciones lo hace por ti:',

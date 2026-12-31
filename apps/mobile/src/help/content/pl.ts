@@ -807,6 +807,8 @@ Uzbierał się tydzień papierowych paragonów? Po zapisaniu jednego z nich potw
 - **Skanuj kolejny** — od razu wraca do aparatu bez wychodzenia z ekranu, dzięki czemu można przejść przez cały stos jeden po drugim
 - **Gotowe** — kończy skanowanie i wraca tam, skąd zacząłeś
 
+Po pierwszym w ogóle paragonie zobaczysz zamiast tego krótkie podsumowanie: co kupiono, rabaty i kategorię.
+
 Podczas skanowania mały licznik pokazuje, ile paragonów zapisano w tej sesji. Co 15 paragonów aplikacja przypomina, że można kontynuować lub zrobić przerwę — postęp jest już zapisany niezależnie od wyboru. Licznik resetuje się po opuszczeniu ekranu; służy tylko do pokazania postępu w trakcie jednej sesji.
 
 ### Długi paragon w kilku zdjęciach

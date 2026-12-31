@@ -43,6 +43,8 @@ report is shown, `completed` when its suggestions are applied. `ios_install` (AB
 iPhone install card is shown, `completed` on a standalone iOS launch — the ratio is the install rate
 of the guide. `capture_suggestion` (ABA-682): `started` when the one-time faster-capture suggestion appears,
 `completed` when one of its options is chosen — see [faster-capture-suggestion](faster-capture-suggestion.md).
+`first_receipt` ([ABA-1126](https://github.com/micode-ai/ai-budget-assistant/issues/1169)): `started` when the result of the first saved receipt is shown, `completed` on "Scan
+another" — see [first-receipt-result](first-receipt-result.md).
 
 **The payment funnel ([ABA-1105](https://github.com/micode-ai/ai-budget-assistant/issues/1148))** goes through `features/plans/usePlanFunnel.ts`. `paywall` (upgrade sheet),
 `plans_welcome` (after sign-up) and `plans_screen` (Manage Plan): `started` = plans shown, `completed` =

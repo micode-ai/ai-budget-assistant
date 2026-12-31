@@ -807,6 +807,8 @@ Tem uma semana de talões em papel por registar? Depois de guardar um, a mensage
 - **Digitalizar outro** — volta diretamente à câmara sem sair do ecrã, para despachar uma pilha inteira de seguida
 - **Concluído** — termina e volta ao ponto de partida
 
+Depois do primeiro talão de todos, aparece em vez disso um breve resumo: o que comprou, os descontos e a categoria.
+
 Enquanto digitaliza, um pequeno contador mostra quantos talões guardou nesta sessão. A cada 15 talões, a aplicação deixa um lembrete simpático de que pode continuar ou fazer uma pausa — o seu progresso já está guardado em qualquer dos casos. O contador volta a zero quando sai do ecrã; serve apenas para dar uma noção do progresso durante uma sessão.
 
 ### Talão comprido em várias fotografias

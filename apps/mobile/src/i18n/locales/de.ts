@@ -4517,6 +4517,14 @@ export default {
     releaseNotesLabel: 'Was ist neu',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Dein erster Beleg ist gespeichert',
+    itemsTitle: 'Was du gekauft hast',
+    noItemsTitle: 'Nur der Gesamtbetrag ist gespeichert',
+    noItemsBody: 'Die Artikel auf diesem Beleg konnten nicht gelesen werden. Achte beim nächsten Mal darauf, dass der ganze Beleg zu sehen und gut beleuchtet ist.',
+    nextHint: 'Nach ein paar Belegen aus demselben Geschäft zeigt dir die App Artikel, die mehr kosten als sonst.',
+  },
   captureSuggestion: {
     title: 'Schnellere Wege, Ausgaben zu erfassen',
     body: 'Du tippst deine Ausgaben von Hand ein. Jeder dieser Wege nimmt dir das ab:',

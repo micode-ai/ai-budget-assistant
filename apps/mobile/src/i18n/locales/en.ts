@@ -4525,6 +4525,14 @@ export default {
     releaseNotesLabel: "What's new",
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Your first receipt is saved',
+    itemsTitle: 'What you bought',
+    noItemsTitle: 'Only the total is saved',
+    noItemsBody: 'The products on this receipt could not be read. Next time, make sure the whole receipt is visible and in good light.',
+    nextHint: 'After a few receipts from the same shop, the app points out products that cost more than usual.',
+  },
   captureSuggestion: {
     title: 'Faster ways to add expenses',
     body: 'You\'ve been typing your expenses in by hand. Any of these can do the typing for you:',

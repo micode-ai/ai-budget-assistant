@@ -807,6 +807,8 @@ Vous avez accumulé une semaine de reçus papier ? Après en avoir enregistré u
 - **Scanner un autre** — revient directement à l'appareil photo sans quitter l'écran, pour enchaîner toute une pile de reçus
 - **Terminé** — termine et vous ramène là où vous avez commencé
 
+Après votre tout premier reçu, vous voyez à la place un court résumé : ce que vous avez acheté, les remises et la catégorie.
+
 Pendant que vous scannez, un petit compteur indique combien de reçus vous avez enregistrés dans cette session. Tous les 15 reçus, l'application vous rappelle amicalement que vous pouvez continuer ou faire une pause — votre progression est déjà enregistrée dans tous les cas. Le compteur se réinitialise dès que vous quittez l'écran ; il sert uniquement à donner un sentiment de progression pendant une session.
 
 ### Reçu long en plusieurs photos

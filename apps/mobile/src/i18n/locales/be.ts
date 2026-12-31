@@ -4505,6 +4505,14 @@ export default {
     releaseNotesLabel: 'Што новага',
   },
   // ABA-682: the one-time suggestion after repeated manual entry.
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Ваш першы чэк захаваны',
+    itemsTitle: 'Што куплена',
+    noItemsTitle: 'Захавана толькі сума',
+    noItemsBody: 'Не ўдалося прачытаць тавары ў гэтым чэку. Наступным разам сфатаграфуйце чэк цалкам і пры добрым святле.',
+    nextHint: 'Калі збярэцца некалькі чэкаў з адной крамы, праграма пакажа тавары, якія каштуюць даражэй, чым звычайна.',
+  },
   captureSuggestion: {
     title: 'Хутчэйшыя спосабы дадаць выдатак',
     body: 'Вы ўводзіце выдаткі ўручную. Любы з гэтых спосабаў зробіць гэта за вас:',

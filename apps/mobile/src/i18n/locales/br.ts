@@ -4512,6 +4512,14 @@ export default {
     actionLater: 'Depois',
     releaseNotesLabel: 'Novidades',
   },
+  // ABA-1126: shown once, after the first saved receipt
+  firstReceipt: {
+    title: 'Seu primeiro recibo foi salvo',
+    itemsTitle: 'O que você comprou',
+    noItemsTitle: 'Só o total foi salvo',
+    noItemsBody: 'Não foi possível ler os itens deste recibo. Da próxima vez, fotografe o recibo inteiro e com boa luz.',
+    nextHint: 'Depois de alguns recibos da mesma loja, o aplicativo mostra os itens que custam mais do que o normal.',
+  },
   captureSuggestion: {
     title: 'Jeitos mais rápidos de adicionar despesas',
     body: 'Você vem digitando suas despesas à mão. Qualquer uma destas opções pode fazer isso por você:',

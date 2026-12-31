@@ -28,6 +28,10 @@ import type { ReceiptCategorySplit } from '@budget/shared-utils';
 import type { Currency, ReceiptImagePart } from '@budget/shared-types';
 import type { ScanPart } from '@/features/receipt/receiptParts';
 import { offerAttachment, type ManualAttachment } from '@/features/receipt/manualAttachment';
+import { buildFirstReceiptResult, isFirstReceipt, type FirstReceiptResult } from '@/features/receipt/firstReceipt';
+import { markFirstReceiptShown, wasFirstReceiptShown } from '@/features/receipt/firstReceiptSeen';
+import type { FirstReceiptActions } from '@/components/receipt/FirstReceiptResult';
+import { displayCategoryName } from '@/utils/categoryDisplayName';
 
 interface UseReceiptSaveParams {
   scannedReceipt: ScannedReceipt | null;
@@ -110,6 +114,11 @@ interface UseReceiptSaveParams {
    * form. Read before `onReset`, which removes them from the queue.
    */
   editAttachment?: () => ManualAttachment | null;
+  /**
+   * ABA-1126: the user's first saved receipt is handed here instead of to the result alert, once.
+   * Omitted by the flows that have no "Scan another" (share, offline queue, e-mail).
+   */
+  onFirstReceipt?: (result: FirstReceiptResult, actions: FirstReceiptActions) => void;
 }
 
 /**
@@ -151,6 +160,7 @@ export function useReceiptSave({
   onExpenseCreated,
   fallbackDate,
   editAttachment,
+  onFirstReceipt,
 }: UseReceiptSaveParams) {
   const { t } = useTranslation();
   const { addExpense } = useExpenseStore();
@@ -240,6 +250,11 @@ export function useReceiptSave({
 
       // The hints answer as it stands BEFORE this write (H3/H5 must never decide from a later one).
       const hintsBefore = snapshotHintsAnswer();
+      // Also read before the write: afterwards this very receipt is in the store.
+      const isFirst =
+        !!onFirstReceipt &&
+        !!user?.id &&
+        isFirstReceipt(wasFirstReceiptShown(user.id), useExpenseStore.getState().expenses);
       const created = await addExpense({
         userId: user?.id || '',
         amount: scannedReceipt.amount,
@@ -362,7 +377,41 @@ export function useReceiptSave({
             { text: t('common.done'), onPress: finish },
           ];
       const showResult = () => showAlert(title, body, [...undoButton, ...actions]);
-      showResult();
+      const showFirst = isFirst && !!created;
+      if (showFirst && user?.id && onFirstReceipt) {
+        markFirstReceiptShown(user.id);
+        const catStore = useCategoryStore.getState();
+        onFirstReceipt(
+          buildFirstReceiptResult({
+            merchant,
+            date: expenseDate,
+            amount: scannedReceipt.amount,
+            currencyCode: scannedReceipt.currencyCode,
+            discountAmount: receiptDiscountWithLines(scannedReceipt.discountAmount, items ?? []),
+            items: editedItems,
+            scannedItemCount: scannedReceipt.receiptItems?.length ?? 0,
+            splits: currentSplits.map((s) => ({
+              categoryId: resolveKey(s.categoryId) ?? null,
+              categoryName: s.categoryName,
+              amount: s.amount,
+            })),
+            categoryId: resolvedCategoryId,
+            nameOf: (id) => displayCategoryName(catStore.getCategoryById(id)) || undefined,
+          }),
+          {
+            onScanAnother: () => { exited = true; onReset(); },
+            onDone: finish,
+            shoppingList: checkedIds.length > 0
+              ? {
+                  count: checkedIds.length,
+                  onUndo: () => useShoppingListStore.getState().undoReceiptReconciliation(checkedIds),
+                }
+              : undefined,
+          },
+        );
+      } else {
+        showResult();
+      }
 
       // Fuel log: litres were read from the receipt, the odometer typed on the
       // confirm card. `addExpense` returns before the server create lands, and
@@ -386,7 +435,7 @@ export function useReceiptSave({
           .catch((e) => {
             console.warn('[fuel] receipt fuel log failed:', e instanceof Error ? e.message : String(e));
             showAlert(t('common.error'), t('receiptFuel.logFailed'), [
-              { text: t('common.ok'), onPress: () => { if (!exited) showResult(); } },
+              { text: t('common.ok'), onPress: () => { if (!exited && !showFirst) showResult(); } },
             ]);
           });
       }

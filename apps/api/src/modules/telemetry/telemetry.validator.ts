@@ -65,6 +65,9 @@ const STRING_PROPS: Record<string, ReadonlySet<string>> = {
     // `started` when the price-sharing offer appears after a receipt scan,
     // `completed` when the user opts in.
     'price_sharing',
+    // ABA-1126: `started` when the result of the first saved receipt is shown,
+    // `completed` when the user goes on to scan another one.
+    'first_receipt',
     // ABA-1105: `started` when plans are shown (upgrade sheet, after sign-up, Manage Plan),
     // `completed` when one is tapped. `checkout`: `completed` = the payment page opened, not paid.
     'paywall',
