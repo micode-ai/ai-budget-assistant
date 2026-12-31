@@ -674,6 +674,7 @@ Newest last within each section.
 - 2026-12-31 · [ABA-1125](https://github.com/micode-ai/ai-budget-assistant/issues/1168) — two members on the free plan; the limit is also checked when an invitation is accepted, by the plan of the owner; an optional "invite your partner" line under the first-week steps — `features/invite-by-search.md`, `features/first-week-card.md`.
 - 2026-12-31 · [ABA-1129](https://github.com/micode-ai/ai-budget-assistant/issues/1172) — payments due on the 29th to 31st use the last day of a shorter month and return to their day; `UserSubscription.renewalDay`, and `seriesDay` for expense series — `features/recurring-expenses.md`, `features/subscription-manager.md`.
 - 2026-12-31 · [ABA-1126](https://github.com/micode-ai/ai-budget-assistant/issues/1169) — the first saved receipt ends on a result screen (products, discounts, category, "Scan another"), once per user, phone and desktop — `features/first-receipt-result.md`.
+- 2026-12-31 · ABA-1130 — a storage key with a colon failed on phones only and left no current account after a sign-in until a restart; the native storage now accepts any key — `features/web-data-loading.md`.
 
 ## Queries
 

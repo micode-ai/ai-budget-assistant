@@ -115,6 +115,11 @@ user's account list. Namespacing by user is what lets both rules hold at once. T
 logout; an account id alone grants nothing. When the user id is unresolvable, `switchAccount` does
 not remember, rather than write a key another user could pick up.
 
+**A storage key works on both platforms (ABA-1130).** `expo-secure-store` throws on any character outside `[\w.-]`,
+web storage does not. The colon in `lastAccountId:<userId>` therefore made `initialize` throw on phones only: after a
+sign-in there was no current account until the app was restarted (no categories, no edit rights), and the last account
+was never remembered. `secureStorage.native.ts` now replaces such characters; ordinary keys are unchanged.
+
 **`loadWallet` is one request set per account at a time.** It is called from the session bootstrap, the dashboard and its focus retry; concurrent calls for the same account share one in-flight promise (`_loadWalletOnce` is the body), cleared in `reset()` (ABA-909). On web `hydrateTransactions` loads expenses and incomes in parallel — the sequential rule is a native SQLite-connection rule.
 
 **A file upload goes through `appendFormDataFile`, never `form.append(field, { uri, name, type })`
