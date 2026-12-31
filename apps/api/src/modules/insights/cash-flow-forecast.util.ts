@@ -15,6 +15,7 @@ export {
   isoDay,
   subscriptionOccurrences,
   recurringOccurrences,
+  seriesDay,
   MONTHLY_GAP_MIN,
   MONTHLY_GAP_MAX,
   MIN_OCCURRENCES,

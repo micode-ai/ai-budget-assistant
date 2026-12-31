@@ -1,4 +1,5 @@
 import { EXCLUDE_SPLIT_RECEIVABLE } from './expense-filters';
+import { seriesDay } from './cash-flow-dates';
 
 export interface UpcomingSubscriptionRow {
   name: string;
@@ -6,6 +7,7 @@ export interface UpcomingSubscriptionRow {
   currencyCode: string;
   billingCycle: string;
   nextRenewalDate: Date;
+  renewalDay?: number | null;
 }
 
 export interface UpcomingRecurringRow {
@@ -16,6 +18,8 @@ export interface UpcomingRecurringRow {
   amount: unknown;
   currencyCode: string;
   description: string | null;
+  /** The series' own day of month, from all its rows. */
+  day: number;
 }
 
 /**
@@ -40,6 +44,7 @@ export async function loadUpcomingObligations(
         currencyCode: true,
         billingCycle: true,
         nextRenewalDate: true,
+        renewalDay: true,
       },
     }),
     !wantRecurring ? [] : prisma.expense.findMany({
@@ -65,12 +70,17 @@ export async function loadUpcomingObligations(
     }),
   ]);
 
-  const latest = new Map<string, UpcomingRecurringRow>();
+  const series = new Map<string, UpcomingRecurringRow[]>();
   for (const exp of allRecurring as UpcomingRecurringRow[]) {
     if (!exp.recurringId) continue;
-    if (!latest.has(exp.recurringId)) latest.set(exp.recurringId, exp);
+    const rows = series.get(exp.recurringId);
+    if (rows) rows.push(exp);
+    else series.set(exp.recurringId, [exp]);
   }
-  return { subscriptions: subscriptions as UpcomingSubscriptionRow[], recurring: [...latest.values()] };
+  return {
+    subscriptions: subscriptions as UpcomingSubscriptionRow[],
+    recurring: [...series.values()].map((rows) => ({ ...rows[0], day: seriesDay(rows.map((r) => new Date(r.date))) })),
+  };
 }
 
 export interface PendingInstallmentRow {

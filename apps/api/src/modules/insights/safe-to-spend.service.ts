@@ -171,7 +171,7 @@ export class SafeToSpendService {
       }
 
       // Occurrences in [today, horizon] — date rule shared with the forecast.
-      total += convertedAmount! * subscriptionOccurrences(new Date(sub.nextRenewalDate), cycle, today, horizon).length;
+      total += convertedAmount! * subscriptionOccurrences(new Date(sub.nextRenewalDate), cycle, today, horizon, sub.renewalDay).length;
     }
 
     return { total: Math.round(total * 100) / 100, fxApproximate };
@@ -212,7 +212,7 @@ export class SafeToSpendService {
       }
 
       // Occurrences in (today, horizon] — date rule shared with the forecast.
-      total += convertedAmount! * recurringOccurrences(new Date(template.date), period, today, horizon, template.recurringEndsOn).length;
+      total += convertedAmount! * recurringOccurrences(new Date(template.date), period, today, horizon, template.recurringEndsOn, template.day).length;
     }
 
     return { total: Math.round(total * 100) / 100, fxApproximate };

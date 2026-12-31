@@ -4,21 +4,12 @@ import { ExchangeRateService } from '../currency-exchange/exchange-rate.service'
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { financialMonth } from '../../common/utils/financial-month';
-import { addCycle, addPeriod, isoDay, isWithinSeriesEnd, startOfDay, type BillingCycle } from '../../common/utils/cash-flow-dates';
+import { addCycle, addPeriod, isoDay, isWithinSeriesEnd, seriesDay, startOfDay, subtractCycle, type BillingCycle } from '../../common/utils/cash-flow-dates';
 import { matchPayments } from '../../common/utils/service-payments';
 import type { BillChecklistItem, BillRecordPrefill, BillsChecklistResponse } from '@budget/shared-types';
 import { resolveBills, type BillInput, type BillExpense } from './bills-checklist.util';
 
 const MAX_EXPENSES = 2000;
-
-function subtractCycle(date: Date, cycle: BillingCycle): Date {
-  const prev = new Date(date);
-  if (cycle === 'weekly') prev.setDate(prev.getDate() - 7);
-  else if (cycle === 'monthly') prev.setMonth(prev.getMonth() - 1);
-  else if (cycle === 'quarterly') prev.setMonth(prev.getMonth() - 3);
-  else prev.setFullYear(prev.getFullYear() - 1);
-  return prev;
-}
 
 /**
  * "What is left to pay this month": subscriptions, recurring series, instalment
@@ -57,7 +48,7 @@ export class BillsChecklistService {
     const [subs, recurring, payments, borrowed, expenses] = await Promise.all([
       this.prisma.userSubscription.findMany({
         where: { accountId, isActive: true },
-        select: { id: true, name: true, amount: true, currencyCode: true, billingCycle: true, nextRenewalDate: true, categoryId: true },
+        select: { id: true, name: true, amount: true, currencyCode: true, billingCycle: true, nextRenewalDate: true, renewalDay: true, categoryId: true },
       }),
       this.prisma.expense.findMany({
         where: {
@@ -106,8 +97,9 @@ export class BillsChecklistService {
       if (cycle === 'weekly') continue;
       // A renewal already booked has advanced nextRenewalDate, so look one cycle back as well.
       let cur = startOfDay(new Date(s.nextRenewalDate));
-      for (let prev = subtractCycle(cur, cycle); prev >= periodStart; prev = subtractCycle(cur, cycle)) cur = prev;
-      for (; cur <= periodEnd; cur = addCycle(cur, cycle)) {
+      const day = s.renewalDay ?? cur.getDate();
+      for (let prev = subtractCycle(cur, cycle, day); prev >= periodStart; prev = subtractCycle(cur, cycle, day)) cur = prev;
+      for (; cur <= periodEnd; cur = addCycle(cur, cycle, day)) {
         if (cur >= periodStart) add(`sub:${s.id}:${isoDay(cur)}`, 'subscription', '/subscriptions', s.name, cur, Number(s.amount), s.currencyCode, s.categoryId);
       }
     }
@@ -143,8 +135,9 @@ export class BillsChecklistService {
         ...(t.categoryId ? { categoryId: t.categoryId } : {}),
       };
       const recorded = startOfDay(new Date(t.date));
+      const day = seriesDay(recurring.filter((r) => r.recurringId === t.recurringId).map((r) => new Date(r.date)));
       // The recorded payment itself is listed even when it was entered after the series' end.
-      for (let cur = recorded; cur <= periodEnd && (cur === recorded || isWithinSeriesEnd(cur, t.recurringEndsOn)); cur = addPeriod(cur, period)) {
+      for (let cur = recorded; cur <= periodEnd && (cur === recorded || isWithinSeriesEnd(cur, t.recurringEndsOn)); cur = addPeriod(cur, period, day)) {
         if (cur >= periodStart) {
           add(`rec:${t.recurringId}:${isoDay(cur)}`, 'recurring', `/expense/${t.id}`, label, cur, Number(t.amount), t.currencyCode, t.categoryId,
             { recurringId: t.recurringId, recordPrefill });

@@ -448,7 +448,7 @@ describe('AccountsService.update — monthAnchorDay Prisma payload', () => {
 
       expect(mockPrisma.userSubscription.update).toHaveBeenCalledWith({
         where: { id: 's1' },
-        data: { nextRenewalDate: new Date(2026, 6, 15) },
+        data: { nextRenewalDate: new Date(2026, 6, 15), renewalDay: 15 },
       });
       expect(mockPrisma.account.update).toHaveBeenCalledWith({
         where: { id: 'account-1' },

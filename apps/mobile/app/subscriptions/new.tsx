@@ -18,18 +18,14 @@ import { useAuthStore } from '@/stores/authStore';
 import type { BillingCycle, PolicyType } from '@budget/shared-types';
 import { PolicyFields } from '@/components/subscriptions/PolicyFields';
 import { isValidDateInput } from '@/features/subscriptions/insurancePolicies';
+import { addCycle } from '@budget/shared-utils';
+import { toDateInputValue } from '@/utils/dateInput';
 import { parseSubscriptionCurrencyParam } from '@/features/contextHints/recurringHints';
 
 const BILLING_CYCLES: BillingCycle[] = ['monthly', 'yearly', 'quarterly', 'weekly'];
 
-function formatDateForInput(date: Date): string {
-  return date.toISOString().split('T')[0];
-}
-
 function getDefaultNextRenewal(): string {
-  const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  return formatDateForInput(d);
+  return toDateInputValue(addCycle(new Date(), 'monthly'));
 }
 
 export default function NewSubscriptionScreen() {

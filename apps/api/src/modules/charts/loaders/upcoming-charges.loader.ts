@@ -85,7 +85,8 @@ export const upcomingChargesLoader: ChartLoader = {
           new Date(s.nextRenewalDate),
           s.billingCycle as BillingCycle,
           today,
-          horizon
+          horizon,
+          s.renewalDay
         )
       );
     }
@@ -95,7 +96,7 @@ export const upcomingChargesLoader: ChartLoader = {
         e.description,
         e.amount,
         e.currencyCode,
-        recurringOccurrences(new Date(e.date), e.recurringPeriod as string, today, horizon, e.recurringEndsOn)
+        recurringOccurrences(new Date(e.date), e.recurringPeriod as string, today, horizon, e.recurringEndsOn, e.day)
       );
     }
     for (const p of installments) push('installment', p.plan.name, p.amount, p.plan.currencyCode, [new Date(p.dueDate)]);

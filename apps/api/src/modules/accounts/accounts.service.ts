@@ -1,4 +1,4 @@
-import { addCycle, type BillingCycle } from '../user-subscriptions/subscription-renewal.cron';
+import { addCycle, type BillingCycle } from '../../common/utils/cash-flow-dates';
 import { LIVE_ACCOUNT } from '../../common/utils/account-state';
 import {
   Injectable,
@@ -420,12 +420,13 @@ export class AccountsService {
     today.setHours(0, 0, 0, 0);
     const overdue = await this.prisma.userSubscription.findMany({
       where: { accountId, isActive: true, nextRenewalDate: { lt: today } },
-      select: { id: true, nextRenewalDate: true, billingCycle: true },
+      select: { id: true, nextRenewalDate: true, renewalDay: true, billingCycle: true },
     });
     for (const sub of overdue) {
       let next = new Date(sub.nextRenewalDate);
-      while (next < today) next = addCycle(next, sub.billingCycle as BillingCycle);
-      await this.prisma.userSubscription.update({ where: { id: sub.id }, data: { nextRenewalDate: next } });
+      const renewalDay = sub.renewalDay ?? next.getDate();
+      while (next < today) next = addCycle(next, sub.billingCycle as BillingCycle, renewalDay);
+      await this.prisma.userSubscription.update({ where: { id: sub.id }, data: { nextRenewalDate: next, renewalDay: sub.billingCycle === 'weekly' ? null : renewalDay } });
     }
   }
 

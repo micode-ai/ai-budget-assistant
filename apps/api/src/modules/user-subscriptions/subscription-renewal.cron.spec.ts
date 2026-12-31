@@ -1,4 +1,5 @@
-import { SubscriptionRenewalCron, addCycle } from './subscription-renewal.cron';
+import { SubscriptionRenewalCron } from './subscription-renewal.cron';
+import { addCycle, isoDay } from '../../common/utils/cash-flow-dates';
 
 // ─── addCycle pure-function tests ────────────────────────────────────────────
 
@@ -182,5 +183,23 @@ describe('handleDueRenewals', () => {
     await cron.handleDueRenewals();
 
     expect(prisma.$transaction).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('a charge at the end of the month (ABA-1129)', () => {
+  const advance = async (sub: Record<string, unknown>) => {
+    const { cron, prisma } = makeCron({ findManySubscriptions: jest.fn().mockResolvedValue([makeDueSub(sub)]) });
+    await cron.handleDueRenewals();
+    const { data } = prisma.userSubscription.update.mock.calls[0][0];
+    return [isoDay(data.nextRenewalDate), data.renewalDay];
+  };
+
+  it('remembers the 31st when February moves the date, and returns to it', async () => {
+    expect(await advance({ nextRenewalDate: new Date(2026, 0, 31) })).toEqual(['2026-02-28', 31]);
+    expect(await advance({ nextRenewalDate: new Date(2026, 1, 28), renewalDay: 31 })).toEqual(['2026-03-31', 31]);
+  });
+
+  it('keeps no day for a weekly charge', async () => {
+    expect(await advance({ nextRenewalDate: new Date(2026, 0, 31), billingCycle: 'weekly' })).toEqual(['2026-02-07', null]);
   });
 });

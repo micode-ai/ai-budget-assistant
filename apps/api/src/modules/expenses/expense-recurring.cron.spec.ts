@@ -42,6 +42,13 @@ describe('currentOccurrence', () => {
   it('steps forward past months nobody recorded through the app', () => {
     expect(currentOccurrence(monthsAgo(3), 'monthly', day(0))?.getTime()).toBe(day(0).getTime());
   });
+  it('is the last day of a shorter month, then the series day again', () => {
+    const jan31 = new Date(2027, 0, 31);
+    expect(currentOccurrence(jan31, 'monthly', new Date(2027, 1, 28))).toEqual(new Date(2027, 1, 28));
+    expect(currentOccurrence(jan31, 'monthly', new Date(2027, 2, 31))).toEqual(new Date(2027, 2, 31));
+    // Paid on 28 February, and the series stands on the 31st.
+    expect(currentOccurrence(new Date(2027, 1, 28), 'monthly', new Date(2027, 2, 30), 31)).toBeNull();
+  });
 });
 
 describe('ExpenseRecurringCron (ABA-945: remind, never auto-log)', () => {

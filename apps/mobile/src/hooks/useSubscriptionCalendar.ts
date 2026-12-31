@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { UserSubscription, BillingCycle } from '@budget/shared-types';
+import type { UserSubscription } from '@budget/shared-types';
+import { addCycle, subtractCycle } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
 
 export interface SubCalendarDay {
@@ -10,44 +11,23 @@ export interface SubCalendarDay {
   subscriptions: UserSubscription[];
 }
 
-function addCycle(date: Date, cycle: BillingCycle): Date {
-  const next = new Date(date);
-  switch (cycle) {
-    case 'weekly': next.setDate(next.getDate() + 7); break;
-    case 'monthly': next.setMonth(next.getMonth() + 1); break;
-    case 'quarterly': next.setMonth(next.getMonth() + 3); break;
-    case 'yearly': next.setFullYear(next.getFullYear() + 1); break;
-  }
-  return next;
-}
-
-function subtractCycle(date: Date, cycle: BillingCycle): Date {
-  const prev = new Date(date);
-  switch (cycle) {
-    case 'weekly': prev.setDate(prev.getDate() - 7); break;
-    case 'monthly': prev.setMonth(prev.getMonth() - 1); break;
-    case 'quarterly': prev.setMonth(prev.getMonth() - 3); break;
-    case 'yearly': prev.setFullYear(prev.getFullYear() - 1); break;
-  }
-  return prev;
-}
-
-function getRenewalsInMonth(sub: UserSubscription, year: number, month: number): number[] {
+export function getRenewalsInMonth(sub: UserSubscription, year: number, month: number): number[] {
   const monthStart = new Date(year, month - 1, 1);
   const monthEnd = new Date(year, month, 0, 23, 59, 59, 999);
 
   // Parse nextRenewalDate (ISO date string "YYYY-MM-DD")
   const parts = sub.nextRenewalDate.split('T')[0].split('-');
   let current = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+  const day = sub.renewalDay ?? current.getDate();
 
   // Step back until current <= monthEnd
   while (current > monthEnd) {
-    current = subtractCycle(current, sub.billingCycle);
+    current = subtractCycle(current, sub.billingCycle, day);
   }
 
   // Step forward until current >= monthStart
   while (current < monthStart) {
-    current = addCycle(current, sub.billingCycle);
+    current = addCycle(current, sub.billingCycle, day);
   }
 
   const days: number[] = [];
@@ -55,7 +35,7 @@ function getRenewalsInMonth(sub: UserSubscription, year: number, month: number):
   let safety = 0;
   while (current <= monthEnd && safety < 10) {
     days.push(current.getDate());
-    current = addCycle(current, sub.billingCycle);
+    current = addCycle(current, sub.billingCycle, day);
     safety++;
   }
 

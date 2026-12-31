@@ -2500,6 +2500,9 @@ model UserSubscription {
   currencyCode    String   @map("currency_code")
   billingCycle    String   @map("billing_cycle")
   nextRenewalDate DateTime @map("next_renewal_date") @db.Date
+  // The day of month the charge belongs to, kept when a short month moves the date (31 -> 28).
+  // Null until the date first advances: the day is then the one in nextRenewalDate.
+  renewalDay      Int?     @map("renewal_day")
   categoryId      String?  @map("category_id")
   notes           String?
   detectedFrom    String?  @map("detected_from")

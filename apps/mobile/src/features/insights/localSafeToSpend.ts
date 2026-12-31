@@ -23,6 +23,7 @@ import {
   financialMonth,
   isoDay,
   recurringOccurrences,
+  seriesDay,
   subscriptionOccurrences,
   type BillingCycle,
 } from '@budget/shared-utils';
@@ -51,6 +52,7 @@ export interface LocalStsSubscription {
   currencyCode: string;
   billingCycle: string;
   nextRenewalDate: string | Date;
+  renewalDay?: number | null;
   isActive: boolean;
 }
 
@@ -117,21 +119,24 @@ export function localSafeToSpendInputs(params: {
   let upcomingSubscriptions = 0;
   for (const sub of params.subscriptions) {
     if (!sub.isActive) continue;
-    const count = subscriptionOccurrences(new Date(sub.nextRenewalDate), sub.billingCycle as BillingCycle, today, horizon).length;
+    const count = subscriptionOccurrences(new Date(sub.nextRenewalDate), sub.billingCycle as BillingCycle, today, horizon, sub.renewalDay).length;
     upcomingSubscriptions += count * convert(sub.amount, sub.currencyCode);
   }
 
   // Newest instance per recurring series is the template, as on the server.
   const templates = new Map<string, LocalStsExpense & { date: Date }>();
+  const seriesDates = new Map<string, Date[]>();
   for (const e of params.expenses) {
     if (!e.isRecurring || !e.recurringId || !e.recurringPeriod) continue;
     const d = new Date(e.date);
+    seriesDates.set(e.recurringId, [...(seriesDates.get(e.recurringId) ?? []), d]);
     const prev = templates.get(e.recurringId);
     if (!prev || d > prev.date) templates.set(e.recurringId, { ...e, date: d });
   }
   let upcomingRecurring = 0;
-  for (const tpl of templates.values()) {
-    const count = recurringOccurrences(tpl.date, tpl.recurringPeriod as string, today, horizon, tpl.recurringEndsOn).length;
+  for (const [id, tpl] of templates) {
+    const day = seriesDay(seriesDates.get(id)!);
+    const count = recurringOccurrences(tpl.date, tpl.recurringPeriod as string, today, horizon, tpl.recurringEndsOn, day).length;
     upcomingRecurring += count * convert(tpl.amount, tpl.currencyCode);
   }
 

@@ -7,7 +7,7 @@ import { CacheService } from '../../common/cache/cache.service';
 import * as ni18n from '../notifications/notification-i18n';
 import { paginateById } from '../../common/utils/paginate';
 import { namesMatch, EARLY_PAY_DAYS } from '../insights/bills-checklist.util';
-import { isWithinSeriesEnd } from '../../common/utils/cash-flow-dates';
+import { addPeriod, isWithinSeriesEnd, seriesDay } from '../../common/utils/cash-flow-dates';
 import { EXCLUDE_SPLIT_RECEIVABLE } from '../../common/utils/expense-filters';
 
 const BATCH_SIZE = 500;
@@ -21,23 +21,16 @@ const DEDUP_TTL_SEC = 40 * 24 * 3600;
 
 type RecurringPeriod = 'weekly' | 'monthly' | 'yearly';
 
-export function addPeriod(date: Date, period: RecurringPeriod): Date {
-  const next = new Date(date);
-  if (period === 'weekly') next.setDate(next.getDate() + 7);
-  else if (period === 'monthly') next.setMonth(next.getMonth() + 1);
-  else next.setFullYear(next.getFullYear() + 1);
-  return next;
-}
-
 /**
  * The series' latest due date on or before `today` (strictly after the last instance), or null
  * when the next one is still ahead. Without auto-logging the template no longer moves when a bill
  * is paid by a bank push or an import, so the current occurrence is stepped forward from it.
+ * `day` is the series' own day of month (`seriesDay`).
  */
-export function currentOccurrence(lastDate: Date, period: RecurringPeriod, today: Date): Date | null {
-  let next = addPeriod(lastDate, period);
+export function currentOccurrence(lastDate: Date, period: RecurringPeriod, today: Date, day = lastDate.getDate()): Date | null {
+  let next = addPeriod(lastDate, period, day);
   if (next > today) return null;
-  for (let after = addPeriod(next, period); after <= today; after = addPeriod(after, period)) next = after;
+  for (let after = addPeriod(next, period, day); after <= today; after = addPeriod(after, period, day)) next = after;
   return next;
 }
 
@@ -109,9 +102,13 @@ export class ExpenseRecurringCron {
     // never by scan order (latest-date wins, compared per row).
     const pages = paginateById((cursor) => fetchRecurringPage(this.prisma, cursor), BATCH_SIZE);
     const latestByRecurringId = new Map<string, RecurringRow>();
+    const datesByRecurringId = new Map<string, Date[]>();
     for await (const batch of pages) {
       for (const exp of batch) {
         if (!exp.recurringId) continue;
+        const dates = datesByRecurringId.get(exp.recurringId);
+        if (dates) dates.push(exp.date);
+        else datesByRecurringId.set(exp.recurringId, [exp.date]);
         const existing = latestByRecurringId.get(exp.recurringId);
         if (!existing || exp.date > existing.date) latestByRecurringId.set(exp.recurringId, exp);
       }
@@ -125,7 +122,7 @@ export class ExpenseRecurringCron {
         lastDate.setHours(0, 0, 0, 0);
         await this.noticeIfFinished(recurringId, template, today);
 
-        const due = currentOccurrence(lastDate, period, today);
+        const due = currentOccurrence(lastDate, period, today, seriesDay(datesByRecurringId.get(recurringId)!));
         if (due && !isWithinSeriesEnd(due, template.recurringEndsOn)) continue;
         if (!due || today.getTime() - due.getTime() > REMIND_GRACE_DAYS * DAY_MS) continue;
 

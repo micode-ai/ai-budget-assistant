@@ -5,7 +5,7 @@ import { CreateUserSubscriptionDto, UpdateUserSubscriptionDto } from './dto';
 import { ExchangeRateService } from '../currency-exchange/exchange-rate.service';
 import { convertAmount, getRatesSafe } from '../../common/utils/fx';
 import { policyRenewalDate } from './policy-renewal.util';
-import { addCycle, type BillingCycle } from './subscription-renewal.cron';
+import { addCycle, type BillingCycle } from '../../common/utils/cash-flow-dates';
 
 type UserSubscriptionRow = Prisma.UserSubscriptionGetPayload<object>;
 
@@ -49,6 +49,7 @@ export class UserSubscriptionsService {
       nextRenewalDate: sub.nextRenewalDate instanceof Date
         ? sub.nextRenewalDate.toISOString().split('T')[0]
         : String(sub.nextRenewalDate),
+      renewalDay: sub.renewalDay ?? null,
       categoryId: sub.categoryId ?? null,
       notes: sub.notes ?? null,
       detectedFrom: sub.detectedFrom ?? null,
@@ -186,7 +187,16 @@ export class UserSubscriptionsService {
     if (dto.amount !== undefined) data.amount = dto.amount;
     if (dto.currencyCode !== undefined) data.currencyCode = dto.currencyCode;
     if (dto.billingCycle !== undefined) data.billingCycle = dto.billingCycle;
-    if (dto.nextRenewalDate !== undefined) data.nextRenewalDate = new Date(dto.nextRenewalDate);
+    // The edit form always sends the date, so only a different one is a new choice of day.
+    let renewalDay = existing.renewalDay;
+    if (dto.nextRenewalDate !== undefined) {
+      const chosen = new Date(dto.nextRenewalDate);
+      data.nextRenewalDate = chosen;
+      if (chosen.getTime() !== existing.nextRenewalDate.getTime()) {
+        renewalDay = null;
+        data.renewalDay = null;
+      }
+    }
     if ('categoryId' in dto) data.categoryId = await this.resolveCategory(accountId, dto.categoryId);
     if ('notes' in dto) data.notes = dto.notes ?? null;
     if (dto.isActive !== undefined) data.isActive = dto.isActive;
@@ -212,8 +222,11 @@ export class UserSubscriptionsService {
     if (dto.isActive === true && !existing.isActive) {
       const today = new Date(new Date().toISOString().split('T')[0]);
       let next = dto.nextRenewalDate !== undefined ? new Date(dto.nextRenewalDate) : existing.nextRenewalDate;
-      while (next < today) next = addCycle(next, (dto.billingCycle ?? existing.billingCycle) as BillingCycle);
+      const day = renewalDay ?? next.getDate();
+      const cycle = (dto.billingCycle ?? existing.billingCycle) as BillingCycle;
+      while (next < today) next = addCycle(next, cycle, day);
       data.nextRenewalDate = next;
+      data.renewalDay = cycle === 'weekly' ? null : day;
     }
 
     const sub = await this.prisma.userSubscription.update({ where: { id }, data });

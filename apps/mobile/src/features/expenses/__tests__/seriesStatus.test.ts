@@ -27,4 +27,11 @@ describe('seriesStatus', () => {
     expect(seriesStatus(latest, [], new Date(2026, 7, 1)).left).toBe(0);
     expect(seriesStatus(row('c', latest.date, null), [], new Date(2026, 1, 10)).left).toBeNull();
   });
+
+  it('returns to the 31st after a payment on the last day of February', () => {
+    const jan = row('a', new Date(2027, 0, 31, 12), '2027-04-30');
+    const feb = row('b', new Date(2027, 1, 28, 12), '2027-04-30');
+    expect(seriesStatus(feb, [jan, feb], new Date(2027, 2, 31)).anchor).toEqual(new Date(2027, 2, 31));
+    expect(seriesStatus(feb, [jan, feb], new Date(2027, 2, 30))).toMatchObject({ anchor: new Date(2027, 1, 28), left: 2 });
+  });
 });

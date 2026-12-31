@@ -13,7 +13,7 @@ A merchant charged monthly that is not tracked yet is offered here, prefilled, b
 ## Entry points
 
 - `apps/api/src/modules/user-subscriptions/` — service, controller,
-  `subscription-renewal.cron.ts` (`addCycle`)
+  `subscription-renewal.cron.ts` (steps with `addCycle` from `cash-flow-dates.ts`)
 - Endpoints: `GET /user-subscriptions` (active first), `POST`, `PATCH :id`, `DELETE :id` (writes
   behind `ViewerBlockGuard`)
 - Mobile: `src/stores/userSubscriptionStore.ts`, `app/subscriptions/{index,new,[id]}.tsx`,
@@ -68,6 +68,13 @@ unconverted sum.
 member ids, so a newly added overlapping service re-surfaces it. The combined cost is shown only when
 all members share one currency — never an unconverted sum.
 
+**`renewalDay` keeps the day of the charge ([ABA-1129](https://github.com/micode-ai/ai-budget-assistant/issues/1172)).** `nextRenewalDate` is overwritten on every renewal,
+so once February moves it from the 31st to the 28th the date alone has lost the 31st. Everything that
+advances the date (renewal cron, re-activation, leaving the archive) writes the day with it, and every
+reader passes `renewalDay ?? the date's own day`. Null until the first renewal. The edit form always
+sends the date back, so only a *different* date resets the day. Rows that had already settled on the
+28th before this change stay there until the user edits the date.
+
 **Booking a renewal and advancing `nextRenewalDate` happen in one `$transaction`**, so a crash
 cannot charge twice.
 
@@ -96,4 +103,4 @@ the renewal date, `source: 'manual'`.
 ## History
 
 ABA-208 (the tracker) · ABA-209 (entry points — the screen shipped with none) · ABA-211 (auto-charge)
-· ABA-259 (renewal calendar) · ABA-943 (overlap card) · [ABA-995](https://github.com/micode-ai/ai-budget-assistant/issues/1038) (annual-plan hint).
+· ABA-259 (renewal calendar) · ABA-943 (overlap card) · [ABA-995](https://github.com/micode-ai/ai-budget-assistant/issues/1038) (annual-plan hint) · [ABA-1129](https://github.com/micode-ai/ai-budget-assistant/issues/1172) (the day of the charge survives short months).

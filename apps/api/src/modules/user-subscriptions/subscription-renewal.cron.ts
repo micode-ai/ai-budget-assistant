@@ -7,27 +7,9 @@ import { NotificationsService } from '../notifications/notifications.service';
 import * as ni18n from '../notifications/notification-i18n';
 import { paginateById } from '../../common/utils/paginate';
 import { logFireAndForget } from '../../common/utils/fire-and-forget';
+import { addCycle, type BillingCycle } from '../../common/utils/cash-flow-dates';
 
 const BATCH_SIZE = 500;
-
-export type BillingCycle = 'monthly' | 'yearly' | 'quarterly' | 'weekly';
-
-// Exported for testing. Uses set-to-1st trick to avoid month-overflow on dates like Jan 31.
-export function addCycle(date: Date, cycle: BillingCycle): Date {
-  const next = new Date(date);
-  if (cycle === 'weekly') {
-    next.setDate(next.getDate() + 7);
-  } else {
-    const day = next.getDate();
-    next.setDate(1); // avoid overflow when adding months/years
-    if (cycle === 'quarterly') next.setMonth(next.getMonth() + 3);
-    else if (cycle === 'yearly') next.setFullYear(next.getFullYear() + 1);
-    else next.setMonth(next.getMonth() + 1); // monthly
-    const lastDay = new Date(next.getFullYear(), next.getMonth() + 1, 0).getDate();
-    next.setDate(Math.min(day, lastDay));
-  }
-  return next;
-}
 
 @Injectable()
 export class SubscriptionRenewalCron {
@@ -93,7 +75,8 @@ export class SubscriptionRenewalCron {
         const cycle = (['monthly', 'yearly', 'quarterly', 'weekly'].includes(sub.billingCycle)
           ? sub.billingCycle
           : 'monthly') as BillingCycle;
-        const nextDate = addCycle(chargeDate, cycle);
+        const renewalDay = sub.renewalDay ?? chargeDate.getDate();
+        const nextDate = addCycle(chargeDate, cycle, renewalDay);
 
         try {
           await this.prisma.$transaction([
@@ -116,7 +99,8 @@ export class SubscriptionRenewalCron {
             }),
             this.prisma.userSubscription.update({
               where: { id: sub.id },
-              data: { nextRenewalDate: nextDate },
+              // The day is kept: once February moves the date to the 28th, the date alone has lost the 31st.
+              data: { nextRenewalDate: nextDate, renewalDay: cycle === 'weekly' ? null : renewalDay },
             }),
           ]);
           charged++;

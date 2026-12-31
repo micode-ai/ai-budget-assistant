@@ -161,8 +161,11 @@ export function buildImportReport(inputs: ImportReportInputs): ImportReportRespo
     if (!cycle) continue;
     const lastRow = rows[rows.length - 1];
     const next = new Date(lastRow.date);
-    if (cycle === 'monthly') next.setUTCMonth(next.getUTCMonth() + 1);
-    else next.setUTCDate(next.getUTCDate() + 7);
+    if (cycle === 'monthly') {
+      // Onto the last day of a shorter month: 31 January + 1 month is not 3 March.
+      const lastDay = new Date(Date.UTC(next.getUTCFullYear(), next.getUTCMonth() + 2, 0)).getUTCDate();
+      next.setUTCMonth(next.getUTCMonth() + 1, Math.min(next.getUTCDate(), lastDay));
+    } else next.setUTCDate(next.getUTCDate() + 7);
     subscriptions.push({
       name: displayPayee(lastRow),
       amount: lastRow.amount,

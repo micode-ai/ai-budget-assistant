@@ -1,4 +1,4 @@
-import { generateUUID } from '@budget/shared-utils';
+import { addCycle, generateUUID } from '@budget/shared-utils';
 import type { AnomalyAlert, BillingCycle, RecurringPeriod } from '@budget/shared-types';
 
 /**
@@ -103,10 +103,7 @@ export interface TrackedSubscriptionInput {
  * and the row keeps its Track button unpressed rather than tracking a
  * subscription on a made-up schedule.
  */
-const CYCLE_STEP: Partial<Record<BillingCycle, (d: Date) => void>> = {
-  weekly: (d) => d.setDate(d.getDate() + 7),
-  monthly: (d) => d.setMonth(d.getMonth() + 1),
-};
+const DETECTED_CYCLES: BillingCycle[] = ['weekly', 'monthly'];
 
 /**
  * `toISOString().split('T')[0]` is deliberately NOT used, even though
@@ -168,11 +165,9 @@ export function buildTrackedSubscription(
   if (!Number.isFinite(amount) || amount <= 0) return null;
 
   const billingCycle = p.cycle as BillingCycle;
-  const step = CYCLE_STEP[billingCycle];
-  if (!step) return null;
+  if (!DETECTED_CYCLES.includes(billingCycle)) return null;
 
-  const next = new Date(now.getTime());
-  step(next);
+  const next = addCycle(now, billingCycle);
 
   return {
     name,

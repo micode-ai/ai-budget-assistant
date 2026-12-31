@@ -267,3 +267,31 @@ describe('vehicle link on a car policy', () => {
     expect(b.prisma.userSubscription.update.mock.calls[0][0].data.vehicleId).toBeNull();
   });
 });
+
+describe('the day of the charge (ABA-1129)', () => {
+  const saved = async (dto: Record<string, unknown>) => {
+    const existing = makeSub({ nextRenewalDate: new Date('2027-02-28'), renewalDay: 31 });
+    const { service, prisma } = makeService({ findFirst: jest.fn().mockResolvedValue(existing) });
+    await service.update('acc-1', 'sub-1', dto);
+    return prisma.userSubscription.update.mock.calls[0][0].data;
+  };
+
+  it('stays when the edit form sends the same date back', async () => {
+    expect(await saved({ amount: 20, nextRenewalDate: '2027-02-28' })).not.toHaveProperty('renewalDay');
+  });
+
+  it('is forgotten when the user picks another date', async () => {
+    expect(await saved({ nextRenewalDate: '2027-02-27' })).toMatchObject({ renewalDay: null });
+  });
+
+  it('survives a pause, and a weekly subscription keeps none', async () => {
+    const past = { isActive: false, nextRenewalDate: new Date('2020-02-29') };
+    const resume = async (row: Record<string, unknown>) => {
+      const { service, prisma } = makeService({ findFirst: jest.fn().mockResolvedValue(makeSub({ ...past, ...row })) });
+      await service.update('acc-1', 'sub-1', { isActive: true });
+      return prisma.userSubscription.update.mock.calls[0][0].data.renewalDay;
+    };
+    expect(await resume({ renewalDay: 31 })).toBe(31);
+    expect(await resume({ billingCycle: 'weekly' })).toBeNull();
+  });
+});

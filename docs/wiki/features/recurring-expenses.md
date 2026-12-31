@@ -16,7 +16,7 @@ still auto-book because their price is fixed.
 ## Entry points
 
 - `apps/api/src/modules/expenses/expense-recurring.cron.ts` — `ExpenseRecurringCron`,
-  `@Cron('0 8 * * *')`, `addPeriod`, `fetchRecurringPage`
+  `@Cron('0 8 * * *')`, `currentOccurrence`, `fetchRecurringPage`; the date steps are in `cash-flow-dates.ts`
 - `apps/api/src/modules/expenses/expenses.controller.ts` — `PATCH /expenses/:id/stop-recurring`
   → `ExpensesService.stopRecurring`
 - `apps/mobile/src/hooks/useRecurringExpenseFields.ts` +
@@ -97,8 +97,14 @@ cash-flow forecast, safe-to-spend (server and offline), upcoming-charges chart. 
 `isWithinSeriesEnd` / the `endsOn` argument of `recurringOccurrences` (`cash-flow-dates`, twin
 API ↔ shared-utils); a reader that forgets it keeps charging the user for a finished contract.
 
-**`seriesEndFromCount` steps with `addPeriod`, like the readers do.** 31 January + 1 month is 3 March
-there, so an end counted in calendar months (28 February) dropped the last payment. The start date goes
+**A due date never overflows a shorter month ([ABA-1129](https://github.com/micode-ai/ai-budget-assistant/issues/1172)).** All month steps go through `addMonths`
+(`cash-flow-dates`, twin API ↔ shared-utils): 31 January is followed by 28 February and then 31 March.
+A bare `setMonth` gives 3 March and shifts the series for good. Whoever steps repeatedly passes the
+series' own day every time. That day is not stored: `seriesDay` reads it from the dates of the series'
+rows, because a payment recorded on 28 February alone cannot say whether it stands for the 28th or the
+31st. So a reader needs all rows of a series, not only the latest.
+
+**`seriesEndFromCount` steps like the readers do.** The start date goes
 through `transactionDay`: a pulled date is UTC midnight, the previous day west of UTC.
 
 **The end is written to every live row of a series**, like stopping, because readers take it from
@@ -133,6 +139,7 @@ let `notification-i18n.ts` label it; a pre-label alias once sent the English wor
 - The closing total leaves out payments that settled the series by name only (bank push, import).
 - A late **Record** that crosses into the next month can push the last payment past a count-based end.
 - No stable anchor day: a late **Record** moves the next due date to the day it was recorded.
+- An end counted by an app version before ABA-1129 for a series from the 29th to 31st can lie one month too late and allow one extra reminder.
 - A bank-push or imported payment that settles an occurrence is not linked into the series; only the
   name match ties them.
 - The cash-flow forecast (`recurringOccurrences`) counts only occurrences after today, so a due,
@@ -146,4 +153,5 @@ ABA-477 (the create-screen sub-form split) · ABA-532 (mark-as-recurring from th
 ABA-615 (start a series from the edit card) · ABA-861 (localised period in the push) ·
 [ABA-945](https://github.com/micode-ai/ai-budget-assistant/issues/985) (remind instead of auto-logging; tick on the real payment at any amount) ·
 [ABA-946](https://github.com/micode-ai/ai-budget-assistant/issues/986) (list icon, "Recurring only" filter, series banner on desktop) ·
-[ABA-1068](https://github.com/micode-ai/ai-budget-assistant/issues/1111) (end date / number of payments).
+[ABA-1068](https://github.com/micode-ai/ai-budget-assistant/issues/1111) (end date / number of payments) ·
+[ABA-1129](https://github.com/micode-ai/ai-budget-assistant/issues/1172) (days 29 to 31).

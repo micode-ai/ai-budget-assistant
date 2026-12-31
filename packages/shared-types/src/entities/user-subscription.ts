@@ -22,6 +22,8 @@ export interface UserSubscription {
   currencyCode: string;
   billingCycle: BillingCycle;
   nextRenewalDate: string;
+  /** The day of month it is charged on, when a short month has moved the date off it. */
+  renewalDay?: number | null;
   categoryId: string | null;
   notes: string | null;
   detectedFrom: string | null;

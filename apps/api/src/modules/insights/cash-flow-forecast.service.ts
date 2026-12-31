@@ -16,6 +16,7 @@ import {
   isoDay,
   paysSubscription,
   recurringOccurrences,
+  seriesDay,
   startOfDay,
   subscriptionOccurrences,
   type BillingCycle,
@@ -90,7 +91,7 @@ export class CashFlowForecastService {
       }),
       this.prisma.userSubscription.findMany({
         where: { accountId, isActive: true },
-        select: { name: true, amount: true, currencyCode: true, billingCycle: true, nextRenewalDate: true, categoryId: true },
+        select: { name: true, amount: true, currencyCode: true, billingCycle: true, nextRenewalDate: true, renewalDay: true, categoryId: true },
       }),
       this.prisma.expense.findMany({
         where: {
@@ -208,7 +209,7 @@ export class CashFlowForecastService {
     for (const sub of subs) {
       const amount = toBase(Number(sub.amount), sub.currencyCode);
       if (amount === null) continue;
-      for (const date of subscriptionOccurrences(new Date(sub.nextRenewalDate), sub.billingCycle as BillingCycle, today, until)) {
+      for (const date of subscriptionOccurrences(new Date(sub.nextRenewalDate), sub.billingCycle as BillingCycle, today, until, sub.renewalDay)) {
         events.push({ date, kind: 'subscription', label: sub.name, amount: -amount });
       }
     }
@@ -218,7 +219,8 @@ export class CashFlowForecastService {
       seenSeries.add(tpl.recurringId); // newest first: the first row is the template
       const amount = toBase(Number(tpl.amount), tpl.currencyCode);
       if (amount === null) continue;
-      for (const date of recurringOccurrences(new Date(tpl.date), tpl.recurringPeriod as string, today, until, tpl.recurringEndsOn)) {
+      const day = seriesDay(recurring.filter((r) => r.recurringId === tpl.recurringId).map((r) => new Date(r.date)));
+      for (const date of recurringOccurrences(new Date(tpl.date), tpl.recurringPeriod as string, today, until, tpl.recurringEndsOn, day)) {
         events.push({ date, kind: 'recurring', label: tpl.description ?? '', amount: -amount });
       }
     }
