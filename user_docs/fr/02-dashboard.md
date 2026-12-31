@@ -177,6 +177,8 @@ Pendant vos sept premiers jours, l'écran d'accueil affiche une courte carte, **
 
 Chaque ligne se coche toute seule quand ces données existent vraiment dans l'app — rien à cocher à la main. Une ligne cochée le reste. Touchez une ligne encore ouverte pour aller directement à son écran. La carte disparaît quand tout est fait (avec une courte ligne « tout est prêt »), après les sept jours, ou quand vous touchez **Masquer** (✕). Elle n'est pas montrée aux lecteurs d'un compte partagé, et tant qu'elle est affichée, la suggestion « Pour vous » patiente.
 
+Sous les étapes, une ligne permet d'inviter la personne avec qui vous gérez le budget. Si vous n'avez pas encore de compte partagé, elle vous aide d'abord à en créer un. Elle est facultative et disparaît dès que vous envoyez une invitation.
+
 ## FAQ
 
 - **Q : Pourquoi le Tableau de bord affiche-t-il 0 $ partout ?**

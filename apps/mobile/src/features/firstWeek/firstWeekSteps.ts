@@ -2,6 +2,9 @@ import type { UsageProbe } from '../catalog/featureRegistry';
 
 export type FirstWeekStepId = 'expense' | 'receipt' | 'income' | 'wallet' | 'budget' | 'goal';
 
+/** What a row of the card opens: a step, or the partner invitation under the steps. */
+export type FirstWeekOpenId = FirstWeekStepId | 'partner';
+
 export interface FirstWeekStep {
   id: FirstWeekStepId;
   featureId: string;

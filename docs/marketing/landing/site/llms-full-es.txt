@@ -167,7 +167,7 @@ Sobre las fuentes: lo que decimos de YNAB procede de la web oficial de YNAB, con
 | Precio publicado | 14,99 USD al mes o 109 USD al año | Pro: 4,99 USD al mes o 29,99 USD al año |
 | Conexión bancaria | Vincula cuentas e importa transacciones automáticamente | Sin conexión bancaria en vivo; importación de extractos (CSV, PDF) y captura de notificaciones bancarias en Android |
 | Importar / exportar | Importación de archivos de transacciones bancarias | Extractos, exportaciones de Monefy, Wallet y Money Manager, mapeo de columnas con IA; exportación a CSV, Excel, PDF |
-| Presupuestos compartidos | Una suscripción se puede compartir con hasta seis personas | Cuentas compartidas: hasta 5 miembros por cuenta con Pro (1 en el plan gratuito) |
+| Presupuestos compartidos | Una suscripción se puede compartir con hasta seis personas | Cuentas compartidas: hasta 5 miembros por cuenta con Pro (2 en el plan gratuito) |
 | IA | No se describe en las páginas consultadas | Chat con IA, entrada por voz, escaneo de tickets, mapeo de extractos, análisis |
 | Sin conexión | Funciona sin internet, según su página de funciones | La app de Android funciona sin conexión y sincroniza después; la web necesita conexión |
 | Idiomas | No comprobado | 9 idiomas de interfaz |
@@ -180,7 +180,7 @@ Lo más honesto es preguntarte qué falla hoy en tu mes. Si el problema es «nun
 
 ## ¿Cómo se comparan los precios?
 
-YNAB es solo de suscripción tras 34 días gratis; su página de precios indica 14,99 USD al mes o 109 USD al año, y una prueba gratuita de 365 días para universitarios. AI Budget Assistant tiene un plan gratuito y Pro a 4,99 USD al mes o 29,99 USD al año, con 7 días de prueba. El plan gratuito limita la IA a 50 consultas al mes y el uso compartido a un miembro.
+YNAB es solo de suscripción tras 34 días gratis; su página de precios indica 14,99 USD al mes o 109 USD al año, y una prueba gratuita de 365 días para universitarios. AI Budget Assistant tiene un plan gratuito y Pro a 4,99 USD al mes o 29,99 USD al año, con 7 días de prueba. El plan gratuito limita la IA a 50 consultas al mes y el uso compartido a dos miembros.
 
 El precio no es calidad. En YNAB pagas por un método maduro y la vinculación bancaria automática. Nuestro precio menor da registro con IA y cuentas compartidas, sin conexión bancaria en vivo. Compara lo que de verdad usarías. Para entender qué significa «gratis» en una app de presupuesto, mira la [guía de apps gratis para controlar gastos](/blog/es/app-gratis-control-de-gastos/).
 
@@ -2344,13 +2344,13 @@ Monefy y AI Budget Assistant son dos apps para controlar gastos, pero están pen
 |---|---|---|
 | Plataformas | Apps para Android e iOS | App para Android y app web (se puede instalar en la pantalla de inicio); sin app nativa para iOS |
 | Precio | Base gratuita, Premium de pago opcional | Plan gratuito; Pro 4,99 USD/mes o 29,99 USD/año, 7 días de prueba |
-| Límites de la versión gratuita | Premium añade cuentas ilimitadas | 3 cuentas, 1 miembro, 50 solicitudes de IA al mes |
+| Límites de la versión gratuita | Premium añade cuentas ilimitadas | 3 cuentas, 2 miembros, 50 solicitudes de IA al mes |
 | IA | No es su foco; la app apuesta por la sencillez y la rapidez | Chat con IA, entrada por voz, escaneo de tickets con líneas de detalle |
 | Dónde están los datos | En tu dispositivo o en tu propio Google Drive / Dropbox | Sincronizados con el servidor de la app; cifrado de extremo a extremo opcional |
 | Conexión bancaria | Sin conexiones bancarias automáticas | Sin enlace bancario en vivo; importas extractos (CSV/PDF) |
 | Importación | Importación manual de extractos | Bancos polacos, Revolut, Wise y exportaciones de Monefy, Wallet y Money Manager |
 | Informes y exportación | Archivo de copia de seguridad | Informes CSV, PDF y Excel, gratis en todos los planes |
-| Presupuesto compartido | Sincronización de tus propios datos entre tus dispositivos | Cuentas compartidas con roles Propietario, Editor y Lector (los miembros requieren Pro) |
+| Presupuesto compartido | Sincronización de tus propios datos entre tus dispositivos | Cuentas compartidas con roles Propietario, Editor y Lector (dos personas gratis, más con Pro) |
 | Sin conexión | Datos guardados en local | La app móvil guarda primero en local y sincroniza después; la app web necesita internet |
 | Monedas | 150+ | Multimoneda con conversión a la moneda de visualización |
 | Idiomas | 25+ | 9 (inglés, polaco, alemán, español, francés, ruso, ucraniano, bielorruso, neerlandés) |
@@ -2373,7 +2373,7 @@ Las dos empiezan gratis. La base de Monefy es gratuita, con un Premium opcional 
 
 ## ¿Cuál es mejor para un presupuesto familiar compartido?
 
-AI Budget Assistant. Tiene cuentas compartidas donde cada miembro es Propietario, Editor o Lector: tu pareja puede añadir gastos y un hijo solo mirar. Más miembros requieren Pro, que permite hasta 5 por cuenta. La sincronización de Monefy con Google Drive o Dropbox mantiene tus propios datos en tus dispositivos; no es un presupuesto compartido entre varias personas.
+AI Budget Assistant. Tiene cuentas compartidas donde cada miembro es Propietario, Editor o Lector: tu pareja puede añadir gastos y un hijo solo mirar. Dos personas por cuenta es gratis y más requiere Pro, que permite hasta 5 por cuenta. La sincronización de Monefy con Google Drive o Dropbox mantiene tus propios datos en tus dispositivos; no es un presupuesto compartido entre varias personas.
 
 ## ¿Puedo llevarme mis datos de Monefy?
 
@@ -2443,7 +2443,7 @@ Lo que decimos de Money Manager procede de la web de Realbyte y de su ficha en A
 | Precio publicado | 2,49 USD al mes o 19,99 USD al año en la App Store de EE. UU. | Pro: 4,99 USD al mes o 29,99 USD al año |
 | Tickets | Guarda fotos de los tickets con las transacciones | Escanea tickets y lee sus líneas |
 | Importar / exportar | Exportación a Excel/CSV y copia de seguridad, según su web | Extractos, otras apps, mapeo de columnas con IA; exportación a CSV, Excel, PDF; copia de la cuenta |
-| Presupuestos compartidos | No se describe en las páginas consultadas | Cuentas compartidas: hasta 5 miembros por cuenta con Pro (1 en el plan gratuito) |
+| Presupuestos compartidos | No se describe en las páginas consultadas | Cuentas compartidas: hasta 5 miembros por cuenta con Pro (2 en el plan gratuito) |
 | IA | No se describe en las páginas consultadas | Chat con IA, entrada por voz, escaneo de tickets, análisis |
 | Sin conexión | No se indica en las páginas consultadas | La app de Android funciona sin conexión y sincroniza después; la web necesita conexión |
 | Idiomas | No comprobado | 9 idiomas de interfaz |
@@ -2696,7 +2696,7 @@ Para esto están pensadas exactamente las cuentas familiares compartidas de AI B
 
 Como registrar es rápido, de verdad se hace. Puedes añadir un gasto dictándolo, haciendo una foto al recibo o simplemente escribiéndoselo en lenguaje natural al asistente. También hay un chat de IA compartido donde puedes mencionar a tu pareja con @ para señalar una transacción o hacer una pregunta, y puedes preguntarle al asistente cosas como "¿cuánto hemos gastado juntos este mes?" o "¿cuánto nos falta para el objetivo de las vacaciones?" y obtener una respuesta que abarca las transacciones de ambos. Sin sumas manuales, sin exportar a una hoja de cálculo.
 
-AI Budget Assistant es gratis para empezar, funciona directamente en el navegador en [ai-budget.pl](https://ai-budget.pl) sin necesidad de tarjeta, y también está en [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Invitar a tu pareja a una cuenta compartida forma parte de los planes de pago: Pro permite hasta cinco personas por cuenta y Business no tiene límite.
+AI Budget Assistant es gratis para empezar, funciona directamente en el navegador en [ai-budget.pl](https://ai-budget.pl) sin necesidad de tarjeta, y también está en [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Una cuenta compartida para dos es gratis. Pro permite hasta cinco personas por cuenta y Business no tiene límite.
 
 ## Tened una conversación mensual de dinero, tranquila
 
@@ -2724,7 +2724,7 @@ La mayoría de las discusiones de dinero nacen de la falta de transparencia y de
 
 **¿Cuál es la mejor app para que una pareja comparta presupuesto?**
 
-Busca una con cuentas compartidas de verdad, donde ambos registréis desde vuestros propios móviles y veáis los mismos números en vivo, además de control de roles para fijar el nivel de acceso adecuado. AI Budget Assistant hace esto y añade un chat de IA compartido al que puedes preguntar "¿cuánto hemos gastado juntos este mes?". Es gratis para empezar en el navegador o en Android, sin tarjeta. Para invitar a otra persona a una cuenta compartida hace falta Pro o Business.
+Busca una con cuentas compartidas de verdad, donde ambos registréis desde vuestros propios móviles y veáis los mismos números en vivo, además de control de roles para fijar el nivel de acceso adecuado. AI Budget Assistant hace esto y añade un chat de IA compartido al que puedes preguntar "¿cuánto hemos gastado juntos este mes?". Es gratis para empezar en el navegador o en Android, sin tarjeta. La cuenta compartida para dos entra en el plan gratuito; a partir de la tercera persona hace falta Pro o Business.
 
 **¿Cómo repartimos los gastos si uno gana más?**
 
@@ -3373,7 +3373,7 @@ Wallet by BudgetBakers y AI Budget Assistant resuelven el mismo problema de form
 | Precio | Empieza gratis; Premium de pago con prueba gratuita | Plan gratuito; Pro 4,99 USD/mes o 29,99 USD/año, 7 días de prueba |
 | Conexión bancaria | Conexión bancaria automática | Sin enlace bancario en vivo; importas extractos (CSV/PDF) |
 | IA | Aprende categorías de las transacciones bancarias sincronizadas | Chat con IA, entrada por voz, escaneo de tickets con líneas de detalle |
-| Compartido / familia | Se presenta para finanzas personales y familiares | Cuentas compartidas con roles Propietario, Editor y Lector (los miembros requieren Pro) |
+| Compartido / familia | Se presenta para finanzas personales y familiares | Cuentas compartidas con roles Propietario, Editor y Lector (dos personas gratis, más con Pro) |
 | Importación | Sincronización bancaria | Bancos polacos, Revolut, Wise y exportaciones de Monefy, Wallet y Money Manager |
 | Informes y exportación | La exportación de datos es una función de pago de Wallet | Informes CSV, PDF y Excel, gratis en todos los planes |
 | Idiomas | 50 | 9 (inglés, polaco, alemán, español, francés, ruso, ucraniano, bielorruso, neerlandés) |
@@ -3397,7 +3397,7 @@ Las dos empiezan gratis. Wallet ofrece un plan Premium de pago con prueba gratui
 
 ## ¿Cuál es mejor para compartir presupuesto con la familia?
 
-Las dos apuntan a los hogares. AI Budget Assistant ofrece cuentas compartidas con roles Propietario, Editor y Lector: tu pareja puede añadir gastos y un hijo solo verlos. Más de un miembro requiere Pro, que permite hasta 5 por cuenta. Revisa la página de planes de Wallet para saber cómo gestiona el compartir antes de decidirte.
+Las dos apuntan a los hogares. AI Budget Assistant ofrece cuentas compartidas con roles Propietario, Editor y Lector: tu pareja puede añadir gastos y un hijo solo verlos. Más de dos miembros requiere Pro, que permite hasta 5 por cuenta. Revisa la página de planes de Wallet para saber cómo gestiona el compartir antes de decidirte.
 
 ## ¿Qué app admite mi idioma?
 
@@ -3463,12 +3463,11 @@ URL: https://ai-budget.pl/help/es/getting-started/
 2. Introduce tu **Nombre completo** (minimo 2 caracteres)
 3. Introduce tu **Correo electronico**
 4. Crea una **Contrasena** (minimo 8 caracteres, debe incluir una letra mayuscula A-Z, una letra minuscula a-z y un numero 0-9)
-5. Confirma tu contrasena
-6. Selecciona tu **Moneda** preferida. La app sugiere la del lugar donde estás; se muestran las 15 monedas disponibles
-7. Selecciona tu **Idioma** preferido (English, Deutsch, Espanol, Francais, Polski, Russki, Ukrainska, Беларуская, Nederlands, Português (Portugal) o Português (Brasil))
-8. Toca **Crear cuenta**
-9. Revisa tu correo para obtener un **código de verificación de 6 dígitos**
-10. Ingresa el código en la aplicación y toca **Verificar**
+5. Selecciona tu **Moneda** preferida. La app sugiere la del lugar donde estás; se muestran las 15 monedas disponibles
+6. Selecciona tu **Idioma** preferido (English, Deutsch, Espanol, Francais, Polski, Russki, Ukrainska, Беларуская, Nederlands, Português (Portugal) o Português (Brasil))
+7. Toca **Crear cuenta**
+8. Revisa tu correo para obtener un **código de verificación de 6 dígitos**
+9. Ingresa el código en la aplicación y toca **Verificar**
 
 > **Más rápido: Continuar con Google.** En la pantalla de registro, toca **Continuar con Google** y elige tu cuenta de Google — tu cuenta se crea al instante (sin necesidad de código de verificación por correo) y quedas conectado de inmediato. La moneda será la del lugar donde estás. Puedes cambiar la moneda y el nombre más tarde en Ajustes.
 
@@ -3740,6 +3739,8 @@ Durante tus primeros siete días, la pantalla principal muestra una tarjeta brev
 
 Cada línea se marca sola cuando de verdad tienes esos datos en la app: no hay nada que tachar a mano. Una línea marcada se queda marcada. Toca una línea aún abierta para ir directo a su pantalla. La tarjeta desaparece cuando todo está hecho (con una breve línea de «todo listo»), pasados los siete días o cuando tocas **Ocultar** (✕). No se muestra a los lectores de una cuenta compartida, y mientras está a la vista la sugerencia «Para ti» espera.
 
+Debajo de los pasos hay una línea para invitar a la persona con la que llevas el presupuesto. Si aún no tienes una cuenta compartida, primero te ayuda a crearla. Es opcional y desaparece cuando envías una invitación.
+
 ## Preguntas frecuentes
 
 - **P: Por que el Panel muestra $0 en todo?**
@@ -3881,7 +3882,7 @@ Las etiquetas te ayudan a organizar gastos con etiquetas personalizadas:
 
 Vincula gastos a proyectos para un seguimiento agrupado:
 - Selecciona un proyecto existente (por ejemplo, **Vacaciones**)
-- Toca **+** para crear un nuevo proyecto
+- Toca **Crear proyecto** para crear uno nuevo sin salir del gasto: queda elegido al momento
 - Consulta los totales de gasto del proyecto en la seccion de Proyectos
 - Cambia o quita el proyecto mas tarde: abre el gasto, toca **Editar** y elige otro proyecto o toca **Borrar**
 - Añade muchos gastos anteriores a la vez: selecciónalos en la lista de transacciones y elige **Asignar proyecto**, o abre el proyecto y toca **Añadir gastos** para elegir entre los gastos sin proyecto
@@ -3977,7 +3978,7 @@ Toca cualquier gasto para ver sus detalles completos:
 
 ### Editar un gasto
 
-Toca **Editar** para abrir el formulario. **Corresponde a** muestra en un solo lugar para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto. Toca un nombre para elegirlo; para una mascota o un coche, el tipo de gasto se abre debajo. En **Añadir** está lo que el gasto todavía no tiene: ubicación, consumo, repetición, documentos. Nada se guarda hasta que tocas **Guardar**, y **Cancelar** deshace los cambios. La excepción son los documentos: el archivo se sube en cuanto lo eliges. La mascota, el coche y el consumo necesitan conexión; si no se pudieron guardar, la app te avisa y el formulario sigue abierto.
+Toca **Editar** para abrir el formulario. **Corresponde a** muestra en un solo lugar para quién o para qué es el gasto: un hijo, una mascota, un coche o un proyecto. Toca un nombre para elegirlo; para una mascota o un coche, el tipo de gasto se abre debajo. En **Añadir** está lo que el gasto todavía no tiene: etiquetas, ubicación, consumo, repetición, documentos. Nada se guarda hasta que tocas **Guardar**, y **Cancelar** deshace los cambios. La excepción son los documentos: el archivo se sube en cuanto lo eliges. La mascota, el coche y el consumo necesitan conexión; si no se pudieron guardar, la app te avisa y el formulario sigue abierto.
 
 ## Detalles del ingreso
 
@@ -5906,7 +5907,7 @@ Los planes difieren en los límites de uso y en el acceso a funciones avanzadas 
 |---|---|---|---|
 | **Solicitudes IA por mes** | 50 | 300 | Ilimitadas |
 | **Cuentas** | 3 | Hasta 5 | Ilimitadas |
-| **Miembros por cuenta** | 1 | Hasta 5 | Ilimitados |
+| **Miembros por cuenta** | 2 | Hasta 5 | Ilimitados |
 | **Funciones principales** (seguimiento, Chat IA, voz, recibos) | Si | Si | Si |
 | **IA avanzada** (Historia de gastos, Fat Finder, Informacion de IA) | — | Si | Si |
 
@@ -5917,7 +5918,7 @@ Los planes difieren en los límites de uso y en el acceso a funciones avanzadas 
 Tu plan inicial incluye:
 - **50 solicitudes IA por mes** — usa Chat IA, Entrada de voz, Escaneo de recibos
 - **3 cuentas**
-- **1 miembro** (tu)
+- **2 miembros por cuenta** — tú y otra persona
 - **Funciones principales** — seguimiento de gastos, Chat IA, entrada de voz, escaneo de recibos (las funciones avanzadas de IA requieren Pro)
 
 ## Plan Pro
@@ -5975,8 +5976,10 @@ Toca **Ver detalles** en la pantalla de suscripción para ver un desglose detall
 
 1. Ve a **Ajustes** > **Gestionar plan**
 2. Consulta tu plan actual y estado
-3. Toca **Mejorar** para cambiar a Pro o Business
+3. **En el navegador:** Toca **Mejorar** para cambiar a Pro o Business
 4. Consulta los planes disponibles y precios
+
+**En la app del móvil:** Puedes cambiar o cancelar tu plan en nuestro sitio web, app.ai-budget.pl. Inicia sesión allí con la misma cuenta y abre Ajustes y luego Gestionar plan.
 
 ### Estados de suscripcion
 
@@ -5992,13 +5995,13 @@ Toca **Ver detalles** en la pantalla de suscripción para ver un desglose detall
 ## Preguntas frecuentes
 
 - **P: Que pasa cuando se agotan mis solicitudes IA?**
-  **R:** Cuando alcanzas tu limite mensual en el Chat IA, aparece directamente en el chat una pantalla de mejora con los planes Pro y una prueba gratuita de 7 dias. Puedes iniciar la prueba o mejorar tu plan para obtener mas solicitudes, o simplemente esperar hasta que tu limite se reinicie al comienzo del proximo mes.
+  **R:** Cuando alcanzas tu limite mensual en el Chat IA, aparece directamente en el chat una pantalla de mejora con los planes Pro y una prueba gratuita de 7 dias. Puedes iniciar la prueba o mejorar tu plan para obtener mas solicitudes, o simplemente esperar hasta que tu limite se reinicie al comienzo del proximo mes. En la app del móvil, la pantalla de mejora no muestra precios ni pago; están en el sitio web.
 
 - **P: Puedo bajar de Pro a Gratuito?**
   **R:** Si, puedes cancelar tu suscripcion en cualquier momento. Conservaras las funciones Pro hasta el final de tu periodo de facturacion.
 
 - **P: Existe una opcion de plan anual?**
-  **R:** Las opciones de precios se muestran en la pantalla de Gestionar plan dentro de la aplicacion.
+  **R:** Las opciones de precios se muestran en la pantalla de Gestionar plan dentro de la aplicacion. En la app del móvil, la pantalla de mejora no muestra precios ni pago; están en el sitio web.
 
 ---
 
@@ -8106,6 +8109,7 @@ La app también concilia las notificaciones capturadas con los gastos añadidos 
 
 - **Misma divisa:** si más tarde registras el mismo pago manualmente o mediante un bot, la app conserva automáticamente el registro más completo y elimina el borrador de notificación. No se requiere ninguna acción.
 - **Escaneo de recibo:** si escaneas el recibo de un pago que la app ya capturó de una notificación bancaria (mismo importe, en el plazo de un día), verás una sugerencia de fusión en el feed de alertas — aunque el banco y el recibo nombren la tienda de forma distinta ("ZABKA Z5712" frente a "Żabka"). Tócala para fusionar: los artículos y la foto del recibo pasan al registro que se conserva.
+- **Notificación después del recibo:** si la notificación del banco llega cuando ya has guardado la compra, y coinciden la tienda, el importe y la moneda (en el plazo de un día), la app la une a tu registro por sí sola. Una segunda compra real del mismo importe se conserva. Si la tienda tiene otro nombre, verás una sugerencia de fusión.
 - **Divisa diferente:** a veces el mismo pago aparece en dos divisas — por ejemplo, una tarjeta cobrada en euros mientras la notificación bancaria muestra el importe en eslotis. La app no puede fusionarlos automáticamente (los importes difieren), por lo que muestra una sugerencia en el feed de alertas. Toca la alerta para abrir la pantalla de fusión, elige qué registro conservar y confirma. También puedes fusionar directamente desde la vista previa de importación si ves la marca "Puede que ya exista en otra divisa" en una fila.
 
 ### Revisar capturas

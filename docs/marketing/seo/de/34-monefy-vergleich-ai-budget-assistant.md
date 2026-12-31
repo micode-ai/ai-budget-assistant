@@ -18,13 +18,13 @@ Monefy und AI Budget Assistant sind beide Ausgaben-Tracker, aber für unterschie
 |---|---|---|
 | Plattformen | Apps für Android und iOS | Android-App und Web-App (auf den Startbildschirm installierbar); keine native iOS-App |
 | Preis | Kostenlose Basis, optionales Premium | Kostenloser Tarif; Pro 4,99 $/Monat oder 29,99 $/Jahr, 7 Tage testen |
-| Grenzen der Gratisversion | Premium bringt unbegrenzt viele Konten | 3 Konten, 1 Mitglied, 50 KI-Anfragen pro Monat |
+| Grenzen der Gratisversion | Premium bringt unbegrenzt viele Konten | 3 Konten, 2 Mitglieder, 50 KI-Anfragen pro Monat |
 | KI | Kein Schwerpunkt; die App setzt auf Einfachheit und Tempo | KI-Chat, Spracheingabe, Bon-Scan mit Einzelpositionen |
 | Speicherort der Daten | Auf dem Gerät oder in deinem eigenen Google Drive / Dropbox | Synchronisiert mit dem Server der App; optionale Ende-zu-Ende-Verschlüsselung |
 | Bankanbindung | Keine automatische Bankanbindung | Keine Live-Anbindung; du importierst Auszüge (CSV/PDF) |
 | Import | Manueller Import von Auszügen | Polnische Banken, Revolut, Wise sowie Exporte von Monefy, Wallet und Money Manager |
 | Berichte und Export | Backup-Datei | CSV-, PDF- und Excel-Berichte, in jedem Tarif kostenlos |
-| Gemeinsames Budget | Synchronisierung deiner eigenen Daten zwischen deinen Geräten | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (Mitglieder brauchen Pro) |
+| Gemeinsames Budget | Synchronisierung deiner eigenen Daten zwischen deinen Geräten | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (zu zweit kostenlos, mehr mit Pro) |
 | Offline | Daten werden lokal gespeichert | Die mobile App schreibt zuerst lokal und synchronisiert später; die Web-App braucht Internet |
 | Währungen | 150+ | Mehrere Währungen mit Umrechnung in die Anzeigewährung |
 | Sprachen | 25+ | 9 (Englisch, Polnisch, Deutsch, Spanisch, Französisch, Russisch, Ukrainisch, Belarussisch, Niederländisch) |
@@ -47,7 +47,7 @@ Beide beginnen kostenlos. Die Basis von Monefy ist gratis, mit optionalem Premiu
 
 ## Welche App ist besser für ein gemeinsames Haushaltsbudget?
 
-AI Budget Assistant. Es gibt gemeinsame Konten, in denen jedes Mitglied Eigentümer, Bearbeiter oder Betrachter ist: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Weitere Mitglieder setzen Pro voraus, das bis zu 5 pro Konto erlaubt. Die Synchronisierung von Monefy über Google Drive oder Dropbox hält deine eigenen Daten auf deinen Geräten; ein Budget für mehrere Personen ist das nicht.
+AI Budget Assistant. Es gibt gemeinsame Konten, in denen jedes Mitglied Eigentümer, Bearbeiter oder Betrachter ist: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Zwei Personen pro Konto sind kostenlos, mehr setzen Pro voraus, das bis zu 5 pro Konto erlaubt. Die Synchronisierung von Monefy über Google Drive oder Dropbox hält deine eigenen Daten auf deinen Geräten; ein Budget für mehrere Personen ist das nicht.
 
 ## Kann ich meine Monefy-Daten mitnehmen?
 

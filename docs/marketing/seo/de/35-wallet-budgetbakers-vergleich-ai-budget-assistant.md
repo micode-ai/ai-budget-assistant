@@ -20,7 +20,7 @@ Wallet by BudgetBakers und AI Budget Assistant lösen dasselbe Problem auf versc
 | Preis | Kostenloser Einstieg; kostenpflichtiges Premium mit Testphase | Kostenloser Tarif; Pro 4,99 $/Monat oder 29,99 $/Jahr, 7 Tage testen |
 | Bankanbindung | Automatische Bankanbindung | Keine Live-Anbindung; du importierst Auszüge (CSV/PDF) |
 | KI | Lernt Kategorien aus synchronisierten Banktransaktionen | KI-Chat, Spracheingabe, Bon-Scan mit Einzelpositionen |
-| Gemeinsam / Familie | Richtet sich an persönliche und familiäre Finanzen | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (Mitglieder brauchen Pro) |
+| Gemeinsam / Familie | Richtet sich an persönliche und familiäre Finanzen | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (zu zweit kostenlos, mehr mit Pro) |
 | Import | Bank-Synchronisierung | Polnische Banken, Revolut, Wise sowie Exporte von Monefy, Wallet und Money Manager |
 | Berichte und Export | Datenexport ist eine kostenpflichtige Wallet-Funktion | CSV-, PDF- und Excel-Berichte, in jedem Tarif kostenlos |
 | Sprachen | 50 | 9 (Englisch, Polnisch, Deutsch, Spanisch, Französisch, Russisch, Ukrainisch, Belarussisch, Niederländisch) |
@@ -44,7 +44,7 @@ Beide beginnen kostenlos. Wallet bietet ein kostenpflichtiges Premium mit Testph
 
 ## Welche App ist besser, um ein Budget mit der Familie zu teilen?
 
-Beide zielen auf Haushalte. AI Budget Assistant bietet gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Mehr als ein Mitglied setzt Pro voraus, das bis zu 5 pro Konto erlaubt. Prüfe auf der Tarifseite von Wallet, wie das Teilen dort gelöst ist, bevor du dich festlegst.
+Beide zielen auf Haushalte. AI Budget Assistant bietet gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Mehr als zwei Mitglieder setzen Pro voraus, das bis zu 5 pro Konto erlaubt. Prüfe auf der Tarifseite von Wallet, wie das Teilen dort gelöst ist, bevor du dich festlegst.
 
 ## Welche App unterstützt meine Sprache?
 

@@ -19,7 +19,7 @@ function lookup(obj: unknown, key: string): unknown {
   return key.split('.').reduce<unknown>((o, k) => (o as Record<string, unknown> | undefined)?.[k], obj);
 }
 
-const KEYS = [...FIRST_WEEK_STEPS.map((s) => s.labelKey), 'firstWeek.title', 'firstWeek.allSet', 'firstWeek.dismiss'];
+const KEYS = [...FIRST_WEEK_STEPS.map((s) => s.labelKey), 'firstWeek.title', 'firstWeek.allSet', 'firstWeek.dismiss', 'firstWeek.partner'];
 const mobileRoot = path.resolve(__dirname, '../../../..');
 
 describe('first-week copy', () => {

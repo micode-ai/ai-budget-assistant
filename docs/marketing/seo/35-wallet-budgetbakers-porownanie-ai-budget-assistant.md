@@ -20,7 +20,7 @@ Wallet by BudgetBakers i AI Budget Assistant rozwiązują ten sam problem na ró
 | Cena | Start za darmo; płatny Premium z okresem próbnym | Plan darmowy; Pro 4,99 USD/mies. lub 29,99 USD/rok, 7 dni próby |
 | Połączenie z bankiem | Automatyczne połączenie z bankiem | Brak połączenia na żywo; importujesz wyciągi (CSV/PDF) |
 | AI | Uczy się kategorii na podstawie zsynchronizowanych transakcji bankowych | Czat AI, wprowadzanie głosem, skanowanie paragonów z pozycjami |
-| Wspólny budżet / rodzina | Pozycjonuje się jako narzędzie do finansów osobistych i rodzinnych | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (członkowie wymagają Pro) |
+| Wspólny budżet / rodzina | Pozycjonuje się jako narzędzie do finansów osobistych i rodzinnych | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (dwie osoby za darmo, więcej w Pro) |
 | Import | Synchronizacja z bankiem | Polskie banki, Revolut, Wise oraz eksporty z Monefy, Wallet i Money Manager |
 | Raporty i eksport | Eksport danych jest płatną funkcją Wallet | Raporty CSV, PDF i Excel, bezpłatnie w każdym planie |
 | Języki | 50 | 9 (angielski, polski, niemiecki, hiszpański, francuski, rosyjski, ukraiński, białoruski, niderlandzki) |
@@ -44,7 +44,7 @@ Obie zaczynają za darmo. Wallet ma płatny plan Premium z okresem próbnym; jeg
 
 ## Która lepiej sprawdzi się we wspólnym budżecie rodzinnym?
 
-Obie są skierowane do gospodarstw domowych. AI Budget Assistant ma konta współdzielone z rolami Właściciel, Edytor i Przeglądający, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Więcej niż jeden członek wymaga Pro, które pozwala na 5 osób na konto. Zanim się zdecydujesz, sprawdź na stronie planów Wallet, jak radzi sobie ze współdzieleniem.
+Obie są skierowane do gospodarstw domowych. AI Budget Assistant ma konta współdzielone z rolami Właściciel, Edytor i Przeglądający, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Więcej niż dwie osoby wymagają Pro, które pozwala na 5 osób na konto. Zanim się zdecydujesz, sprawdź na stronie planów Wallet, jak radzi sobie ze współdzieleniem.
 
 ## Która aplikacja obsługuje mój język?
 

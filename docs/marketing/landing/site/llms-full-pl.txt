@@ -476,7 +476,7 @@ AI Budget Assistant ma wspólne konta rodzinne stworzone dokładnie do tego. Obo
 
 Role pozwalają dopasować dostęp. Oboje rodzice mogą być edytorami, którzy dodają i zmieniają transakcje, a starsze dziecko może dostać dostęp obserwatora, by widzieć budżet i się uczyć, bez możliwości jego zmiany. Możecie też ustawić cele oszczędnościowe widoczne dla całej rodziny, od funduszu na wakacje po cel samego dziecka, i razem oglądać rosnący postęp. A ponieważ wydatek dodaje się głosem, zdjęciem paragonu albo zwykłym zdaniem do asystenta, zapisywanie jest na tyle szybkie, że oboje rodzice faktycznie to robią.
 
-AI Budget Assistant jest darmowy na start (w darmowym planie na koncie jest jedna osoba, więc wspólne konto dla obojga rodziców wymaga planu Pro, do 5 członków na konto), działa w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, oraz na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Jeśli chcecie, żeby oboje rodzice widzieli ten sam obraz, możecie być na nim w kilka minut. Po więcej o ustawianiu wspólnego budżetu we dwoje zajrzyjcie do poradnika o [wspólnym budżecie dla par](/blog/pl/wspolny-budzet-dla-par/).
+AI Budget Assistant jest darmowy na start (w darmowym planie na koncie mogą być dwie osoby, czyli oboje rodzice; plan Pro pozwala na 5 członków na konto), działa w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, oraz na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Jeśli chcecie, żeby oboje rodzice widzieli ten sam obraz, możecie być na nim w kilka minut. Po więcej o ustawianiu wspólnego budżetu we dwoje zajrzyjcie do poradnika o [wspólnym budżecie dla par](/blog/pl/wspolny-budzet-dla-par/).
 
 ---
 
@@ -492,7 +492,7 @@ Zacznij od dochodu netto i kosztów stałych (mieszkanie zwykle zajmuje najwięk
 
 **Jak oboje rodzice mogą śledzić jeden budżet?**
 
-Potrzebujecie wspólnego konta, do którego każde z was loguje się z własnego telefonu i widzi te same żywe liczby. AI Budget Assistant ma wspólne konta rodzinne z rolami (wymagają planu Pro), więc oboje rodzice mogą dodawać transakcje, a starsze dziecko może dostać podgląd. Gdy jedno coś kupi, drugie widzi to natychmiast, bez ręcznego uzgadniania.
+Potrzebujecie wspólnego konta, do którego każde z was loguje się z własnego telefonu i widzi te same żywe liczby. AI Budget Assistant ma wspólne konta rodzinne z rolami (dla dwóch osób za darmo, dla większej liczby w planie Pro), więc oboje rodzice mogą dodawać transakcje, a starsze dziecko może dostać podgląd. Gdy jedno coś kupi, drugie widzi to natychmiast, bez ręcznego uzgadniania.
 
 **Ile odkładać na wydatki dzieci?**
 
@@ -802,7 +802,7 @@ Nie. To narzędzie do śledzenia sald, przeliczania sum i przypominania o dobrym
 ## Darmowa aplikacja do budżetu domowego: co to znaczy
 URL: https://ai-budget.pl/blog/pl/darmowa-aplikacja-do-budzetu-domowego/
 
-**Jaka darmowa aplikacja do budżetu domowego jest najlepsza?** Taka, której darmowy plan zostaje użyteczny na stałe, a nie wygasa po kilku dniach. Z aplikacji, które porównujemy, na stałe darmowy start mają AI Budget Assistant (bez karty, z limitem 50 zapytań AI miesięcznie, 3 kontami i jednym członkiem na koncie), Monefy (darmowa podstawa) i Wallet by BudgetBakers (start za darmo), a YNAB jest płatny po 34 dniach próby. Poniżej tabela, a potem wyjaśnienie, co to "za darmo" naprawdę znaczy.
+**Jaka darmowa aplikacja do budżetu domowego jest najlepsza?** Taka, której darmowy plan zostaje użyteczny na stałe, a nie wygasa po kilku dniach. Z aplikacji, które porównujemy, na stałe darmowy start mają AI Budget Assistant (bez karty, z limitem 50 zapytań AI miesięcznie, 3 kontami i dwiema osobami na koncie), Monefy (darmowa podstawa) i Wallet by BudgetBakers (start za darmo), a YNAB jest płatny po 34 dniach próby. Poniżej tabela, a potem wyjaśnienie, co to "za darmo" naprawdę znaczy.
 
 Szukasz darmowej aplikacji do budżetu domowego, bo nie chcesz płacić, zanim się przekonasz, że nawyk w ogóle się przyjmie. Rozsądne podejście. Problem w tym, że słowo "darmowa" w tym kontekście kryje co najmniej cztery różne modele biznesowe, i tylko jeden z nich znaczy dokładnie to, czego się spodziewasz. Ten tekst pokazuje, co "za darmo" naprawdę obejmuje, na co sprawdzić przed zaufaniem takiej etykiecie, i gdzie w tym wszystkim mieści się darmowy plan AI Budget Assistant - jako jeden uczciwy przykład, nie jedyna słuszna odpowiedź.
 
@@ -834,7 +834,7 @@ Uczciwie: AI Budget Assistant to drugi typ z listy powyżej - za darmo na zawsze
 
 **Co jest za darmo:** śledzenie wydatków, czat z asystentem AI, dodawanie wydatków głosem i zdjęciem paragonu, na Androidzie także z powiadomienia banku, import wyciągu bankowego (CSV/PDF) zamiast ręcznego przepisywania, wykrywanie anomalii, raporty PDF i Excel oraz zaszyfrowane kopie zapasowe. Wszystko to mieści się w limicie **50 zapytań AI miesięcznie** (wiadomość na czacie to 1 zapytanie, skan paragonu 2) i w **3 kontach**.
 
-**Co jest płatne (Pro, 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym):** 300 zapytań AI miesięcznie, do 5 kont i do 5 członków na konto, czyli prawdziwy wspólny budżet z partnerem lub rodziną, oraz zaawansowane funkcje AI: Historia wydatków, Fat Finder i Wnioski AI. W darmowym planie na koncie jest tylko jedna osoba, więc wspólne konto wymaga Pro.
+**Co jest płatne (Pro, 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym):** 300 zapytań AI miesięcznie, do 5 kont i do 5 członków na konto, czyli prawdziwy wspólny budżet z partnerem lub rodziną, oraz zaawansowane funkcje AI: Historia wydatków, Fat Finder i Wnioski AI. W darmowym planie na koncie mogą być dwie osoby, a większa rodzina potrzebuje Pro.
 
 Ten sam zestaw pytań z listy wyżej stosuje się do AI Budget Assistant dokładnie tak samo jak do każdej innej aplikacji - sprawdź, co naprawdę obejmuje darmowy plan, zanim zbudujesz na nim comiesięczny nawyk. Szerszy zestaw kryteriów wyboru samej aplikacji, nie tylko cennika, znajdziesz w [naszym przewodniku po najlepszych aplikacjach do budżetu](/blog/pl/najlepsze-aplikacje-do-budzetu/).
 
@@ -842,7 +842,7 @@ Ten sam zestaw pytań z listy wyżej stosuje się do AI Budget Assistant dokład
 
 | Aplikacja | Co jest za darmo | Co jest płatne |
 |---|---|---|
-| AI Budget Assistant | Plan darmowy bez karty: 3 konta, 1 członek, 50 zapytań AI miesięcznie, import wyciągów, raporty CSV/PDF/Excel | Pro 4,99 USD/mies. lub 29,99 USD/rok (7 dni próby): wspólne konta do 5 osób, 300 zapytań AI, zaawansowane funkcje AI |
+| AI Budget Assistant | Plan darmowy bez karty: 3 konta, 2 członków, 50 zapytań AI miesięcznie, import wyciągów, raporty CSV/PDF/Excel | Pro 4,99 USD/mies. lub 29,99 USD/rok (7 dni próby): wspólne konta do 5 osób, 300 zapytań AI, zaawansowane funkcje AI |
 | Monefy | Darmowa podstawa | Opcjonalny Premium, według centrum pomocy z nielimitowaną liczbą kont |
 | Wallet by BudgetBakers | Start za darmo | Premium z okresem próbnym; eksport danych jest płatny |
 | YNAB | Tylko 34-dniowy okres próbny, bez karty | 14,99 USD miesięcznie lub 109 USD rocznie |
@@ -857,7 +857,7 @@ Możesz zainstalować aplikację na Androida z [Google Play](https://play.google
 ## FAQ: darmowa aplikacja do budżetu domowego
 
 **Jaka jest najlepsza darmowa aplikacja do budżetu domowego?**
-Zależy, czego potrzebujesz od darmowego planu. Do samego zapisywania wydatków wystarczy darmowa podstawa Monefy. Jeśli chcesz wpisywać wydatki głosem, zdjęciem paragonu albo czatem i importować wyciągi bankowe bez karty, darmowy plan AI Budget Assistant to pokrywa, w limicie 50 zapytań AI miesięcznie i dla jednej osoby na koncie. Wspólny budżet dla pary wymaga w nim planu Pro. Jeśli ma kosztować dosłownie zero i nie wymagać żadnej firmy, zostaje [arkusz w Excelu](/blog/pl/budzet-domowy-w-excelu/).
+Zależy, czego potrzebujesz od darmowego planu. Do samego zapisywania wydatków wystarczy darmowa podstawa Monefy. Jeśli chcesz wpisywać wydatki głosem, zdjęciem paragonu albo czatem i importować wyciągi bankowe bez karty, darmowy plan AI Budget Assistant to pokrywa, w limicie 50 zapytań AI miesięcznie i dla dwóch osób na koncie, więc wystarcza też parze. Jeśli ma kosztować dosłownie zero i nie wymagać żadnej firmy, zostaje [arkusz w Excelu](/blog/pl/budzet-domowy-w-excelu/).
 
 **Czy istnieje naprawdę darmowa aplikacja do budżetu domowego bez żadnych limitów?**
 Prawdziwie darmowa, bez jakiegokolwiek limitu, na dłuższą metę prawie nigdy nie istnieje jako trwały biznes, bo ktoś musi zapłacić za serwery i wsparcie. Istnieje za to uczciwy wariant "za darmo na zawsze, z rozsądnym sufitem" albo model finansowany reklamami. Kombinacja "bez żadnych limitów, na zawsze" i "firma w tle, bez reklam" to ta, przy której warto być podejrzliwym.
@@ -3372,13 +3372,13 @@ Monefy i AI Budget Assistant to aplikacje do śledzenia wydatków, ale zbudowane
 |---|---|---|
 | Platformy | Aplikacje na Androida i iOS | Aplikacja na Androida i aplikacja webowa (do dodania na ekran główny); brak natywnej aplikacji na iOS |
 | Cena | Darmowa podstawa, opcjonalny płatny Premium | Plan darmowy; Pro 4,99 USD/mies. lub 29,99 USD/rok, 7 dni próby |
-| Limity wersji darmowej | Premium dodaje nielimitowaną liczbę kont | 3 konta, 1 członek, 50 zapytań AI miesięcznie |
+| Limity wersji darmowej | Premium dodaje nielimitowaną liczbę kont | 3 konta, 2 członków, 50 zapytań AI miesięcznie |
 | AI | Nie jest priorytetem; aplikacja stawia na prostotę i szybkość | Czat AI, wprowadzanie głosem, skanowanie paragonów z pozycjami |
 | Gdzie są dane | Na urządzeniu lub we własnym Google Drive / Dropbox | Synchronizacja z serwerem aplikacji; opcjonalne szyfrowanie end-to-end |
 | Połączenie z bankiem | Brak automatycznych połączeń z bankami | Brak połączenia na żywo; importujesz wyciągi (CSV/PDF) |
 | Import | Ręczny import wyciągów | Polskie banki, Revolut, Wise oraz eksporty z Monefy, Wallet i Money Manager |
 | Raporty i eksport | Plik kopii zapasowej | Raporty CSV, PDF i Excel, bezpłatnie w każdym planie |
-| Wspólny budżet | Synchronizacja Twoich danych między Twoimi urządzeniami | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (członkowie wymagają Pro) |
+| Wspólny budżet | Synchronizacja Twoich danych między Twoimi urządzeniami | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (dwie osoby za darmo, więcej w Pro) |
 | Offline | Dane zapisywane lokalnie | Aplikacja mobilna zapisuje najpierw lokalnie i synchronizuje później; wersja webowa wymaga internetu |
 | Waluty | 150+ | Wiele walut z przeliczaniem na walutę wyświetlania |
 | Języki | 25+ | 9 (angielski, polski, niemiecki, hiszpański, francuski, rosyjski, ukraiński, białoruski, niderlandzki) |
@@ -3401,7 +3401,7 @@ Obie zaczynają za darmo. Podstawa Monefy jest bezpłatna, z opcjonalnym Premium
 
 ## Która lepiej sprawdzi się we wspólnym budżecie domowym?
 
-AI Budget Assistant. Ma konta współdzielone, w których każdy członek jest Właścicielem, Edytorem lub Przeglądającym, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Więcej członków wymaga planu Pro, który pozwala na 5 osób na konto. Synchronizacja Monefy przez Google Drive lub Dropbox utrzymuje Twoje dane na Twoich urządzeniach; to nie jest wspólny budżet wielu osób.
+AI Budget Assistant. Ma konta współdzielone, w których każdy członek jest Właścicielem, Edytorem lub Przeglądającym, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Dwie osoby na koncie są za darmo, a więcej wymaga planu Pro, który pozwala na 5 osób na konto. Synchronizacja Monefy przez Google Drive lub Dropbox utrzymuje Twoje dane na Twoich urządzeniach; to nie jest wspólny budżet wielu osób.
 
 ## Czy mogę przenieść dane z Monefy?
 
@@ -3471,7 +3471,7 @@ Informacje o Money Manager pochodzą ze strony Realbyte i z wpisu w App Store, s
 | Cena z listingu | 2,49 USD miesięcznie lub 19,99 USD rocznie w amerykańskim App Store | Pro: 4,99 USD miesięcznie lub 29,99 USD rocznie |
 | Paragony | Zapisuje zdjęcia paragonów przy transakcjach | Skanuje paragony i wczytuje pozycje |
 | Import / eksport | Eksport do Excela/CSV i kopia zapasowa, według strony producenta | Wyciągi bankowe, inne aplikacje, mapowanie kolumn przez AI; eksport do CSV, Excela, PDF; kopia konta |
-| Wspólne budżety | Nie opisano na sprawdzonych stronach | Wspólne konta: do 5 członków na konto w Pro (1 w planie darmowym) |
+| Wspólne budżety | Nie opisano na sprawdzonych stronach | Wspólne konta: do 5 członków na konto w Pro (2 w planie darmowym) |
 | AI | Nie opisano na sprawdzonych stronach | Czat AI, wpisywanie głosem, skanowanie paragonów, analizy |
 | Offline | Nie podano na sprawdzonych stronach | Aplikacja na Androida działa offline i synchronizuje się później; web wymaga połączenia |
 | Języki | Nie sprawdzano | 9 języków interfejsu |
@@ -3537,7 +3537,7 @@ Poniżej tabela, potem uczciwy opis każdej aplikacji: dla kogo jest i gdzie prz
 
 | Aplikacja | Platformy | Cena | Połączenie z bankiem | Wspólny budżet | Paragon, głos, AI |
 |---|---|---|---|---|---|
-| **AI Budget Assistant** | Android, web (na iPhonie przez Safari i ekran główny); brak natywnej aplikacji iOS | Plan darmowy; Pro 14,99 zł/mies. lub 89,99 zł/rok, 7 dni próby | Brak; import wyciągów CSV/PDF, na Androidzie przechwytywanie powiadomień banku | Tak, role Właściciel/Edytor/Przeglądający; więcej niż 1 osoba wymaga Pro | Skan paragonu z pozycjami, wpis głosem, czat AI |
+| **AI Budget Assistant** | Android, web (na iPhonie przez Safari i ekran główny); brak natywnej aplikacji iOS | Plan darmowy; Pro 14,99 zł/mies. lub 89,99 zł/rok, 7 dni próby | Brak; import wyciągów CSV/PDF, na Androidzie przechwytywanie powiadomień banku | Tak, role Właściciel/Edytor/Przeglądający; więcej niż 2 osoby wymagają Pro | Skan paragonu z pozycjami, wpis głosem, czat AI |
 | **YNAB** | iOS, Android, web | 34 dni próby, potem 14,99 USD/mies. lub 109 USD/rok | Tak, automatyczne | Jedna subskrypcja dla do sześciu osób | AI nie opisano na sprawdzonych stronach |
 | **Wallet by BudgetBakers** | Web, iOS, Android | Start za darmo; płatny Premium z próbą | Tak, automatyczne | Pozycjonowany także na finanse rodzinne | Kategorie uczą się z transakcji z banku |
 | **Monefy** | Android, iOS | Darmowa podstawa; opcjonalny Premium | Nie | Nie, tylko synchronizacja Twoich urządzeń | Bez AI, nacisk na prostotę |
@@ -3613,7 +3613,7 @@ Zacznij na [ai-budget.pl](https://ai-budget.pl) (bez karty) albo w [Google Play]
 
 **Jaka jest najlepsza darmowa aplikacja do budżetu?**
 
-Najlepsza darmowa to taka, której darmowy zakres pokrywa twoje potrzeby. Monefy ma darmową podstawę do ręcznego zapisywania. AI Budget Assistant ma plan darmowy z 3 kontami i 50 zapytaniami AI miesięcznie, z wpisem głosem i skanem paragonów, a członkowie wspólnego konta wymagają Pro. YNAB jest płatny po 34 dniach próby.
+Najlepsza darmowa to taka, której darmowy zakres pokrywa twoje potrzeby. Monefy ma darmową podstawę do ręcznego zapisywania. AI Budget Assistant ma plan darmowy z 3 kontami i 50 zapytaniami AI miesięcznie, z wpisem głosem i skanem paragonów, a wspólne konto dla dwóch osób jest za darmo. YNAB jest płatny po 34 dniach próby.
 
 **Która aplikacja do budżetu łączy się z bankiem?**
 
@@ -4304,7 +4304,7 @@ Wallet by BudgetBakers i AI Budget Assistant rozwiązują ten sam problem na ró
 | Cena | Start za darmo; płatny Premium z okresem próbnym | Plan darmowy; Pro 4,99 USD/mies. lub 29,99 USD/rok, 7 dni próby |
 | Połączenie z bankiem | Automatyczne połączenie z bankiem | Brak połączenia na żywo; importujesz wyciągi (CSV/PDF) |
 | AI | Uczy się kategorii na podstawie zsynchronizowanych transakcji bankowych | Czat AI, wprowadzanie głosem, skanowanie paragonów z pozycjami |
-| Wspólny budżet / rodzina | Pozycjonuje się jako narzędzie do finansów osobistych i rodzinnych | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (członkowie wymagają Pro) |
+| Wspólny budżet / rodzina | Pozycjonuje się jako narzędzie do finansów osobistych i rodzinnych | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (dwie osoby za darmo, więcej w Pro) |
 | Import | Synchronizacja z bankiem | Polskie banki, Revolut, Wise oraz eksporty z Monefy, Wallet i Money Manager |
 | Raporty i eksport | Eksport danych jest płatną funkcją Wallet | Raporty CSV, PDF i Excel, bezpłatnie w każdym planie |
 | Języki | 50 | 9 (angielski, polski, niemiecki, hiszpański, francuski, rosyjski, ukraiński, białoruski, niderlandzki) |
@@ -4328,7 +4328,7 @@ Obie zaczynają za darmo. Wallet ma płatny plan Premium z okresem próbnym; jeg
 
 ## Która lepiej sprawdzi się we wspólnym budżecie rodzinnym?
 
-Obie są skierowane do gospodarstw domowych. AI Budget Assistant ma konta współdzielone z rolami Właściciel, Edytor i Przeglądający, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Więcej niż jeden członek wymaga Pro, które pozwala na 5 osób na konto. Zanim się zdecydujesz, sprawdź na stronie planów Wallet, jak radzi sobie ze współdzieleniem.
+Obie są skierowane do gospodarstw domowych. AI Budget Assistant ma konta współdzielone z rolami Właściciel, Edytor i Przeglądający, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Więcej niż dwie osoby wymagają Pro, które pozwala na 5 osób na konto. Zanim się zdecydujesz, sprawdź na stronie planów Wallet, jak radzi sobie ze współdzieleniem.
 
 ## Która aplikacja obsługuje mój język?
 
@@ -4439,7 +4439,7 @@ Dokładnie do tego są stworzone wspólne konta rodzinne w AI Budget Assistant. 
 
 Ponieważ dodawanie jest szybkie, naprawdę się dzieje. Wydatek możesz dodać głosem, robiąc zdjęcie paragonu albo po prostu pisząc do asystenta zwykłym językiem. Jest też wspólny czat z AI, w którym możesz oznaczyć partnera przez @, żeby zwrócić uwagę na transakcję albo o coś zapytać, a samego asystenta możesz pytać "ile wydaliśmy razem w tym miesiącu?" albo "jak blisko jesteśmy celu wakacyjnego?" i dostać odpowiedź obejmującą transakcje obu osób. Bez ręcznego sumowania, bez eksportowania do arkusza.
 
-AI Budget Assistant jest darmowy na start, działa bezpośrednio w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, a także jest na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Zaproszenie partnera na wspólne konto jest częścią płatnych planów: Pro pozwala na maksymalnie pięć osób na koncie, Business nie ma limitu.
+AI Budget Assistant jest darmowy na start, działa bezpośrednio w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, a także jest na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Wspólne konto dla dwóch osób jest darmowe. Pro pozwala na maksymalnie pięć osób na koncie, Business nie ma limitu.
 
 ## Spokojna comiesięczna rozmowa o pieniądzach
 
@@ -4467,7 +4467,7 @@ Większość kłótni o pieniądze bierze się z braku przejrzystości i poczuci
 
 **Jaka aplikacja jest najlepsza dla par do wspólnego budżetu?**
 
-Szukajcie takiej z prawdziwymi wspólnymi kontami, gdzie obie osoby zapisują wydatki z własnych telefonów i widzą te same żywe liczby, plus z rolami, żeby ustawić właściwy poziom dostępu. AI Budget Assistant to potrafi i dodaje wspólny czat z AI, którego możecie zapytać "ile wydaliśmy razem w tym miesiącu?". Jest darmowy na start w przeglądarce lub na Androidzie, bez podawania karty. Zaproszenie drugiej osoby na wspólne konto wymaga planu Pro lub Business.
+Szukajcie takiej z prawdziwymi wspólnymi kontami, gdzie obie osoby zapisują wydatki z własnych telefonów i widzą te same żywe liczby, plus z rolami, żeby ustawić właściwy poziom dostępu. AI Budget Assistant to potrafi i dodaje wspólny czat z AI, którego możecie zapytać "ile wydaliśmy razem w tym miesiącu?". Jest darmowy na start w przeglądarce lub na Androidzie, bez podawania karty. Wspólne konto dla dwóch osób jest w planie darmowym, a od trzeciej potrzebny jest Pro lub Business.
 
 **Jak dzielić wydatki, jeśli jedno z nas zarabia więcej?**
 
@@ -4581,7 +4581,7 @@ Uwaga o źródłach: informacje o YNAB pochodzą z oficjalnej strony YNAB, spraw
 | Cena z cennika | 14,99 USD miesięcznie lub 109 USD rocznie | Pro: 4,99 USD miesięcznie lub 29,99 USD rocznie |
 | Połączenie z bankiem | Łączy konta i importuje transakcje automatycznie | Brak bezpośredniego połączenia; import wyciągów (CSV, PDF) i przechwytywanie powiadomień bankowych na Androidzie |
 | Import / eksport | Import transakcji z plików z banku | Wyciągi bankowe, eksporty Monefy, Wallet i Money Manager, mapowanie kolumn przez AI; eksport do CSV, Excela, PDF |
-| Wspólne budżety | Jedną subskrypcją może dzielić się do sześciu osób | Wspólne konta: do 5 członków na konto w Pro (1 w planie darmowym) |
+| Wspólne budżety | Jedną subskrypcją może dzielić się do sześciu osób | Wspólne konta: do 5 członków na konto w Pro (2 w planie darmowym) |
 | AI | Nie opisano na sprawdzonych stronach | Czat AI, wpisywanie głosem, skanowanie paragonów, mapowanie wyciągów, analizy |
 | Offline | Działa bez internetu, według strony z funkcjami | Aplikacja na Androida działa offline i synchronizuje się później; web wymaga połączenia |
 | Języki | Nie sprawdzano | 9 języków interfejsu |
@@ -4594,7 +4594,7 @@ Najuczciwiej zapytać, co psuje ci miesiąc dziś. Jeśli „nigdy nie ustalam, 
 
 ## Jak wyglądają ceny?
 
-YNAB to wyłącznie subskrypcja po 34 dniach za darmo; w [cenniku](https://www.ynab.com/pricing) podano 14,99 USD miesięcznie lub 109 USD rocznie oraz darmowy 365-dniowy okres dla studentów. AI Budget Assistant ma plan darmowy i Pro za 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym. Plan darmowy ogranicza AI do 50 zapytań miesięcznie, a wspólne konto do jednej osoby.
+YNAB to wyłącznie subskrypcja po 34 dniach za darmo; w [cenniku](https://www.ynab.com/pricing) podano 14,99 USD miesięcznie lub 109 USD rocznie oraz darmowy 365-dniowy okres dla studentów. AI Budget Assistant ma plan darmowy i Pro za 4,99 USD miesięcznie lub 29,99 USD rocznie, z 7-dniowym okresem próbnym. Plan darmowy ogranicza AI do 50 zapytań miesięcznie, a wspólne konto do dwóch osób.
 
 Cena to nie jakość. W YNAB płacisz za dopracowaną metodę i automatyczne łączenie z bankiem. W naszym przypadku niższa cena daje zapisywanie z AI i wspólne konta, bez bezpośredniego połączenia z bankiem. Porównuj to, z czego naprawdę skorzystasz. Więcej o tym, co znaczy „darmowa" w aplikacji budżetowej, znajdziesz w [poradniku o darmowych aplikacjach do budżetu](/blog/pl/darmowa-aplikacja-do-budzetu-domowego/).
 
@@ -4921,12 +4921,11 @@ URL: https://ai-budget.pl/help/pl/getting-started/
 2. Wprowadz swoje **Imie i nazwisko** (co najmniej 2 znaki)
 3. Wprowadz adres **E-mail**
 4. Utworz **Haslo** (minimum 8 znakow, musi zawierac wielka litere A-Z, mala litere a-z i cyfre 0-9)
-5. Potwierdz haslo w polu **Potwierdz haslo**
-6. Wybierz preferowana **Walute**. Aplikacja podpowiada walutę miejsca, w którym jesteś; na liście jest wszystkich 15 obsługiwanych walut
-7. Wybierz preferowany **Jezyk** (English, Deutsch, Espanol, Francais, Polski, Russkij, Ukrainska, Беларуская, Nederlands, Português (Portugal) lub Português (Brasil))
-8. Dotknij **Utwórz konto**
-9. Sprawdź swoją pocztę — otrzymasz **6-cyfrowy kod weryfikacyjny**
-10. Wprowadź kod w aplikacji i naciśnij **Zweryfikuj**
+5. Wybierz preferowana **Walute**. Aplikacja podpowiada walutę miejsca, w którym jesteś; na liście jest wszystkich 15 obsługiwanych walut
+6. Wybierz preferowany **Jezyk** (English, Deutsch, Espanol, Francais, Polski, Russkij, Ukrainska, Беларуская, Nederlands, Português (Portugal) lub Português (Brasil))
+7. Dotknij **Utwórz konto**
+8. Sprawdź swoją pocztę — otrzymasz **6-cyfrowy kod weryfikacyjny**
+9. Wprowadź kod w aplikacji i naciśnij **Zweryfikuj**
 
 > **Szybciej: Kontynuuj z Google.** Na ekranie rejestracji dotknij **Kontynuuj z Google** i wybierz swoje konto Google — konto zostanie utworzone natychmiast (bez kodu weryfikacyjnego na e-mail) i od razu się zalogujesz. Waluta zostanie ustawiona według miejsca, w którym jesteś. Walutę i imię możesz zmienić później w Ustawieniach.
 
@@ -5198,6 +5197,8 @@ W pierwszych siedmiu dniach ekran główny pokazuje krótką kartę **Twój pier
 
 Każda linia odhacza się sama, gdy te dane naprawdę są w aplikacji — nic nie trzeba zaznaczać ręcznie. Odhaczona linia zostaje odhaczona. Stuknij linię, która jest jeszcze otwarta, aby przejść prosto do jej ekranu. Karta znika, gdy wszystko jest zrobione (z krótką linią „wszystko gotowe”), po siedmiu dniach albo gdy stukniesz **Ukryj** (✕). Nie jest pokazywana osobom z dostępem tylko do odczytu we wspólnym koncie, a gdy jest widoczna, podpowiedź „Dla Ciebie” czeka.
 
+Pod krokami jest linia do zaproszenia osoby, z którą prowadzisz budżet. Jeśli nie masz jeszcze wspólnego konta, najpierw pomoże je utworzyć. Jest opcjonalna i znika, gdy wyślesz zaproszenie.
+
 ## FAQ
 
 - **P: Dlaczego Pulpit pokazuje 0 dla wszystkiego?**
@@ -5339,7 +5340,7 @@ Tagi pomagaja organizowac wydatki za pomoca niestandardowych etykiet:
 
 Lacz wydatki z projektami w celu grupowego sledzenia:
 - Wybierz istniejacy projekt (np. **Wakacje**)
-- Dotknij **+**, aby utworzyc nowy projekt
+- Dotknij **Utwórz projekt**, aby dodać nowy bez zamykania wydatku: zostanie od razu wybrany
 - Przegladaj sumy wydatkow projektu w sekcji Projekty
 - Zmien lub usun projekt pozniej — otworz wydatek, dotknij **Edytuj**, a nastepnie wybierz inny projekt lub dotknij **Wyczysc**
 - Dodawaj wiele wcześniejszych wydatków naraz: zaznacz je na liście transakcji i wybierz **Ustaw projekt** albo otwórz projekt i dotknij **Dodaj wydatki**, aby wybrać spośród wydatków bez projektu
@@ -5435,7 +5436,7 @@ Dotknij dowolny wydatek, aby zobaczyc jego pelne szczegoly:
 
 ### Edycja wydatku
 
-Dotknij **Edytuj**, aby otworzyć formularz. Blok **Dotyczy** pokazuje w jednym miejscu, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu. Dotknij nazwy, aby ją wybrać; przy zwierzęciu i samochodzie poniżej otworzy się rodzaj kosztu. W części **Dodaj** znajdziesz to, czego wydatek jeszcze nie ma: lokalizację, zużycie, powtarzanie, dokumenty. Zmiany zapisują się dopiero po dotknięciu **Zapisz**, a **Anuluj** je cofa. Wyjątkiem są dokumenty: plik jest wysyłany od razu po wybraniu. Zwierzę, samochód i zużycie wymagają internetu; jeśli nie uda się ich zapisać, aplikacja o tym powie, a formularz pozostanie otwarty.
+Dotknij **Edytuj**, aby otworzyć formularz. Blok **Dotyczy** pokazuje w jednym miejscu, kogo lub czego dotyczy koszt: dziecka, zwierzęcia, samochodu albo projektu. Dotknij nazwy, aby ją wybrać; przy zwierzęciu i samochodzie poniżej otworzy się rodzaj kosztu. W części **Dodaj** znajdziesz to, czego wydatek jeszcze nie ma: tagi, lokalizację, zużycie, powtarzanie, dokumenty. Zmiany zapisują się dopiero po dotknięciu **Zapisz**, a **Anuluj** je cofa. Wyjątkiem są dokumenty: plik jest wysyłany od razu po wybraniu. Zwierzę, samochód i zużycie wymagają internetu; jeśli nie uda się ich zapisać, aplikacja o tym powie, a formularz pozostanie otwarty.
 
 ## Szczegoly przychodu
 
@@ -7366,7 +7367,7 @@ Plany roznia sie limitami uzycia oraz dostepem do zaawansowanych funkcji AI:
 |---|---|---|---|
 | **Zapytania AI miesiecznie** | 50 | 300 | Bez limitu |
 | **Konta** | 3 | Do 5 | Bez limitu |
-| **Czlonkowie na konto** | 1 | Do 5 | Bez limitu |
+| **Czlonkowie na konto** | 2 | Do 5 | Bez limitu |
 | **Funkcje podstawowe** (sledzenie, Czat AI, glos, paragony) | Tak | Tak | Tak |
 | **Zaawansowane AI** (Historia wydatkow, Fat Finder, Wnioski AI) | — | Tak | Tak |
 
@@ -7377,7 +7378,7 @@ Plany roznia sie limitami uzycia oraz dostepem do zaawansowanych funkcji AI:
 Twoj startowy plan obejmuje:
 - **50 zapytan AI miesiecznie** — uzyj Czatu AI, Wprowadzania glosowego, Skanowania paragonow
 - **3 konta**
-- **1 czlonek** (Ty)
+- **2 członków na konto** — Ty i jeszcze jedna osoba
 - **Funkcje podstawowe** — sledzenie wydatkow, Czat AI, wprowadzanie glosowe, skanowanie paragonow (zaawansowane funkcje AI wymagaja planu Pro)
 
 ## Plan Pro
@@ -7435,8 +7436,10 @@ Dotknij **Zobacz szczegóły** na ekranie subskrypcji, aby zobaczyć szczegóło
 
 1. Przejdz do **Ustawienia** > **Zarzadzaj planem**
 2. Przegladaj swoj biezacy plan i status
-3. Dotknij **Ulepsz**, aby przejsc na Pro lub Business
+3. **W przeglądarce:** Dotknij **Ulepsz**, aby przejsc na Pro lub Business
 4. Przegladaj dostepne plany i ceny
+
+**W aplikacji na telefonie:** Plan możesz zmienić lub anulować na naszej stronie app.ai-budget.pl. Zaloguj się tam na to samo konto i otwórz Ustawienia, a potem Zarządzaj planem.
 
 ### Statusy subskrypcji
 
@@ -7452,13 +7455,13 @@ Dotknij **Zobacz szczegóły** na ekranie subskrypcji, aby zobaczyć szczegóło
 ## FAQ
 
 - **P: Co sie stanie, gdy wyczerpia mi sie zapytania AI?**
-  **O:** Gdy osiagniesz miesieczny limit w Czacie AI, bezposrednio w czacie pojawi sie ekran ulepszenia z planami Pro i 7-dniowym bezplatnym okresem probnym. Mozesz rozpoczac okres probny lub ulepszyc plan, aby uzyskac wiecej zapytan, albo po prostu poczekac na reset limitu na poczatku nastepnego miesiaca.
+  **O:** Gdy osiagniesz miesieczny limit w Czacie AI, bezposrednio w czacie pojawi sie ekran ulepszenia z planami Pro i 7-dniowym bezplatnym okresem probnym. Mozesz rozpoczac okres probny lub ulepszyc plan, aby uzyskac wiecej zapytan, albo po prostu poczekac na reset limitu na poczatku nastepnego miesiaca. W aplikacji na telefonie ekran ulepszenia nie pokazuje cen ani płatności; znajdziesz je na stronie.
 
 - **P: Czy moge przejsc z Pro na Free?**
   **O:** Tak, mozesz anulowac subskrypcje w dowolnym momencie. Zachowasz funkcje Pro do konca okresu rozliczeniowego.
 
 - **P: Czy jest opcja planu rocznego?**
-  **O:** Opcje cenowe sa wyswietlane na ekranie Zarzadzaj planem w aplikacji.
+  **O:** Opcje cenowe sa wyswietlane na ekranie Zarzadzaj planem w aplikacji. W aplikacji na telefonie ekran ulepszenia nie pokazuje cen ani płatności; znajdziesz je na stronie.
 
 ---
 
@@ -9600,6 +9603,7 @@ Aplikacja uzgadnia też przechwycone powiadomienia z wydatkami dodanymi innymi �
 
 - **Ta sama waluta:** jeśli później zarejestrujesz tę samą płatność ręcznie lub przez bota, aplikacja automatycznie zachowuje bogatszy rekord i usuwa szkic z powiadomienia. Żadna akcja nie jest wymagana.
 - **Skan paragonu:** jeśli zeskanujesz paragon za płatność, którą aplikacja już przechwyciła z powiadomienia banku (ta sama kwota, w ciągu doby), w kanale alertów pojawi się sugestia scalenia — nawet gdy bank i paragon nazywają sklep inaczej („ZABKA Z5712” i „Żabka”). Kliknij ją, aby scalić: pozycje i zdjęcie paragonu trafią do zachowanego rekordu.
+- **Powiadomienie po paragonie:** jeśli powiadomienie z banku przyjdzie już po zapisaniu zakupu, a sklep, kwota i waluta są takie same (w ciągu doby), aplikacja sama dołączy je do Twojego wpisu. Drugi prawdziwy zakup na tę samą kwotę zostanie. Jeśli sklep nazywa się inaczej, pojawi się sugestia scalenia.
 - **Inna waluta:** czasem ta sama płatność pojawia się w dwóch walutach — na przykład karta obciążona w euro, a powiadomienie bankowe pokazuje kwotę w złotych. Aplikacja nie może automatycznie scalić takich rekordów (kwoty się różnią), więc wyświetla sugestię w kanale alertów. Kliknij alert, aby otworzyć ekran scalania, wybierz, który rekord zachować, i potwierdź. Możesz też scalić bezpośrednio z podglądu importu, jeśli widzisz oznaczenie „Może już istnieć w innej walucie" przy danym wierszu.
 
 ### Sprawdzanie przechwytywań

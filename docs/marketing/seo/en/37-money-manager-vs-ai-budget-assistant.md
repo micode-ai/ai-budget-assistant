@@ -24,7 +24,7 @@ What we say about Money Manager comes from Realbyte's website and its App Store 
 | Listed price | $2.49 per month or $19.99 per year on the US App Store | Pro: $4.99 per month or $29.99 per year (USD) |
 | Receipts | Saves photos of receipts with transactions | Scans receipts and reads the line items |
 | Import / export | Excel/CSV export and backup, per its site | Bank statements, other apps, AI column mapping; export to CSV, Excel, PDF; account backup |
-| Shared budgets | Not described on the pages we checked | Shared accounts: up to 5 members per account on Pro (1 on Free) |
+| Shared budgets | Not described on the pages we checked | Shared accounts: up to 5 members per account on Pro (2 on Free) |
 | AI | Not described on the pages we checked | AI chat, voice entry, receipt scanning, insights |
 | Offline | Not stated on the pages we checked | Android app works offline and syncs later; the web version needs a connection |
 | Languages | Not checked | 9 interface languages |

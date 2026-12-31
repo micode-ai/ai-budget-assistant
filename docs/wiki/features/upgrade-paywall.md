@@ -89,6 +89,10 @@ words. There is no plan switch in the app: the user cancels the current plan fir
 **Signed out, `/subscription` asks to sign in** instead of showing the store defaults as a Free plan.
 `plansAfterSignIn` and `useOAuthConsentResume` bring the visitor back to it; a consent request wins.
 
+**The free plan has two members per account, the owner included ([ABA-1125](https://github.com/micode-ai/ai-budget-assistant/issues/1168)).** `MEMBER_LIMITS` lives in
+`usage-tracking.service.ts` (and a copy in the app's `subscriptionStore.ts`): 2 / 5 / unlimited, by the
+plan of the account's owner. See [invite-by-search](invite-by-search.md) for where it is enforced.
+
 ## Known gaps
 
 - A purchase started from the phone is not measurable: `plans_*` and `paywall` report `started` on native, and

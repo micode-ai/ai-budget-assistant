@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
 import { showAlert } from '@/utils/alert';
+import { joinErrorMessage } from '@/utils/joinError';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useAlertStore } from '@/stores/alertStore';
 import { useInvitationStore } from '@/stores/invitationStore';
@@ -254,7 +255,7 @@ export function AttentionPanel({ canEdit }: Props) {
       // `showAlert`, never `Alert.alert` — react-native-web stubs the latter
       // to a no-op, so the dialog would simply never appear on the one
       // platform this component runs on.
-      showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
+      showAlert(t('errors.error'), joinErrorMessage(e, t));
     }
   };
 

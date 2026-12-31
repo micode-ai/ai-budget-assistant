@@ -17,6 +17,7 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useAlertStore } from '@/stores/alertStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { showAlert } from '@/utils/alert';
+import { joinErrorMessage } from '@/utils/joinError';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { InvitationCard } from '@/components/alerts/InvitationCard';
 import { FormChip } from '@/components/shared/FormChip';
@@ -80,7 +81,7 @@ export default function AlertsScreen() {
       const { loadAccounts } = useAccountStore.getState();
       await loadAccounts();
     } catch (e) {
-      showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
+      showAlert(t('errors.error'), joinErrorMessage(e, t));
     }
   };
 

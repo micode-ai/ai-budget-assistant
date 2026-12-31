@@ -24,7 +24,7 @@ Sobre las fuentes: lo que decimos de YNAB procede de la web oficial de YNAB, con
 | Precio publicado | 14,99 USD al mes o 109 USD al año | Pro: 4,99 USD al mes o 29,99 USD al año |
 | Conexión bancaria | Vincula cuentas e importa transacciones automáticamente | Sin conexión bancaria en vivo; importación de extractos (CSV, PDF) y captura de notificaciones bancarias en Android |
 | Importar / exportar | Importación de archivos de transacciones bancarias | Extractos, exportaciones de Monefy, Wallet y Money Manager, mapeo de columnas con IA; exportación a CSV, Excel, PDF |
-| Presupuestos compartidos | Una suscripción se puede compartir con hasta seis personas | Cuentas compartidas: hasta 5 miembros por cuenta con Pro (1 en el plan gratuito) |
+| Presupuestos compartidos | Una suscripción se puede compartir con hasta seis personas | Cuentas compartidas: hasta 5 miembros por cuenta con Pro (2 en el plan gratuito) |
 | IA | No se describe en las páginas consultadas | Chat con IA, entrada por voz, escaneo de tickets, mapeo de extractos, análisis |
 | Sin conexión | Funciona sin internet, según su página de funciones | La app de Android funciona sin conexión y sincroniza después; la web necesita conexión |
 | Idiomas | No comprobado | 9 idiomas de interfaz |
@@ -37,7 +37,7 @@ Lo más honesto es preguntarte qué falla hoy en tu mes. Si el problema es «nun
 
 ## ¿Cómo se comparan los precios?
 
-YNAB es solo de suscripción tras 34 días gratis; su página de precios indica 14,99 USD al mes o 109 USD al año, y una prueba gratuita de 365 días para universitarios. AI Budget Assistant tiene un plan gratuito y Pro a 4,99 USD al mes o 29,99 USD al año, con 7 días de prueba. El plan gratuito limita la IA a 50 consultas al mes y el uso compartido a un miembro.
+YNAB es solo de suscripción tras 34 días gratis; su página de precios indica 14,99 USD al mes o 109 USD al año, y una prueba gratuita de 365 días para universitarios. AI Budget Assistant tiene un plan gratuito y Pro a 4,99 USD al mes o 29,99 USD al año, con 7 días de prueba. El plan gratuito limita la IA a 50 consultas al mes y el uso compartido a dos miembros.
 
 El precio no es calidad. En YNAB pagas por un método maduro y la vinculación bancaria automática. Nuestro precio menor da registro con IA y cuentas compartidas, sin conexión bancaria en vivo. Compara lo que de verdad usarías. Para entender qué significa «gratis» en una app de presupuesto, mira la [guía de apps gratis para controlar gastos](/blog/es/app-gratis-control-de-gastos/).
 

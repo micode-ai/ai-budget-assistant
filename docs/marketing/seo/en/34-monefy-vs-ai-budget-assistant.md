@@ -18,13 +18,13 @@ Monefy and AI Budget Assistant are both expense trackers, but they are built for
 |---|---|---|
 | Platforms | Android and iOS apps | Android app and a web app (installable to the home screen); no native iOS app |
 | Price | Free core app, optional paid Premium | Free plan; Pro $4.99/month or $29.99/year, 7-day trial |
-| Free tier limits | Premium adds unlimited accounts | 3 accounts, 1 member, 50 AI requests per month |
+| Free tier limits | Premium adds unlimited accounts | 3 accounts, 2 members, 50 AI requests per month |
 | AI | Not a focus; the app stresses simplicity and speed | AI chat, voice input, receipt scanning with line items |
 | Data location | On your device or in your own Google Drive / Dropbox | Synced to the app's server; optional end-to-end encryption |
 | Bank connection | No automatic bank connections | No live bank link; you import statements (CSV/PDF) |
 | Import | Manual statement import | Polish banks, Revolut, Wise, plus Monefy, Wallet and Money Manager exports |
 | Reports and export | Backup file | CSV, PDF and Excel reports, free on every plan |
-| Shared budgets | Sync of your own data across your devices | Shared accounts with Owner, Editor and Viewer roles (members need Pro) |
+| Shared budgets | Sync of your own data across your devices | Shared accounts with Owner, Editor and Viewer roles (two people free, more with Pro) |
 | Offline | Data stored locally | Mobile app writes locally first and syncs later; web app needs internet |
 | Currencies | 150+ | Multi-currency with display-currency conversion |
 | Languages | 25+ | 9 (English, Polish, German, Spanish, French, Russian, Ukrainian, Belarusian, Dutch) |
@@ -47,7 +47,7 @@ Both start free. Monefy's core app is free, with an optional Premium upgrade tha
 
 ## Which is better for a shared family budget?
 
-AI Budget Assistant. It has shared accounts where each member is an Owner, Editor or Viewer, so a partner can add expenses and a child can only look. Adding more members needs Pro, which allows up to 5 per account. Monefy's sync via Google Drive or Dropbox keeps your own data on your own devices; it is not a multi-person budget.
+AI Budget Assistant. It has shared accounts where each member is an Owner, Editor or Viewer, so a partner can add expenses and a child can only look. Two people per account are free, and more need Pro, which allows up to 5 per account. Monefy's sync via Google Drive or Dropbox keeps your own data on your own devices; it is not a multi-person budget.
 
 ## Can I take my Monefy data with me?
 

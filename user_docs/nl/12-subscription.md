@@ -14,7 +14,7 @@ Alle functies zijn beschikbaar in elk abonnement. Abonnementen verschillen allee
 |---|---|---|---|
 | **AI-verzoeken per maand** | 50 | 300 | Onbeperkt |
 | **Accounts** | 3 | Tot 5 | Onbeperkt |
-| **Leden per account** | 1 | Tot 5 | Onbeperkt |
+| **Leden per account** | 2 | Tot 5 | Onbeperkt |
 | **Alle functies** | Ja | Ja | Ja |
 
 Alle gebruikers hebben toegang tot: uitgavenregistratie, AI-chat, Spraakinvoer, Bonnen scannen, Uitgavenverhalen, Fat Finder, AI-inzichten, voorspellende analyse, anomaliedetectie, PDF-/Excel-rapporten, de maandelijkse digest in de app, versleutelde back-ups en alle valuta's. Automatische e-mailsamenvattingen zijn betaald: de maandelijkse digest per e-mail vereist Pro, het wekelijkse rapport Business.
@@ -24,7 +24,7 @@ Alle gebruikers hebben toegang tot: uitgavenregistratie, AI-chat, Spraakinvoer, 
 Je startabonnement bevat:
 - **50 AI-verzoeken per maand**
 - **3 persoonlijke accounts**
-- **1 lid** (jij)
+- **2 leden per account** — jij en nog één persoon
 - **Basisfuncties** — uitgaven bijhouden, AI-chat, spraakinvoer, bonnen scannen (geavanceerde AI-functies vereisen Pro)
 
 ## Pro-abonnement

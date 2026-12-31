@@ -391,7 +391,7 @@ Below: one table, then an honest section per app on who it suits and where it lo
 
 | App | Platforms | Price | Bank connection | Shared budget | Receipts, voice, AI |
 |---|---|---|---|---|---|
-| **AI Budget Assistant** | Android, web (on iPhone via Safari and Add to Home Screen); no native iOS app | Free plan; Pro $4.99/month or $29.99/year, 7-day trial | None; CSV/PDF statement import, plus bank-notification capture on Android | Yes, Owner/Editor/Viewer roles; more than 1 member needs Pro | Receipt scan with line items, voice entry, AI chat |
+| **AI Budget Assistant** | Android, web (on iPhone via Safari and Add to Home Screen); no native iOS app | Free plan; Pro $4.99/month or $29.99/year, 7-day trial | None; CSV/PDF statement import, plus bank-notification capture on Android | Yes, Owner/Editor/Viewer roles; more than 2 members need Pro | Receipt scan with line items, voice entry, AI chat |
 | **YNAB** | iOS, Android, web | 34-day trial, then $14.99/month or $109/year | Yes, automatic | One subscription shared with up to six people | AI not described on the pages we checked |
 | **Wallet by BudgetBakers** | Web, iOS, Android | Free to start; paid Premium with a trial | Yes, automatic | Positioned for family finances too | Categories learn from synced bank transactions |
 | **Monefy** | Android, iOS | Free core; optional Premium | No | No, only syncs your own devices | No AI, built for simplicity |
@@ -467,7 +467,7 @@ Start at [ai-budget.pl](https://ai-budget.pl) (no card) or on [Google Play](http
 
 **What is the best free budgeting app?**
 
-The best free app is the one whose free tier covers your needs. Monefy has a free core for manual logging. AI Budget Assistant has a free plan with 3 accounts and 50 AI requests a month, including voice entry and receipt scanning, while extra shared-account members need Pro. YNAB is paid after a 34-day trial.
+The best free app is the one whose free tier covers your needs. Monefy has a free core for manual logging. AI Budget Assistant has a free plan with 3 accounts and 50 AI requests a month, including voice entry and receipt scanning, and a shared account for two people. YNAB is paid after a 34-day trial.
 
 **Which budgeting app connects to my bank?**
 
@@ -2342,13 +2342,13 @@ Monefy and AI Budget Assistant are both expense trackers, but they are built for
 |---|---|---|
 | Platforms | Android and iOS apps | Android app and a web app (installable to the home screen); no native iOS app |
 | Price | Free core app, optional paid Premium | Free plan; Pro $4.99/month or $29.99/year, 7-day trial |
-| Free tier limits | Premium adds unlimited accounts | 3 accounts, 1 member, 50 AI requests per month |
+| Free tier limits | Premium adds unlimited accounts | 3 accounts, 2 members, 50 AI requests per month |
 | AI | Not a focus; the app stresses simplicity and speed | AI chat, voice input, receipt scanning with line items |
 | Data location | On your device or in your own Google Drive / Dropbox | Synced to the app's server; optional end-to-end encryption |
 | Bank connection | No automatic bank connections | No live bank link; you import statements (CSV/PDF) |
 | Import | Manual statement import | Polish banks, Revolut, Wise, plus Monefy, Wallet and Money Manager exports |
 | Reports and export | Backup file | CSV, PDF and Excel reports, free on every plan |
-| Shared budgets | Sync of your own data across your devices | Shared accounts with Owner, Editor and Viewer roles (members need Pro) |
+| Shared budgets | Sync of your own data across your devices | Shared accounts with Owner, Editor and Viewer roles (two people free, more with Pro) |
 | Offline | Data stored locally | Mobile app writes locally first and syncs later; web app needs internet |
 | Currencies | 150+ | Multi-currency with display-currency conversion |
 | Languages | 25+ | 9 (English, Polish, German, Spanish, French, Russian, Ukrainian, Belarusian, Dutch) |
@@ -2371,7 +2371,7 @@ Both start free. Monefy's core app is free, with an optional Premium upgrade tha
 
 ## Which is better for a shared family budget?
 
-AI Budget Assistant. It has shared accounts where each member is an Owner, Editor or Viewer, so a partner can add expenses and a child can only look. Adding more members needs Pro, which allows up to 5 per account. Monefy's sync via Google Drive or Dropbox keeps your own data on your own devices; it is not a multi-person budget.
+AI Budget Assistant. It has shared accounts where each member is an Owner, Editor or Viewer, so a partner can add expenses and a child can only look. Two people per account are free, and more need Pro, which allows up to 5 per account. Monefy's sync via Google Drive or Dropbox keeps your own data on your own devices; it is not a multi-person budget.
 
 ## Can I take my Monefy data with me?
 
@@ -2441,7 +2441,7 @@ What we say about Money Manager comes from Realbyte's website and its App Store 
 | Listed price | $2.49 per month or $19.99 per year on the US App Store | Pro: $4.99 per month or $29.99 per year (USD) |
 | Receipts | Saves photos of receipts with transactions | Scans receipts and reads the line items |
 | Import / export | Excel/CSV export and backup, per its site | Bank statements, other apps, AI column mapping; export to CSV, Excel, PDF; account backup |
-| Shared budgets | Not described on the pages we checked | Shared accounts: up to 5 members per account on Pro (1 on Free) |
+| Shared budgets | Not described on the pages we checked | Shared accounts: up to 5 members per account on Pro (2 on Free) |
 | AI | Not described on the pages we checked | AI chat, voice entry, receipt scanning, insights |
 | Offline | Not stated on the pages we checked | Android app works offline and syncs later; the web version needs a connection |
 | Languages | Not checked | 9 interface languages |
@@ -2908,7 +2908,7 @@ This is exactly what shared family accounts in AI Budget Assistant are built for
 
 Because the logging is fast, it actually gets done. You can add an expense by speaking it, snapping a photo of the receipt, or just typing it in plain language to the assistant. There's also a shared AI chat where you can @mention your partner to flag a transaction or ask a question, and you can ask the assistant things like "how much have we spent together this month?" or "how close are we to the vacation goal?" and get an answer that spans both people's transactions. No manual adding-up, no exporting to a spreadsheet.
 
-AI Budget Assistant is free to start, works right in the browser at [ai-budget.pl](https://ai-budget.pl) with no card required, and is also on [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) for Android. Inviting your partner to a shared account is part of the paid plans: Pro allows up to five people per account, Business has no limit.
+AI Budget Assistant is free to start, works right in the browser at [ai-budget.pl](https://ai-budget.pl) with no card required, and is also on [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) for Android. A shared account for two is free. Pro allows up to five people per account, Business has no limit.
 
 ## Run a Calm Monthly Money Conversation
 
@@ -2936,7 +2936,7 @@ Most money fights come from a lack of transparency and a sense of unfairness, no
 
 **What's the best app for couples to share a budget?**
 
-Look for one with genuine shared accounts, where both people log from their own phones and see the same live numbers, plus role controls so you can set the right access level. AI Budget Assistant does this and adds a shared AI chat you can ask "how much have we spent together this month?" It's free to start in the browser or on Android, with no card required. Inviting a second person to a shared account needs Pro or Business.
+Look for one with genuine shared accounts, where both people log from their own phones and see the same live numbers, plus role controls so you can set the right access level. AI Budget Assistant does this and adds a shared AI chat you can ask "how much have we spent together this month?" It's free to start in the browser or on Android, with no card required. A shared account for two is in the free plan; from the third person you need Pro or Business.
 
 **How should we split expenses if one of us earns more?**
 
@@ -3267,7 +3267,7 @@ Wallet by BudgetBakers and AI Budget Assistant solve the same problem in differe
 | Price | Free to start; paid Premium with a free trial | Free plan; Pro $4.99/month or $29.99/year, 7-day trial |
 | Bank connection | Automatic bank connection | No live bank link; you import statements (CSV/PDF) |
 | AI | Learns categories from synced bank transactions | AI chat, voice input, receipt scanning with line items |
-| Shared / family | Positions itself for personal and family finances | Shared accounts with Owner, Editor and Viewer roles (members need Pro) |
+| Shared / family | Positions itself for personal and family finances | Shared accounts with Owner, Editor and Viewer roles (two people free, more with Pro) |
 | Import | Bank sync | Polish banks, Revolut, Wise, plus Monefy, Wallet and Money Manager exports |
 | Reports and export | Data export is a paid Wallet feature | CSV, PDF and Excel reports, free on every plan |
 | Languages | 50 | 9 (English, Polish, German, Spanish, French, Russian, Ukrainian, Belarusian, Dutch) |
@@ -3291,7 +3291,7 @@ Both start free. Wallet offers a paid Premium plan with a free trial; its price 
 
 ## Which is better for sharing a budget with family?
 
-Both target households. AI Budget Assistant offers shared accounts with Owner, Editor and Viewer roles, so a partner can add spending while a child can only view. More than one member needs Pro, which allows up to 5 per account. Check Wallet's own plan page for how it handles sharing before you commit.
+Both target households. AI Budget Assistant offers shared accounts with Owner, Editor and Viewer roles, so a partner can add spending while a child can only view. More than two members need Pro, which allows up to 5 per account. Check Wallet's own plan page for how it handles sharing before you commit.
 
 ## Which app supports my language?
 
@@ -3492,7 +3492,7 @@ A note on sources: what we say about YNAB comes from YNAB's own website, checked
 | Listed price | $14.99 per month or $109 per year (USD) | Pro: $4.99 per month or $29.99 per year (USD) |
 | Bank connection | Links your accounts to import transactions automatically | No live bank link; statement import (CSV, PDF) and Android bank-notification capture |
 | Import / export | File-based import of bank transaction files | Bank statements, Monefy, Wallet and Money Manager exports, AI column mapping; export to CSV, Excel, PDF |
-| Shared budgets | One subscription can be shared with up to six people | Shared accounts: up to 5 members per account on Pro (1 member on Free) |
+| Shared budgets | One subscription can be shared with up to six people | Shared accounts: up to 5 members per account on Pro (2 members on Free) |
 | AI | Not described on the pages we checked | AI chat, voice entry, receipt scanning, statement mapping, insights |
 | Offline | Works without an internet connection, according to its features page | Android app works offline and syncs later; the web version needs a connection |
 | Languages | Not checked | 9 interface languages |
@@ -3505,7 +3505,7 @@ The honest way to decide is to ask what goes wrong in your month today. If the p
 
 ## How do the prices compare?
 
-YNAB is subscription-only after a 34-day free trial; its pricing page lists $14.99 a month or $109 a year in USD, and a free 365-day trial for college students. AI Budget Assistant has a free plan and a Pro plan at $4.99 a month or $29.99 a year, with a 7-day trial. The free plan limits AI to 50 requests a month and sharing to one member.
+YNAB is subscription-only after a 34-day free trial; its pricing page lists $14.99 a month or $109 a year in USD, and a free 365-day trial for college students. AI Budget Assistant has a free plan and a Pro plan at $4.99 a month or $29.99 a year, with a 7-day trial. The free plan limits AI to 50 requests a month and sharing to two members.
 
 Price is not quality. YNAB's price buys a mature method and automatic bank linking. Our lower price buys AI capture and shared accounts, without a live bank connection. Compare what you would actually use. For a deeper look at what "free" really means in a budgeting app, see [our guide to free budgeting apps](/blog/en/free-budgeting-app/).
 
@@ -3565,12 +3565,11 @@ URL: https://ai-budget.pl/help/en/getting-started/
 2. Enter your **Full Name** (at least 2 characters)
 3. Enter your **Email** address
 4. Create a **Password** (minimum 8 characters, must include an uppercase letter A-Z, a lowercase letter a-z, and a number 0-9)
-5. Confirm your password
-6. Select your preferred **Currency**. The app suggests the one used where you are; all 15 supported currencies are listed
-7. Select your preferred **Language** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) or Português (Brasil))
-8. Tap **Create Account**
-9. Check your email for a **6-digit verification code**
-10. Enter the code in the app and tap **Verify**
+5. Select your preferred **Currency**. The app suggests the one used where you are; all 15 supported currencies are listed
+6. Select your preferred **Language** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) or Português (Brasil))
+7. Tap **Create Account**
+8. Check your email for a **6-digit verification code**
+9. Enter the code in the app and tap **Verify**
 
 > **Faster: Continue with Google.** On the Sign Up screen, tap **Continue with Google** and choose your Google account — your account is created instantly (no email verification code needed) and you're signed straight in. Your currency is set to the one used where you are. You can change your currency and name later in Settings.
 
@@ -3842,6 +3841,8 @@ In your first seven days, the home screen shows a short card called **Your first
 
 Each line ticks itself when you really have that data in the app — nothing to check off by hand. A line that has ticked stays ticked. Tap a line that is still open to go straight to its screen. The card disappears once everything is done (with a short "all set" line), after the seven days, or when you tap **Hide** (✕). It is not shown to viewers of a shared account, and while it is on screen the "For you" suggestion waits.
 
+Under the steps there is a line for inviting someone you keep a budget with. If you have no shared account yet, it helps you create one first. It is optional and goes away once you send an invitation.
+
 ## FAQ
 
 - **Q: Why does the Dashboard show $0 for everything?**
@@ -3983,7 +3984,7 @@ Tags help you organize expenses with custom labels:
 
 Link expenses to projects for grouped tracking:
 - Select an existing project (e.g., **Vacation**)
-- Tap **+** to create a new project
+- Tap **Create Project** to make a new one without leaving the expense: it is chosen at once
 - View project spending totals in the Projects section
 - Change or remove the project later — open the expense, tap **Edit**, then pick a different project or tap **Clear**
 - Add many past expenses at once: select them in the transaction list and choose **Set project**, or open the project and tap **Add expenses** to pick from expenses that are in no project
@@ -4079,7 +4080,7 @@ Tap any expense to view its full details:
 
 ### Editing an expense
 
-Tap **Edit** to open the form. **Concerns** shows in one place whom or what the cost is for: a child, a pet, a car or a project. Tap a name to choose it; for a pet or a car the kind of cost opens below. Under **Add** you will find what this expense does not have yet: location, consumption, repeat, documents. Nothing is stored until you tap **Save**, and **Cancel** undoes your changes. Documents are the exception: a file is uploaded as soon as you pick it. The pet, car and consumption need an internet connection; if they could not be saved, the app tells you and the form stays open.
+Tap **Edit** to open the form. **Concerns** shows in one place whom or what the cost is for: a child, a pet, a car or a project. Tap a name to choose it; for a pet or a car the kind of cost opens below. Under **Add** you will find what this expense does not have yet: tags, location, consumption, repeat, documents. Nothing is stored until you tap **Save**, and **Cancel** undoes your changes. Documents are the exception: a file is uploaded as soon as you pick it. The pet, car and consumption need an internet connection; if they could not be saved, the app tells you and the form stays open.
 
 ## Income Details
 
@@ -6034,7 +6035,7 @@ Plans differ in usage limits and in access to advanced AI features:
 |---|---|---|---|
 | **AI requests per month** | 50 | 300 | Unlimited |
 | **Accounts** | 3 | Up to 5 | Unlimited |
-| **Members per account** | 1 | Up to 5 | Unlimited |
+| **Members per account** | 2 | Up to 5 | Unlimited |
 | **Core features** (tracking, AI Chat, voice, receipts) | Yes | Yes | Yes |
 | **Advanced AI** (Spending Story, Fat Finder, AI Insights) | — | Yes | Yes |
 
@@ -6045,7 +6046,7 @@ All users (including Free) have: expense tracking, AI Chat, Voice Input, Receipt
 Your starting plan includes:
 - **50 AI requests per month**
 - **3 personal accounts**
-- **1 member** (you)
+- **2 members per account** — you and one more person
 - **Core features** — expense tracking, AI Chat, voice input, receipt scanning (advanced AI features require Pro)
 
 ## Pro Plan
@@ -6103,8 +6104,10 @@ Tap **View Details** on the subscription screen to see a detailed breakdown of y
 
 1. Go to **Settings** > **Manage Plan**
 2. View your current plan and status
-3. Tap **Upgrade** to switch to Pro or Business
+3. **In a browser:** Tap **Upgrade** to switch to Pro or Business
 4. View available plans and pricing
+
+**In the phone app:** You can change or cancel your plan on our website, app.ai-budget.pl. Sign in there with the same account and open Settings, then Manage Plan.
 
 ### Subscription Statuses
 
@@ -6120,13 +6123,13 @@ Tap **View Details** on the subscription screen to see a detailed breakdown of y
 ## FAQ
 
 - **Q: What happens when I run out of AI requests?**
-  **A:** When you hit your monthly limit in AI Chat, an upgrade screen appears right in the chat, showing the Pro plans and a 7-day free trial. You can start the trial or upgrade for more requests, or simply wait until your limit resets at the start of next month.
+  **A:** When you hit your monthly limit in AI Chat, an upgrade screen appears right in the chat, showing the Pro plans and a 7-day free trial. You can start the trial or upgrade for more requests, or simply wait until your limit resets at the start of next month. The upgrade screen in the phone app has no prices or payment; those are on the website.
 
 - **Q: Can I downgrade from Pro to Free?**
   **A:** Yes, you can cancel your subscription at any time. You'll retain Pro features until the end of your billing period.
 
 - **Q: Is there a yearly plan option?**
-  **A:** Pricing options are shown in the Manage Plan screen within the app.
+  **A:** Pricing options are shown in the Manage Plan screen within the app. The upgrade screen in the phone app has no prices or payment; those are on the website.
 
 ---
 
@@ -8319,6 +8322,7 @@ The app also reconciles captured notifications with expenses added through other
 
 - **Same currency:** if you later record the same payment manually or via a bot, the app automatically keeps the richer record and removes the notification stub. No action needed.
 - **Receipt scan:** if you scan the receipt for a payment the app already captured from a bank notification (same amount, within a day), you get a merge suggestion in your alerts feed — even when the bank and the receipt name the shop differently ("ZABKA Z5712" vs "Żabka"). Tap it to merge: the receipt's items and photo move onto the kept record.
+- **Notification after the receipt:** if the bank notification arrives after you saved the purchase, and the shop, amount and currency are the same (within a day), the app folds the notification into your record by itself. A second real purchase of the same amount stays. If the shop is named differently, you get a merge suggestion instead.
 - **Different currency:** occasionally the same purchase appears in two currencies — for example, a card charged in euros while the bank notification shows the amount in złoty. The app cannot merge these automatically (the amounts differ), so it shows a suggestion in your alerts feed. Tap the alert to open the merge screen, choose which record to keep, and confirm. You can also merge directly from the import preview screen if you see a "May already exist in another currency" flag on a row.
 
 ### Reviewing captures

@@ -10,6 +10,7 @@ import { PrismaService } from '../../database/prisma.service';
 import { MailService } from '../mail/mail.service';
 import { NotificationsService } from '../notifications/notifications.service';
 import { accountInvitationTitle, accountInvitationBody } from '../notifications/notification-i18n';
+import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 import { AccountsService } from './accounts.service';
 import { CreateInvitationDto } from './dto';
 import { PrismaClient, Account, AccountMember, AccountInvitation } from '@prisma/client';
@@ -25,6 +26,7 @@ export class AccountInvitationsService {
     private readonly accountsService: AccountsService,
     private readonly mailService: MailService,
     private readonly notificationsService: NotificationsService,
+    private readonly usageTracking: UsageTrackingService,
   ) {}
 
   async createInvitation(accountId: string, userId: string, dto: CreateInvitationDto) {
@@ -215,7 +217,7 @@ export class AccountInvitationsService {
       throw new BadRequestException('This invitation has expired');
     }
 
-    await this.assertJoinable(invitation.accountId);
+    const ownerId = await this.assertJoinable(invitation.accountId);
 
     // Check if already a member
     const existingMember = await this.prisma.accountMember.findUnique({
@@ -226,7 +228,9 @@ export class AccountInvitationsService {
       throw new ConflictException('You are already a member of this account');
     }
 
+    const memberLimit = await this.usageTracking.getMemberLimit(ownerId);
     return this.prisma.$transaction(async (tx: PrismaClient) => {
+      await this.assertMemberSlot(tx, invitation.accountId, memberLimit);
       const member = await tx.accountMember.create({
         data: {
           accountId: invitation.accountId,
@@ -290,7 +294,7 @@ export class AccountInvitationsService {
       });
     }
 
-    await this.assertJoinable(invitation.accountId);
+    const ownerId = await this.assertJoinable(invitation.accountId);
 
     // action === 'accept' — same membership-creation logic as acceptInvitation()
     const existingMember = await this.prisma.accountMember.findUnique({
@@ -300,7 +304,9 @@ export class AccountInvitationsService {
       throw new ConflictException('You are already a member of this account');
     }
 
+    const memberLimit = await this.usageTracking.getMemberLimit(ownerId);
     return this.prisma.$transaction(async (tx: PrismaClient) => {
+      await this.assertMemberSlot(tx, invitation.accountId, memberLimit);
       const member = await tx.accountMember.create({
         data: {
           accountId: invitation.accountId,
@@ -336,16 +342,34 @@ export class AccountInvitationsService {
   }
 
   /** An archived or deleted account takes no new members; the invitation stays usable after an unarchive or restore. */
-  private async assertJoinable(accountId: string) {
+  private async assertJoinable(accountId: string): Promise<string> {
     const account = await this.prisma.account.findUnique({
       where: { id: accountId },
-      select: { archivedAt: true, deletedAt: true },
+      select: { archivedAt: true, deletedAt: true, ownerId: true },
     });
-    if (account?.deletedAt) {
+    if (!account) {
+      throw new NotFoundException('Account not found');
+    }
+    if (account.deletedAt) {
       throw new BadRequestException('This account was deleted');
     }
-    if (account?.archivedAt) {
+    if (account.archivedAt) {
       throw new BadRequestException('This account is archived');
+    }
+    return account.ownerId;
+  }
+
+  /**
+   * The member limit is enforced here, not only when an invitation is created: an owner can send any
+   * number of invitations while one place is free. The row lock makes two people accepting at once
+   * take turns, so the second one sees the first.
+   */
+  private async assertMemberSlot(tx: PrismaClient, accountId: string, limit: number) {
+    if (!Number.isFinite(limit)) return;
+    await tx.$queryRaw`SELECT id FROM accounts WHERE id = ${accountId} FOR UPDATE`;
+    const members = await tx.accountMember.count({ where: { accountId } });
+    if (members >= limit) {
+      throw new ForbiddenException({ message: 'This account has no free place for a new member', code: 'MEMBER_LIMIT' });
     }
   }
 }

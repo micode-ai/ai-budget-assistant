@@ -24,7 +24,7 @@ A note on sources: what we say about YNAB comes from YNAB's own website, checked
 | Listed price | $14.99 per month or $109 per year (USD) | Pro: $4.99 per month or $29.99 per year (USD) |
 | Bank connection | Links your accounts to import transactions automatically | No live bank link; statement import (CSV, PDF) and Android bank-notification capture |
 | Import / export | File-based import of bank transaction files | Bank statements, Monefy, Wallet and Money Manager exports, AI column mapping; export to CSV, Excel, PDF |
-| Shared budgets | One subscription can be shared with up to six people | Shared accounts: up to 5 members per account on Pro (1 member on Free) |
+| Shared budgets | One subscription can be shared with up to six people | Shared accounts: up to 5 members per account on Pro (2 members on Free) |
 | AI | Not described on the pages we checked | AI chat, voice entry, receipt scanning, statement mapping, insights |
 | Offline | Works without an internet connection, according to its features page | Android app works offline and syncs later; the web version needs a connection |
 | Languages | Not checked | 9 interface languages |
@@ -37,7 +37,7 @@ The honest way to decide is to ask what goes wrong in your month today. If the p
 
 ## How do the prices compare?
 
-YNAB is subscription-only after a 34-day free trial; its pricing page lists $14.99 a month or $109 a year in USD, and a free 365-day trial for college students. AI Budget Assistant has a free plan and a Pro plan at $4.99 a month or $29.99 a year, with a 7-day trial. The free plan limits AI to 50 requests a month and sharing to one member.
+YNAB is subscription-only after a 34-day free trial; its pricing page lists $14.99 a month or $109 a year in USD, and a free 365-day trial for college students. AI Budget Assistant has a free plan and a Pro plan at $4.99 a month or $29.99 a year, with a 7-day trial. The free plan limits AI to 50 requests a month and sharing to two members.
 
 Price is not quality. YNAB's price buys a mature method and automatic bank linking. Our lower price buys AI capture and shared accounts, without a live bank connection. Compare what you would actually use. For a deeper look at what "free" really means in a budgeting app, see [our guide to free budgeting apps](/blog/en/free-budgeting-app/).
 

@@ -20,7 +20,7 @@ Wallet by BudgetBakers and AI Budget Assistant solve the same problem in differe
 | Price | Free to start; paid Premium with a free trial | Free plan; Pro $4.99/month or $29.99/year, 7-day trial |
 | Bank connection | Automatic bank connection | No live bank link; you import statements (CSV/PDF) |
 | AI | Learns categories from synced bank transactions | AI chat, voice input, receipt scanning with line items |
-| Shared / family | Positions itself for personal and family finances | Shared accounts with Owner, Editor and Viewer roles (members need Pro) |
+| Shared / family | Positions itself for personal and family finances | Shared accounts with Owner, Editor and Viewer roles (two people free, more with Pro) |
 | Import | Bank sync | Polish banks, Revolut, Wise, plus Monefy, Wallet and Money Manager exports |
 | Reports and export | Data export is a paid Wallet feature | CSV, PDF and Excel reports, free on every plan |
 | Languages | 50 | 9 (English, Polish, German, Spanish, French, Russian, Ukrainian, Belarusian, Dutch) |
@@ -44,7 +44,7 @@ Both start free. Wallet offers a paid Premium plan with a free trial; its price 
 
 ## Which is better for sharing a budget with family?
 
-Both target households. AI Budget Assistant offers shared accounts with Owner, Editor and Viewer roles, so a partner can add spending while a child can only view. More than one member needs Pro, which allows up to 5 per account. Check Wallet's own plan page for how it handles sharing before you commit.
+Both target households. AI Budget Assistant offers shared accounts with Owner, Editor and Viewer roles, so a partner can add spending while a child can only view. More than two members need Pro, which allows up to 5 per account. Check Wallet's own plan page for how it handles sharing before you commit.
 
 ## Which app supports my language?
 

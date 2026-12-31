@@ -14,6 +14,8 @@ export interface FirstWeekProgress {
   allSetShown: boolean;
   /** YYYY-MM-DD local day the card stopped showing. */
   endedOn: string | null;
+  /** An account invitation was sent from this device. */
+  partnerInvited?: boolean;
 }
 
 export const EMPTY_FIRST_WEEK_PROGRESS: FirstWeekProgress = {
@@ -37,6 +39,7 @@ export function resolveFirstWeekProgress(read: (key: string) => string | undefin
       dismissed: o.dismissed === true,
       allSetShown: o.allSetShown === true,
       endedOn: isDay(o.endedOn) ? o.endedOn : null,
+      ...(o.partnerInvited === true ? { partnerInvited: true } : {}),
     };
   } catch {
     return EMPTY_FIRST_WEEK_PROGRESS;
@@ -68,6 +71,7 @@ interface FirstWeekStoreState {
   markAllSetShown: (today: string) => void;
   /** Sets `endedOn` only the first time. */
   markEnded: (today: string) => void;
+  markPartnerInvited: () => void;
   /** Called on sign-out. Nothing here leaves the device. */
   reset: () => void;
 }
@@ -97,6 +101,10 @@ export const useFirstWeekStore = create<FirstWeekStoreState>((set, get) => {
       const cur = get().progress;
       if (cur.endedOn) return;
       commit({ ...cur, endedOn: today });
+    },
+    markPartnerInvited: () => {
+      const cur = get().progress;
+      if (!cur.partnerInvited) commit({ ...cur, partnerInvited: true });
     },
     reset: () => {
       goalLoadsClaimed.clear();

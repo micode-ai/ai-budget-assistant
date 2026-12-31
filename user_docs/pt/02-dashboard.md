@@ -177,6 +177,8 @@ Nos seus primeiros sete dias, o ecrã principal mostra um cartão curto, **A sua
 
 Cada linha fica assinalada sozinha quando esses dados existem mesmo na app — não há nada para assinalar à mão. Uma linha assinalada continua assinalada. Toque numa linha ainda aberta para ir diretamente ao respetivo ecrã. O cartão desaparece quando tudo está feito (com uma breve linha «tudo pronto»), passados os sete dias ou quando toca em **Ocultar** (✕). Não é mostrado a quem apenas consulta uma conta partilhada e, enquanto está visível, a sugestão «Para si» espera.
 
+Por baixo dos passos há uma linha para convidar a pessoa com quem gere o orçamento. Se ainda não tem uma conta partilhada, primeiro ajuda a criá-la. É opcional e desaparece quando envia um convite.
+
 ## Perguntas frequentes
 
 - **P: Porque é que o Painel mostra $0 em tudo?**

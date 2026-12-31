@@ -5,6 +5,7 @@ import type { TFunction } from 'i18next';
 import { useAccountStore } from '@/stores/accountStore';
 import { extractTripInviteCode } from '@/utils/deepLink';
 import { showAlert } from '@/utils/alert';
+import { joinErrorMessage } from '@/utils/joinError';
 
 /**
  * Owns the trip-invite universal link (https://ai-budget.pl/trip-invite/<code>)
@@ -60,7 +61,7 @@ export function useTripInviteDeepLink(coldStartGateReady: boolean, t: TFunction)
         router.replace('/(tabs)');
       })
       .catch((e) => {
-        showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
+        showAlert(t('errors.error'), joinErrorMessage(e, t));
       });
     setPendingInviteCode(null);
   }, [coldStartGateReady, pendingInviteCode, t]);

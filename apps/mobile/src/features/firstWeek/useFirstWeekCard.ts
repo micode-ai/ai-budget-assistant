@@ -23,7 +23,8 @@ import {
   keepAllSetHold,
   type AllSetHold,
 } from './firstWeekReadiness';
-import { FIRST_WEEK_STEPS, type FirstWeekStepId } from './firstWeekSteps';
+import { FIRST_WEEK_STEPS, type FirstWeekOpenId } from './firstWeekSteps';
+import { partnerInviteRoute, showPartnerInvite } from './partnerInvite';
 import { openFirstWeekStep } from './openFirstWeekStep';
 import { isDemoAccountId } from '../demo/demoAccount';
 
@@ -34,8 +35,10 @@ const HIDDEN: FirstWeekCardState = { kind: 'hidden' };
 
 export interface FirstWeekCard {
   state: FirstWeekCardState;
+  /** Draw the "invite your partner" line under the steps. */
+  partner: boolean;
   /** Opens the step's create screen through `via` (router push on phone, dialog action on desktop). */
-  open: (id: FirstWeekStepId, via: (route: string) => void) => void;
+  open: (id: FirstWeekOpenId, via: (route: string) => void) => void;
   dismiss: () => void;
 }
 
@@ -182,7 +185,16 @@ export function useFirstWeekCard({ enabled }: { enabled: boolean }): FirstWeekCa
       });
   }, [cardShown, accountId, goalsLoading, goalsLoadedFor, visibleIds]);
 
-  const open = useCallback((id: FirstWeekStepId, via: (route: string) => void) => {
+  const accounts = useAccountStore((s) => s.accounts);
+  const partner = state.kind === 'steps' && showPartnerInvite(accounts, progress.partnerInvited === true);
+
+  const open = useCallback((id: FirstWeekOpenId, via: (route: string) => void) => {
+    if (id === 'partner') {
+      const s = useAccountStore.getState();
+      useFeatureVisitStore.getState().markVisited(['invite-members']);
+      via(partnerInviteRoute(s.accounts, s.currentAccountId));
+      return;
+    }
     const step = FIRST_WEEK_STEPS.find((s) => s.id === id);
     if (!step) return;
     openFirstWeekStep(step, {
@@ -196,5 +208,5 @@ export function useFirstWeekCard({ enabled }: { enabled: boolean }): FirstWeekCa
     useFirstWeekStore.getState().dismiss(toDateInputValue(new Date()));
   }, []);
 
-  return useMemo(() => ({ state, open, dismiss }), [state, open, dismiss]);
+  return useMemo(() => ({ state, partner, open, dismiss }), [state, partner, open, dismiss]);
 }

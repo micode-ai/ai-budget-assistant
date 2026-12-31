@@ -439,7 +439,7 @@ A solução é uma visão única, que os dois atualizam do próprio celular, em 
 
 Como lançar é rápido, o lançamento de fato acontece. Dá para registrar um gasto falando, fotografando o recibo ou escrevendo uma frase para o assistente; as formas mais rápidas estão no guia de [controle de gastos](/blog/br/controle-de-gastos/). Há também uma conversa compartilhada com a IA em que você pode @mencionar o parceiro para comentar uma transação ou fazer uma pergunta, e perguntar ao assistente "quanto gastamos juntos este mês?" ou "quanto falta para a meta da viagem?". A resposta soma as transações dos dois, sem conta de cabeça e sem exportar nada para planilha.
 
-O AI Budget Assistant é gratuito para começar, funciona direto no navegador em [ai-budget.pl](https://ai-budget.pl), sem cartão de crédito, e está no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Convidar o parceiro para uma conta compartilhada faz parte dos planos pagos: o Pro permite até cinco membros por conta, e o Business, quantos vocês precisarem.
+O AI Budget Assistant é gratuito para começar, funciona direto no navegador em [ai-budget.pl](https://ai-budget.pl), sem cartão de crédito, e está no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Uma conta compartilhada para dois é grátis. O Pro permite até cinco membros por conta, e o Business, quantos vocês precisarem.
 
 ## Uma conversa mensal sobre dinheiro, sem tensão
 
@@ -467,7 +467,7 @@ A maioria das brigas vem da falta de transparência e da sensação de injustiç
 
 **Qual é o melhor app para o casal controlar as finanças juntos?**
 
-Procure um com conta compartilhada de verdade, em que os dois lançam do próprio celular e veem os mesmos números ao vivo, com controle de papéis para definir o nível de acesso. O AI Budget Assistant faz isso e acrescenta uma conversa compartilhada com a IA, em que vocês podem perguntar "quanto gastamos juntos este mês?". Dá para começar grátis no navegador ou no Android, sem cartão; convidar membros para a conta faz parte dos planos Pro e Business.
+Procure um com conta compartilhada de verdade, em que os dois lançam do próprio celular e veem os mesmos números ao vivo, com controle de papéis para definir o nível de acesso. O AI Budget Assistant faz isso e acrescenta uma conversa compartilhada com a IA, em que vocês podem perguntar "quanto gastamos juntos este mês?". Dá para começar grátis no navegador ou no Android, sem cartão; a conta compartilhada para dois está no plano grátis, e a partir da terceira pessoa é preciso Pro ou Business.
 
 **Como dividir as despesas se um ganha mais que o outro?**
 
@@ -677,12 +677,11 @@ URL: https://ai-budget.pl/help/br/getting-started/
 2. Digite seu **Nome completo** (pelo menos 2 caracteres)
 3. Digite seu endereço de **E-mail**
 4. Crie uma **Senha** (mínimo de 8 caracteres, com pelo menos uma letra maiúscula A-Z, uma letra minúscula a-z e um número 0-9)
-5. Confirme sua senha
-6. Selecione a **Moeda** de sua preferência. O app sugere a do lugar onde você está; a lista mostra as 15 moedas aceitas
-7. Selecione o **Idioma** de sua preferência (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
-8. Toque em **Criar conta**
-9. Confira seu e-mail: você vai receber um **código de verificação de 6 dígitos**
-10. Digite o código no app e toque em **Verificar**
+5. Selecione a **Moeda** de sua preferência. O app sugere a do lugar onde você está; a lista mostra as 15 moedas aceitas
+6. Selecione o **Idioma** de sua preferência (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
+7. Toque em **Criar conta**
+8. Confira seu e-mail: você vai receber um **código de verificação de 6 dígitos**
+9. Digite o código no app e toque em **Verificar**
 
 > **Mais rápido: Continuar com o Google.** Na tela de cadastro, toque em **Continuar com o Google** e escolha sua conta Google — sua conta é criada na hora (sem código de verificação por e-mail) e você já entra direto. A moeda será a do lugar onde você está. Você pode mudar a moeda e o nome depois em Configurações.
 
@@ -954,6 +953,8 @@ Nos seus primeiros sete dias, a tela inicial mostra um card curto, **Sua primeir
 
 Cada linha se marca sozinha quando esses dados realmente existem no app — não há nada para marcar à mão. Uma linha marcada continua marcada. Toque em uma linha ainda aberta para ir direto à tela dela. O card some quando tudo está feito (com uma breve linha de «tudo pronto»), depois dos sete dias ou quando você toca em **Ocultar** (✕). Ele não aparece para quem só visualiza uma conta compartilhada e, enquanto está na tela, a sugestão «Para você» espera.
 
+Abaixo dos passos há uma linha para convidar a pessoa com quem você cuida do orçamento. Se você ainda não tem uma conta compartilhada, primeiro ela ajuda a criá-la. É opcional e some quando você envia um convite.
+
 ## Perguntas frequentes
 
 - **P: Por que o Painel mostra $0 em tudo?**
@@ -1095,7 +1096,7 @@ As tags ajudam você a organizar as despesas com rótulos personalizados:
 
 Vincule despesas a projetos para acompanhá-las em conjunto:
 - Selecione um projeto existente (por exemplo, **Férias**)
-- Toque em **+** para criar um novo projeto
+- Toque em **Criar projeto** para criar um novo sem sair da despesa: ele já fica escolhido
 - Veja os totais gastos por projeto na seção Projetos
 - Troque ou remova o projeto depois — abra a despesa, toque em **Editar** e escolha outro projeto ou toque em **Limpar**
 - Adicione várias despesas antigas de uma vez: selecione-as na lista de transações e escolha **Definir projeto**, ou abra o projeto e toque em **Adicionar despesas** para escolher entre as despesas sem projeto
@@ -1191,7 +1192,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 
 ### Editar uma despesa
 
-Toque em **Editar** para abrir o formulário. **Refere-se a** mostra em um só lugar para quem ou para o que é a despesa: um filho, um pet, um carro ou um projeto. Toque em um nome para escolhê-lo; para um pet ou um carro, o tipo de despesa abre logo abaixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é salvo até você tocar em **Salvar**, e **Cancelar** desfaz as alterações. Os documentos são a exceção: o arquivo é enviado assim que você o escolhe. O pet, o carro e o consumo precisam de internet; se não foi possível salvá-los, o app avisa e o formulário continua aberto.
+Toque em **Editar** para abrir o formulário. **Refere-se a** mostra em um só lugar para quem ou para o que é a despesa: um filho, um pet, um carro ou um projeto. Toque em um nome para escolhê-lo; para um pet ou um carro, o tipo de despesa abre logo abaixo. Em **Adicionar** está o que a despesa ainda não tem: tags, localização, consumo, repetição, documentos. Nada é salvo até você tocar em **Salvar**, e **Cancelar** desfaz as alterações. Os documentos são a exceção: o arquivo é enviado assim que você o escolhe. O pet, o carro e o consumo precisam de internet; se não foi possível salvá-los, o app avisa e o formulário continua aberto.
 
 ## Detalhes da receita
 
@@ -3147,7 +3148,7 @@ Os planos diferem nos limites de uso e no acesso aos recursos avançados de IA:
 |---|---|---|---|
 | **Solicitações de IA por mês** | 50 | 300 | Ilimitadas |
 | **Contas** | 3 | Até 5 | Ilimitadas |
-| **Membros por conta** | 1 | Até 5 | Ilimitados |
+| **Membros por conta** | 2 | Até 5 | Ilimitados |
 | **Recursos essenciais** (registro, Chat de IA, voz, recibos) | Sim | Sim | Sim |
 | **IA avançada** (História dos gastos, Auditoria de despesas, Insights de IA) | — | Sim | Sim |
 
@@ -3158,7 +3159,7 @@ Todos os usuários (inclusive os do plano Free) têm: controle de despesas, Chat
 Seu plano inicial inclui:
 - **50 solicitações de IA por mês**
 - **3 contas pessoais**
-- **1 membro** (você)
+- **2 membros por conta** — você e mais uma pessoa
 - **Recursos essenciais** — controle de despesas, Chat de IA, entrada por voz, leitura de recibos (os recursos avançados de IA exigem o Pro)
 
 ## Plano Pro
@@ -3216,8 +3217,10 @@ Toque em **Ver detalhes** na tela da assinatura para ver um detalhamento do seu 
 
 1. Vá em **Configurações** > **Gerenciar plano**
 2. Veja seu plano atual e o status dele
-3. Toque em **Fazer upgrade** para mudar para o Pro ou o Business
+3. **No navegador:** Toque em **Fazer upgrade** para mudar para o Pro ou o Business
 4. Veja os planos disponíveis e os preços
+
+**No app do celular:** Você pode mudar ou cancelar seu plano no nosso site, app.ai-budget.pl. Entre com a mesma conta e abra Configurações e depois Gerenciar plano.
 
 ### Status da assinatura
 
@@ -3233,13 +3236,13 @@ Toque em **Ver detalhes** na tela da assinatura para ver um detalhamento do seu 
 ## Perguntas frequentes
 
 - **P: O que acontece quando minhas solicitações de IA acabam?**
-  **R:** Quando você atinge o limite mensal no Chat de IA, uma tela de upgrade aparece no próprio chat, mostrando os planos Pro e um período de teste grátis de 7 dias. Você pode iniciar o teste ou fazer upgrade para ter mais solicitações, ou simplesmente esperar o limite ser zerado no início do mês seguinte.
+  **R:** Quando você atinge o limite mensal no Chat de IA, uma tela de upgrade aparece no próprio chat, mostrando os planos Pro e um período de teste grátis de 7 dias. Você pode iniciar o teste ou fazer upgrade para ter mais solicitações, ou simplesmente esperar o limite ser zerado no início do mês seguinte. No app do celular, a tela de upgrade não mostra preços nem pagamento; eles ficam no site.
 
 - **P: Posso voltar do Pro para o Free?**
   **R:** Sim, você pode cancelar sua assinatura a qualquer momento. Os recursos do Pro continuam disponíveis até o fim do período de cobrança.
 
 - **P: Existe opção de plano anual?**
-  **R:** As opções de preço aparecem na tela Gerenciar plano, dentro do app.
+  **R:** As opções de preço aparecem na tela Gerenciar plano, dentro do app. No app do celular, a tela de upgrade não mostra preços nem pagamento; eles ficam no site.
 
 ---
 
@@ -5432,6 +5435,7 @@ O app também concilia as notificações capturadas com despesas adicionadas por
 
 - **Mesma moeda:** se depois você registrar o mesmo pagamento manualmente ou por um bot, o app mantém automaticamente o registro mais completo e remove o registro provisório da notificação. Você não precisa fazer nada.
 - **Recibo escaneado:** se você escanear o recibo de um pagamento que o app já capturou de uma notificação do banco (mesmo valor, dentro de um dia), recebe uma sugestão de mesclagem no feed de alertas — mesmo quando o banco e o recibo chamam a loja por nomes diferentes (“ZABKA Z5712” vs “Żabka”). Toque para mesclar: os itens e a foto do recibo passam para o registro que fica.
+- **Notificação depois do recibo:** se a notificação do banco chegar depois que você salvou a compra, e a loja, o valor e a moeda forem iguais (dentro de um dia), o app a mescla sozinho ao seu registro. Uma segunda compra real do mesmo valor continua lá. Se a loja tiver outro nome, você recebe uma sugestão de mesclagem.
 - **Moeda diferente:** às vezes a mesma compra aparece em duas moedas — por exemplo, um cartão cobrado em euros enquanto a notificação do banco mostra o valor em zlótis. O app não consegue mesclar esses registros automaticamente (os valores são diferentes), então mostra uma sugestão no feed de alertas. Toque no alerta para abrir a tela de mesclagem, escolha qual registro manter e confirme. Você também pode mesclar direto na tela de prévia da importação, se vir o aviso “Pode já existir em outra moeda” em uma linha.
 
 ### Revisando as capturas

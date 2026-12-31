@@ -20,7 +20,7 @@ Wallet by BudgetBakers y AI Budget Assistant resuelven el mismo problema de form
 | Precio | Empieza gratis; Premium de pago con prueba gratuita | Plan gratuito; Pro 4,99 USD/mes o 29,99 USD/año, 7 días de prueba |
 | Conexión bancaria | Conexión bancaria automática | Sin enlace bancario en vivo; importas extractos (CSV/PDF) |
 | IA | Aprende categorías de las transacciones bancarias sincronizadas | Chat con IA, entrada por voz, escaneo de tickets con líneas de detalle |
-| Compartido / familia | Se presenta para finanzas personales y familiares | Cuentas compartidas con roles Propietario, Editor y Lector (los miembros requieren Pro) |
+| Compartido / familia | Se presenta para finanzas personales y familiares | Cuentas compartidas con roles Propietario, Editor y Lector (dos personas gratis, más con Pro) |
 | Importación | Sincronización bancaria | Bancos polacos, Revolut, Wise y exportaciones de Monefy, Wallet y Money Manager |
 | Informes y exportación | La exportación de datos es una función de pago de Wallet | Informes CSV, PDF y Excel, gratis en todos los planes |
 | Idiomas | 50 | 9 (inglés, polaco, alemán, español, francés, ruso, ucraniano, bielorruso, neerlandés) |
@@ -44,7 +44,7 @@ Las dos empiezan gratis. Wallet ofrece un plan Premium de pago con prueba gratui
 
 ## ¿Cuál es mejor para compartir presupuesto con la familia?
 
-Las dos apuntan a los hogares. AI Budget Assistant ofrece cuentas compartidas con roles Propietario, Editor y Lector: tu pareja puede añadir gastos y un hijo solo verlos. Más de un miembro requiere Pro, que permite hasta 5 por cuenta. Revisa la página de planes de Wallet para saber cómo gestiona el compartir antes de decidirte.
+Las dos apuntan a los hogares. AI Budget Assistant ofrece cuentas compartidas con roles Propietario, Editor y Lector: tu pareja puede añadir gastos y un hijo solo verlos. Más de dos miembros requiere Pro, que permite hasta 5 por cuenta. Revisa la página de planes de Wallet para saber cómo gestiona el compartir antes de decidirte.
 
 ## ¿Qué app admite mi idioma?
 

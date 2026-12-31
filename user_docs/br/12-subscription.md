@@ -14,7 +14,7 @@ Os planos diferem nos limites de uso e no acesso aos recursos avançados de IA:
 |---|---|---|---|
 | **Solicitações de IA por mês** | 50 | 300 | Ilimitadas |
 | **Contas** | 3 | Até 5 | Ilimitadas |
-| **Membros por conta** | 1 | Até 5 | Ilimitados |
+| **Membros por conta** | 2 | Até 5 | Ilimitados |
 | **Recursos essenciais** (registro, Chat de IA, voz, recibos) | Sim | Sim | Sim |
 | **IA avançada** (História dos gastos, Auditoria de despesas, Insights de IA) | — | Sim | Sim |
 
@@ -25,7 +25,7 @@ Todos os usuários (inclusive os do plano Free) têm: controle de despesas, Chat
 Seu plano inicial inclui:
 - **50 solicitações de IA por mês**
 - **3 contas pessoais**
-- **1 membro** (você)
+- **2 membros por conta** — você e mais uma pessoa
 - **Recursos essenciais** — controle de despesas, Chat de IA, entrada por voz, leitura de recibos (os recursos avançados de IA exigem o Pro)
 
 ## Plano Pro

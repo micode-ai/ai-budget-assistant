@@ -177,6 +177,8 @@ In den ersten sieben Tagen zeigt die Startseite eine kurze Karte **Deine erste W
 
 Jede Zeile hakt sich selbst ab, sobald diese Daten wirklich in der App liegen – du musst nichts von Hand abhaken. Eine abgehakte Zeile bleibt abgehakt. Tippe auf eine offene Zeile, um direkt zum passenden Bildschirm zu gelangen. Die Karte verschwindet, wenn alles erledigt ist (mit einer kurzen Zeile „alles erledigt“), nach den sieben Tagen oder wenn du auf **Ausblenden** (✕) tippst. Betrachtern eines gemeinsamen Kontos wird sie nicht angezeigt, und solange sie sichtbar ist, pausiert der Vorschlag „Für dich“.
 
+Unter den Schritten steht eine Zeile, um jemanden einzuladen, mit dem du das Budget führst. Hast du noch kein gemeinsames Konto, legst du es dabei zuerst an. Sie ist freiwillig und verschwindet, sobald du eine Einladung gesendet hast.
+
 ## FAQ
 
 - **F: Warum zeigt die Ubersicht uberall 0 $ an?**

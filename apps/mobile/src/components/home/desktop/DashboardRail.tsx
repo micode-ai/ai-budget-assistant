@@ -16,7 +16,7 @@ import { RailQuickLinks } from './RailQuickLinks';
 import type { HomeWidgetContext } from '@/components/home/HomeWidgetContext';
 import type { RailQuickLink } from '@/features/dashboard/railQuickLinks';
 import type { FirstWeekCardState } from '@/features/firstWeek/firstWeekCard';
-import type { FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
+import type { FirstWeekOpenId } from '@/features/firstWeek/firstWeekSteps';
 import type { WidgetKey } from '@/stores/widgetVisibilityStore';
 
 /** Fixed rail COLUMN width (`docs/design/2026-09-05-dashboard-web.md`'s
@@ -54,8 +54,10 @@ interface DashboardRailProps {
    * component holds no opinion about what "done" means.
    */
   firstWeek: FirstWeekCardState;
+  /** Draw the card's "invite your partner" line. */
+  firstWeekPartner: boolean;
   /** Opens a step through `onOpenRoute`'s table (dialog or navigate). */
-  onOpenFirstWeekStep: (id: FirstWeekStepId) => void;
+  onOpenFirstWeekStep: (id: FirstWeekOpenId) => void;
   /** Persists the ✕. */
   onDismissFirstWeek: () => void;
   /**
@@ -130,6 +132,7 @@ export function DashboardRail({
   widgetOrder,
   secondRailVisible,
   firstWeek,
+  firstWeekPartner,
   onOpenFirstWeekStep,
   onDismissFirstWeek,
   quickLinks,
@@ -176,7 +179,12 @@ export function DashboardRail({
           the quick actions" has to mean below them in the same column; a
           card that drifted into the second rail at >= 1680px would be beside
           them, not below. */}
-      <FirstWeekCard state={firstWeek} onOpenStep={onOpenFirstWeekStep} onDismiss={onDismissFirstWeek} />
+      <FirstWeekCard
+        state={firstWeek}
+        partner={firstWeekPartner}
+        onOpenStep={onOpenFirstWeekStep}
+        onDismiss={onDismissFirstWeek}
+      />
       {/* The non-capture quick actions — see `RailQuickLinks` and the pure
           `railQuickLinks.ts` behind it.
 

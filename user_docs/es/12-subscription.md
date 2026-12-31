@@ -14,7 +14,7 @@ Los planes difieren en los límites de uso y en el acceso a funciones avanzadas 
 |---|---|---|---|
 | **Solicitudes IA por mes** | 50 | 300 | Ilimitadas |
 | **Cuentas** | 3 | Hasta 5 | Ilimitadas |
-| **Miembros por cuenta** | 1 | Hasta 5 | Ilimitados |
+| **Miembros por cuenta** | 2 | Hasta 5 | Ilimitados |
 | **Funciones principales** (seguimiento, Chat IA, voz, recibos) | Si | Si | Si |
 | **IA avanzada** (Historia de gastos, Fat Finder, Informacion de IA) | — | Si | Si |
 
@@ -25,7 +25,7 @@ Los planes difieren en los límites de uso y en el acceso a funciones avanzadas 
 Tu plan inicial incluye:
 - **50 solicitudes IA por mes** — usa Chat IA, Entrada de voz, Escaneo de recibos
 - **3 cuentas**
-- **1 miembro** (tu)
+- **2 miembros por cuenta** — tú y otra persona
 - **Funciones principales** — seguimiento de gastos, Chat IA, entrada de voz, escaneo de recibos (las funciones avanzadas de IA requieren Pro)
 
 ## Plan Pro

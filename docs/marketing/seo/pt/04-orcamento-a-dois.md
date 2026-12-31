@@ -66,7 +66,7 @@ A solução é uma única visão partilhada, que os dois atualizam a partir do p
 
 Como registar é rápido, o registo acontece mesmo. Pode adicionar uma despesa a falar, com uma fotografia do talão ([digitalizar talões](/blog/pt/digitalizar-taloes/) tem um guia próprio) ou escrevendo ao assistente em linguagem corrente. Há também um chat de IA partilhado onde podem mencionar o outro com @ para comentar um movimento, e perguntar ao assistente coisas como «quanto gastámos juntos este mês?» ou «quanto falta para o objetivo das férias?», com uma resposta que junta as transações dos dois. Para compras maiores, a votação de compras em família permite propor uma despesa e decidir em conjunto antes de pagar. Sem somas à mão e sem exportar nada para uma folha de cálculo.
 
-O AI Budget Assistant é gratuito para começar, funciona diretamente no browser em [ai-budget.pl](https://ai-budget.pl), sem cartão, e está também no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Convidar o parceiro para uma conta partilhada faz parte dos planos pagos: o Pro permite até cinco pessoas por conta e o Business não tem limite.
+O AI Budget Assistant é gratuito para começar, funciona diretamente no browser em [ai-budget.pl](https://ai-budget.pl), sem cartão, e está também no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Uma conta partilhada para dois é gratuita. O Pro permite até cinco pessoas por conta e o Business não tem limite.
 
 ## Uma conversa mensal sobre dinheiro, sem tensão
 
@@ -94,7 +94,7 @@ A maioria das discussões nasce da falta de transparência e da sensação de in
 
 **Qual é a melhor aplicação para fazer um orçamento a dois?**
 
-Procurem uma com contas verdadeiramente partilhadas, em que os dois registam a partir do próprio telemóvel e veem os mesmos números atualizados, e com controlo de funções para definir o nível de acesso de cada um. O AI Budget Assistant faz isto e junta um chat de IA partilhado a que podem perguntar «quanto gastámos juntos este mês?». É gratuito para começar no browser ou no Android, sem cartão. Para convidar outra pessoa para uma conta partilhada é preciso o Pro ou o Business.
+Procurem uma com contas verdadeiramente partilhadas, em que os dois registam a partir do próprio telemóvel e veem os mesmos números atualizados, e com controlo de funções para definir o nível de acesso de cada um. O AI Budget Assistant faz isto e junta um chat de IA partilhado a que podem perguntar «quanto gastámos juntos este mês?». É gratuito para começar no browser ou no Android, sem cartão. A conta partilhada para dois está incluída no plano gratuito; a partir da terceira pessoa é preciso o Pro ou o Business.
 
 **Como dividir as despesas se um ganha mais do que o outro?**
 

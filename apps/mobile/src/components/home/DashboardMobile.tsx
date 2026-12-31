@@ -181,6 +181,7 @@ export function DashboardMobile() {
         <FirstWeekCard
           layout="card"
           state={firstWeek.state}
+          partner={firstWeek.partner}
           onOpenStep={(id) => firstWeek.open(id, (route) => router.push(route as never))}
           onDismiss={firstWeek.dismiss}
         />

@@ -79,7 +79,7 @@ AI Budget Assistant ma wspólne konta rodzinne stworzone dokładnie do tego. Obo
 
 Role pozwalają dopasować dostęp. Oboje rodzice mogą być edytorami, którzy dodają i zmieniają transakcje, a starsze dziecko może dostać dostęp obserwatora, by widzieć budżet i się uczyć, bez możliwości jego zmiany. Możecie też ustawić cele oszczędnościowe widoczne dla całej rodziny, od funduszu na wakacje po cel samego dziecka, i razem oglądać rosnący postęp. A ponieważ wydatek dodaje się głosem, zdjęciem paragonu albo zwykłym zdaniem do asystenta, zapisywanie jest na tyle szybkie, że oboje rodzice faktycznie to robią.
 
-AI Budget Assistant jest darmowy na start (w darmowym planie na koncie jest jedna osoba, więc wspólne konto dla obojga rodziców wymaga planu Pro, do 5 członków na konto), działa w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, oraz na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Jeśli chcecie, żeby oboje rodzice widzieli ten sam obraz, możecie być na nim w kilka minut. Po więcej o ustawianiu wspólnego budżetu we dwoje zajrzyjcie do poradnika o [wspólnym budżecie dla par](/blog/pl/wspolny-budzet-dla-par/).
+AI Budget Assistant jest darmowy na start (w darmowym planie na koncie mogą być dwie osoby, czyli oboje rodzice; plan Pro pozwala na 5 członków na konto), działa w przeglądarce na [ai-budget.pl](https://ai-budget.pl) bez podawania karty, oraz na [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) na Androida. Jeśli chcecie, żeby oboje rodzice widzieli ten sam obraz, możecie być na nim w kilka minut. Po więcej o ustawianiu wspólnego budżetu we dwoje zajrzyjcie do poradnika o [wspólnym budżecie dla par](/blog/pl/wspolny-budzet-dla-par/).
 
 ---
 
@@ -95,7 +95,7 @@ Zacznij od dochodu netto i kosztów stałych (mieszkanie zwykle zajmuje najwięk
 
 **Jak oboje rodzice mogą śledzić jeden budżet?**
 
-Potrzebujecie wspólnego konta, do którego każde z was loguje się z własnego telefonu i widzi te same żywe liczby. AI Budget Assistant ma wspólne konta rodzinne z rolami (wymagają planu Pro), więc oboje rodzice mogą dodawać transakcje, a starsze dziecko może dostać podgląd. Gdy jedno coś kupi, drugie widzi to natychmiast, bez ręcznego uzgadniania.
+Potrzebujecie wspólnego konta, do którego każde z was loguje się z własnego telefonu i widzi te same żywe liczby. AI Budget Assistant ma wspólne konta rodzinne z rolami (dla dwóch osób za darmo, dla większej liczby w planie Pro), więc oboje rodzice mogą dodawać transakcje, a starsze dziecko może dostać podgląd. Gdy jedno coś kupi, drugie widzi to natychmiast, bez ręcznego uzgadniania.
 
 **Ile odkładać na wydatki dzieci?**
 

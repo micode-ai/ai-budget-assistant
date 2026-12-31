@@ -1792,13 +1792,13 @@ Monefy en AI Budget Assistant zijn allebei apps om uitgaven bij te houden, maar 
 |---|---|---|
 | Platforms | Apps voor Android en iOS | Android-app en webapp (te installeren op het startscherm); geen native iOS-app |
 | Prijs | Gratis basis, optioneel betaald Premium | Gratis abonnement; Pro $4,99/maand of $29,99/jaar, 7 dagen proberen |
-| Beperkingen gratis versie | Premium voegt onbeperkt aantal rekeningen toe | 3 rekeningen, 1 lid, 50 AI-verzoeken per maand |
+| Beperkingen gratis versie | Premium voegt onbeperkt aantal rekeningen toe | 3 rekeningen, 2 leden, 50 AI-verzoeken per maand |
 | AI | Geen speerpunt; de app kiest voor eenvoud en snelheid | AI-chat, spraakinvoer, bonnetjes scannen met artikelregels |
 | Waar je data staat | Op je apparaat of in je eigen Google Drive / Dropbox | Gesynchroniseerd met de server van de app; optionele end-to-end-encryptie |
 | Bankkoppeling | Geen automatische bankkoppelingen | Geen live bankkoppeling; je importeert afschriften (CSV/PDF) |
 | Import | Handmatig afschriften importeren | Poolse banken, Revolut, Wise en exports van Monefy, Wallet en Money Manager |
 | Rapporten en export | Back-upbestand | CSV-, PDF- en Excel-rapporten, gratis in elk abonnement |
-| Gedeeld budget | Synchronisatie van je eigen gegevens tussen je eigen apparaten | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (leden vereisen Pro) |
+| Gedeeld budget | Synchronisatie van je eigen gegevens tussen je eigen apparaten | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (gratis voor twee, meer met Pro) |
 | Offline | Gegevens lokaal opgeslagen | De mobiele app schrijft eerst lokaal en synchroniseert later; de webapp heeft internet nodig |
 | Valuta | 150+ | Meerdere valuta met omrekening naar je weergavevaluta |
 | Talen | 25+ | 9 (Engels, Pools, Duits, Spaans, Frans, Russisch, Oekraïens, Wit-Russisch, Nederlands) |
@@ -1821,7 +1821,7 @@ Beide beginnen gratis. De basis van Monefy is gratis, met een optioneel Premium 
 
 ## Welke is beter voor een gedeeld huishoudbudget?
 
-AI Budget Assistant. Het heeft gedeelde rekeningen waarin elk lid Eigenaar, Bewerker of Kijker is: je partner kan uitgaven toevoegen en een kind alleen meekijken. Meer leden vereisen Pro, dat tot 5 leden per rekening toestaat. De synchronisatie van Monefy via Google Drive of Dropbox houdt je eigen gegevens op je eigen apparaten; het is geen budget dat meerdere mensen delen.
+AI Budget Assistant. Het heeft gedeelde rekeningen waarin elk lid Eigenaar, Bewerker of Kijker is: je partner kan uitgaven toevoegen en een kind alleen meekijken. Twee personen per rekening is gratis, meer vereist Pro, dat tot 5 leden per rekening toestaat. De synchronisatie van Monefy via Google Drive of Dropbox houdt je eigen gegevens op je eigen apparaten; het is geen budget dat meerdere mensen delen.
 
 ## Kan ik mijn Monefy-gegevens meenemen?
 
@@ -1891,7 +1891,7 @@ Wat we over Money Manager zeggen komt van de website van Realbyte en de App Stor
 | Vermelde prijs | 2,49 USD per maand of 19,99 USD per jaar in de Amerikaanse App Store | Pro: 4,99 USD per maand of 29,99 USD per jaar |
 | Bonnen | Bewaart foto's van bonnen bij transacties | Scant bonnen en leest de regels uit |
 | Import / export | Excel-/CSV-export en back-up, volgens de website | Afschriften, andere apps, kolomherkenning met AI; export naar CSV, Excel, PDF; rekeningback-up |
-| Gedeeld budget | Niet beschreven op de bekeken pagina's | Gedeelde rekeningen: tot 5 leden per rekening met Pro (1 in het gratis abonnement) |
+| Gedeeld budget | Niet beschreven op de bekeken pagina's | Gedeelde rekeningen: tot 5 leden per rekening met Pro (2 in het gratis abonnement) |
 | AI | Niet beschreven op de bekeken pagina's | AI-chat, spraakinvoer, bonnen scannen, analyses |
 | Offline | Niet vermeld op de bekeken pagina's | De Android-app werkt offline en synchroniseert later; de webversie heeft een verbinding nodig |
 | Talen | Niet gecontroleerd | 9 interfacetalen |
@@ -2477,7 +2477,7 @@ Daar zijn de gedeelde gezinsaccounts in AI Budget Assistant precies voor gebouwd
 
 Omdat invoeren snel gaat, gebeurt het ook echt. Je voegt een uitgave toe door hem uit te spreken, een foto van het bonnetje te maken, of gewoon in gewone taal aan de assistent te typen. Er is ook een gedeelde AI-chat waar je je partner kunt @noemen om een transactie te markeren of een vraag te stellen, en je kunt de assistent dingen vragen als "hoeveel hebben we deze maand samen uitgegeven?" of "hoe dicht zijn we bij het vakantiedoel?" en een antwoord krijgen dat over de transacties van jullie allebei loopt. Geen handmatig optellen, geen export naar een spreadsheet.
 
-AI Budget Assistant is gratis te starten, werkt direct in de browser op [ai-budget.pl](https://ai-budget.pl) zonder creditcard, en staat ook op [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) voor Android. Je partner uitnodigen voor een gedeeld account hoort bij de betaalde abonnementen: met Pro kunnen er maximaal vijf mensen op een account, Business heeft geen limiet.
+AI Budget Assistant is gratis te starten, werkt direct in de browser op [ai-budget.pl](https://ai-budget.pl) zonder creditcard, en staat ook op [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) voor Android. Een gedeeld account voor twee is gratis. Met Pro kunnen er maximaal vijf mensen op een account, Business heeft geen limiet.
 
 ## Houd een rustig maandelijks geldgesprek
 
@@ -2505,7 +2505,7 @@ De meeste geldruzies komen uit een gebrek aan openheid en een gevoel van oneerli
 
 **Wat is de beste app voor stellen om samen te budgetteren?**
 
-Zoek er een met echte gedeelde accounts, waarbij beiden vanaf de eigen telefoon invoeren en dezelfde live cijfers zien, plus rolinstellingen zodat je het juiste toegangsniveau kunt kiezen. AI Budget Assistant doet dit en voegt er een gedeelde AI-chat aan toe waaraan je kunt vragen "hoeveel hebben we deze maand samen uitgegeven?" Het is gratis te starten in de browser of op Android, zonder creditcard. Om een tweede persoon voor een gedeeld account uit te nodigen heb je Pro of Business nodig.
+Zoek er een met echte gedeelde accounts, waarbij beiden vanaf de eigen telefoon invoeren en dezelfde live cijfers zien, plus rolinstellingen zodat je het juiste toegangsniveau kunt kiezen. AI Budget Assistant doet dit en voegt er een gedeelde AI-chat aan toe waaraan je kunt vragen "hoeveel hebben we deze maand samen uitgegeven?" Het is gratis te starten in de browser of op Android, zonder creditcard. Een gedeeld account voor twee zit in het gratis abonnement; vanaf de derde persoon heb je Pro of Business nodig.
 
 **Hoe verdelen we de kosten als een van ons meer verdient?**
 
@@ -3163,7 +3163,7 @@ Wallet by BudgetBakers en AI Budget Assistant lossen hetzelfde probleem op versc
 | Prijs | Gratis starten; betaald Premium met proefperiode | Gratis abonnement; Pro $4,99/maand of $29,99/jaar, 7 dagen proberen |
 | Bankkoppeling | Automatische bankkoppeling | Geen live bankkoppeling; je importeert afschriften (CSV/PDF) |
 | AI | Leert categorieën uit gesynchroniseerde banktransacties | AI-chat, spraakinvoer, bonnetjes scannen met artikelregels |
-| Gedeeld / gezin | Positioneert zich voor persoonlijke en gezinsfinanciën | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (leden vereisen Pro) |
+| Gedeeld / gezin | Positioneert zich voor persoonlijke en gezinsfinanciën | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (gratis voor twee, meer met Pro) |
 | Import | Banksynchronisatie | Poolse banken, Revolut, Wise en exports van Monefy, Wallet en Money Manager |
 | Rapporten en export | Data-export is een betaalde functie van Wallet | CSV-, PDF- en Excel-rapporten, gratis in elk abonnement |
 | Talen | 50 | 9 (Engels, Pools, Duits, Spaans, Frans, Russisch, Oekraïens, Wit-Russisch, Nederlands) |
@@ -3187,7 +3187,7 @@ Beide beginnen gratis. Wallet biedt een betaald Premium-abonnement met proefperi
 
 ## Welke is beter om een budget met het gezin te delen?
 
-Beide richten zich op huishoudens. AI Budget Assistant biedt gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker: je partner kan uitgaven toevoegen en een kind alleen meekijken. Meer dan één lid vereist Pro, dat tot 5 leden per rekening toestaat. Bekijk de abonnementspagina van Wallet om te zien hoe delen daar werkt voordat je kiest.
+Beide richten zich op huishoudens. AI Budget Assistant biedt gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker: je partner kan uitgaven toevoegen en een kind alleen meekijken. Meer dan twee leden vereist Pro, dat tot 5 leden per rekening toestaat. Bekijk de abonnementspagina van Wallet om te zien hoe delen daar werkt voordat je kiest.
 
 ## Welke app ondersteunt mijn taal?
 
@@ -3390,7 +3390,7 @@ Over de bronnen: wat we over YNAB zeggen komt van de officiële YNAB-website, be
 | Vermelde prijs | 14,99 USD per maand of 109 USD per jaar | Pro: 4,99 USD per maand of 29,99 USD per jaar |
 | Bankkoppeling | Koppelt rekeningen en importeert transacties automatisch | Geen live bankkoppeling; import van afschriften (CSV, PDF) en vastleggen van bankmeldingen op Android |
 | Import / export | Bestandsimport van banktransacties | Afschriften, exports van Monefy, Wallet en Money Manager, kolomherkenning met AI; export naar CSV, Excel, PDF |
-| Gedeeld budget | Eén abonnement is te delen met maximaal zes mensen | Gedeelde rekeningen: tot 5 leden per rekening met Pro (1 in het gratis abonnement) |
+| Gedeeld budget | Eén abonnement is te delen met maximaal zes mensen | Gedeelde rekeningen: tot 5 leden per rekening met Pro (2 in het gratis abonnement) |
 | AI | Niet beschreven op de bekeken pagina's | AI-chat, spraakinvoer, bonnen scannen, afschriftherkenning, analyses |
 | Offline | Werkt zonder internet, volgens de functiepagina | De Android-app werkt offline en synchroniseert later; de webversie heeft een verbinding nodig |
 | Talen | Niet gecontroleerd | 9 interfacetalen |
@@ -3403,7 +3403,7 @@ Het eerlijkst is jezelf afvragen wat er nu in je maand misgaat. Is het probleem 
 
 ## Hoe verhouden de prijzen zich?
 
-YNAB is alleen een abonnement na 34 dagen gratis; de prijspagina noemt 14,99 USD per maand of 109 USD per jaar, en een gratis proef van 365 dagen voor studenten. AI Budget Assistant heeft een gratis abonnement en Pro voor 4,99 USD per maand of 29,99 USD per jaar, met 7 dagen proef. Het gratis abonnement beperkt AI tot 50 verzoeken per maand en delen tot één lid.
+YNAB is alleen een abonnement na 34 dagen gratis; de prijspagina noemt 14,99 USD per maand of 109 USD per jaar, en een gratis proef van 365 dagen voor studenten. AI Budget Assistant heeft een gratis abonnement en Pro voor 4,99 USD per maand of 29,99 USD per jaar, met 7 dagen proef. Het gratis abonnement beperkt AI tot 50 verzoeken per maand en delen tot twee leden.
 
 Prijs is geen kwaliteit. Bij YNAB betaal je voor een doorontwikkelde methode en automatische bankkoppeling. Onze lagere prijs levert AI-invoer en gedeelde rekeningen, zonder live bankverbinding. Vergelijk wat je echt zou gebruiken. Wat "gratis" bij een budgetapp betekent, lees je in de [gids over gratis huishoudboekjes](/blog/nl/gratis-huishoudboekje-app/).
 
@@ -3463,12 +3463,11 @@ URL: https://ai-budget.pl/help/nl/getting-started/
 2. Voer je **Volledige naam** in (minimaal 2 tekens)
 3. Voer je **E-mailadres** in
 4. Maak een **Wachtwoord** aan (minimaal 8 tekens, moet een hoofdletter A-Z, een kleine letter a-z en een cijfer 0-9 bevatten)
-5. Bevestig je wachtwoord
-6. Selecteer je voorkeurs **Valuta**. De app stelt de valuta voor van de plaats waar je bent; alle 15 ondersteunde valuta's staan in de lijst
-7. Selecteer je voorkeurs **Taal** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) of Português (Brasil))
-8. Tik op **Account aanmaken**
-9. Controleer je e-mail op een **6-cijferige verificatiecode**
-10. Voer de code in de app in en tik op **Verifiëren**
+5. Selecteer je voorkeurs **Valuta**. De app stelt de valuta voor van de plaats waar je bent; alle 15 ondersteunde valuta's staan in de lijst
+6. Selecteer je voorkeurs **Taal** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) of Português (Brasil))
+7. Tik op **Account aanmaken**
+8. Controleer je e-mail op een **6-cijferige verificatiecode**
+9. Voer de code in de app in en tik op **Verifiëren**
 
 > **Sneller: Doorgaan met Google.** Tik op het registratiescherm op **Doorgaan met Google** en kies je Google-account — je account wordt direct aangemaakt (geen verificatiecode per e-mail nodig) en je bent meteen ingelogd. De valuta wordt die van de plaats waar je bent. Je kunt later in Instellingen je valuta en naam wijzigen.
 
@@ -3740,6 +3739,8 @@ In je eerste zeven dagen toont het startscherm een korte kaart, **Je eerste week
 
 Elke regel vinkt zichzelf af zodra die gegevens echt in de app staan — je hoeft niets met de hand af te vinken. Een afgevinkte regel blijft afgevinkt. Tik op een nog open regel om direct naar het bijbehorende scherm te gaan. De kaart verdwijnt zodra alles klaar is (met een korte regel „alles klaar”), na de zeven dagen of als je op **Verbergen** (✕) tikt. Kijkers van een gedeelde rekening zien hem niet, en zolang hij in beeld is wacht de suggestie „Voor jou”.
 
+Onder de stappen staat een regel om iemand uit te nodigen met wie je het budget bijhoudt. Heb je nog geen gedeeld account, dan maak je dat eerst aan. De regel is optioneel en verdwijnt zodra je een uitnodiging hebt verstuurd.
+
 ## Veelgestelde vragen
 
 - **V: Waarom toont het Dashboard overal $0?**
@@ -3881,7 +3882,7 @@ Tags helpen je uitgaven te ordenen met aangepaste labels:
 
 Koppel uitgaven aan projecten om ze gegroepeerd bij te houden:
 - Selecteer een bestaand project (bijv. **Vakantie**)
-- Tik op **+** om een nieuw project te maken
+- Tik op **Project aanmaken** om een nieuw project te maken zonder de uitgave te sluiten: het is meteen gekozen
 - Bekijk projectuitgaventotalen in de sectie Projecten
 - Wijzig of verwijder het project later — open de uitgave, tik op **Bewerken** en kies een ander project of tik op **Wissen**
 - Voeg veel eerdere uitgaven in één keer toe: selecteer ze in de transactielijst en kies **Project instellen**, of open het project en tik op **Uitgaven toevoegen** om te kiezen uit uitgaven zonder project
@@ -3977,7 +3978,7 @@ Tik op een uitgave om de volledige details te bekijken:
 
 ### Een uitgave bewerken
 
-Tik op **Bewerken** om het formulier te openen. **Betreft** laat op één plek zien voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project. Tik op een naam om die te kiezen; bij een huisdier of auto opent het soort kosten eronder. Onder **Toevoegen** staat wat de uitgave nog niet heeft: locatie, verbruik, herhaling, documenten. Er wordt pas iets opgeslagen als je op **Opslaan** tikt, en **Annuleren** maakt je wijzigingen ongedaan. Documenten zijn de uitzondering: een bestand wordt meteen na het kiezen geüpload. Voor huisdier, auto en verbruik is internet nodig; als ze niet konden worden opgeslagen, meldt de app dat en blijft het formulier open.
+Tik op **Bewerken** om het formulier te openen. **Betreft** laat op één plek zien voor wie of wat de uitgave is: een kind, een huisdier, een auto of een project. Tik op een naam om die te kiezen; bij een huisdier of auto opent het soort kosten eronder. Onder **Toevoegen** staat wat de uitgave nog niet heeft: tags, locatie, verbruik, herhaling, documenten. Er wordt pas iets opgeslagen als je op **Opslaan** tikt, en **Annuleren** maakt je wijzigingen ongedaan. Documenten zijn de uitzondering: een bestand wordt meteen na het kiezen geüpload. Voor huisdier, auto en verbruik is internet nodig; als ze niet konden worden opgeslagen, meldt de app dat en blijft het formulier open.
 
 ## Inkomstendetails
 
@@ -5917,7 +5918,7 @@ Alle functies zijn beschikbaar in elk abonnement. Abonnementen verschillen allee
 |---|---|---|---|
 | **AI-verzoeken per maand** | 50 | 300 | Onbeperkt |
 | **Accounts** | 3 | Tot 5 | Onbeperkt |
-| **Leden per account** | 1 | Tot 5 | Onbeperkt |
+| **Leden per account** | 2 | Tot 5 | Onbeperkt |
 | **Alle functies** | Ja | Ja | Ja |
 
 Alle gebruikers hebben toegang tot: uitgavenregistratie, AI-chat, Spraakinvoer, Bonnen scannen, Uitgavenverhalen, Fat Finder, AI-inzichten, voorspellende analyse, anomaliedetectie, PDF-/Excel-rapporten, de maandelijkse digest in de app, versleutelde back-ups en alle valuta's. Automatische e-mailsamenvattingen zijn betaald: de maandelijkse digest per e-mail vereist Pro, het wekelijkse rapport Business.
@@ -5927,7 +5928,7 @@ Alle gebruikers hebben toegang tot: uitgavenregistratie, AI-chat, Spraakinvoer, 
 Je startabonnement bevat:
 - **50 AI-verzoeken per maand**
 - **3 persoonlijke accounts**
-- **1 lid** (jij)
+- **2 leden per account** — jij en nog één persoon
 - **Basisfuncties** — uitgaven bijhouden, AI-chat, spraakinvoer, bonnen scannen (geavanceerde AI-functies vereisen Pro)
 
 ## Pro-abonnement
@@ -5985,8 +5986,10 @@ Tik op **Details bekijken** op het abonnementsscherm om een gedetailleerd overzi
 
 1. Ga naar **Instellingen** > **Abonnement beheren**
 2. Bekijk je huidige abonnement en status
-3. Tik op **Upgraden** om over te schakelen naar Pro of Business
+3. **In een browser:** Tik op **Upgraden** om over te schakelen naar Pro of Business
 4. Bekijk de beschikbare abonnementen en prijzen
+
+**In de telefoon-app:** Je kunt je plan wijzigen of opzeggen op onze website, app.ai-budget.pl. Log daar in met hetzelfde account en open Instellingen en daarna Plan beheren.
 
 ### Abonnementsstatussen
 
@@ -6002,13 +6005,13 @@ Tik op **Details bekijken** op het abonnementsscherm om een gedetailleerd overzi
 ## Veelgestelde vragen
 
 - **V: Wat gebeurt er als ik door mijn AI-verzoeken heen ben?**
-  **A:** Je ziet een melding "AI-limiet bereikt". Je kunt wachten tot volgende maand voor een reset, of je abonnement upgraden voor meer verzoeken.
+  **A:** Je ziet een melding "AI-limiet bereikt". Je kunt wachten tot volgende maand voor een reset, of je abonnement upgraden voor meer verzoeken. In de telefoon-app toont het upgradescherm geen prijzen of betaling; die staan op de website.
 
 - **V: Kan ik downgraden van Pro naar Gratis?**
   **A:** Ja, je kunt je abonnement op elk moment annuleren. Je behoudt de Pro-functies tot het einde van je factureringsperiode.
 
 - **V: Is er een jaarabonnement?**
-  **A:** Prijsopties worden getoond op het scherm Abonnement beheren in de app.
+  **A:** Prijsopties worden getoond op het scherm Abonnement beheren in de app. In de telefoon-app toont het upgradescherm geen prijzen of betaling; die staan op de website.
 
 ---
 
@@ -8194,6 +8197,7 @@ De app stemt vastgelegde meldingen ook af met uitgaven die via andere wegen zijn
 
 - **Zelfde valuta:** als je dezelfde betaling later handmatig of via een bot registreert, behoudt de app automatisch de uitgebreidere vermelding en verwijdert de meldingsstub. Er is geen actie vereist.
 - **Bonnetjesscan:** scan je het bonnetje van een betaling die de app al uit een bankmelding heeft vastgelegd (zelfde bedrag, binnen een dag), dan verschijnt er een samenvoegsuggestie in het alertoverzicht — ook als de bank en het bonnetje de winkel anders noemen ("ZABKA Z5712" vs "Żabka"). Tik erop om samen te voegen: de artikelen en foto van het bonnetje gaan naar de bewaarde vermelding.
+- **Melding na het bonnetje:** komt de bankmelding binnen nadat je de aankoop hebt opgeslagen, en zijn winkel, bedrag en valuta gelijk (binnen een dag), dan voegt de app de melding zelf samen met je vermelding. Een tweede echte aankoop van hetzelfde bedrag blijft staan. Heet de winkel anders, dan krijg je een samenvoegsuggestie.
 - **Andere valuta:** soms verschijnt dezelfde aankoop in twee valuta's — bijvoorbeeld een kaartbetaling in euro's terwijl de bankmelding het bedrag in złoty toont. De app kan deze niet automatisch samenvoegen (de bedragen verschillen), dus toont een suggestie in het alertoverzicht. Tik op de melding om het samenvoegscherm te openen, kies welke vermelding je wilt bewaren en bevestig. Je kunt ook samenvoegen vanuit het importvoorbeeldscherm als een rij het label "Bestaat mogelijk al in een andere valuta" draagt.
 
 ### Vastleggingen controleren

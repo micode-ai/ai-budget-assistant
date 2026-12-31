@@ -24,7 +24,7 @@ Zu den Quellen: Was wir über YNAB schreiben, stammt von der offiziellen YNAB-We
 | Gelisteter Preis | 14,99 USD pro Monat oder 109 USD pro Jahr | Pro: 4,99 USD pro Monat oder 29,99 USD pro Jahr |
 | Bankanbindung | Verknüpft Konten und importiert Transaktionen automatisch | Keine Live-Bankanbindung; Import von Kontoauszügen (CSV, PDF) und Erfassung von Bank-Benachrichtigungen unter Android |
 | Import / Export | Dateibasierter Import von Banktransaktionen | Kontoauszüge, Exporte von Monefy, Wallet und Money Manager, KI-Spaltenzuordnung; Export als CSV, Excel, PDF |
-| Gemeinsame Budgets | Ein Abo lässt sich mit bis zu sechs Personen teilen | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (1 im kostenlosen Tarif) |
+| Gemeinsame Budgets | Ein Abo lässt sich mit bis zu sechs Personen teilen | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (2 im kostenlosen Tarif) |
 | KI | Auf den geprüften Seiten nicht beschrieben | KI-Chat, Spracheingabe, Kassenbon-Scan, Auszugs-Zuordnung, Auswertungen |
 | Offline | Funktioniert laut Funktionsseite ohne Internet | Android-App funktioniert offline und synchronisiert später; die Web-Version braucht eine Verbindung |
 | Sprachen | Nicht geprüft | 9 Oberflächensprachen |
@@ -37,7 +37,7 @@ Am ehrlichsten fragst du dich, was in deinem Monat heute schiefläuft. Lautet da
 
 ## Wie unterscheiden sich die Preise?
 
-YNAB gibt es nur im Abo nach 34 Tagen kostenloser Testphase; die Preisseite nennt 14,99 USD pro Monat oder 109 USD pro Jahr sowie eine kostenlose 365-Tage-Testphase für Studierende. AI Budget Assistant hat einen kostenlosen Tarif und Pro für 4,99 USD pro Monat oder 29,99 USD pro Jahr, mit 7 Tagen Testphase. Der kostenlose Tarif begrenzt die KI auf 50 Anfragen pro Monat und das Teilen auf ein Mitglied.
+YNAB gibt es nur im Abo nach 34 Tagen kostenloser Testphase; die Preisseite nennt 14,99 USD pro Monat oder 109 USD pro Jahr sowie eine kostenlose 365-Tage-Testphase für Studierende. AI Budget Assistant hat einen kostenlosen Tarif und Pro für 4,99 USD pro Monat oder 29,99 USD pro Jahr, mit 7 Tagen Testphase. Der kostenlose Tarif begrenzt die KI auf 50 Anfragen pro Monat und das Teilen auf zwei Mitglieder.
 
 Preis ist nicht Qualität. Bei YNAB bezahlst du eine ausgereifte Methode und die automatische Bankanbindung. Unser niedrigerer Preis bringt KI-Erfassung und gemeinsame Konten, aber keine Live-Bankverbindung. Vergleiche, was du wirklich nutzen würdest. Was „kostenlos" bei einer Haushaltsbuch-App bedeutet, erklärt der [Ratgeber zu kostenlosen Haushaltsbuch-Apps](/blog/de/kostenlose-haushaltsbuch-app/).
 

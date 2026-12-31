@@ -14,7 +14,7 @@ Plany roznia sie limitami uzycia oraz dostepem do zaawansowanych funkcji AI:
 |---|---|---|---|
 | **Zapytania AI miesiecznie** | 50 | 300 | Bez limitu |
 | **Konta** | 3 | Do 5 | Bez limitu |
-| **Czlonkowie na konto** | 1 | Do 5 | Bez limitu |
+| **Czlonkowie na konto** | 2 | Do 5 | Bez limitu |
 | **Funkcje podstawowe** (sledzenie, Czat AI, glos, paragony) | Tak | Tak | Tak |
 | **Zaawansowane AI** (Historia wydatkow, Fat Finder, Wnioski AI) | — | Tak | Tak |
 
@@ -25,7 +25,7 @@ Plany roznia sie limitami uzycia oraz dostepem do zaawansowanych funkcji AI:
 Twoj startowy plan obejmuje:
 - **50 zapytan AI miesiecznie** — uzyj Czatu AI, Wprowadzania glosowego, Skanowania paragonow
 - **3 konta**
-- **1 czlonek** (Ty)
+- **2 członków na konto** — Ty i jeszcze jedna osoba
 - **Funkcje podstawowe** — sledzenie wydatkow, Czat AI, wprowadzanie glosowe, skanowanie paragonow (zaawansowane funkcje AI wymagaja planu Pro)
 
 ## Plan Pro

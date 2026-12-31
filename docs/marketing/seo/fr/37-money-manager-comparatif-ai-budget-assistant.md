@@ -24,7 +24,7 @@ Ce que nous disons de Money Manager vient du site de Realbyte et de sa fiche App
 | Prix affiché | 2,49 USD par mois ou 19,99 USD par an sur l'App Store américain | Pro : 4,99 USD par mois ou 29,99 USD par an |
 | Tickets | Enregistre des photos de tickets avec les transactions | Scanne les tickets et lit les lignes |
 | Import / export | Export Excel/CSV et sauvegarde, selon son site | Relevés, autres applis, mappage des colonnes par IA ; export en CSV, Excel, PDF ; sauvegarde du compte |
-| Budgets partagés | Non décrits sur les pages consultées | Comptes partagés : jusqu'à 5 membres par compte avec Pro (1 en formule gratuite) |
+| Budgets partagés | Non décrits sur les pages consultées | Comptes partagés : jusqu'à 5 membres par compte avec Pro (2 en formule gratuite) |
 | IA | Non décrite sur les pages consultées | Chat IA, saisie vocale, scan de tickets, analyses |
 | Hors ligne | Non indiqué sur les pages consultées | L'appli Android fonctionne hors ligne et se synchronise ensuite ; la version web exige une connexion |
 | Langues | Non vérifié | 9 langues d'interface |

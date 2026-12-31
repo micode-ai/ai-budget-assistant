@@ -355,6 +355,8 @@ W pierwszych siedmiu dniach ekran główny pokazuje krótką kartę **Twój pier
 
 Każda linia odhacza się sama, gdy te dane naprawdę są w aplikacji — nic nie trzeba zaznaczać ręcznie. Odhaczona linia zostaje odhaczona. Stuknij linię, która jest jeszcze otwarta, aby przejść prosto do jej ekranu. Karta znika, gdy wszystko jest zrobione (z krótką linią „wszystko gotowe”), po siedmiu dniach albo gdy stukniesz **Ukryj** (✕). Nie jest pokazywana osobom z dostępem tylko do odczytu we wspólnym koncie, a gdy jest widoczna, podpowiedź „Dla Ciebie” czeka.
 
+Pod krokami jest linia do zaproszenia osoby, z którą prowadzisz budżet. Jeśli nie masz jeszcze wspólnego konta, najpierw pomoże je utworzyć. Jest opcjonalna i znika, gdy wyślesz zaproszenie.
+
 ## FAQ
 
 - **P: Dlaczego Pulpit pokazuje 0 dla wszystkiego?**
@@ -2577,7 +2579,7 @@ Plany roznia sie limitami uzycia oraz dostepem do zaawansowanych funkcji AI:
 |---|---|---|---|
 | **Zapytania AI miesiecznie** | 50 | 300 | Bez limitu |
 | **Konta** | 3 | Do 5 | Bez limitu |
-| **Czlonkowie na konto** | 1 | Do 5 | Bez limitu |
+| **Czlonkowie na konto** | 2 | Do 5 | Bez limitu |
 | **Funkcje podstawowe** (sledzenie, Czat AI, glos, paragony) | Tak | Tak | Tak |
 | **Zaawansowane AI** (Historia wydatkow, Fat Finder, Wnioski AI) | — | Tak | Tak |
 
@@ -2588,7 +2590,7 @@ Plany roznia sie limitami uzycia oraz dostepem do zaawansowanych funkcji AI:
 Twoj startowy plan obejmuje:
 - **50 zapytan AI miesiecznie** — uzyj Czatu AI, Wprowadzania glosowego, Skanowania paragonow
 - **3 konta**
-- **1 czlonek** (Ty)
+- **2 członków na konto** — Ty i jeszcze jedna osoba
 - **Funkcje podstawowe** — sledzenie wydatkow, Czat AI, wprowadzanie glosowe, skanowanie paragonow (zaawansowane funkcje AI wymagaja planu Pro)
 
 ## Plan Pro

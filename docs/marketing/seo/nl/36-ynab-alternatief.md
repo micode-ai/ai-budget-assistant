@@ -24,7 +24,7 @@ Over de bronnen: wat we over YNAB zeggen komt van de officiële YNAB-website, be
 | Vermelde prijs | 14,99 USD per maand of 109 USD per jaar | Pro: 4,99 USD per maand of 29,99 USD per jaar |
 | Bankkoppeling | Koppelt rekeningen en importeert transacties automatisch | Geen live bankkoppeling; import van afschriften (CSV, PDF) en vastleggen van bankmeldingen op Android |
 | Import / export | Bestandsimport van banktransacties | Afschriften, exports van Monefy, Wallet en Money Manager, kolomherkenning met AI; export naar CSV, Excel, PDF |
-| Gedeeld budget | Eén abonnement is te delen met maximaal zes mensen | Gedeelde rekeningen: tot 5 leden per rekening met Pro (1 in het gratis abonnement) |
+| Gedeeld budget | Eén abonnement is te delen met maximaal zes mensen | Gedeelde rekeningen: tot 5 leden per rekening met Pro (2 in het gratis abonnement) |
 | AI | Niet beschreven op de bekeken pagina's | AI-chat, spraakinvoer, bonnen scannen, afschriftherkenning, analyses |
 | Offline | Werkt zonder internet, volgens de functiepagina | De Android-app werkt offline en synchroniseert later; de webversie heeft een verbinding nodig |
 | Talen | Niet gecontroleerd | 9 interfacetalen |
@@ -37,7 +37,7 @@ Het eerlijkst is jezelf afvragen wat er nu in je maand misgaat. Is het probleem 
 
 ## Hoe verhouden de prijzen zich?
 
-YNAB is alleen een abonnement na 34 dagen gratis; de prijspagina noemt 14,99 USD per maand of 109 USD per jaar, en een gratis proef van 365 dagen voor studenten. AI Budget Assistant heeft een gratis abonnement en Pro voor 4,99 USD per maand of 29,99 USD per jaar, met 7 dagen proef. Het gratis abonnement beperkt AI tot 50 verzoeken per maand en delen tot één lid.
+YNAB is alleen een abonnement na 34 dagen gratis; de prijspagina noemt 14,99 USD per maand of 109 USD per jaar, en een gratis proef van 365 dagen voor studenten. AI Budget Assistant heeft een gratis abonnement en Pro voor 4,99 USD per maand of 29,99 USD per jaar, met 7 dagen proef. Het gratis abonnement beperkt AI tot 50 verzoeken per maand en delen tot twee leden.
 
 Prijs is geen kwaliteit. Bij YNAB betaal je voor een doorontwikkelde methode en automatische bankkoppeling. Onze lagere prijs levert AI-invoer en gedeelde rekeningen, zonder live bankverbinding. Vergelijk wat je echt zou gebruiken. Wat "gratis" bij een budgetapp betekent, lees je in de [gids over gratis huishoudboekjes](/blog/nl/gratis-huishoudboekje-app/).
 

@@ -20,7 +20,7 @@ Truth rules for this copy (check the wiki page before changing a claim):
   features/chat-architecture.md, chat-undo-last-action.md
 - split: friends see their share and settle up; the app moves no money. Free on every tier.
   features/shared-groups.md, receipt-split.md
-- family: a shared account with more than one member needs Pro (up to 5) or Business
+- family: a shared account is free for two people; more need Pro (up to 5) or Business
   (MEMBER_LIMITS in usage-tracking.service.ts). features/family-feed.md, purchase-requests.md
 """
 

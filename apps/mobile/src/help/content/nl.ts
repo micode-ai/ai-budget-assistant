@@ -355,6 +355,8 @@ In je eerste zeven dagen toont het startscherm een korte kaart, **Je eerste week
 
 Elke regel vinkt zichzelf af zodra die gegevens echt in de app staan — je hoeft niets met de hand af te vinken. Een afgevinkte regel blijft afgevinkt. Tik op een nog open regel om direct naar het bijbehorende scherm te gaan. De kaart verdwijnt zodra alles klaar is (met een korte regel „alles klaar”), na de zeven dagen of als je op **Verbergen** (✕) tikt. Kijkers van een gedeelde rekening zien hem niet, en zolang hij in beeld is wacht de suggestie „Voor jou”.
 
+Onder de stappen staat een regel om iemand uit te nodigen met wie je het budget bijhoudt. Heb je nog geen gedeeld account, dan maak je dat eerst aan. De regel is optioneel en verdwijnt zodra je een uitnodiging hebt verstuurd.
+
 ## Veelgestelde vragen
 
 - **V: Waarom toont het Dashboard overal \$0?**
@@ -2586,7 +2588,7 @@ Alle functies zijn beschikbaar in elk abonnement. Abonnementen verschillen allee
 |---|---|---|---|
 | **AI-verzoeken per maand** | 50 | 300 | Onbeperkt |
 | **Accounts** | 3 | Tot 5 | Onbeperkt |
-| **Leden per account** | 1 | Tot 5 | Onbeperkt |
+| **Leden per account** | 2 | Tot 5 | Onbeperkt |
 | **Alle functies** | Ja | Ja | Ja |
 
 Alle gebruikers hebben toegang tot: uitgavenregistratie, AI-chat, Spraakinvoer, Bonnen scannen, Uitgavenverhalen, Fat Finder, AI-inzichten, voorspellende analyse, anomaliedetectie, PDF-/Excel-rapporten, de maandelijkse digest in de app, versleutelde back-ups en alle valuta's. Automatische e-mailsamenvattingen zijn betaald: de maandelijkse digest per e-mail vereist Pro, het wekelijkse rapport Business.
@@ -2596,7 +2598,7 @@ Alle gebruikers hebben toegang tot: uitgavenregistratie, AI-chat, Spraakinvoer, 
 Je startabonnement bevat:
 - **50 AI-verzoeken per maand**
 - **3 persoonlijke accounts**
-- **1 lid** (jij)
+- **2 leden per account** — jij en nog één persoon
 - **Basisfuncties** — uitgaven bijhouden, AI-chat, spraakinvoer, bonnen scannen (geavanceerde AI-functies vereisen Pro)
 
 ## Pro-abonnement

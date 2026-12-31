@@ -671,6 +671,7 @@ Newest last within each section.
 - 2026-12-30 · [ABA-1121](https://github.com/micode-ai/ai-budget-assistant/issues/1164) — production PostgreSQL logs statements over a second (no values) and keeps totals in `pg_stat_statements` — `features/production-operations.md`.
 - 2026-12-31 · [ABA-1122](https://github.com/micode-ai/ai-budget-assistant/issues/1165) — a standby copy of the new version answers while the main API container restarts; it runs no crons and no Telegram polling — `features/production-operations.md`.
 - 2026-12-31 · [ABA-1123](https://github.com/micode-ai/ai-budget-assistant/issues/1166) — plans are bought on the web build only; the native app says where in plain text, and Stripe returns the browser to the plans screen; a second subscription is refused, and the plans screen asks a signed-out visitor to sign in — `features/upgrade-paywall.md`.
+- 2026-12-31 · [ABA-1125](https://github.com/micode-ai/ai-budget-assistant/issues/1168) — two members on the free plan; the limit is also checked when an invitation is accepted, by the plan of the owner; an optional "invite your partner" line under the first-week steps — `features/invite-by-search.md`, `features/first-week-card.md`.
 
 ## Queries
 

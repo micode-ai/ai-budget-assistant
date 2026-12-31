@@ -18,6 +18,7 @@ import type { AccountRole } from '@budget/shared-types';
 import * as Clipboard from 'expo-clipboard';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { useUpgradeStore } from '@/stores/upgradeStore';
+import { useFirstWeekStore } from '@/stores/firstWeekStore';
 import { api } from '@/services/api';
 import { fontFamilies } from '@/theme/typography';
 
@@ -80,6 +81,7 @@ export default function InviteScreen() {
         invitedUserId: mode === 'search' ? selectedUser!.id : undefined,
         role,
       });
+      useFirstWeekStore.getState().markPartnerInvited();
       if (mode === 'search') {
         setSearchInviteSent(true);
       } else {

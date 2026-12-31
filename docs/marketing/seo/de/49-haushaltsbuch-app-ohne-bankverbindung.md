@@ -44,7 +44,7 @@ Stand: 18. November 2026, laut Website bzw. App-Store-Eintrag der Hersteller. "N
 | Plattformen | iPhone, Android | Mac, dazu iPhone und iPad | nur Mac | Android und Web (iPhone über den Browser) |
 | Preis | Basis kostenlos; Plus ab etwa 0,99 € pro Woche (variiert) | Individual 3,99 € pro Monat oder 39,99 € pro Jahr (Mac App Store) | 79,99 € einmalig, Umstellung auf Abo angekündigt | Kern kostenlos; Pro 4,49 € pro Monat oder 26,99 € pro Jahr |
 | Kassenbon-Scan mit Einzelposten | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja |
-| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen (ab Pro) |
+| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen (zu zweit kostenlos) |
 
 Für wen passt was?
 

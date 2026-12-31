@@ -24,7 +24,7 @@ Wat we over Money Manager zeggen komt van de website van Realbyte en de App Stor
 | Vermelde prijs | 2,49 USD per maand of 19,99 USD per jaar in de Amerikaanse App Store | Pro: 4,99 USD per maand of 29,99 USD per jaar |
 | Bonnen | Bewaart foto's van bonnen bij transacties | Scant bonnen en leest de regels uit |
 | Import / export | Excel-/CSV-export en back-up, volgens de website | Afschriften, andere apps, kolomherkenning met AI; export naar CSV, Excel, PDF; rekeningback-up |
-| Gedeeld budget | Niet beschreven op de bekeken pagina's | Gedeelde rekeningen: tot 5 leden per rekening met Pro (1 in het gratis abonnement) |
+| Gedeeld budget | Niet beschreven op de bekeken pagina's | Gedeelde rekeningen: tot 5 leden per rekening met Pro (2 in het gratis abonnement) |
 | AI | Niet beschreven op de bekeken pagina's | AI-chat, spraakinvoer, bonnen scannen, analyses |
 | Offline | Niet vermeld op de bekeken pagina's | De Android-app werkt offline en synchroniseert later; de webversie heeft een verbinding nodig |
 | Talen | Niet gecontroleerd | 9 interfacetalen |

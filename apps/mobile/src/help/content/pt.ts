@@ -355,6 +355,8 @@ Nos seus primeiros sete dias, o ecrã principal mostra um cartão curto, **A sua
 
 Cada linha fica assinalada sozinha quando esses dados existem mesmo na app — não há nada para assinalar à mão. Uma linha assinalada continua assinalada. Toque numa linha ainda aberta para ir diretamente ao respetivo ecrã. O cartão desaparece quando tudo está feito (com uma breve linha «tudo pronto»), passados os sete dias ou quando toca em **Ocultar** (✕). Não é mostrado a quem apenas consulta uma conta partilhada e, enquanto está visível, a sugestão «Para si» espera.
 
+Por baixo dos passos há uma linha para convidar a pessoa com quem gere o orçamento. Se ainda não tem uma conta partilhada, primeiro ajuda a criá-la. É opcional e desaparece quando envia um convite.
+
 ## Perguntas frequentes
 
 - **P: Porque é que o Painel mostra \$0 em tudo?**
@@ -2602,7 +2604,7 @@ Os planos diferem nos limites de utilização e no acesso às funcionalidades de
 |---|---|---|---|
 | **Pedidos de IA por mês** | 50 | 300 | Ilimitados |
 | **Contas** | 3 | Até 5 | Ilimitadas |
-| **Membros por conta** | 1 | Até 5 | Ilimitados |
+| **Membros por conta** | 2 | Até 5 | Ilimitados |
 | **Funcionalidades essenciais** (registo, Chat de IA, voz, talões) | Sim | Sim | Sim |
 | **IA avançada** (História dos gastos, Auditoria de despesas, Análises de IA) | — | Sim | Sim |
 
@@ -2613,7 +2615,7 @@ Todos os utilizadores (incluindo os do plano Free) têm: registo de despesas, Ch
 O plano inicial inclui:
 - **50 pedidos de IA por mês**
 - **3 contas pessoais**
-- **1 membro** (o titular)
+- **2 membros por conta** — o titular e mais uma pessoa
 - **Funcionalidades essenciais** — registo de despesas, Chat de IA, entrada por voz, leitura de talões (as funcionalidades de IA avançadas requerem Pro)
 
 ## Plano Pro

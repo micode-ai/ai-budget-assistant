@@ -10,7 +10,7 @@ import { SafeToSpendSheet } from '@/components/home/SafeToSpendSheet';
 import { SECOND_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
 import { useFirstWeekCard } from '@/features/firstWeek/useFirstWeekCard';
 import { forYouAllowedByFirstWeek } from '@/features/firstWeek/firstWeekReadiness';
-import type { FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
+import type { FirstWeekOpenId } from '@/features/firstWeek/firstWeekSteps';
 import { useFirstWeekStore } from '@/stores/firstWeekStore';
 import { toDateInputValue } from '@/utils/dateInput';
 import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
@@ -266,7 +266,7 @@ export function DashboardDesktop() {
   const firstWeekEndedOn = useFirstWeekStore((s) => s.progress.endedOn);
   const { open: openFirstWeek } = firstWeek;
   const openFirstWeekStep = useCallback(
-    (id: FirstWeekStepId) => openFirstWeek(id, openRoute),
+    (id: FirstWeekOpenId) => openFirstWeek(id, openRoute),
     [openFirstWeek, openRoute],
   );
 
@@ -352,6 +352,7 @@ export function DashboardDesktop() {
           <FirstRunPanel
             onSkip={skipFirstRun}
             firstWeek={firstWeek.state}
+            firstWeekPartner={firstWeek.partner}
             onOpenFirstWeekStep={openFirstWeekStep}
             onDismissFirstWeek={firstWeek.dismiss}
             onOpenRoute={openRoute}
@@ -379,6 +380,7 @@ export function DashboardDesktop() {
               widgetOrder={widgetOrder}
               secondRailVisible={showSecondRail}
               firstWeek={firstWeek.state}
+              firstWeekPartner={firstWeek.partner}
               onOpenFirstWeekStep={openFirstWeekStep}
               onDismissFirstWeek={firstWeek.dismiss}
               quickLinks={quickLinks}

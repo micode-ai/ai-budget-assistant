@@ -14,7 +14,7 @@ Les forfaits diffèrent par les limites d'utilisation et par l'accès aux foncti
 |---|---|---|---|
 | **Requetes IA par mois** | 50 | 300 | Illimite |
 | **Comptes** | 3 | Jusqu'a 5 | Illimite |
-| **Membres par compte** | 1 | Jusqu'a 5 | Illimite |
+| **Membres par compte** | 2 | Jusqu'a 5 | Illimite |
 | **Fonctionnalites principales** (suivi, Chat IA, voix, recus) | Oui | Oui | Oui |
 | **IA avancee** (Histoire des depenses, Fat Finder, Apercus IA) | — | Oui | Oui |
 
@@ -25,7 +25,7 @@ Les forfaits diffèrent par les limites d'utilisation et par l'accès aux foncti
 Votre plan de depart inclut :
 - **50 requetes IA par mois** — utilisez le Chat IA, la Saisie vocale et le Scan de recus
 - **3 comptes**
-- **1 membre** (vous)
+- **2 membres par compte** — vous et une autre personne
 - **Fonctionnalites principales** — suivi des depenses, Chat IA, saisie vocale, scan de recus (les fonctionnalites IA avancees necessitent le plan Pro)
 
 ## Plan Pro

@@ -8,9 +8,9 @@ Researched 2026-10-15. "Verified" = the page was fetched or found in search on t
 "Unverified" = could not be fetched (login wall, bot block) — check before acting.
 
 **Truth rules for every block below** (from the wiki and `FEATURES_EN`):
-- Free tier: 50 AI requests/month, 3 accounts, 1 member per account. **A shared family budget
-  (more than one member) is Pro**: $4.99/mo or $29.99/yr, 7-day trial, 5 accounts, 5 members.
-  Never write "shared family budget, free".
+- Free tier: 50 AI requests/month, 3 accounts, 2 members per account (since ABA-1125). **A shared budget
+  for more than two people is Pro**: $4.99/mo or $29.99/yr, 7-day trial, 5 accounts, 5 members.
+  Say "free for two", never just "shared family budget, free".
 - Never mention receipt price-check alerts, the Community Price Map or e-receipts by e-mail
   (flag-gated off in production). Never name the AI model.
 - BLIK on a split link shows the payer's phone number with instructions — BLIK has no cross-bank

@@ -19,7 +19,7 @@ Below: one table, then an honest section per app on who it suits and where it lo
 
 | App | Platforms | Price | Bank connection | Shared budget | Receipts, voice, AI |
 |---|---|---|---|---|---|
-| **AI Budget Assistant** | Android, web (on iPhone via Safari and Add to Home Screen); no native iOS app | Free plan; Pro $4.99/month or $29.99/year, 7-day trial | None; CSV/PDF statement import, plus bank-notification capture on Android | Yes, Owner/Editor/Viewer roles; more than 1 member needs Pro | Receipt scan with line items, voice entry, AI chat |
+| **AI Budget Assistant** | Android, web (on iPhone via Safari and Add to Home Screen); no native iOS app | Free plan; Pro $4.99/month or $29.99/year, 7-day trial | None; CSV/PDF statement import, plus bank-notification capture on Android | Yes, Owner/Editor/Viewer roles; more than 2 members need Pro | Receipt scan with line items, voice entry, AI chat |
 | **YNAB** | iOS, Android, web | 34-day trial, then $14.99/month or $109/year | Yes, automatic | One subscription shared with up to six people | AI not described on the pages we checked |
 | **Wallet by BudgetBakers** | Web, iOS, Android | Free to start; paid Premium with a trial | Yes, automatic | Positioned for family finances too | Categories learn from synced bank transactions |
 | **Monefy** | Android, iOS | Free core; optional Premium | No | No, only syncs your own devices | No AI, built for simplicity |
@@ -95,7 +95,7 @@ Start at [ai-budget.pl](https://ai-budget.pl) (no card) or on [Google Play](http
 
 **What is the best free budgeting app?**
 
-The best free app is the one whose free tier covers your needs. Monefy has a free core for manual logging. AI Budget Assistant has a free plan with 3 accounts and 50 AI requests a month, including voice entry and receipt scanning, while extra shared-account members need Pro. YNAB is paid after a 34-day trial.
+The best free app is the one whose free tier covers your needs. Monefy has a free core for manual logging. AI Budget Assistant has a free plan with 3 accounts and 50 AI requests a month, including voice entry and receipt scanning, and a shared account for two people. YNAB is paid after a 34-day trial.
 
 **Which budgeting app connects to my bank?**
 

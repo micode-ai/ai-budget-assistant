@@ -20,7 +20,7 @@ Wallet by BudgetBakers en AI Budget Assistant lossen hetzelfde probleem op versc
 | Prijs | Gratis starten; betaald Premium met proefperiode | Gratis abonnement; Pro $4,99/maand of $29,99/jaar, 7 dagen proberen |
 | Bankkoppeling | Automatische bankkoppeling | Geen live bankkoppeling; je importeert afschriften (CSV/PDF) |
 | AI | Leert categorieën uit gesynchroniseerde banktransacties | AI-chat, spraakinvoer, bonnetjes scannen met artikelregels |
-| Gedeeld / gezin | Positioneert zich voor persoonlijke en gezinsfinanciën | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (leden vereisen Pro) |
+| Gedeeld / gezin | Positioneert zich voor persoonlijke en gezinsfinanciën | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (gratis voor twee, meer met Pro) |
 | Import | Banksynchronisatie | Poolse banken, Revolut, Wise en exports van Monefy, Wallet en Money Manager |
 | Rapporten en export | Data-export is een betaalde functie van Wallet | CSV-, PDF- en Excel-rapporten, gratis in elk abonnement |
 | Talen | 50 | 9 (Engels, Pools, Duits, Spaans, Frans, Russisch, Oekraïens, Wit-Russisch, Nederlands) |
@@ -44,7 +44,7 @@ Beide beginnen gratis. Wallet biedt een betaald Premium-abonnement met proefperi
 
 ## Welke is beter om een budget met het gezin te delen?
 
-Beide richten zich op huishoudens. AI Budget Assistant biedt gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker: je partner kan uitgaven toevoegen en een kind alleen meekijken. Meer dan één lid vereist Pro, dat tot 5 leden per rekening toestaat. Bekijk de abonnementspagina van Wallet om te zien hoe delen daar werkt voordat je kiest.
+Beide richten zich op huishoudens. AI Budget Assistant biedt gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker: je partner kan uitgaven toevoegen en een kind alleen meekijken. Meer dan twee leden vereist Pro, dat tot 5 leden per rekening toestaat. Bekijk de abonnementspagina van Wallet om te zien hoe delen daar werkt voordat je kiest.
 
 ## Welke app ondersteunt mijn taal?
 

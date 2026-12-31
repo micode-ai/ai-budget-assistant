@@ -7,11 +7,13 @@ import { CHECKLIST_CELL_MAX_WIDTH } from '@/components/webLayout.constants';
 import { CHECKLIST_BAND_CELL_BASIS } from '@/features/onboarding/firstRunLayout';
 import { Skeleton } from '@/components/shared/Skeleton';
 import type { FirstWeekCardState, StepView } from '@/features/firstWeek/firstWeekCard';
-import { FIRST_WEEK_STEPS, type FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
+import { FIRST_WEEK_STEPS, type FirstWeekOpenId } from '@/features/firstWeek/firstWeekSteps';
 
 interface FirstWeekCardProps {
   state: FirstWeekCardState;
-  onOpenStep: (id: FirstWeekStepId) => void;
+  /** Draw the "invite your partner" line; it is not a step and has no tick. */
+  partner: boolean;
+  onOpenStep: (id: FirstWeekOpenId) => void;
   onDismiss: () => void;
   /** `'card'` is a vertical list; `'band'` lays the steps across a full-width strip (desktop first-run). */
   layout?: 'card' | 'band';
@@ -32,7 +34,7 @@ const LABEL_KEY = new Map(FIRST_WEEK_STEPS.map((s) => [s.id, s.labelKey]));
  * A done step is a tick and muted text, not pressable; a step whose data has not answered yet is a
  * skeleton, never drawn as open.
  */
-export function FirstWeekCard({ state, onOpenStep, onDismiss, layout = 'card' }: FirstWeekCardProps) {
+export function FirstWeekCard({ state, partner, onOpenStep, onDismiss, layout = 'card' }: FirstWeekCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -67,6 +69,19 @@ export function FirstWeekCard({ state, onOpenStep, onDismiss, layout = 'card' }:
           ))}
         </View>
       )}
+      {partner ? (
+        <View style={styles.partner}>
+          <Pressable
+            onPress={() => onOpenStep('partner')}
+            accessibilityRole="button"
+            accessibilityLabel={t('firstWeek.partner')}
+            style={styles.row}
+          >
+            <Ionicons name="person-add-outline" size={22} color={theme.colors.primary} />
+            <Text style={styles.rowTitle}>{t('firstWeek.partner')}</Text>
+          </Pressable>
+        </View>
+      ) : null}
     </View>
   );
 }
@@ -78,7 +93,7 @@ function FirstWeekRow({
 }: {
   step: StepView;
   band: boolean;
-  onOpen: (id: FirstWeekStepId) => void;
+  onOpen: (id: FirstWeekOpenId) => void;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -189,6 +204,11 @@ const createStyles = (theme: Theme) => ({
     paddingVertical: theme.spacing[2],
     paddingHorizontal: theme.spacing[2],
     borderRadius: theme.borderRadius.lg,
+  },
+  partner: {
+    borderTopWidth: 1,
+    borderTopColor: theme.colors.borderLight,
+    paddingTop: theme.spacing[2],
   },
   rowHovered: {
     backgroundColor: theme.colors.surfaceSecondary,

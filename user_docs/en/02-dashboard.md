@@ -177,6 +177,8 @@ In your first seven days, the home screen shows a short card called **Your first
 
 Each line ticks itself when you really have that data in the app — nothing to check off by hand. A line that has ticked stays ticked. Tap a line that is still open to go straight to its screen. The card disappears once everything is done (with a short "all set" line), after the seven days, or when you tap **Hide** (✕). It is not shown to viewers of a shared account, and while it is on screen the "For you" suggestion waits.
 
+Under the steps there is a line for inviting someone you keep a budget with. If you have no shared account yet, it helps you create one first. It is optional and goes away once you send an invitation.
+
 ## FAQ
 
 - **Q: Why does the Dashboard show $0 for everything?**

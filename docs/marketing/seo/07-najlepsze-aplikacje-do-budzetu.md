@@ -19,7 +19,7 @@ Poniżej tabela, potem uczciwy opis każdej aplikacji: dla kogo jest i gdzie prz
 
 | Aplikacja | Platformy | Cena | Połączenie z bankiem | Wspólny budżet | Paragon, głos, AI |
 |---|---|---|---|---|---|
-| **AI Budget Assistant** | Android, web (na iPhonie przez Safari i ekran główny); brak natywnej aplikacji iOS | Plan darmowy; Pro 14,99 zł/mies. lub 89,99 zł/rok, 7 dni próby | Brak; import wyciągów CSV/PDF, na Androidzie przechwytywanie powiadomień banku | Tak, role Właściciel/Edytor/Przeglądający; więcej niż 1 osoba wymaga Pro | Skan paragonu z pozycjami, wpis głosem, czat AI |
+| **AI Budget Assistant** | Android, web (na iPhonie przez Safari i ekran główny); brak natywnej aplikacji iOS | Plan darmowy; Pro 14,99 zł/mies. lub 89,99 zł/rok, 7 dni próby | Brak; import wyciągów CSV/PDF, na Androidzie przechwytywanie powiadomień banku | Tak, role Właściciel/Edytor/Przeglądający; więcej niż 2 osoby wymagają Pro | Skan paragonu z pozycjami, wpis głosem, czat AI |
 | **YNAB** | iOS, Android, web | 34 dni próby, potem 14,99 USD/mies. lub 109 USD/rok | Tak, automatyczne | Jedna subskrypcja dla do sześciu osób | AI nie opisano na sprawdzonych stronach |
 | **Wallet by BudgetBakers** | Web, iOS, Android | Start za darmo; płatny Premium z próbą | Tak, automatyczne | Pozycjonowany także na finanse rodzinne | Kategorie uczą się z transakcji z banku |
 | **Monefy** | Android, iOS | Darmowa podstawa; opcjonalny Premium | Nie | Nie, tylko synchronizacja Twoich urządzeń | Bez AI, nacisk na prostotę |
@@ -95,7 +95,7 @@ Zacznij na [ai-budget.pl](https://ai-budget.pl) (bez karty) albo w [Google Play]
 
 **Jaka jest najlepsza darmowa aplikacja do budżetu?**
 
-Najlepsza darmowa to taka, której darmowy zakres pokrywa twoje potrzeby. Monefy ma darmową podstawę do ręcznego zapisywania. AI Budget Assistant ma plan darmowy z 3 kontami i 50 zapytaniami AI miesięcznie, z wpisem głosem i skanem paragonów, a członkowie wspólnego konta wymagają Pro. YNAB jest płatny po 34 dniach próby.
+Najlepsza darmowa to taka, której darmowy zakres pokrywa twoje potrzeby. Monefy ma darmową podstawę do ręcznego zapisywania. AI Budget Assistant ma plan darmowy z 3 kontami i 50 zapytaniami AI miesięcznie, z wpisem głosem i skanem paragonów, a wspólne konto dla dwóch osób jest za darmo. YNAB jest płatny po 34 dniach próby.
 
 **Która aplikacja do budżetu łączy się z bankiem?**
 

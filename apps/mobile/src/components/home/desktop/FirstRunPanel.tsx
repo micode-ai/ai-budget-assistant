@@ -18,7 +18,7 @@ import {
   type EntryRowRegime,
 } from '@/features/onboarding/firstRunLayout';
 import type { FirstWeekCardState } from '@/features/firstWeek/firstWeekCard';
-import type { FirstWeekStepId } from '@/features/firstWeek/firstWeekSteps';
+import type { FirstWeekOpenId } from '@/features/firstWeek/firstWeekSteps';
 
 type IconName = keyof typeof Ionicons.glyphMap;
 
@@ -86,8 +86,10 @@ interface FirstRunPanelProps {
    * transaction). Rendered as the band; `hidden` draws nothing.
    */
   firstWeek: FirstWeekCardState;
+  /** Draw the card's "invite your partner" line. */
+  firstWeekPartner: boolean;
   /** Opens a step through `DashboardDesktop`'s route table (dialog or navigate). */
-  onOpenFirstWeekStep: (id: FirstWeekStepId) => void;
+  onOpenFirstWeekStep: (id: FirstWeekOpenId) => void;
   /** Persists the ✕. */
   onDismissFirstWeek: () => void;
   /**
@@ -148,6 +150,7 @@ interface FirstRunPanelProps {
 export function FirstRunPanel({
   onSkip,
   firstWeek,
+  firstWeekPartner,
   onOpenFirstWeekStep,
   onDismissFirstWeek,
   onOpenRoute,
@@ -195,6 +198,7 @@ export function FirstRunPanel({
           transaction the same card sits in the ordinary rail. */}
       <FirstWeekCard
         state={firstWeek}
+        partner={firstWeekPartner}
         layout={isChecklistBand(regime) ? 'band' : 'card'}
         onOpenStep={onOpenFirstWeekStep}
         onDismiss={onDismissFirstWeek}

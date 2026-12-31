@@ -18,13 +18,13 @@ Monefy i AI Budget Assistant to aplikacje do śledzenia wydatków, ale zbudowane
 |---|---|---|
 | Platformy | Aplikacje na Androida i iOS | Aplikacja na Androida i aplikacja webowa (do dodania na ekran główny); brak natywnej aplikacji na iOS |
 | Cena | Darmowa podstawa, opcjonalny płatny Premium | Plan darmowy; Pro 4,99 USD/mies. lub 29,99 USD/rok, 7 dni próby |
-| Limity wersji darmowej | Premium dodaje nielimitowaną liczbę kont | 3 konta, 1 członek, 50 zapytań AI miesięcznie |
+| Limity wersji darmowej | Premium dodaje nielimitowaną liczbę kont | 3 konta, 2 członków, 50 zapytań AI miesięcznie |
 | AI | Nie jest priorytetem; aplikacja stawia na prostotę i szybkość | Czat AI, wprowadzanie głosem, skanowanie paragonów z pozycjami |
 | Gdzie są dane | Na urządzeniu lub we własnym Google Drive / Dropbox | Synchronizacja z serwerem aplikacji; opcjonalne szyfrowanie end-to-end |
 | Połączenie z bankiem | Brak automatycznych połączeń z bankami | Brak połączenia na żywo; importujesz wyciągi (CSV/PDF) |
 | Import | Ręczny import wyciągów | Polskie banki, Revolut, Wise oraz eksporty z Monefy, Wallet i Money Manager |
 | Raporty i eksport | Plik kopii zapasowej | Raporty CSV, PDF i Excel, bezpłatnie w każdym planie |
-| Wspólny budżet | Synchronizacja Twoich danych między Twoimi urządzeniami | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (członkowie wymagają Pro) |
+| Wspólny budżet | Synchronizacja Twoich danych między Twoimi urządzeniami | Konta współdzielone z rolami Właściciel, Edytor i Przeglądający (dwie osoby za darmo, więcej w Pro) |
 | Offline | Dane zapisywane lokalnie | Aplikacja mobilna zapisuje najpierw lokalnie i synchronizuje później; wersja webowa wymaga internetu |
 | Waluty | 150+ | Wiele walut z przeliczaniem na walutę wyświetlania |
 | Języki | 25+ | 9 (angielski, polski, niemiecki, hiszpański, francuski, rosyjski, ukraiński, białoruski, niderlandzki) |
@@ -47,7 +47,7 @@ Obie zaczynają za darmo. Podstawa Monefy jest bezpłatna, z opcjonalnym Premium
 
 ## Która lepiej sprawdzi się we wspólnym budżecie domowym?
 
-AI Budget Assistant. Ma konta współdzielone, w których każdy członek jest Właścicielem, Edytorem lub Przeglądającym, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Więcej członków wymaga planu Pro, który pozwala na 5 osób na konto. Synchronizacja Monefy przez Google Drive lub Dropbox utrzymuje Twoje dane na Twoich urządzeniach; to nie jest wspólny budżet wielu osób.
+AI Budget Assistant. Ma konta współdzielone, w których każdy członek jest Właścicielem, Edytorem lub Przeglądającym, więc partner może dodawać wydatki, a dziecko tylko je oglądać. Dwie osoby na koncie są za darmo, a więcej wymaga planu Pro, który pozwala na 5 osób na konto. Synchronizacja Monefy przez Google Drive lub Dropbox utrzymuje Twoje dane na Twoich urządzeniach; to nie jest wspólny budżet wielu osób.
 
 ## Czy mogę przenieść dane z Monefy?
 

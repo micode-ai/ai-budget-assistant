@@ -38,6 +38,13 @@ Without that, a guessed invitation id could be accepted by anyone.
 **It enforces `expiresAt` itself.** Search invitations have no cron to expire them, so without the
 check here a past-expiry invitation stays acceptable forever.
 
+**The member limit is checked when an invitation is accepted, not only when it is sent ([ABA-1125](https://github.com/micode-ai/ai-budget-assistant/issues/1168)).** An
+owner may send several invitations while one place is free (a pending one does not hold the place), so
+both accept paths count the members inside the transaction, after a `FOR UPDATE` lock on the account
+row, against the plan of the account's **owner**. A full account answers 403 `MEMBER_LIMIT`, the
+invitation stays pending, and `joinErrorMessage` words it for the person joining. Nobody is removed when
+an owner's plan ends.
+
 **`getMyInvitations` returns `[]` when the user row is missing**, before building the `OR`. With a
 stale JWT, `me.email` is `undefined`, Prisma silently drops that clause, and the remaining filter
 matched every pending invitation in the system.
@@ -56,4 +63,4 @@ alert store.
 
 ## History
 
-ABA-309.
+ABA-309. ABA-1125: the member limit on accepting.

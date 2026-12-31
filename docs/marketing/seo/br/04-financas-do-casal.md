@@ -66,7 +66,7 @@ A solução é uma visão única, que os dois atualizam do próprio celular, em 
 
 Como lançar é rápido, o lançamento de fato acontece. Dá para registrar um gasto falando, fotografando o recibo ou escrevendo uma frase para o assistente; as formas mais rápidas estão no guia de [controle de gastos](/blog/br/controle-de-gastos/). Há também uma conversa compartilhada com a IA em que você pode @mencionar o parceiro para comentar uma transação ou fazer uma pergunta, e perguntar ao assistente "quanto gastamos juntos este mês?" ou "quanto falta para a meta da viagem?". A resposta soma as transações dos dois, sem conta de cabeça e sem exportar nada para planilha.
 
-O AI Budget Assistant é gratuito para começar, funciona direto no navegador em [ai-budget.pl](https://ai-budget.pl), sem cartão de crédito, e está no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Convidar o parceiro para uma conta compartilhada faz parte dos planos pagos: o Pro permite até cinco membros por conta, e o Business, quantos vocês precisarem.
+O AI Budget Assistant é gratuito para começar, funciona direto no navegador em [ai-budget.pl](https://ai-budget.pl), sem cartão de crédito, e está no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Uma conta compartilhada para dois é grátis. O Pro permite até cinco membros por conta, e o Business, quantos vocês precisarem.
 
 ## Uma conversa mensal sobre dinheiro, sem tensão
 
@@ -94,7 +94,7 @@ A maioria das brigas vem da falta de transparência e da sensação de injustiç
 
 **Qual é o melhor app para o casal controlar as finanças juntos?**
 
-Procure um com conta compartilhada de verdade, em que os dois lançam do próprio celular e veem os mesmos números ao vivo, com controle de papéis para definir o nível de acesso. O AI Budget Assistant faz isso e acrescenta uma conversa compartilhada com a IA, em que vocês podem perguntar "quanto gastamos juntos este mês?". Dá para começar grátis no navegador ou no Android, sem cartão; convidar membros para a conta faz parte dos planos Pro e Business.
+Procure um com conta compartilhada de verdade, em que os dois lançam do próprio celular e veem os mesmos números ao vivo, com controle de papéis para definir o nível de acesso. O AI Budget Assistant faz isso e acrescenta uma conversa compartilhada com a IA, em que vocês podem perguntar "quanto gastamos juntos este mês?". Dá para começar grátis no navegador ou no Android, sem cartão; a conta compartilhada para dois está no plano grátis, e a partir da terceira pessoa é preciso Pro ou Business.
 
 **Como dividir as despesas se um ganha mais que o outro?**
 

@@ -177,6 +177,8 @@ W pierwszych siedmiu dniach ekran główny pokazuje krótką kartę **Twój pier
 
 Każda linia odhacza się sama, gdy te dane naprawdę są w aplikacji — nic nie trzeba zaznaczać ręcznie. Odhaczona linia zostaje odhaczona. Stuknij linię, która jest jeszcze otwarta, aby przejść prosto do jej ekranu. Karta znika, gdy wszystko jest zrobione (z krótką linią „wszystko gotowe”), po siedmiu dniach albo gdy stukniesz **Ukryj** (✕). Nie jest pokazywana osobom z dostępem tylko do odczytu we wspólnym koncie, a gdy jest widoczna, podpowiedź „Dla Ciebie” czeka.
 
+Pod krokami jest linia do zaproszenia osoby, z którą prowadzisz budżet. Jeśli nie masz jeszcze wspólnego konta, najpierw pomoże je utworzyć. Jest opcjonalna i znika, gdy wyślesz zaproszenie.
+
 ## FAQ
 
 - **P: Dlaczego Pulpit pokazuje 0 dla wszystkiego?**

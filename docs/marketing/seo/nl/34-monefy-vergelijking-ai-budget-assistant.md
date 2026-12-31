@@ -18,13 +18,13 @@ Monefy en AI Budget Assistant zijn allebei apps om uitgaven bij te houden, maar 
 |---|---|---|
 | Platforms | Apps voor Android en iOS | Android-app en webapp (te installeren op het startscherm); geen native iOS-app |
 | Prijs | Gratis basis, optioneel betaald Premium | Gratis abonnement; Pro $4,99/maand of $29,99/jaar, 7 dagen proberen |
-| Beperkingen gratis versie | Premium voegt onbeperkt aantal rekeningen toe | 3 rekeningen, 1 lid, 50 AI-verzoeken per maand |
+| Beperkingen gratis versie | Premium voegt onbeperkt aantal rekeningen toe | 3 rekeningen, 2 leden, 50 AI-verzoeken per maand |
 | AI | Geen speerpunt; de app kiest voor eenvoud en snelheid | AI-chat, spraakinvoer, bonnetjes scannen met artikelregels |
 | Waar je data staat | Op je apparaat of in je eigen Google Drive / Dropbox | Gesynchroniseerd met de server van de app; optionele end-to-end-encryptie |
 | Bankkoppeling | Geen automatische bankkoppelingen | Geen live bankkoppeling; je importeert afschriften (CSV/PDF) |
 | Import | Handmatig afschriften importeren | Poolse banken, Revolut, Wise en exports van Monefy, Wallet en Money Manager |
 | Rapporten en export | Back-upbestand | CSV-, PDF- en Excel-rapporten, gratis in elk abonnement |
-| Gedeeld budget | Synchronisatie van je eigen gegevens tussen je eigen apparaten | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (leden vereisen Pro) |
+| Gedeeld budget | Synchronisatie van je eigen gegevens tussen je eigen apparaten | Gedeelde rekeningen met de rollen Eigenaar, Bewerker en Kijker (gratis voor twee, meer met Pro) |
 | Offline | Gegevens lokaal opgeslagen | De mobiele app schrijft eerst lokaal en synchroniseert later; de webapp heeft internet nodig |
 | Valuta | 150+ | Meerdere valuta met omrekening naar je weergavevaluta |
 | Talen | 25+ | 9 (Engels, Pools, Duits, Spaans, Frans, Russisch, Oekraïens, Wit-Russisch, Nederlands) |
@@ -47,7 +47,7 @@ Beide beginnen gratis. De basis van Monefy is gratis, met een optioneel Premium 
 
 ## Welke is beter voor een gedeeld huishoudbudget?
 
-AI Budget Assistant. Het heeft gedeelde rekeningen waarin elk lid Eigenaar, Bewerker of Kijker is: je partner kan uitgaven toevoegen en een kind alleen meekijken. Meer leden vereisen Pro, dat tot 5 leden per rekening toestaat. De synchronisatie van Monefy via Google Drive of Dropbox houdt je eigen gegevens op je eigen apparaten; het is geen budget dat meerdere mensen delen.
+AI Budget Assistant. Het heeft gedeelde rekeningen waarin elk lid Eigenaar, Bewerker of Kijker is: je partner kan uitgaven toevoegen en een kind alleen meekijken. Twee personen per rekening is gratis, meer vereist Pro, dat tot 5 leden per rekening toestaat. De synchronisatie van Monefy via Google Drive of Dropbox houdt je eigen gegevens op je eigen apparaten; het is geen budget dat meerdere mensen delen.
 
 ## Kan ik mijn Monefy-gegevens meenemen?
 

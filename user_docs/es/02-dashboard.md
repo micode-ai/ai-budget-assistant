@@ -177,6 +177,8 @@ Durante tus primeros siete días, la pantalla principal muestra una tarjeta brev
 
 Cada línea se marca sola cuando de verdad tienes esos datos en la app: no hay nada que tachar a mano. Una línea marcada se queda marcada. Toca una línea aún abierta para ir directo a su pantalla. La tarjeta desaparece cuando todo está hecho (con una breve línea de «todo listo»), pasados los siete días o cuando tocas **Ocultar** (✕). No se muestra a los lectores de una cuenta compartida, y mientras está a la vista la sugerencia «Para ti» espera.
 
+Debajo de los pasos hay una línea para invitar a la persona con la que llevas el presupuesto. Si aún no tienes una cuenta compartida, primero te ayuda a crearla. Es opcional y desaparece cuando envías una invitación.
+
 ## Preguntas frecuentes
 
 - **P: Por que el Panel muestra $0 en todo?**

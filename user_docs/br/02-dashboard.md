@@ -177,6 +177,8 @@ Nos seus primeiros sete dias, a tela inicial mostra um card curto, **Sua primeir
 
 Cada linha se marca sozinha quando esses dados realmente existem no app — não há nada para marcar à mão. Uma linha marcada continua marcada. Toque em uma linha ainda aberta para ir direto à tela dela. O card some quando tudo está feito (com uma breve linha de «tudo pronto»), depois dos sete dias ou quando você toca em **Ocultar** (✕). Ele não aparece para quem só visualiza uma conta compartilhada e, enquanto está na tela, a sugestão «Para você» espera.
 
+Abaixo dos passos há uma linha para convidar a pessoa com quem você cuida do orçamento. Se você ainda não tem uma conta compartilhada, primeiro ela ajuda a criá-la. É opcional e some quando você envia um convite.
+
 ## Perguntas frequentes
 
 - **P: Por que o Painel mostra $0 em tudo?**

@@ -18,7 +18,7 @@ const TRIAL_REQUEST_LIMITS: Record<SubscriptionTier, number> = {
 };
 
 const MEMBER_LIMITS: Record<SubscriptionTier, number> = {
-  free: 1,
+  free: 2,
   pro: 5,
   business: Infinity,
 };
@@ -183,13 +183,18 @@ export class UsageTrackingService {
     ]);
   }
 
+  /** How many members, the owner included, an account of this owner may have. */
+  async getMemberLimit(ownerId: string): Promise<number> {
+    const sub = await this.subscriptions.getOrCreateSubscription(ownerId);
+    return MEMBER_LIMITS[sub.tier as SubscriptionTier];
+  }
+
   async checkMemberLimit(userId: string, accountId: string): Promise<void> {
-    const sub = await this.subscriptions.getOrCreateSubscription(userId);
+    const limit = await this.getMemberLimit(userId);
     const memberCount = await this.prisma.accountMember.count({
       where: { accountId },
     });
 
-    const limit = MEMBER_LIMITS[sub.tier as SubscriptionTier];
     if (memberCount >= limit) {
       throw new ForbiddenException(
         `Member limit reached (${limit}). Upgrade your subscription to invite more members.`,

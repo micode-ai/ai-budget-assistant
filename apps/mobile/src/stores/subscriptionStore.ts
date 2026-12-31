@@ -51,7 +51,7 @@ const ACCOUNT_LIMITS: Record<SubscriptionTier, number> = {
 };
 
 const MEMBER_LIMITS: Record<SubscriptionTier, number> = {
-  free: 1,
+  free: 2,
   pro: 5,
   business: Infinity,
 };

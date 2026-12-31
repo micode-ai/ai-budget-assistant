@@ -24,7 +24,7 @@ Informacje o Money Manager pochodzą ze strony Realbyte i z wpisu w App Store, s
 | Cena z listingu | 2,49 USD miesięcznie lub 19,99 USD rocznie w amerykańskim App Store | Pro: 4,99 USD miesięcznie lub 29,99 USD rocznie |
 | Paragony | Zapisuje zdjęcia paragonów przy transakcjach | Skanuje paragony i wczytuje pozycje |
 | Import / eksport | Eksport do Excela/CSV i kopia zapasowa, według strony producenta | Wyciągi bankowe, inne aplikacje, mapowanie kolumn przez AI; eksport do CSV, Excela, PDF; kopia konta |
-| Wspólne budżety | Nie opisano na sprawdzonych stronach | Wspólne konta: do 5 członków na konto w Pro (1 w planie darmowym) |
+| Wspólne budżety | Nie opisano na sprawdzonych stronach | Wspólne konta: do 5 członków na konto w Pro (2 w planie darmowym) |
 | AI | Nie opisano na sprawdzonych stronach | Czat AI, wpisywanie głosem, skanowanie paragonów, analizy |
 | Offline | Nie podano na sprawdzonych stronach | Aplikacja na Androida działa offline i synchronizuje się później; web wymaga połączenia |
 | Języki | Nie sprawdzano | 9 języków interfejsu |

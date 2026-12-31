@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { showAlert } from '@/utils/alert';
+import { joinErrorMessage } from '@/utils/joinError';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { useAlertStore } from '@/stores/alertStore';
@@ -141,7 +142,7 @@ export function AlertsPanel({ onClose }: Props) {
       // `showAlert`, never `Alert.alert` — react-native-web stubs the latter to
       // a no-op, so on the one platform this renders the dialog would simply
       // never appear.
-      showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
+      showAlert(t('errors.error'), joinErrorMessage(e, t));
     }
   };
 

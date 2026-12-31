@@ -14,7 +14,7 @@ Tarife unterscheiden sich in den Nutzungslimits und im Zugang zu erweiterten KI-
 |---|---|---|---|
 | **KI-Anfragen pro Monat** | 50 | 300 | Unbegrenzt |
 | **Konten** | 3 | Bis zu 5 | Unbegrenzt |
-| **Mitglieder pro Konto** | 1 | Bis zu 5 | Unbegrenzt |
+| **Mitglieder pro Konto** | 2 | Bis zu 5 | Unbegrenzt |
 | **Kernfunktionen** (Verfolgung, KI-Chat, Sprache, Belege) | Ja | Ja | Ja |
 | **Erweitertes KI** (Ausgabengeschichte, Fat Finder, KI-Einblicke) | — | Ja | Ja |
 
@@ -25,7 +25,7 @@ Tarife unterscheiden sich in den Nutzungslimits und im Zugang zu erweiterten KI-
 Dein Einstiegsplan beinhaltet:
 - **50 KI-Anfragen pro Monat** — nutze KI-Chat, Spracheingabe, Beleg scannen
 - **3 Konten**
-- **1 Mitglied** (du)
+- **2 Mitglieder pro Konto** — du und eine weitere Person
 - **Kernfunktionen** — Ausgabenverfolgung, KI-Chat, Spracheingabe, Beleg scannen (erweiterte KI-Funktionen erfordern Pro)
 
 ## Pro-Plan

@@ -7,7 +7,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAccountStore } from '@/stores/accountStore';
@@ -40,9 +40,14 @@ export default function CreateAccountScreen() {
   const styles = useStyles(createStyles);
   const { createAccount, isLoading } = useAccountStore();
 
-  const [name, setName] = useState('');
-  const [type, setType] = useState<AccountType>('personal');
-  const [currencyCode, setCurrencyCode] = useState<Currency>('USD');
+  // `partner=1` comes from the first-week card: a shared account, then straight to the invitation.
+  const { partner } = useLocalSearchParams<{ partner?: string }>();
+  const forPartner = partner === '1';
+  const currentCurrency = useAccountStore((s) => s.currentAccount()?.currencyCode);
+
+  const [name, setName] = useState(forPartner ? t('accounts.sharedDefaultName') : '');
+  const [type, setType] = useState<AccountType>(forPartner ? 'shared' : 'personal');
+  const [currencyCode, setCurrencyCode] = useState<Currency>(currentCurrency ?? 'USD');
 
   const handleCreate = async () => {
     if (!name.trim()) {
@@ -51,7 +56,14 @@ export default function CreateAccountScreen() {
     }
 
     try {
-      await createAccount({ name: name.trim(), type, currencyCode });
+      const account = await createAccount({ name: name.trim(), type, currencyCode });
+      if (forPartner && type === 'shared') {
+        // Close this modal before opening the next one, as `/trip/new` does: replacing a modal in
+        // place is unreliable on native-stack.
+        if (router.canDismiss()) router.dismissAll();
+        router.push(`/account/invite?accountId=${account.id}`);
+        return;
+      }
       router.back();
     } catch (e) {
       showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
@@ -70,7 +82,7 @@ export default function CreateAccountScreen() {
             onChangeText={setName}
             placeholder={t('accounts.namePlaceholder')}
             placeholderTextColor={theme.colors.textTertiary}
-            autoFocus
+            autoFocus={!forPartner}
           />
 
           {/* Account Type */}

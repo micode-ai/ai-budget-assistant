@@ -771,7 +771,7 @@ Unten findest du eine Tabelle und dann zu jeder App einen ehrlichen Abschnitt: f
 
 | App | Plattformen | Preis | Bankanbindung | Teilen zu zweit | Beleg, Sprache, KI |
 |---|---|---|---|---|---|
-| **AI Budget Assistant** | Android, Web (auf dem iPhone über Safari und Startbildschirm); keine native iOS-App | Kostenloser Tarif; Pro 4,49 €/Monat oder 26,99 €/Jahr, 7 Tage Testphase | Keine; CSV/PDF-Kontoauszug-Import, unter Android Erfassung von Bank-Benachrichtigungen | Ja, Rollen Inhaber/Bearbeiter/Betrachter; mehr als 1 Mitglied braucht Pro | Kassenbon-Scan mit Posten, Spracheingabe, KI-Chat |
+| **AI Budget Assistant** | Android, Web (auf dem iPhone über Safari und Startbildschirm); keine native iOS-App | Kostenloser Tarif; Pro 4,49 €/Monat oder 26,99 €/Jahr, 7 Tage Testphase | Keine; CSV/PDF-Kontoauszug-Import, unter Android Erfassung von Bank-Benachrichtigungen | Ja, Rollen Inhaber/Bearbeiter/Betrachter; mehr als 2 Mitglieder brauchen Pro | Kassenbon-Scan mit Posten, Spracheingabe, KI-Chat |
 | **YNAB** | iOS, Android, Web | 34 Tage Testphase, danach 14,99 USD/Monat oder 109 USD/Jahr | Ja, automatisch | Ein Abo für bis zu sechs Personen | KI auf den geprüften Seiten nicht beschrieben |
 | **Wallet by BudgetBakers** | Web, iOS, Android | Kostenloser Start; Premium mit Testphase | Ja, automatisch | Auch für Familienfinanzen positioniert | Kategorien lernen aus synchronisierten Banktransaktionen |
 | **Monefy** | Android, iOS | Kostenlose Basis; optional Premium | Nein | Nein, nur Sync deiner eigenen Geräte | Keine KI, auf Einfachheit gebaut |
@@ -854,7 +854,7 @@ Starte auf [ai-budget.pl](https://ai-budget.pl) (ohne Karte) oder bei [Google Pl
 
 **Was ist die beste kostenlose Haushaltsbuch App?**
 
-Die beste kostenlose App ist die, deren Gratis-Umfang deinen Bedarf deckt. Monefy hat eine kostenlose Basis fürs manuelle Erfassen, Finanzguru laut Website eine kostenlose Version mit Kontoverknüpfung. AI Budget Assistant hat einen kostenlosen Tarif mit 3 Konten und 50 KI-Anfragen pro Monat samt Spracheingabe und Kassenbon-Scan; weitere Mitglieder in einem geteilten Konto brauchen Pro. YNAB ist nach 34 Tagen Testphase kostenpflichtig.
+Die beste kostenlose App ist die, deren Gratis-Umfang deinen Bedarf deckt. Monefy hat eine kostenlose Basis fürs manuelle Erfassen, Finanzguru laut Website eine kostenlose Version mit Kontoverknüpfung. AI Budget Assistant hat einen kostenlosen Tarif mit 3 Konten und 50 KI-Anfragen pro Monat samt Spracheingabe und Kassenbon-Scan; ein geteiltes Konto für zwei Personen ist dabei. YNAB ist nach 34 Tagen Testphase kostenpflichtig.
 
 **Welche Haushaltsbuch App verbindet sich mit meiner Bank?**
 
@@ -1697,7 +1697,7 @@ Genau dafür sind die geteilten Familienkonten in AI Budget Assistant gebaut. Je
 
 Weil das Erfassen schnell geht, passiert es auch wirklich. Du kannst eine Ausgabe einsprechen, ein Foto des Belegs machen oder sie einfach in normaler Sprache an den Assistenten tippen. Es gibt außerdem einen gemeinsamen KI-Chat, in dem du deinen Partner mit @ erwähnen kannst, um eine Buchung zu markieren oder eine Frage zu stellen, und du kannst den Assistenten Dinge fragen wie "Wie viel haben wir diesen Monat zusammen ausgegeben?" oder "Wie nah sind wir am Urlaubsziel?" und bekommst eine Antwort, die die Buchungen beider Personen umspannt. Kein manuelles Zusammenrechnen, kein Export in eine Tabelle.
 
-AI Budget Assistant ist kostenlos zu starten, läuft direkt im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist auch bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) für Android erhältlich. Den Partner in ein gemeinsames Konto einzuladen gehört zu den bezahlten Tarifen: Pro erlaubt bis zu fünf Personen pro Konto, Business beliebig viele.
+AI Budget Assistant ist kostenlos zu starten, läuft direkt im Browser unter [ai-budget.pl](https://ai-budget.pl) ohne Kartenpflicht und ist auch bei [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) für Android erhältlich. Ein gemeinsames Konto für zwei ist kostenlos. Pro erlaubt bis zu fünf Personen pro Konto, Business beliebig viele.
 
 ## Haushaltsbuch-App für Paare: gemeinsames Konto oder nur Ausgaben teilen?
 
@@ -1707,7 +1707,7 @@ Paare suchen meist eines von zwei Dingen. Die Antwort entscheidet, welche App pa
 |---|---|---|
 | Wofür | Ein Haushaltsbuch mit gemeinsamen Budgets und Zielen | Klären, wer wem was schuldet |
 | Passt zu | Voll gemeinsam oder „deins, meins und unseres“ | Getrennten Finanzen mit einzelnen gemeinsamen Kosten |
-| In AI Budget Assistant | Ab Pro, bis zu fünf Personen | In jedem Tarif kostenlos |
+| In AI Budget Assistant | Zu zweit kostenlos, mit Pro bis zu fünf Personen | In jedem Tarif kostenlos |
 | Braucht der Partner die App? | Ja, Android oder Browser | Nein, ein Link im Browser genügt |
 
 Beides kommt ohne Kontoanbindung aus: Ihr müsst eure Bankkonten weder untereinander noch mit der App verknüpfen. Ausgaben tragt ihr per Kassenbon-Foto, Sprache oder von Hand ein. Mehr dazu in [Haushaltsbuch-App ohne Bankverbindung](/blog/de/haushaltsbuch-app-ohne-bankverbindung/).
@@ -1738,11 +1738,11 @@ Die meisten Geldstreits entstehen aus fehlender Transparenz und einem Gefühl vo
 
 **Welche App eignet sich am besten für ein gemeinsames Budget?**
 
-Achtet auf eine mit echten geteilten Konten, bei der beide vom eigenen Handy aus eintragen und dieselben Echtzeit-Zahlen sehen, plus Rollensteuerung, um das richtige Zugriffslevel zu setzen. AI Budget Assistant kann das und ergänzt einen gemeinsamen KI-Chat, dem du "Wie viel haben wir diesen Monat zusammen ausgegeben?" stellen kannst. Kostenlos zu starten im Browser oder auf Android, ohne Kartenpflicht. Um eine zweite Person in ein gemeinsames Konto einzuladen, braucht ihr Pro oder Business.
+Achtet auf eine mit echten geteilten Konten, bei der beide vom eigenen Handy aus eintragen und dieselben Echtzeit-Zahlen sehen, plus Rollensteuerung, um das richtige Zugriffslevel zu setzen. AI Budget Assistant kann das und ergänzt einen gemeinsamen KI-Chat, dem du "Wie viel haben wir diesen Monat zusammen ausgegeben?" stellen kannst. Kostenlos zu starten im Browser oder auf Android, ohne Kartenpflicht. Ein gemeinsames Konto für zwei ist im kostenlosen Tarif enthalten, ab der dritten Person braucht ihr Pro oder Business.
 
 **Gibt es eine kostenlose Haushaltsbuch-App für Paare?**
 
-Zum reinen Aufteilen ja: Gruppen sind in AI Budget Assistant in jedem Tarif kostenlos, und der Partner braucht nur einen Link. Ein gemeinsames Konto mit gemeinsamen Budgets gibt es ab Pro.
+Zum reinen Aufteilen ja: Gruppen sind in AI Budget Assistant in jedem Tarif kostenlos, und der Partner braucht nur einen Link. Auch ein gemeinsames Konto mit gemeinsamen Budgets ist für zwei Personen kostenlos.
 
 **Wie teilen wir Ausgaben, wenn einer von uns mehr verdient?**
 
@@ -1789,7 +1789,7 @@ Stand: 18. November 2026, laut Website bzw. App-Store-Eintrag der Hersteller. "N
 | Plattformen | iPhone, Android | Mac, dazu iPhone und iPad | nur Mac | Android und Web (iPhone über den Browser) |
 | Preis | Basis kostenlos; Plus ab etwa 0,99 € pro Woche (variiert) | Individual 3,99 € pro Monat oder 39,99 € pro Jahr (Mac App Store) | 79,99 € einmalig, Umstellung auf Abo angekündigt | Kern kostenlos; Pro 4,49 € pro Monat oder 26,99 € pro Jahr |
 | Kassenbon-Scan mit Einzelposten | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja |
-| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen (ab Pro) |
+| Gemeinsames Haushaltsbuch | nicht auf der Website genannt | nicht genannt | nicht genannt | Ja, gemeinsame Konten mit Rollen (zu zweit kostenlos) |
 
 Für wen passt was?
 
@@ -2507,13 +2507,13 @@ Monefy und AI Budget Assistant sind beide Ausgaben-Tracker, aber für unterschie
 |---|---|---|
 | Plattformen | Apps für Android und iOS | Android-App und Web-App (auf den Startbildschirm installierbar); keine native iOS-App |
 | Preis | Kostenlose Basis, optionales Premium | Kostenloser Tarif; Pro 4,99 $/Monat oder 29,99 $/Jahr, 7 Tage testen |
-| Grenzen der Gratisversion | Premium bringt unbegrenzt viele Konten | 3 Konten, 1 Mitglied, 50 KI-Anfragen pro Monat |
+| Grenzen der Gratisversion | Premium bringt unbegrenzt viele Konten | 3 Konten, 2 Mitglieder, 50 KI-Anfragen pro Monat |
 | KI | Kein Schwerpunkt; die App setzt auf Einfachheit und Tempo | KI-Chat, Spracheingabe, Bon-Scan mit Einzelpositionen |
 | Speicherort der Daten | Auf dem Gerät oder in deinem eigenen Google Drive / Dropbox | Synchronisiert mit dem Server der App; optionale Ende-zu-Ende-Verschlüsselung |
 | Bankanbindung | Keine automatische Bankanbindung | Keine Live-Anbindung; du importierst Auszüge (CSV/PDF) |
 | Import | Manueller Import von Auszügen | Polnische Banken, Revolut, Wise sowie Exporte von Monefy, Wallet und Money Manager |
 | Berichte und Export | Backup-Datei | CSV-, PDF- und Excel-Berichte, in jedem Tarif kostenlos |
-| Gemeinsames Budget | Synchronisierung deiner eigenen Daten zwischen deinen Geräten | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (Mitglieder brauchen Pro) |
+| Gemeinsames Budget | Synchronisierung deiner eigenen Daten zwischen deinen Geräten | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (zu zweit kostenlos, mehr mit Pro) |
 | Offline | Daten werden lokal gespeichert | Die mobile App schreibt zuerst lokal und synchronisiert später; die Web-App braucht Internet |
 | Währungen | 150+ | Mehrere Währungen mit Umrechnung in die Anzeigewährung |
 | Sprachen | 25+ | 9 (Englisch, Polnisch, Deutsch, Spanisch, Französisch, Russisch, Ukrainisch, Belarussisch, Niederländisch) |
@@ -2536,7 +2536,7 @@ Beide beginnen kostenlos. Die Basis von Monefy ist gratis, mit optionalem Premiu
 
 ## Welche App ist besser für ein gemeinsames Haushaltsbudget?
 
-AI Budget Assistant. Es gibt gemeinsame Konten, in denen jedes Mitglied Eigentümer, Bearbeiter oder Betrachter ist: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Weitere Mitglieder setzen Pro voraus, das bis zu 5 pro Konto erlaubt. Die Synchronisierung von Monefy über Google Drive oder Dropbox hält deine eigenen Daten auf deinen Geräten; ein Budget für mehrere Personen ist das nicht.
+AI Budget Assistant. Es gibt gemeinsame Konten, in denen jedes Mitglied Eigentümer, Bearbeiter oder Betrachter ist: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Zwei Personen pro Konto sind kostenlos, mehr setzen Pro voraus, das bis zu 5 pro Konto erlaubt. Die Synchronisierung von Monefy über Google Drive oder Dropbox hält deine eigenen Daten auf deinen Geräten; ein Budget für mehrere Personen ist das nicht.
 
 ## Kann ich meine Monefy-Daten mitnehmen?
 
@@ -2606,7 +2606,7 @@ Was wir über Money Manager schreiben, stammt von der Realbyte-Website und dem A
 | Gelisteter Preis | 2,49 USD pro Monat oder 19,99 USD pro Jahr im US-App-Store | Pro: 4,99 USD pro Monat oder 29,99 USD pro Jahr |
 | Kassenbons | Speichert Fotos von Belegen bei Buchungen | Scannt Kassenbons und liest die Positionen aus |
 | Import / Export | Excel-/CSV-Export und Backup laut Website | Kontoauszüge, andere Apps, KI-Spaltenzuordnung; Export als CSV, Excel, PDF; Konto-Backup |
-| Gemeinsame Budgets | Auf den geprüften Seiten nicht beschrieben | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (1 im kostenlosen Tarif) |
+| Gemeinsame Budgets | Auf den geprüften Seiten nicht beschrieben | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (2 im kostenlosen Tarif) |
 | KI | Auf den geprüften Seiten nicht beschrieben | KI-Chat, Spracheingabe, Kassenbon-Scan, Auswertungen |
 | Offline | Auf den geprüften Seiten nicht angegeben | Android-App funktioniert offline und synchronisiert später; die Web-Version braucht eine Verbindung |
 | Sprachen | Nicht geprüft | 9 Oberflächensprachen |
@@ -3586,7 +3586,7 @@ Wallet by BudgetBakers und AI Budget Assistant lösen dasselbe Problem auf versc
 | Preis | Kostenloser Einstieg; kostenpflichtiges Premium mit Testphase | Kostenloser Tarif; Pro 4,99 $/Monat oder 29,99 $/Jahr, 7 Tage testen |
 | Bankanbindung | Automatische Bankanbindung | Keine Live-Anbindung; du importierst Auszüge (CSV/PDF) |
 | KI | Lernt Kategorien aus synchronisierten Banktransaktionen | KI-Chat, Spracheingabe, Bon-Scan mit Einzelpositionen |
-| Gemeinsam / Familie | Richtet sich an persönliche und familiäre Finanzen | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (Mitglieder brauchen Pro) |
+| Gemeinsam / Familie | Richtet sich an persönliche und familiäre Finanzen | Gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter (zu zweit kostenlos, mehr mit Pro) |
 | Import | Bank-Synchronisierung | Polnische Banken, Revolut, Wise sowie Exporte von Monefy, Wallet und Money Manager |
 | Berichte und Export | Datenexport ist eine kostenpflichtige Wallet-Funktion | CSV-, PDF- und Excel-Berichte, in jedem Tarif kostenlos |
 | Sprachen | 50 | 9 (Englisch, Polnisch, Deutsch, Spanisch, Französisch, Russisch, Ukrainisch, Belarussisch, Niederländisch) |
@@ -3610,7 +3610,7 @@ Beide beginnen kostenlos. Wallet bietet ein kostenpflichtiges Premium mit Testph
 
 ## Welche App ist besser, um ein Budget mit der Familie zu teilen?
 
-Beide zielen auf Haushalte. AI Budget Assistant bietet gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Mehr als ein Mitglied setzt Pro voraus, das bis zu 5 pro Konto erlaubt. Prüfe auf der Tarifseite von Wallet, wie das Teilen dort gelöst ist, bevor du dich festlegst.
+Beide zielen auf Haushalte. AI Budget Assistant bietet gemeinsame Konten mit den Rollen Eigentümer, Bearbeiter und Betrachter: Der Partner kann Ausgaben eintragen, das Kind nur ansehen. Mehr als zwei Mitglieder setzen Pro voraus, das bis zu 5 pro Konto erlaubt. Prüfe auf der Tarifseite von Wallet, wie das Teilen dort gelöst ist, bevor du dich festlegst.
 
 ## Welche App unterstützt meine Sprache?
 
@@ -3982,7 +3982,7 @@ Zu den Quellen: Was wir über YNAB schreiben, stammt von der offiziellen YNAB-We
 | Gelisteter Preis | 14,99 USD pro Monat oder 109 USD pro Jahr | Pro: 4,99 USD pro Monat oder 29,99 USD pro Jahr |
 | Bankanbindung | Verknüpft Konten und importiert Transaktionen automatisch | Keine Live-Bankanbindung; Import von Kontoauszügen (CSV, PDF) und Erfassung von Bank-Benachrichtigungen unter Android |
 | Import / Export | Dateibasierter Import von Banktransaktionen | Kontoauszüge, Exporte von Monefy, Wallet und Money Manager, KI-Spaltenzuordnung; Export als CSV, Excel, PDF |
-| Gemeinsame Budgets | Ein Abo lässt sich mit bis zu sechs Personen teilen | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (1 im kostenlosen Tarif) |
+| Gemeinsame Budgets | Ein Abo lässt sich mit bis zu sechs Personen teilen | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (2 im kostenlosen Tarif) |
 | KI | Auf den geprüften Seiten nicht beschrieben | KI-Chat, Spracheingabe, Kassenbon-Scan, Auszugs-Zuordnung, Auswertungen |
 | Offline | Funktioniert laut Funktionsseite ohne Internet | Android-App funktioniert offline und synchronisiert später; die Web-Version braucht eine Verbindung |
 | Sprachen | Nicht geprüft | 9 Oberflächensprachen |
@@ -3995,7 +3995,7 @@ Am ehrlichsten fragst du dich, was in deinem Monat heute schiefläuft. Lautet da
 
 ## Wie unterscheiden sich die Preise?
 
-YNAB gibt es nur im Abo nach 34 Tagen kostenloser Testphase; die Preisseite nennt 14,99 USD pro Monat oder 109 USD pro Jahr sowie eine kostenlose 365-Tage-Testphase für Studierende. AI Budget Assistant hat einen kostenlosen Tarif und Pro für 4,99 USD pro Monat oder 29,99 USD pro Jahr, mit 7 Tagen Testphase. Der kostenlose Tarif begrenzt die KI auf 50 Anfragen pro Monat und das Teilen auf ein Mitglied.
+YNAB gibt es nur im Abo nach 34 Tagen kostenloser Testphase; die Preisseite nennt 14,99 USD pro Monat oder 109 USD pro Jahr sowie eine kostenlose 365-Tage-Testphase für Studierende. AI Budget Assistant hat einen kostenlosen Tarif und Pro für 4,99 USD pro Monat oder 29,99 USD pro Jahr, mit 7 Tagen Testphase. Der kostenlose Tarif begrenzt die KI auf 50 Anfragen pro Monat und das Teilen auf zwei Mitglieder.
 
 Preis ist nicht Qualität. Bei YNAB bezahlst du eine ausgereifte Methode und die automatische Bankanbindung. Unser niedrigerer Preis bringt KI-Erfassung und gemeinsame Konten, aber keine Live-Bankverbindung. Vergleiche, was du wirklich nutzen würdest. Was „kostenlos" bei einer Haushaltsbuch-App bedeutet, erklärt der [Ratgeber zu kostenlosen Haushaltsbuch-Apps](/blog/de/kostenlose-haushaltsbuch-app/).
 
@@ -4055,12 +4055,11 @@ URL: https://ai-budget.pl/help/de/getting-started/
 2. Gib deinen **Vollstandiger Name** ein (mindestens 2 Zeichen)
 3. Gib deine **E-Mail**-Adresse ein
 4. Erstelle ein **Passwort** (mindestens 8 Zeichen, muss einen Grossbuchstaben A-Z, einen Kleinbuchstaben a-z und eine Zahl 0-9 enthalten)
-5. Bestatige dein Passwort
-6. Wahle deine bevorzugte **Wahrung**. Die App schlägt die Währung deines Aufenthaltsorts vor; alle 15 unterstützten Währungen stehen zur Wahl
-7. Wahle deine bevorzugte **Sprache** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) oder Português (Brasil))
-8. Tippe auf **Konto erstellen**
-9. Überprüfen Sie Ihre E-Mail auf einen **6-stelligen Verifizierungscode**
-10. Geben Sie den Code in der App ein und tippen Sie auf **Verifizieren**
+5. Wahle deine bevorzugte **Wahrung**. Die App schlägt die Währung deines Aufenthaltsorts vor; alle 15 unterstützten Währungen stehen zur Wahl
+6. Wahle deine bevorzugte **Sprache** (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) oder Português (Brasil))
+7. Tippe auf **Konto erstellen**
+8. Überprüfen Sie Ihre E-Mail auf einen **6-stelligen Verifizierungscode**
+9. Geben Sie den Code in der App ein und tippen Sie auf **Verifizieren**
 
 > **Schneller: Mit Google fortfahren.** Tippe auf dem Registrierungsbildschirm auf **Mit Google fortfahren** und wähle dein Google-Konto — dein Konto wird sofort erstellt (kein E-Mail-Verifizierungscode nötig) und du bist direkt eingeloggt. Als Währung wird die deines Aufenthaltsorts eingestellt. Währung und Name kannst du später in den Einstellungen ändern.
 
@@ -4332,6 +4331,8 @@ In den ersten sieben Tagen zeigt die Startseite eine kurze Karte **Deine erste W
 
 Jede Zeile hakt sich selbst ab, sobald diese Daten wirklich in der App liegen – du musst nichts von Hand abhaken. Eine abgehakte Zeile bleibt abgehakt. Tippe auf eine offene Zeile, um direkt zum passenden Bildschirm zu gelangen. Die Karte verschwindet, wenn alles erledigt ist (mit einer kurzen Zeile „alles erledigt“), nach den sieben Tagen oder wenn du auf **Ausblenden** (✕) tippst. Betrachtern eines gemeinsamen Kontos wird sie nicht angezeigt, und solange sie sichtbar ist, pausiert der Vorschlag „Für dich“.
 
+Unter den Schritten steht eine Zeile, um jemanden einzuladen, mit dem du das Budget führst. Hast du noch kein gemeinsames Konto, legst du es dabei zuerst an. Sie ist freiwillig und verschwindet, sobald du eine Einladung gesendet hast.
+
 ## FAQ
 
 - **F: Warum zeigt die Ubersicht uberall 0 $ an?**
@@ -4473,7 +4474,7 @@ Tags helfen dir, Ausgaben mit benutzerdefinierten Labels zu organisieren:
 
 Verknupfe Ausgaben mit Projekten fur gruppierte Verfolgung:
 - Wahle ein vorhandenes Projekt (z.B. **Urlaub**)
-- Tippe auf **+**, um ein neues Projekt zu erstellen
+- Tippe auf **Projekt erstellen**, um ein neues Projekt anzulegen, ohne die Ausgabe zu schließen: Es ist sofort ausgewählt
 - Sieh die Gesamtausgaben pro Projekt im Projektebereich
 - Andere oder entferne das Projekt spater — offne die Ausgabe, tippe auf **Bearbeiten** und wahle ein anderes Projekt oder tippe auf **Loschen**
 - Viele frühere Ausgaben auf einmal zuordnen: markiere sie in der Transaktionsliste und wähle **Projekt festlegen**, oder öffne das Projekt und tippe auf **Ausgaben hinzufügen**, um aus Ausgaben ohne Projekt zu wählen
@@ -4569,7 +4570,7 @@ Tippe auf eine beliebige Ausgabe, um die vollstandigen Details anzuzeigen:
 
 ### Eine Ausgabe bearbeiten
 
-Tippe auf **Bearbeiten**, um das Formular zu öffnen. **Betrifft** zeigt an einer Stelle, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt. Tippe auf einen Namen, um ihn auszuwählen; bei Haustier und Auto öffnet sich darunter die Kostenart. Unter **Hinzufügen** findest du, was die Ausgabe noch nicht hat: Standort, Verbrauch, Wiederholung, Dokumente. Gespeichert wird erst mit **Speichern**, und **Abbrechen** verwirft die Änderungen. Ausnahme sind Dokumente: Eine Datei wird sofort nach der Auswahl hochgeladen. Haustier, Auto und Verbrauch brauchen eine Internetverbindung; konnten sie nicht gespeichert werden, sagt dir die App Bescheid und das Formular bleibt offen.
+Tippe auf **Bearbeiten**, um das Formular zu öffnen. **Betrifft** zeigt an einer Stelle, für wen oder was die Ausgabe ist: ein Kind, ein Haustier, ein Auto oder ein Projekt. Tippe auf einen Namen, um ihn auszuwählen; bei Haustier und Auto öffnet sich darunter die Kostenart. Unter **Hinzufügen** findest du, was die Ausgabe noch nicht hat: Tags, Standort, Verbrauch, Wiederholung, Dokumente. Gespeichert wird erst mit **Speichern**, und **Abbrechen** verwirft die Änderungen. Ausnahme sind Dokumente: Eine Datei wird sofort nach der Auswahl hochgeladen. Haustier, Auto und Verbrauch brauchen eine Internetverbindung; konnten sie nicht gespeichert werden, sagt dir die App Bescheid und das Formular bleibt offen.
 
 ## Einkommensdetails
 
@@ -6497,7 +6498,7 @@ Tarife unterscheiden sich in den Nutzungslimits und im Zugang zu erweiterten KI-
 |---|---|---|---|
 | **KI-Anfragen pro Monat** | 50 | 300 | Unbegrenzt |
 | **Konten** | 3 | Bis zu 5 | Unbegrenzt |
-| **Mitglieder pro Konto** | 1 | Bis zu 5 | Unbegrenzt |
+| **Mitglieder pro Konto** | 2 | Bis zu 5 | Unbegrenzt |
 | **Kernfunktionen** (Verfolgung, KI-Chat, Sprache, Belege) | Ja | Ja | Ja |
 | **Erweitertes KI** (Ausgabengeschichte, Fat Finder, KI-Einblicke) | — | Ja | Ja |
 
@@ -6508,7 +6509,7 @@ Tarife unterscheiden sich in den Nutzungslimits und im Zugang zu erweiterten KI-
 Dein Einstiegsplan beinhaltet:
 - **50 KI-Anfragen pro Monat** — nutze KI-Chat, Spracheingabe, Beleg scannen
 - **3 Konten**
-- **1 Mitglied** (du)
+- **2 Mitglieder pro Konto** — du und eine weitere Person
 - **Kernfunktionen** — Ausgabenverfolgung, KI-Chat, Spracheingabe, Beleg scannen (erweiterte KI-Funktionen erfordern Pro)
 
 ## Pro-Plan
@@ -6566,8 +6567,10 @@ Tippen Sie auf **Details anzeigen** auf dem Abonnement-Bildschirm, um eine detai
 
 1. Gehe zu **Einstellungen** > **Plan verwalten**
 2. Sieh deinen aktuellen Plan und Status
-3. Tippe auf **Upgrade**, um auf Pro oder Business zu wechseln
+3. **Im Browser:** Tippe auf **Upgrade**, um auf Pro oder Business zu wechseln
 4. Sieh verfugbare Plane und Preise
+
+**In der Handy-App:** Deinen Plan kannst du auf unserer Website app.ai-budget.pl ändern oder kündigen. Melde dich dort mit demselben Konto an und öffne Einstellungen, dann Plan verwalten.
 
 ### Abonnementstatus
 
@@ -6583,13 +6586,13 @@ Tippen Sie auf **Details anzeigen** auf dem Abonnement-Bildschirm, um eine detai
 ## FAQ
 
 - **F: Was passiert, wenn mir die KI-Anfragen ausgehen?**
-  **A:** Wenn du dein monatliches Limit im KI-Chat erreichst, erscheint direkt im Chat ein Upgrade-Bildschirm mit den Pro-Tarifen und einer 7-tagigen kostenlosen Testversion. Du kannst die Testversion starten oder upgraden, um mehr KI-Anfragen zu erhalten, oder einfach warten, bis sich dein Limit zu Beginn des nachsten Monats zurucksetzt.
+  **A:** Wenn du dein monatliches Limit im KI-Chat erreichst, erscheint direkt im Chat ein Upgrade-Bildschirm mit den Pro-Tarifen und einer 7-tagigen kostenlosen Testversion. Du kannst die Testversion starten oder upgraden, um mehr KI-Anfragen zu erhalten, oder einfach warten, bis sich dein Limit zu Beginn des nachsten Monats zurucksetzt. In der Handy-App zeigt der Upgrade-Bildschirm keine Preise und keine Zahlung; beides findest du auf der Website.
 
 - **F: Kann ich von Pro auf Free herabstufen?**
   **A:** Ja, du kannst dein Abonnement jederzeit kundigen. Du behaltst die Pro-Funktionen bis zum Ende deines Abrechnungszeitraums.
 
 - **F: Gibt es eine Jahresplanoption?**
-  **A:** Die Preisoptionen werden im Plan verwalten-Bildschirm innerhalb der App angezeigt.
+  **A:** Die Preisoptionen werden im Plan verwalten-Bildschirm innerhalb der App angezeigt. In der Handy-App zeigt der Upgrade-Bildschirm keine Preise und keine Zahlung; beides findest du auf der Website.
 
 ---
 
@@ -8709,6 +8712,7 @@ Die App gleicht erfasste Benachrichtigungen auch mit Ausgaben ab, die auf andere
 
 - **Gleiche Währung:** Wenn du dieselbe Zahlung später manuell oder über einen Bot einträgst, behält die App automatisch den detaillierteren Eintrag und entfernt den Benachrichtigungs-Stub. Es ist keine Aktion erforderlich.
 - **Belegscan:** Scannst du den Beleg zu einer Zahlung, die die App bereits aus einer Bankbenachrichtigung erfasst hat (gleicher Betrag, innerhalb eines Tages), erscheint im Benachrichtigungs-Feed ein Vorschlag zum Zusammenführen – auch wenn Bank und Beleg das Geschäft unterschiedlich benennen („ZABKA Z5712“ vs. „Żabka“). Tippe darauf, um zusammenzuführen: Positionen und Foto des Belegs wandern in den behaltenen Eintrag.
+- **Benachrichtigung nach dem Beleg:** Kommt die Bankbenachrichtigung erst, nachdem du den Kauf gespeichert hast, und stimmen Geschäft, Betrag und Währung überein (innerhalb eines Tages), führt die App sie selbst mit deinem Eintrag zusammen. Ein zweiter echter Kauf über denselben Betrag bleibt erhalten. Heißt das Geschäft anders, erscheint stattdessen ein Vorschlag zum Zusammenführen.
 - **Unterschiedliche Währung:** Manchmal erscheint dieselbe Zahlung in zwei Währungen – z. B. eine Kartenzahlung in Euro, während die Bankbenachrichtigung den Betrag in Złoty anzeigt. Da sich die Beträge unterscheiden, kann die App diese nicht automatisch zusammenführen. Sie zeigt stattdessen einen Vorschlag im Benachrichtigungs-Feed an. Tippe auf den Hinweis, um den Zusammenführungsbildschirm zu öffnen, wähle den zu behaltenden Eintrag und bestätige. Du kannst auch direkt in der Importvorschau zusammenführen, wenn eine Zeile mit „Möglicherweise bereits in anderer Währung vorhanden" markiert ist.
 
 ### Erfassungen prüfen

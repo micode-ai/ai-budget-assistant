@@ -125,17 +125,17 @@ describe('UsageTrackingService — trackAiUsage (tier gating)', () => {
 // ── checkMemberLimit ──────────────────────────────────────────────────────────
 
 describe('UsageTrackingService — checkMemberLimit', () => {
-  it('throws ForbiddenException when free-tier member count is at the limit (1)', async () => {
+  it('throws ForbiddenException when free-tier member count is at the limit (2)', async () => {
     const { service } = makeService({
-      accountMember: { count: jest.fn().mockResolvedValue(1) },
+      accountMember: { count: jest.fn().mockResolvedValue(2) },
     });
 
     await expect(service.checkMemberLimit('u1', 'acc-1')).rejects.toThrow(ForbiddenException);
   });
 
-  it('allows adding a member when the count is below the tier limit', async () => {
+  it('lets a free owner invite one person', async () => {
     const { service } = makeService({
-      accountMember: { count: jest.fn().mockResolvedValue(0) },
+      accountMember: { count: jest.fn().mockResolvedValue(1) },
     });
 
     await expect(service.checkMemberLimit('u1', 'acc-1')).resolves.not.toThrow();

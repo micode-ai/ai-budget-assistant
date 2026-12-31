@@ -47,6 +47,12 @@ after it ended, "For you" makes no pick. On desktop it **replaces** the old setu
 - Desktop design: the old "no title" rule for the first-run band is retired — the card has a title
   and ✕ ([desktop-web-design-language](../../contracts/desktop-web-design-language.md) §5c/§5d).
 
+- **"Invite your partner" is a line under the steps, not a step ([ABA-1125](https://github.com/micode-ai/ai-budget-assistant/issues/1168))** (`partnerInvite.ts`). Someone who
+  budgets alone could never finish the list, so it has no tick and does not count towards "all set". It
+  opens the invitation for the user's own shared account, or `/account/create?partner=1` when there is
+  none, because a personal account cannot have members. It hides after an invitation is sent from this
+  device (`partnerInvited`) or once the user is a member of someone else's account.
+
 ## Invariants
 
 - **The 7-day window reads a server-only `registeredAt`, never the client `user.createdAt`.** The
@@ -91,6 +97,8 @@ after it ended, "For you" makes no pick. On desktop it **replaces** the old setu
 [ABA-924](https://github.com/micode-ai/ai-budget-assistant/issues/964) — the card, its readiness and
 window rules, and the removal of the desktop setup checklist. Step 5 of the discoverability work
 after ABA-920..923.
+
+[ABA-1125](https://github.com/micode-ai/ai-budget-assistant/issues/1168) — the partner line.
 
 [ABA-925](https://github.com/micode-ai/ai-budget-assistant/issues/965) — a registration-date refresh
 landing during sign-out no longer writes the signed-out user's JSON back to the device.

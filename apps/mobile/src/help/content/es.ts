@@ -355,6 +355,8 @@ Durante tus primeros siete días, la pantalla principal muestra una tarjeta brev
 
 Cada línea se marca sola cuando de verdad tienes esos datos en la app: no hay nada que tachar a mano. Una línea marcada se queda marcada. Toca una línea aún abierta para ir directo a su pantalla. La tarjeta desaparece cuando todo está hecho (con una breve línea de «todo listo»), pasados los siete días o cuando tocas **Ocultar** (✕). No se muestra a los lectores de una cuenta compartida, y mientras está a la vista la sugerencia «Para ti» espera.
 
+Debajo de los pasos hay una línea para invitar a la persona con la que llevas el presupuesto. Si aún no tienes una cuenta compartida, primero te ayuda a crearla. Es opcional y desaparece cuando envías una invitación.
+
 ## Preguntas frecuentes
 
 - **P: Por que el Panel muestra \$0 en todo?**
@@ -2575,7 +2577,7 @@ Los planes difieren en los límites de uso y en el acceso a funciones avanzadas 
 |---|---|---|---|
 | **Solicitudes IA por mes** | 50 | 300 | Ilimitadas |
 | **Cuentas** | 3 | Hasta 5 | Ilimitadas |
-| **Miembros por cuenta** | 1 | Hasta 5 | Ilimitados |
+| **Miembros por cuenta** | 2 | Hasta 5 | Ilimitados |
 | **Funciones principales** (seguimiento, Chat IA, voz, recibos) | Si | Si | Si |
 | **IA avanzada** (Historia de gastos, Fat Finder, Informacion de IA) | — | Si | Si |
 
@@ -2586,7 +2588,7 @@ Los planes difieren en los límites de uso y en el acceso a funciones avanzadas 
 Tu plan inicial incluye:
 - **50 solicitudes IA por mes** — usa Chat IA, Entrada de voz, Escaneo de recibos
 - **3 cuentas**
-- **1 miembro** (tu)
+- **2 miembros por cuenta** — tú y otra persona
 - **Funciones principales** — seguimiento de gastos, Chat IA, entrada de voz, escaneo de recibos (las funciones avanzadas de IA requieren Pro)
 
 ## Plan Pro

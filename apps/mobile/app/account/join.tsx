@@ -7,6 +7,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
+import { joinErrorMessage } from '@/utils/joinError';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { PaneChildWidth } from '@/components/PaneChildWidth';
 import { router } from 'expo-router';
@@ -39,7 +40,7 @@ export default function JoinAccountScreen() {
         { text: t('common.ok'), onPress: () => router.back() },
       ]);
     } catch (e) {
-      showAlert(t('errors.error'), e instanceof Error ? e.message : t('errors.unknown'));
+      showAlert(t('errors.error'), joinErrorMessage(e, t));
     } finally {
       setIsLoading(false);
     }

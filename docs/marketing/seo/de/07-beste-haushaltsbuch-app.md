@@ -19,7 +19,7 @@ Unten findest du eine Tabelle und dann zu jeder App einen ehrlichen Abschnitt: f
 
 | App | Plattformen | Preis | Bankanbindung | Teilen zu zweit | Beleg, Sprache, KI |
 |---|---|---|---|---|---|
-| **AI Budget Assistant** | Android, Web (auf dem iPhone über Safari und Startbildschirm); keine native iOS-App | Kostenloser Tarif; Pro 4,49 €/Monat oder 26,99 €/Jahr, 7 Tage Testphase | Keine; CSV/PDF-Kontoauszug-Import, unter Android Erfassung von Bank-Benachrichtigungen | Ja, Rollen Inhaber/Bearbeiter/Betrachter; mehr als 1 Mitglied braucht Pro | Kassenbon-Scan mit Posten, Spracheingabe, KI-Chat |
+| **AI Budget Assistant** | Android, Web (auf dem iPhone über Safari und Startbildschirm); keine native iOS-App | Kostenloser Tarif; Pro 4,49 €/Monat oder 26,99 €/Jahr, 7 Tage Testphase | Keine; CSV/PDF-Kontoauszug-Import, unter Android Erfassung von Bank-Benachrichtigungen | Ja, Rollen Inhaber/Bearbeiter/Betrachter; mehr als 2 Mitglieder brauchen Pro | Kassenbon-Scan mit Posten, Spracheingabe, KI-Chat |
 | **YNAB** | iOS, Android, Web | 34 Tage Testphase, danach 14,99 USD/Monat oder 109 USD/Jahr | Ja, automatisch | Ein Abo für bis zu sechs Personen | KI auf den geprüften Seiten nicht beschrieben |
 | **Wallet by BudgetBakers** | Web, iOS, Android | Kostenloser Start; Premium mit Testphase | Ja, automatisch | Auch für Familienfinanzen positioniert | Kategorien lernen aus synchronisierten Banktransaktionen |
 | **Monefy** | Android, iOS | Kostenlose Basis; optional Premium | Nein | Nein, nur Sync deiner eigenen Geräte | Keine KI, auf Einfachheit gebaut |
@@ -102,7 +102,7 @@ Starte auf [ai-budget.pl](https://ai-budget.pl) (ohne Karte) oder bei [Google Pl
 
 **Was ist die beste kostenlose Haushaltsbuch App?**
 
-Die beste kostenlose App ist die, deren Gratis-Umfang deinen Bedarf deckt. Monefy hat eine kostenlose Basis fürs manuelle Erfassen, Finanzguru laut Website eine kostenlose Version mit Kontoverknüpfung. AI Budget Assistant hat einen kostenlosen Tarif mit 3 Konten und 50 KI-Anfragen pro Monat samt Spracheingabe und Kassenbon-Scan; weitere Mitglieder in einem geteilten Konto brauchen Pro. YNAB ist nach 34 Tagen Testphase kostenpflichtig.
+Die beste kostenlose App ist die, deren Gratis-Umfang deinen Bedarf deckt. Monefy hat eine kostenlose Basis fürs manuelle Erfassen, Finanzguru laut Website eine kostenlose Version mit Kontoverknüpfung. AI Budget Assistant hat einen kostenlosen Tarif mit 3 Konten und 50 KI-Anfragen pro Monat samt Spracheingabe und Kassenbon-Scan; ein geteiltes Konto für zwei Personen ist dabei. YNAB ist nach 34 Tagen Testphase kostenpflichtig.
 
 **Welche Haushaltsbuch App verbindet sich mit meiner Bank?**
 

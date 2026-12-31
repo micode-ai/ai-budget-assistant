@@ -24,7 +24,7 @@ Un mot sur les sources : ce que nous disons de YNAB vient du site officiel de YN
 | Prix affiché | 14,99 USD par mois ou 109 USD par an | Pro : 4,99 USD par mois ou 29,99 USD par an |
 | Connexion bancaire | Relie vos comptes et importe les transactions automatiquement | Pas de connexion bancaire en direct ; import de relevés (CSV, PDF) et capture des notifications bancaires sur Android |
 | Import / export | Import par fichier de transactions bancaires | Relevés, exports de Monefy, Wallet et Money Manager, mappage des colonnes par IA ; export en CSV, Excel, PDF |
-| Budgets partagés | Un abonnement peut être partagé avec jusqu'à six personnes | Comptes partagés : jusqu'à 5 membres par compte avec Pro (1 en formule gratuite) |
+| Budgets partagés | Un abonnement peut être partagé avec jusqu'à six personnes | Comptes partagés : jusqu'à 5 membres par compte avec Pro (2 en formule gratuite) |
 | IA | Non décrite sur les pages consultées | Chat IA, saisie vocale, scan de tickets, mappage de relevés, analyses |
 | Hors ligne | Fonctionne sans internet, selon sa page de fonctionnalités | L'appli Android fonctionne hors ligne et se synchronise ensuite ; la version web exige une connexion |
 | Langues | Non vérifié | 9 langues d'interface |
@@ -37,7 +37,7 @@ Le plus honnête est de vous demander ce qui cloche aujourd'hui dans votre mois.
 
 ## Comment se comparent les prix ?
 
-YNAB fonctionne uniquement par abonnement après 34 jours d'essai ; sa page de tarifs indique 14,99 USD par mois ou 109 USD par an, et un essai gratuit de 365 jours pour les étudiants. AI Budget Assistant propose une formule gratuite et Pro à 4,99 USD par mois ou 29,99 USD par an, avec 7 jours d'essai. La formule gratuite limite l'IA à 50 requêtes par mois et le partage à un membre.
+YNAB fonctionne uniquement par abonnement après 34 jours d'essai ; sa page de tarifs indique 14,99 USD par mois ou 109 USD par an, et un essai gratuit de 365 jours pour les étudiants. AI Budget Assistant propose une formule gratuite et Pro à 4,99 USD par mois ou 29,99 USD par an, avec 7 jours d'essai. La formule gratuite limite l'IA à 50 requêtes par mois et le partage à deux membres.
 
 Le prix n'est pas la qualité. Chez YNAB, vous payez une méthode éprouvée et le lien bancaire automatique. Notre prix plus bas apporte la saisie par IA et les comptes partagés, sans connexion bancaire en direct. Comparez ce que vous utiliseriez vraiment. Pour comprendre ce que « gratuit » veut dire pour une appli de budget, lisez notre [guide des applications de budget gratuites](/blog/fr/application-budget-gratuite/).
 

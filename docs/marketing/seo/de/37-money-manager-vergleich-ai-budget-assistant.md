@@ -24,7 +24,7 @@ Was wir über Money Manager schreiben, stammt von der Realbyte-Website und dem A
 | Gelisteter Preis | 2,49 USD pro Monat oder 19,99 USD pro Jahr im US-App-Store | Pro: 4,99 USD pro Monat oder 29,99 USD pro Jahr |
 | Kassenbons | Speichert Fotos von Belegen bei Buchungen | Scannt Kassenbons und liest die Positionen aus |
 | Import / Export | Excel-/CSV-Export und Backup laut Website | Kontoauszüge, andere Apps, KI-Spaltenzuordnung; Export als CSV, Excel, PDF; Konto-Backup |
-| Gemeinsame Budgets | Auf den geprüften Seiten nicht beschrieben | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (1 im kostenlosen Tarif) |
+| Gemeinsame Budgets | Auf den geprüften Seiten nicht beschrieben | Gemeinsame Konten: bis zu 5 Mitglieder pro Konto mit Pro (2 im kostenlosen Tarif) |
 | KI | Auf den geprüften Seiten nicht beschrieben | KI-Chat, Spracheingabe, Kassenbon-Scan, Auswertungen |
 | Offline | Auf den geprüften Seiten nicht angegeben | Android-App funktioniert offline und synchronisiert später; die Web-Version braucht eine Verbindung |
 | Sprachen | Nicht geprüft | 9 Oberflächensprachen |

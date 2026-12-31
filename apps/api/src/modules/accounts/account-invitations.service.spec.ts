@@ -1,19 +1,23 @@
+import { ForbiddenException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AccountsService } from './accounts.service';
 import { AccountInvitationsService } from './account-invitations.service';
 import { PrismaService } from '../../database/prisma.service';
 import { MailService } from '../mail/mail.service';
 import { NotificationsService } from '../notifications/notifications.service';
+import { UsageTrackingService } from '../subscriptions/usage-tracking.service';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const mockPrisma: any = {
   account: { findUnique: jest.fn() },
-  accountMember: { create: jest.fn(), updateMany: jest.fn(), findUnique: jest.fn() },
+  accountMember: { create: jest.fn(), updateMany: jest.fn(), findUnique: jest.fn(), count: jest.fn() },
+  $queryRaw: jest.fn(),
   accountInvitation: { create: jest.fn(), findUnique: jest.fn(), findMany: jest.fn(), update: jest.fn() },
   user: { findUnique: jest.fn(), findMany: jest.fn() },
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   $transaction: jest.fn((fn: (tx: any) => any) => fn(mockPrisma)),
 };
+const mockUsageTracking = { getMemberLimit: jest.fn() };
 const mockMailService = { sendInvitationEmail: jest.fn().mockResolvedValue(undefined) };
 const mockNotificationsService = { sendToUser: jest.fn().mockResolvedValue(true) };
 // validateAccess is covered by AccountsService's own spec; here it just resolves.
@@ -31,11 +35,14 @@ describe('AccountInvitationsService', () => {
         { provide: AccountsService, useValue: mockAccountsService },
         { provide: MailService, useValue: mockMailService },
         { provide: NotificationsService, useValue: mockNotificationsService },
+        { provide: UsageTrackingService, useValue: mockUsageTracking },
       ],
     }).compile();
     service = module.get(AccountInvitationsService);
     jest.clearAllMocks();
     mockAccountsService.validateAccess.mockResolvedValue({ id: 'member-x', role: 'owner' });
+    mockUsageTracking.getMemberLimit.mockResolvedValue(2);
+    mockPrisma.accountMember.count.mockResolvedValue(1);
   });
 
   describe('createInvitation via invitedUserId', () => {
@@ -109,6 +116,52 @@ describe('AccountInvitationsService', () => {
       await expect(service.acceptInvitation(userId, 'code')).rejects.toThrow('deleted');
       await expect(service.respondToInvitation('invitation-1', userId, 'accept')).rejects.toThrow('deleted');
       expect(mockPrisma.accountMember.create).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('the member limit on accepting', () => {
+    beforeEach(() => {
+      mockPrisma.accountInvitation.findUnique = jest.fn().mockResolvedValue({
+        id: 'invitation-1', accountId: 'account-1', status: 'pending', invitedUserId: userId,
+        role: 'editor', expiresAt: new Date(Date.now() + 86_400_000), account: { id: 'account-1' },
+      });
+      mockPrisma.accountInvitation.update = jest.fn();
+      mockPrisma.user.findUnique = jest.fn().mockResolvedValue({ id: userId, email: 'me@example.com' });
+      mockPrisma.account.findUnique = jest.fn().mockResolvedValue({ id: 'account-1', ownerId: 'owner-1' });
+      mockPrisma.accountMember.findUnique = jest.fn().mockResolvedValue(null);
+      mockPrisma.accountMember.create = jest.fn().mockResolvedValue({ id: 'member-1' });
+    });
+
+    const ways: [string, () => Promise<unknown>][] = [
+      ['by code', () => service.acceptInvitation(userId, 'code')],
+      ['by answer', () => service.respondToInvitation('invitation-1', userId, 'accept')],
+    ];
+
+    it.each(ways)('takes the last free place %s, by the plan of the owner', async (_way, accept) => {
+      await accept();
+      expect(mockUsageTracking.getMemberLimit).toHaveBeenCalledWith('owner-1');
+      expect(mockPrisma.accountMember.create).toHaveBeenCalled();
+    });
+
+    it.each(ways)('refuses %s when the account is full and leaves the invitation pending', async (_way, accept) => {
+      mockPrisma.accountMember.count.mockResolvedValue(2);
+      const error = (await accept().catch((e) => e)) as ForbiddenException;
+      expect(error.getStatus()).toBe(403);
+      expect(error.getResponse()).toMatchObject({ code: 'MEMBER_LIMIT' });
+      expect(mockPrisma.accountMember.create).not.toHaveBeenCalled();
+      expect(mockPrisma.accountInvitation.update).not.toHaveBeenCalled();
+    });
+
+    it('locks the account before counting, and skips both when there is no limit', async () => {
+      await service.acceptInvitation(userId, 'code');
+      expect(mockPrisma.$queryRaw.mock.invocationCallOrder[0]).toBeLessThan(
+        mockPrisma.accountMember.count.mock.invocationCallOrder[0],
+      );
+      jest.clearAllMocks();
+      mockUsageTracking.getMemberLimit.mockResolvedValue(Infinity);
+      await service.acceptInvitation(userId, 'code');
+      expect(mockPrisma.accountMember.count).not.toHaveBeenCalled();
+      expect(mockPrisma.accountMember.create).toHaveBeenCalled();
     });
   });
 

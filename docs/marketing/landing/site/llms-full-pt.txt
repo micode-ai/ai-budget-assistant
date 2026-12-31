@@ -620,7 +620,7 @@ A solução é uma única visão partilhada, que os dois atualizam a partir do p
 
 Como registar é rápido, o registo acontece mesmo. Pode adicionar uma despesa a falar, com uma fotografia do talão ([digitalizar talões](/blog/pt/digitalizar-taloes/) tem um guia próprio) ou escrevendo ao assistente em linguagem corrente. Há também um chat de IA partilhado onde podem mencionar o outro com @ para comentar um movimento, e perguntar ao assistente coisas como «quanto gastámos juntos este mês?» ou «quanto falta para o objetivo das férias?», com uma resposta que junta as transações dos dois. Para compras maiores, a votação de compras em família permite propor uma despesa e decidir em conjunto antes de pagar. Sem somas à mão e sem exportar nada para uma folha de cálculo.
 
-O AI Budget Assistant é gratuito para começar, funciona diretamente no browser em [ai-budget.pl](https://ai-budget.pl), sem cartão, e está também no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Convidar o parceiro para uma conta partilhada faz parte dos planos pagos: o Pro permite até cinco pessoas por conta e o Business não tem limite.
+O AI Budget Assistant é gratuito para começar, funciona diretamente no browser em [ai-budget.pl](https://ai-budget.pl), sem cartão, e está também no [Google Play](https://play.google.com/store/apps/details?id=com.budget.assistant) para Android. Uma conta partilhada para dois é gratuita. O Pro permite até cinco pessoas por conta e o Business não tem limite.
 
 ## Uma conversa mensal sobre dinheiro, sem tensão
 
@@ -648,7 +648,7 @@ A maioria das discussões nasce da falta de transparência e da sensação de in
 
 **Qual é a melhor aplicação para fazer um orçamento a dois?**
 
-Procurem uma com contas verdadeiramente partilhadas, em que os dois registam a partir do próprio telemóvel e veem os mesmos números atualizados, e com controlo de funções para definir o nível de acesso de cada um. O AI Budget Assistant faz isto e junta um chat de IA partilhado a que podem perguntar «quanto gastámos juntos este mês?». É gratuito para começar no browser ou no Android, sem cartão. Para convidar outra pessoa para uma conta partilhada é preciso o Pro ou o Business.
+Procurem uma com contas verdadeiramente partilhadas, em que os dois registam a partir do próprio telemóvel e veem os mesmos números atualizados, e com controlo de funções para definir o nível de acesso de cada um. O AI Budget Assistant faz isto e junta um chat de IA partilhado a que podem perguntar «quanto gastámos juntos este mês?». É gratuito para começar no browser ou no Android, sem cartão. A conta partilhada para dois está incluída no plano gratuito; a partir da terceira pessoa é preciso o Pro ou o Business.
 
 **Como dividir as despesas se um ganha mais do que o outro?**
 
@@ -676,12 +676,11 @@ URL: https://ai-budget.pl/help/pt/getting-started/
 2. Introduza o seu **Nome completo** (pelo menos 2 caracteres)
 3. Introduza o seu endereço de **E-mail**
 4. Crie uma **Palavra-passe** (mínimo de 8 caracteres, com pelo menos uma letra maiúscula A-Z, uma letra minúscula a-z e um algarismo 0-9)
-5. Confirme a palavra-passe
-6. Selecione a **Moeda** preferida. A app sugere a do local onde está; a lista mostra as 15 moedas suportadas
-7. Selecione o **Idioma** preferido (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
-8. Toque em **Criar conta**
-9. Procure no seu e-mail um **código de verificação de 6 dígitos**
-10. Introduza o código na aplicação e toque em **Verificar**
+5. Selecione a **Moeda** preferida. A app sugere a do local onde está; a lista mostra as 15 moedas suportadas
+6. Selecione o **Idioma** preferido (English, Deutsch, Espanol, Francais, Polski, Русский, Українська, Беларуская, Nederlands, Português (Portugal) ou Português (Brasil))
+7. Toque em **Criar conta**
+8. Procure no seu e-mail um **código de verificação de 6 dígitos**
+9. Introduza o código na aplicação e toque em **Verificar**
 
 > **Mais rápido: Continuar com Google.** No ecrã de registo, toque em **Continuar com Google** e escolha a sua conta Google — a conta é criada de imediato (sem código de verificação por e-mail) e a sessão é iniciada logo. A moeda fica a do local onde está. Pode alterar a moeda e o nome mais tarde nas Definições.
 
@@ -953,6 +952,8 @@ Nos seus primeiros sete dias, o ecrã principal mostra um cartão curto, **A sua
 
 Cada linha fica assinalada sozinha quando esses dados existem mesmo na app — não há nada para assinalar à mão. Uma linha assinalada continua assinalada. Toque numa linha ainda aberta para ir diretamente ao respetivo ecrã. O cartão desaparece quando tudo está feito (com uma breve linha «tudo pronto»), passados os sete dias ou quando toca em **Ocultar** (✕). Não é mostrado a quem apenas consulta uma conta partilhada e, enquanto está visível, a sugestão «Para si» espera.
 
+Por baixo dos passos há uma linha para convidar a pessoa com quem gere o orçamento. Se ainda não tem uma conta partilhada, primeiro ajuda a criá-la. É opcional e desaparece quando envia um convite.
+
 ## Perguntas frequentes
 
 - **P: Porque é que o Painel mostra $0 em tudo?**
@@ -1094,7 +1095,7 @@ As etiquetas ajudam a organizar as despesas com rótulos personalizados:
 
 Associe despesas a projetos para as acompanhar em conjunto:
 - Selecione um projeto existente (por exemplo, **Férias**)
-- Toque em **+** para criar um novo projeto
+- Toque em **Criar projeto** para criar um novo sem sair da despesa: fica logo escolhido
 - Veja os totais gastos por projeto na secção Projetos
 - Mude ou remova o projeto mais tarde — abra a despesa, toque em **Editar** e escolha outro projeto ou toque em **Limpar**
 - Adicione várias despesas antigas de uma vez: selecione-as na lista de transações e escolha **Definir projeto**, ou abra o projeto e toque em **Adicionar despesas** para escolher entre as despesas sem projeto
@@ -1190,7 +1191,7 @@ Toque em qualquer despesa para ver todos os detalhes:
 
 ### Editar uma despesa
 
-Toque em **Editar** para abrir o formulário. **Diz respeito a** mostra num só lugar para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto. Toque num nome para o escolher; para um animal ou um carro, o tipo de despesa abre por baixo. Em **Adicionar** está o que a despesa ainda não tem: localização, consumo, repetição, documentos. Nada é guardado até tocar em **Guardar**, e **Cancelar** anula as alterações. Os documentos são a exceção: o ficheiro é enviado assim que o escolhe. O animal, o carro e o consumo precisam de ligação à Internet; se não foi possível guardá-los, a aplicação avisa e o formulário continua aberto.
+Toque em **Editar** para abrir o formulário. **Diz respeito a** mostra num só lugar para quem ou para que é a despesa: um filho, um animal, um carro ou um projeto. Toque num nome para o escolher; para um animal ou um carro, o tipo de despesa abre por baixo. Em **Adicionar** está o que a despesa ainda não tem: etiquetas, localização, consumo, repetição, documentos. Nada é guardado até tocar em **Guardar**, e **Cancelar** anula as alterações. Os documentos são a exceção: o ficheiro é enviado assim que o escolhe. O animal, o carro e o consumo precisam de ligação à Internet; se não foi possível guardá-los, a aplicação avisa e o formulário continua aberto.
 
 ## Detalhes da receita
 
@@ -3146,7 +3147,7 @@ Os planos diferem nos limites de utilização e no acesso às funcionalidades de
 |---|---|---|---|
 | **Pedidos de IA por mês** | 50 | 300 | Ilimitados |
 | **Contas** | 3 | Até 5 | Ilimitadas |
-| **Membros por conta** | 1 | Até 5 | Ilimitados |
+| **Membros por conta** | 2 | Até 5 | Ilimitados |
 | **Funcionalidades essenciais** (registo, Chat de IA, voz, talões) | Sim | Sim | Sim |
 | **IA avançada** (História dos gastos, Auditoria de despesas, Análises de IA) | — | Sim | Sim |
 
@@ -3157,7 +3158,7 @@ Todos os utilizadores (incluindo os do plano Free) têm: registo de despesas, Ch
 O plano inicial inclui:
 - **50 pedidos de IA por mês**
 - **3 contas pessoais**
-- **1 membro** (o titular)
+- **2 membros por conta** — o titular e mais uma pessoa
 - **Funcionalidades essenciais** — registo de despesas, Chat de IA, entrada por voz, leitura de talões (as funcionalidades de IA avançadas requerem Pro)
 
 ## Plano Pro
@@ -3215,8 +3216,10 @@ Toque em **Ver detalhes** no ecrã da subscrição para ver uma discriminação 
 
 1. Abra **Definições** > **Gerir plano**
 2. Veja o plano atual e o respetivo estado
-3. Toque em **Fazer upgrade** para mudar para Pro ou Business
+3. **Num navegador:** Toque em **Fazer upgrade** para mudar para Pro ou Business
 4. Consulte os planos disponíveis e os preços
+
+**Na aplicação do telemóvel:** Pode alterar ou cancelar o plano no nosso site, app.ai-budget.pl. Inicie sessão com a mesma conta e abra Definições e depois Gerir plano.
 
 ### Estados da subscrição
 
@@ -3232,13 +3235,13 @@ Toque em **Ver detalhes** no ecrã da subscrição para ver uma discriminação 
 ## Perguntas frequentes
 
 - **P: O que acontece quando esgoto os pedidos de IA?**
-  **R:** Quando atinge o limite mensal no Chat de IA, aparece um ecrã de upgrade diretamente no chat, com os planos Pro e um período experimental gratuito de 7 dias. Pode iniciar o período experimental ou fazer upgrade para ter mais pedidos, ou simplesmente esperar que o limite seja reposto no início do mês seguinte.
+  **R:** Quando atinge o limite mensal no Chat de IA, aparece um ecrã de upgrade diretamente no chat, com os planos Pro e um período experimental gratuito de 7 dias. Pode iniciar o período experimental ou fazer upgrade para ter mais pedidos, ou simplesmente esperar que o limite seja reposto no início do mês seguinte. Na aplicação do telemóvel, o ecrã de upgrade não mostra preços nem pagamento; estão no site.
 
 - **P: Posso passar do Pro para o Free?**
   **R:** Sim, pode cancelar a subscrição a qualquer momento. Mantém as funcionalidades Pro até ao fim do período de faturação.
 
 - **P: Existe a opção de plano anual?**
-  **R:** As opções de preço são apresentadas no ecrã Gerir plano, dentro da aplicação.
+  **R:** As opções de preço são apresentadas no ecrã Gerir plano, dentro da aplicação. Na aplicação do telemóvel, o ecrã de upgrade não mostra preços nem pagamento; estão no site.
 
 ---
 
@@ -5431,6 +5434,7 @@ A aplicação também concilia as notificações capturadas com despesas adicion
 
 - **Mesma moeda:** se mais tarde registar o mesmo pagamento manualmente ou através de um bot, a aplicação mantém automaticamente o registo mais completo e remove o registo provisório da notificação. Não precisa de fazer nada.
 - **Digitalização de talão:** se digitalizar o talão de um pagamento que a aplicação já captou de uma notificação do banco (mesmo valor, no espaço de um dia), recebe uma sugestão de junção no feed de alertas — mesmo quando o banco e o talão dão nomes diferentes à loja («ZABKA Z5712» vs «Żabka»). Toque para juntar: os artigos e a fotografia do talão passam para o registo que fica.
+- **Notificação depois do talão:** se a notificação do banco chegar depois de guardar a compra, e a loja, o valor e a moeda forem iguais (no espaço de um dia), a aplicação junta-a sozinha ao seu registo. Uma segunda compra real do mesmo valor mantém-se. Se a loja tiver outro nome, recebe uma sugestão de junção.
 - **Moeda diferente:** por vezes, a mesma compra aparece em duas moedas — por exemplo, um cartão cobrado em euros enquanto a notificação do banco mostra o valor em zlótis. A aplicação não consegue juntá-las automaticamente (os valores são diferentes), por isso mostra uma sugestão no feed de alertas. Toque no alerta para abrir o ecrã de junção, escolha o registo a manter e confirme. Também pode juntar diretamente a partir do ecrã de pré-visualização da importação, se vir numa linha o aviso «Pode já existir noutra moeda».
 
 ### Rever capturas

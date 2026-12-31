@@ -20,7 +20,7 @@ Wallet by BudgetBakers et AI Budget Assistant résolvent le même problème de d
 | Prix | Démarrage gratuit ; Premium payant avec essai gratuit | Offre gratuite ; Pro 4,99 $/mois ou 29,99 $/an, 7 jours d'essai |
 | Connexion bancaire | Connexion bancaire automatique | Pas de lien bancaire en direct ; vous importez des relevés (CSV/PDF) |
 | IA | Apprend les catégories à partir des transactions bancaires synchronisées | Chat IA, saisie vocale, scan de tickets avec lignes de détail |
-| Partagé / famille | Se positionne pour les finances personnelles et familiales | Comptes partagés avec les rôles Propriétaire, Éditeur et Lecteur (les membres nécessitent Pro) |
+| Partagé / famille | Se positionne pour les finances personnelles et familiales | Comptes partagés avec les rôles Propriétaire, Éditeur et Lecteur (gratuit à deux, au-delà avec Pro) |
 | Import | Synchronisation bancaire | Banques polonaises, Revolut, Wise, et exports de Monefy, Wallet et Money Manager |
 | Rapports et export | L'export de données est une fonction payante de Wallet | Rapports CSV, PDF et Excel, gratuits sur toutes les offres |
 | Langues | 50 | 9 (anglais, polonais, allemand, espagnol, français, russe, ukrainien, biélorusse, néerlandais) |
@@ -44,7 +44,7 @@ Les deux démarrent gratuitement. Wallet propose un forfait Premium payant avec 
 
 ## Laquelle convient le mieux pour partager un budget en famille ?
 
-Les deux visent les foyers. AI Budget Assistant propose des comptes partagés avec les rôles Propriétaire, Éditeur et Lecteur : un conjoint peut ajouter des dépenses, un enfant seulement consulter. Plus d'un membre demande Pro, qui autorise jusqu'à 5 membres par compte. Consultez la page des offres de Wallet pour savoir comment il gère le partage avant de vous engager.
+Les deux visent les foyers. AI Budget Assistant propose des comptes partagés avec les rôles Propriétaire, Éditeur et Lecteur : un conjoint peut ajouter des dépenses, un enfant seulement consulter. Plus de deux membres demande Pro, qui autorise jusqu'à 5 membres par compte. Consultez la page des offres de Wallet pour savoir comment il gère le partage avant de vous engager.
 
 ## Quelle appli prend en charge ma langue ?
 
