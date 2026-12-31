@@ -262,6 +262,16 @@ export function openNotificationData(data: Record<string, any> | null | undefine
         router.push('/(tabs)/expenses');
       }
       break;
+    case 'notification_capture': {
+      // A bank push recorded by this phone (ABA-1127). It went to the account that was open then.
+      const accountStore = useAccountStore.getState();
+      const accountId = data.accountId ? String(data.accountId) : undefined;
+      if (accountId && accountStore.currentAccountId !== accountId && accountStore.accounts.some((a) => a.id === accountId)) {
+        void accountStore.switchAccount(accountId);
+      }
+      router.push(`/expense/${String(data.expenseId)}` as never);
+      break;
+    }
     case 'month_end_closeout':
       router.push('/close-out' as any);
       break;

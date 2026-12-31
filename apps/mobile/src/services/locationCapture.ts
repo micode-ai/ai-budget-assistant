@@ -67,7 +67,11 @@ export async function captureCurrentLocation(
     if (status !== 'granted') return null;
 
     const pos = await withTimeout(
-      Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced }),
+      Location.getCurrentPositionAsync({
+        accuracy: Location.Accuracy.Balanced,
+        // Google's "improve accuracy" dialog: never over a bank push nobody is looking at (ABA-1127).
+        mayShowUserSettingsDialog: Boolean(opts?.force || opts?.askPermission),
+      }),
       CAPTURE_TIMEOUT_MS,
     );
     if (!pos) return null;

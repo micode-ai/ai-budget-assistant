@@ -93,7 +93,7 @@ De app stemt vastgelegde meldingen ook af met uitgaven die via andere wegen zijn
 
 ### Vastleggingen controleren
 
-Tik op de vastleggingsmelding ("54 zł vastgelegd · Żabka — tik om te controleren") om de uitgavendetails te openen en het bedrag, de handelaar en de categorie te verifiëren of te corrigeren vóór synchronisatie.
+De app meldt elke betaling die ze vastlegt. Als de app open is, verschijnt onderaan **Betaling vastgelegd**; op de achtergrond krijg je een stille melding (als meldingen voor de app zijn toegestaan, anders wacht het bericht tot je de app opent). Tik erop om de uitgave te openen en het bedrag, de winkel en de categorie te controleren of te corrigeren.
 
 ### Alleen Android
 

@@ -46,6 +46,9 @@ resize across 1024 px swaps the frame and keeps the state. The sheet adds `inset
 **Copy lives in all eleven locales** under `captureSuggestion.*`; a test asserts every key is present
 and non-empty, because i18next renders the key string for a missing one.
 
+**On Android, bank-notification capture has its own earlier offer** ([ABA-1127](https://github.com/micode-ai/ai-budget-assistant/issues/1170)), after the first saved expense — see
+[bank-notification-capture](bank-notification-capture.md). It is skipped on the save that makes this sheet due.
+
 ## Known gaps
 - The count is per device and starts at zero for existing users when this shipped, so a heavy
   manual user sees it after ten more saves, not immediately.

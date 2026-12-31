@@ -4977,7 +4977,7 @@ O app também concilia as notificações capturadas com despesas adicionadas por
 
 ### Revisando as capturas
 
-Toque no aviso de captura (“Capturado 54 zł · Żabka — toque para revisar”) para abrir os detalhes da despesa e conferir ou corrigir o valor, o estabelecimento e a categoria antes de ela ser sincronizada.
+O aplicativo avisa sobre cada pagamento que registra. Se estiver aberto, a mensagem **Pagamento registrado** aparece na parte de baixo; se estiver em segundo plano, você recebe uma notificação silenciosa (se as notificações do aplicativo estiverem permitidas; caso contrário, a mensagem espera até você abri-lo). Toque nela para abrir a despesa e conferir ou corrigir o valor, o estabelecimento e a categoria.
 
 ### Só Android
 

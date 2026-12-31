@@ -121,7 +121,7 @@ describe('sanitizeEvents', () => {
     expect(out[0].props).toEqual({ flow: 'expense_manual', status: 'completed' });
   });
 
-  it.each(['paywall', 'plans_welcome', 'plans_screen', 'checkout', 'first_receipt'])('keeps the flow %s', (flow) => {
+  it.each(['paywall', 'plans_welcome', 'plans_screen', 'checkout', 'first_receipt', 'notification_capture'])('keeps the flow %s', (flow) => {
     expect(sanitizeEvents([{ name: 'action', props: { flow, status: 'started' } }])[0].props).toEqual({ flow, status: 'started' });
   });
 

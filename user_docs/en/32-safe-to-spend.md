@@ -93,7 +93,7 @@ The app also reconciles captured notifications with expenses added through other
 
 ### Reviewing captures
 
-Tap the capture toast ("Captured 54 zł · Żabka — tap to review") to open the expense detail and verify or correct the amount, merchant, and category before it syncs.
+The app tells you about every payment it records. While it is open, a message **Payment recorded** appears at the bottom; when it is in the background, you get a silent notification (if notifications are allowed for the app, otherwise the message waits until you open it). Tap it to open the expense and check or correct the amount, merchant and category.
 
 ### Android only
 

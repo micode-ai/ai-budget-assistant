@@ -7,7 +7,7 @@ import {
   TextInput,
   ScrollView,
 } from 'react-native';
-import { offerNotifications } from '@/features/notifications/notificationOffer';
+import { askAfterExpense } from '@/features/notificationCapture/captureOffer';
 import { showAlert } from '@/utils/alert';
 import { parseAmount } from '@/utils/amount';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
@@ -227,7 +227,7 @@ export function VoiceExpenseView({ onDone, onDirtyChange }: VoiceExpenseViewProp
       }
       showAlert(t('common.success'), t('voice.success'), [
         { text: t('voice.addAnother'), style: 'cancel', onPress: handleReset },
-        { text: t('common.done'), onPress: () => { onDone(); void offerNotifications(); } },
+        { text: t('common.done'), onPress: () => { onDone(); void askAfterExpense(); } },
       ]);
     } catch {
       trackAction('expense_voice', 'failed');

@@ -4862,7 +4862,7 @@ L'application réconcilie également les notifications capturées avec les dépe
 
 ### Vérifier les captures
 
-Appuyez sur le toast de capture (« 54 zł capturés · Żabka — appuyez pour vérifier ») pour ouvrir le détail de la dépense et vérifier ou corriger le montant, le marchand et la catégorie avant la synchronisation.
+L’application vous signale chaque paiement qu’elle enregistre. Si elle est ouverte, le message **Paiement enregistré** s’affiche en bas ; si elle est en arrière-plan, vous recevez une notification silencieuse (si les notifications sont autorisées, sinon le message attend que vous ouvriez l’application). Appuyez dessus pour ouvrir la dépense et vérifier ou corriger le montant, le marchand et la catégorie.
 
 ### Android uniquement
 

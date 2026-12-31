@@ -102,6 +102,15 @@ describe('captureCurrentLocation — permission not asked yet', () => {
     expect(mockRequest).not.toHaveBeenCalled();
   });
 
+  it('lets Google open its accuracy dialog only on a screen the user is on', async () => {
+    mockPerms.mockResolvedValue({ status: 'granted' });
+    mockPos.mockResolvedValue({ coords: { latitude: 1, longitude: 2 } });
+    await captureCurrentLocation();
+    expect(mockPos).toHaveBeenLastCalledWith(expect.objectContaining({ mayShowUserSettingsDialog: false }));
+    await captureCurrentLocation({ askPermission: true });
+    expect(mockPos).toHaveBeenLastCalledWith(expect.objectContaining({ mayShowUserSettingsDialog: true }));
+  });
+
   it('does not ask when the toggle is off', async () => {
     mockGetState.mockReturnValue({ captureEnabled: false });
     expect(await captureCurrentLocation({ askPermission: true })).toBeNull();

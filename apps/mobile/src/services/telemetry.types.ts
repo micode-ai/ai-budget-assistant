@@ -18,6 +18,7 @@ export type TelemetryFlow =
   | 'gazetka'
   | 'price_sharing'
   | 'first_receipt'
+  | 'notification_capture'
   | 'paywall'
   | 'plans_welcome'
   | 'plans_screen'

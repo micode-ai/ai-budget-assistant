@@ -93,7 +93,7 @@ Aplikacja uzgadnia też przechwycone powiadomienia z wydatkami dodanymi innymi �
 
 ### Sprawdzanie przechwytywań
 
-Kliknij powiadomienie o przechwyceniu („Przechwycono 54 zł · Żabka — kliknij, aby sprawdzić"), aby otworzyć szczegóły wydatku i zweryfikować lub poprawić kwotę, sprzedawcę i kategorię przed synchronizacją.
+Aplikacja informuje o każdej zapisanej płatności. Gdy jest otwarta, na dole pojawia się komunikat **Płatność zapisana**; gdy działa w tle, przychodzi ciche powiadomienie (jeśli powiadomienia aplikacji są dozwolone, w przeciwnym razie komunikat poczeka do jej otwarcia). Dotknij go, aby otworzyć wydatek i sprawdzić lub poprawić kwotę, sprzedawcę i kategorię.
 
 ### Tylko Android
 

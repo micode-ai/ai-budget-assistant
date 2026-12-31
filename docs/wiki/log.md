@@ -675,6 +675,7 @@ Newest last within each section.
 - 2026-12-31 · [ABA-1129](https://github.com/micode-ai/ai-budget-assistant/issues/1172) — payments due on the 29th to 31st use the last day of a shorter month and return to their day; `UserSubscription.renewalDay`, and `seriesDay` for expense series — `features/recurring-expenses.md`, `features/subscription-manager.md`.
 - 2026-12-31 · [ABA-1126](https://github.com/micode-ai/ai-budget-assistant/issues/1169) — the first saved receipt ends on a result screen (products, discounts, category, "Scan another"), once per user, phone and desktop — `features/first-receipt-result.md`.
 - 2026-12-31 · ABA-1130 — a storage key with a colon failed on phones only and left no current account after a sign-in until a restart; the native storage now accepts any key — `features/web-data-loading.md`.
+- 2026-12-31 · [ABA-1127](https://github.com/micode-ai/ai-budget-assistant/issues/1170) — bank-notification capture is offered after a saved expense and confirms each recorded payment; the settings screen now notices the granted permission on return — `features/bank-notification-capture.md`.
 
 ## Queries
 

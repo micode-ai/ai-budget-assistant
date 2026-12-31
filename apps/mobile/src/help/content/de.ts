@@ -4875,7 +4875,7 @@ Die App gleicht erfasste Benachrichtigungen auch mit Ausgaben ab, die auf andere
 
 ### Erfassungen prüfen
 
-Tippe auf den Erfassungshinweis („54 zł erfasst · Żabka — zum Prüfen tippen"), um die Ausgabendetails zu öffnen und Betrag, Händler und Kategorie vor der Synchronisierung zu prüfen oder zu korrigieren.
+Die App meldet dir jede Zahlung, die sie erfasst. Ist sie geöffnet, erscheint unten der Hinweis **Zahlung erfasst**; läuft sie im Hintergrund, kommt eine lautlose Benachrichtigung (wenn Benachrichtigungen für die App erlaubt sind, sonst wartet der Hinweis bis zum nächsten Öffnen). Tippe darauf, um die Ausgabe zu öffnen und Betrag, Händler und Kategorie zu prüfen oder zu korrigieren.
 
 ### Nur Android
 

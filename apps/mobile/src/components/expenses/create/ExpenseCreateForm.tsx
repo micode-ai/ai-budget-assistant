@@ -69,7 +69,7 @@ import { captureCurrentLocation, type CapturedLocation } from '@/services/locati
 import { trackAction } from '@/services/telemetry';
 import { useTravelCurrencyStore } from '@/features/travelCurrency/travelCurrencyStore';
 import { useTravelCurrencySuggestion, rememberedTravelCurrency } from '@/hooks/useTravelCurrencySuggestion';
-import { offerNotifications } from '@/features/notifications/notificationOffer';
+import { askAfterExpense } from '@/features/notificationCapture/captureOffer';
 import { maybeAskForReview } from '@/features/review/maybeAskForReview';
 import { MIN_TRANSACTIONS_AFTER_MANUAL_SAVE } from '@/features/review/shouldAskForReview';
 import { useCaptureSuggestionStore } from '@/stores/captureSuggestionStore';
@@ -537,7 +537,7 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
       if (!useCaptureSuggestionStore.getState().isPending) {
         // Links still being saved may report a failure, and a question on top would hide that alert.
         const linksPending = childSelection.selected.length > 0 || [car, pet, reading].some((d) => d.values !== null);
-        void (linksPending ? Promise.resolve(false) : offerNotifications()).then((offered) => {
+        void (linksPending ? Promise.resolve(false) : askAfterExpense()).then((offered) => {
           if (!offered) void maybeAskForReview({ minTransactions: MIN_TRANSACTIONS_AFTER_MANUAL_SAVE });
         });
       }

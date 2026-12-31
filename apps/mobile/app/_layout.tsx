@@ -13,6 +13,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { AiUsageBadge } from '@/components/AiUsageBadge';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { WhatsNewSpotlight } from '@/components/whatsNew/WhatsNewSpotlight';
+import { CaptureToast } from '@/components/CaptureToast';
 import { FasterCaptureSuggestion } from '@/components/captureSuggestion/FasterCaptureSuggestion';
 import { PriceSharingOffer } from '@/components/communityPrices/PriceSharingOffer';
 import { UpgradeGate } from '@/components/UpgradeGate';
@@ -140,6 +141,7 @@ function RootNavigator() {
       <WhatsNewSpotlight gateOpen={coldStartGateReady} />
       <FasterCaptureSuggestion />
       <PriceSharingOffer />
+      <CaptureToast ready={coldStartGateReady && isAuthenticated} />
       <UpgradeGate />
       <AlertDialogHost />
       <PdfPasswordHost />

@@ -19,7 +19,7 @@ import { buildReceiptPrefill } from '@/features/receipt/receiptPrefill';
 import type { ExpenseCreatePrefill } from '@/components/expenses/create/ExpenseCreateForm';
 import { compressAndEncodeImage } from '@/features/receipt/receiptImage';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
-import { offerNotifications } from '@/features/notifications/notificationOffer';
+import { askAfterExpense } from '@/features/notificationCapture/captureOffer';
 import { maybeAskForReview } from '@/features/review/maybeAskForReview';
 import { offerPriceSharing } from '@/features/communityPrices/offerPriceSharing';
 import { attributeNewReceiptLines } from '@/features/children/attributeNewExpense';
@@ -320,7 +320,7 @@ export function useReceiptSave({
         // The fuel log may still fail and say so; a question on top would hide that alert.
         if (fuelLog) return;
         if (!offerPriceSharing(scannedReceipt.scanAttestation)) {
-          void offerNotifications().then((offered) => {
+          void askAfterExpense().then((offered) => {
             if (!offered) void maybeAskForReview();
           });
         }

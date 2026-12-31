@@ -21,6 +21,7 @@ import {
   TouchableOpacity,
   Platform,
   ActivityIndicator,
+  AppState,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -40,6 +41,7 @@ import {
   subscribeToCapture,
   unsubscribeFromCapture,
 } from '@/services/notificationCapture/captureService';
+import { reportCaptureEnabled } from '@/features/notificationCapture/captureOffer';
 
 export default function AutoCaptureScreen() {
   const { t } = useTranslation();
@@ -74,6 +76,7 @@ export default function AutoCaptureScreen() {
         await setEnabled(true);
         subscribeToCapture();
         setCaptureEnabled(true);
+        reportCaptureEnabled();
       } else {
         const enabled = await isEnabled();
         setCaptureEnabled(granted && enabled);
@@ -86,7 +89,15 @@ export default function AutoCaptureScreen() {
     }
   }, []);
 
-  // Re-check on focus (user may have returned from OS settings screen)
+  // Coming back from the OS settings screen changes the app state, not the screen's focus.
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (state) => {
+      if (state === 'active') void checkPermission();
+    });
+    return () => sub.remove();
+  }, [checkPermission]);
+
+  // Re-check when another screen closes on top of this one
   useFocusEffect(
     useCallback(() => {
       checkPermission();
@@ -112,6 +123,7 @@ export default function AutoCaptureScreen() {
       // in the current session without requiring an app restart.
       if (value) {
         subscribeToCapture();
+        reportCaptureEnabled();
       } else {
         unsubscribeFromCapture();
       }
@@ -124,7 +136,7 @@ export default function AutoCaptureScreen() {
     // Granting permission implies intent to use the feature — auto-enable on return.
     pendingEnable.current = true;
     await openPermissionSettings();
-    // Permission check happens on focus return via useFocusEffect
+    // The permission is checked when the app becomes active again
   };
 
   // iOS / web guard

@@ -9,14 +9,14 @@ import { paymentFromCapturedText } from '@/features/expenses/paymentMethod';
  *  2. Dedup via externalRef (sha256-based, matches the spec §2a formula)
  *  3. Resolve category via merchantRulesStore → suggestCategoryFromMerchantPL → uncategorized
  *  4. Write expense via expenseStore.addExpense (SQLite first, API fire-and-forget)
- *  5. Emit an in-app toast so the user sees the capture happened
+ *  5. Tell the user (`confirmCapture`): in the app, or a system notification in the background
  *
  * OFFLINE-FIRST: follows expenseStore.addExpense — SQLite write is awaited; API call is
  * fire-and-forget with console.warn on failure (never console.error per CLAUDE.md offline rule).
  *
  * NEVER import from apps/api/ — mobile-engineer scope only.
  */
-import { Platform } from 'react-native';
+import { AppState, Platform } from 'react-native';
 import { addBankNotificationListener, type BankNotificationPayload } from '@/services/notificationCapture';
 import { parseNotification } from '../notificationParser';
 import { useExpenseStore } from '@/stores/expenseStore';
@@ -27,6 +27,7 @@ import { useAccountStore } from '@/stores/accountStore';
 import { sha256SimpleHex } from './dedup';
 import { contentMatchesExisting } from './contentMatch';
 import { capturedExpenseDescription } from './description';
+import { confirmCapture } from './confirmCapture';
 import i18n from '@/i18n';
 import { captureCurrentLocation } from '@/services/locationCapture';
 import { getExpensesForContentMatch, hasExpenseWithExternalRef } from '@/db/expenseRepository';
@@ -34,13 +35,6 @@ import { getExpensesForContentMatch, hasExpenseWithExternalRef } from '@/db/expe
 /** The row's own source label ("Autozapis" / "Auto-captured"), used as the description when no merchant was parsed. */
 function sourceLabel(): string {
   return i18n.t('expenseDetail.sourceNotification');
-}
-
-/** In-app toast callback — injected by the settings screen / app root to avoid hard dep on UI. */
-let _toastHandler: ((message: string, expenseId: string) => void) | null = null;
-
-export function setToastHandler(handler: (message: string, expenseId: string) => void): void {
-  _toastHandler = handler;
 }
 
 let _unsubscribe: (() => void) | null = null;
@@ -143,7 +137,9 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
 
       // --- Create expense (offline-first) ---
       const userId = useAuthStore.getState().user?.id ?? '';
-      const capturedLocation = await captureCurrentLocation();
+      // Not in the background: the location permission is foreground-only and React Native stops
+      // timers there, so the 4 s limit would never end a stuck fix and the expense would wait for it.
+      const capturedLocation = AppState.currentState === 'background' ? null : await captureCurrentLocation();
 
       // Look again: the rules load and the GPS fix above take seconds, long enough for
       // a receipt of this very purchase to be saved. SQLite as well, because after a
@@ -178,13 +174,7 @@ async function handleBankNotification(payload: BankNotificationPayload): Promise
         location: capturedLocation ?? undefined,
       });
 
-      // --- UX feedback: in-app toast ---
-      if (_toastHandler) {
-        const label = merchant
-          ? `${amount.toFixed(2)} ${currencyCode} · ${merchant}`
-          : `${amount.toFixed(2)} ${currencyCode}`;
-        _toastHandler(label, expense.id);
-      }
+      await confirmCapture(expense);
     } finally {
       _inFlight.delete(externalRef);
     }

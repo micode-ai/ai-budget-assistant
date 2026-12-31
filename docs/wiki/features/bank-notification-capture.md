@@ -27,6 +27,9 @@ it later arrives from a receipt scan or a bank import.
   - `index.ts` — the gate, then per-bank template, then generic fallback
   - `templates.pl.ts` — per-bank Polish templates; `merchants-pl.ts` — the PL brand map
   - `generic.ts` — the country-agnostic parser and the spend gate
+  - `confirmCapture.ts` — tells the user about a recorded payment; drawn by `components/CaptureToast.tsx`
+- `apps/mobile/src/features/notificationCapture/captureOffer.ts` — the one-time offer after a saved
+  expense and `askAfterExpense`; the rule is `shouldOfferCapture.ts`
 - `apps/mobile/src/hooks/useBankNotificationCapture.ts` — subscribes on mount, called from `app/_layout.tsx`
 - `apps/mobile/app/settings/auto-capture.tsx` — the opt-in screen (Android only, linked from the import hub)
 - Server: `apps/api/src/modules/expenses/expense-created-hooks.service.ts`
@@ -172,6 +175,26 @@ fires once per pair regardless of which side arrived first.
 
 **Failures are `console.warn`, never `console.error`** — the offline-first convention.
 
+**Every capture is confirmed ([ABA-1127](https://github.com/micode-ai/ai-budget-assistant/issues/1170)).** With the app open: a message above the tab bar, a tap opens the expense. In
+the background: a silent system notification (channel `capture`, data type `notification_capture`). Without the
+notification permission the message waits and appears when the app is opened, with a count when there are several.
+"Hide amounts" removes the amount from both.
+
+**In the background no location is read.** The permission is foreground-only and React Native stops timers there, so
+the 4 s limit in `captureCurrentLocation` would never end and the expense would wait for the app to be opened.
+
+**A capture never opens a system dialog.** With location accuracy off, Google's "turn on" dialog used to appear over
+the app on a bank push, and the expense waited for the answer. `captureCurrentLocation` allows it only with
+`askPermission` or `force` (screens the user is on).
+
+**The settings screen listens to the app state, not to focus.** Returning from the system permission screen does not
+change navigation focus; without the `AppState` listener the granted permission went unnoticed and capture stayed off.
+
+**The offer and the notification-permission question never appear together.** Both go through `askAfterExpense`: capture
+first, the permission on a later expense. The offer is made once per user, on Android, to someone who can edit, does not use
+capture yet and whose currency belongs to a covered country (PLN, EUR, UAH, RUB, BYN). Telemetry flow
+`notification_capture`: `started` = offered, `completed` = turned on by someone who was offered it.
+
 ## Known gaps
 
 - `BIND_NOTIFICATION_LISTENER_SERVICE` is a sensitive Play permission requiring justification, and
@@ -186,7 +209,8 @@ fires once per pair regardless of which side arrived first.
 - `contentMatch.ts` (client skip of a push that arrives after a receipt) is still exact-payee; a
   push it lets through is caught by the server's loose pairing instead, as a suggestion.
 
-- **Nothing confirms a capture except the row appearing.** The in-app toast handler in `captureService.ts` (`_toastHandler`) is never registered. Found while verifying the ABA-694 advert.
+- **Only the latest push survives a dead process.** While the app is not running, the native listener keeps one
+  pending event (`pendingEvent`); an earlier one of the same period is lost. The kept one is recorded and shown at the next start.
 
 ## History
 
@@ -196,4 +220,4 @@ ABA-296 (two-tier dedup, `POST /expenses/merge`) · ABA-297 (New-Arch emission, 
 PKO template) · ABA-387 (the spend gate, percentage masking, the `EUR` and `brutto` fixes) · ABA-597
 (documentation-only: this page previously understated the category resolution above, found while
 investigating why merchant rules weren't yet applied at receipt-scan time) · ABA-625 (receipt scans
-are paired loosely with pushes and offered as a merge; Tier 1 no longer runs for `ocr`). · [ABA-743](https://github.com/micode-ai/ai-budget-assistant/issues/781) (a hand-entered row ↔ its receipt: loose payee, never amount alone, merge offered). · ABA-695 (the description drops the English `(auto-captured)` suffix: merchant alone, else the localized source label) · ABA-1119 (a push after the receipt is folded in by the server; the phone re-checks before the insert)
+are paired loosely with pushes and offered as a merge; Tier 1 no longer runs for `ocr`). · [ABA-743](https://github.com/micode-ai/ai-budget-assistant/issues/781) (a hand-entered row ↔ its receipt: loose payee, never amount alone, merge offered). · ABA-695 (the description drops the English `(auto-captured)` suffix: merchant alone, else the localized source label) · ABA-1119 (a push after the receipt is folded in by the server; the phone re-checks before the insert) · [ABA-1127](https://github.com/micode-ai/ai-budget-assistant/issues/1170) (the offer after a saved expense, the confirmation, the return from the system settings)

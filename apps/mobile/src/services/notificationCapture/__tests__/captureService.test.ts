@@ -4,7 +4,10 @@ const mockLocation = jest.fn();
 const mockStored = jest.fn();
 let mockHandler: (p: any) => Promise<void>;
 
-jest.mock('react-native', () => ({ Platform: { OS: 'android' } }));
+const mockAppState = { currentState: 'active' };
+const mockConfirm = jest.fn();
+jest.mock('react-native', () => ({ Platform: { OS: 'android' }, AppState: { get currentState() { return mockAppState.currentState; } } }));
+jest.mock('../confirmCapture', () => ({ confirmCapture: (e: any) => mockConfirm(e) }));
 jest.mock('@/services/notificationCapture', () => ({
   addBankNotificationListener: (h: any) => {
     mockHandler = h;
@@ -41,12 +44,22 @@ beforeAll(() => subscribeToCapture());
 beforeEach(() => {
   jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   mockStore.expenses = [];
+  mockAppState.currentState = 'active';
+  mockConfirm.mockReset();
   mockStore.addExpense.mockReset().mockResolvedValue({ id: 'new' });
   mockLocation.mockReset().mockResolvedValue(null);
   mockStored.mockReset().mockResolvedValue([]);
 });
 
 it('records the push when nothing matches', async () => {
+  await send();
+  expect(mockStore.addExpense).toHaveBeenCalledTimes(1);
+  expect(mockConfirm).toHaveBeenCalledWith({ id: 'new' });
+});
+
+it('does not wait for a location in the background', async () => {
+  mockAppState.currentState = 'background';
+  mockLocation.mockReturnValue(new Promise(() => undefined));
   await send();
   expect(mockStore.addExpense).toHaveBeenCalledTimes(1);
 });
