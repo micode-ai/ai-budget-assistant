@@ -1,6 +1,5 @@
 import { Tabs, Redirect, router } from 'expo-router';
-import { TouchableOpacity, Text, Image, StyleSheet, View, Platform } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Text, Image, StyleSheet, View, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { haptics } from '@/utils/haptics';
 import { useAuthStore } from '@/stores/authStore';
@@ -9,6 +8,7 @@ import { AccountSwitcher, CurrencyPill } from '@/components/AccountSwitcher';
 import { useAlertStore } from '@/stores/alertStore';
 import { useInvitationStore } from '@/stores/invitationStore';
 import { useTheme } from '@/theme';
+import { IconButton } from '@/components/shared/IconButton';
 import { HydrationProgressBar } from '@/components/HydrationProgressBar';
 import { useIsDesktopWeb } from '@/components/webLayout.constants';
 
@@ -20,45 +20,37 @@ const tabIcons = {
   ai_chat: require('../../assets/widget-icons/ai_chat.png'),
 };
 
+const HEADER_ICON = { size: 34, iconSize: 20, backgroundColor: 'rgba(255,255,255,0.18)' } as const;
+
 function TabHeader({ title }: { title: string }) {
   const theme = useTheme();
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const unreadAlertCount = useAlertStore((s) => s.unreadCount) + useInvitationStore((s) => s.invitations.length);
 
-  const btn = {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-  };
-
   return (
     <View style={{ backgroundColor: theme.colors.primary, paddingTop: insets.top }}>
       {/* Controls row */}
-      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 8 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, marginTop: 1 }}>
         <AccountSwitcher compact showCurrency={false} shrinkable />
         <CurrencyPill compact />
         <View style={{ flex: 1 }} />
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {/* "All features" search: opens the catalog with the field focused. */}
-          <TouchableOpacity
-            onPress={() => router.push('/features?focus=1')}
-            style={btn}
-            accessibilityRole="button"
+          <IconButton
+            icon="search-outline"
             accessibilityLabel={t('featureCatalog.searchPlaceholder')}
-          >
-            <Ionicons name="search-outline" size={20} color={theme.colors.textInverse} />
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => router.push('/alerts')}
-            style={btn}
-            accessibilityRole="button"
+            onPress={() => router.push('/features?focus=1')}
+            {...HEADER_ICON}
+            color={theme.colors.textInverse}
+          />
+          <IconButton
+            icon="notifications-outline"
             accessibilityLabel={t('alerts.title')}
+            onPress={() => router.push('/alerts')}
+            {...HEADER_ICON}
+            color={theme.colors.textInverse}
           >
-            <Ionicons name="notifications-outline" size={20} color={theme.colors.textInverse} />
             {unreadAlertCount > 0 && (
               // Same badge as WebTopBar (see the reasoning there): `danger`, not a
               // hardcoded red, plus a 2px ring in the header's own `primary` so the
@@ -86,15 +78,15 @@ function TabHeader({ title }: { title: string }) {
                 </Text>
               </View>
             )}
-          </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => router.push('/settings')}
-            style={btn}
-            accessibilityRole="button"
+          </IconButton>
+          <IconButton
+            icon="settings-outline"
             accessibilityLabel={t('nav.settings')}
-          >
-            <Ionicons name="settings-outline" size={20} color={theme.colors.textInverse} />
-          </TouchableOpacity>
+            onPress={() => router.push('/settings')}
+            {...HEADER_ICON}
+            color={theme.colors.textInverse}
+            edge="end"
+          />
         </View>
       </View>
 
@@ -107,7 +99,7 @@ function TabHeader({ title }: { title: string }) {
             height: 1.5,
             borderRadius: 1,
             backgroundColor: 'rgba(255,255,255,0.55)',
-            marginTop: 10,
+            marginTop: 3,
           }}
         />
       </View>

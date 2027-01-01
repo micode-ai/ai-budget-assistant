@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
 import { useGoalStore } from '@/stores/goalStore';
+import { IconButton } from '@/components/shared/IconButton';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { SavingsGoal, GoalStatus, GoalContribution } from '@budget/shared-types';
 import { GoalAddFundsModal } from '@/components/goals/GoalAddFundsModal';
@@ -163,14 +164,13 @@ export default function GoalDetailScreen() {
       <Stack.Screen
         options={{
           title: goal.name,
-          headerStyle: { backgroundColor: theme.colors.background },
-          headerTintColor: theme.colors.textPrimary,
-          headerRight: () => (
-            <View style={{ flexDirection: 'row', gap: 12, marginRight: 16 }}>
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel={t('common.delete')} onPress={handleDelete}>
-                <Ionicons name="trash-outline" size={22} color={theme.colors.textInverse} />
-              </TouchableOpacity>
-            </View>
+          headerRight: ({ tintColor }) => (
+            <IconButton
+              icon="trash-outline"
+              color={tintColor}
+              accessibilityLabel={t('common.delete')}
+              onPress={handleDelete}
+            />
           ),
         }}
       />

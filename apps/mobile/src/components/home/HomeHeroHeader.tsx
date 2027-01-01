@@ -7,6 +7,7 @@ import type { SafeToSpendResponse } from '@budget/shared-types';
 import { useStyles, useTheme, type Theme } from '@/theme';
 import { usePrivacyStore } from '@/stores/privacyStore';
 import { AccountSwitcher, CurrencyPill } from '@/components/AccountSwitcher';
+import { IconButton } from '@/components/shared/IconButton';
 import { fontFamilies } from '@/theme/typography';
 
 interface HomeHeroHeaderProps {
@@ -38,44 +39,42 @@ export function HomeHeroHeader({
         <AccountSwitcher compact showCurrency={false} shrinkable />
         <CurrencyPill compact />
         <View style={styles.heroTopSpacer} />
-        <TouchableOpacity
-          onPress={togglePrivacy}
-          style={[styles.settingsButton, styles.bellButton]}
-          accessibilityRole="button"
+        <IconButton
+          icon={privacyMode ? 'eye-off-outline' : 'eye-outline'}
           accessibilityLabel={t(privacyMode ? 'privacy.show' : 'privacy.hide')}
-        >
-          <Ionicons name={privacyMode ? 'eye-off-outline' : 'eye-outline'} size={22} color={theme.colors.textInverse} />
-        </TouchableOpacity>
+          onPress={togglePrivacy}
+          backgroundColor={`${theme.colors.textInverse}26`}
+          color={theme.colors.textInverse}
+        />
         {/* "All features" search: opens the catalog with the field focused. */}
-        <TouchableOpacity
-          onPress={() => router.push('/features?focus=1' as any)}
-          style={[styles.settingsButton, styles.bellButton]}
-          accessibilityRole="button"
+        <IconButton
+          icon="search-outline"
           accessibilityLabel={t('featureCatalog.searchPlaceholder')}
-        >
-          <Ionicons name="search-outline" size={22} color={theme.colors.textInverse} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => router.push('/alerts' as any)}
-          style={[styles.settingsButton, styles.bellButton]}
-          accessibilityRole="button"
+          onPress={() => router.push('/features?focus=1' as any)}
+          backgroundColor={`${theme.colors.textInverse}26`}
+          color={theme.colors.textInverse}
+        />
+        <IconButton
+          icon="notifications-outline"
           accessibilityLabel={t('alerts.title')}
+          onPress={() => router.push('/alerts' as any)}
+          backgroundColor={`${theme.colors.textInverse}26`}
+          color={theme.colors.textInverse}
         >
-          <Ionicons name="notifications-outline" size={22} color={theme.colors.textInverse} />
           {unreadAlertCount > 0 && (
             <View style={styles.alertBadge}>
               <Text style={styles.alertBadgeText}>{unreadAlertCount > 9 ? '9+' : unreadAlertCount}</Text>
             </View>
           )}
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => router.push('/settings')}
-          style={styles.settingsButton}
-          accessibilityRole="button"
+        </IconButton>
+        <IconButton
+          icon="settings-outline"
           accessibilityLabel={t('nav.settings')}
-        >
-          <Ionicons name="settings-outline" size={22} color={theme.colors.textInverse} />
-        </TouchableOpacity>
+          onPress={() => router.push('/settings')}
+          backgroundColor={`${theme.colors.textInverse}26`}
+          color={theme.colors.textInverse}
+          edge="end"
+        />
       </View>
       <View style={styles.heroDivider} />
       {/* Safe-to-spend hero number — shown when widget is visible and data available */}
@@ -122,22 +121,9 @@ const createStyles = (theme: Theme) => ({
   heroTopRow: {
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
-    paddingTop: theme.spacing[2],
-    paddingBottom: theme.spacing[3],
-  },
-  settingsButton: {
-    width: 36,
-    height: 36,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    flexShrink: 0,
-    backgroundColor: `${theme.colors.textInverse}26`,
-    borderRadius: 18,
-  },
-  // spacing[1], not [2]: the right cluster holds four 36px buttons since the catalog search
-  // joined it, and a 360dp phone has no room to spare (the account pill shrinks first).
-  bellButton: {
-    marginRight: theme.spacing[1],
+    // 6 less than the visual gap on each side: the 48px buttons carry it.
+    paddingTop: 2,
+    paddingBottom: 6,
   },
   alertBadge: {
     position: 'absolute' as const,

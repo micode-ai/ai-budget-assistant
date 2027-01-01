@@ -105,6 +105,7 @@ describe('formatFinancialMonth', () => {
       new Date(2026, 7, 10),
       new Date(2026, 8, 9, 23, 59, 59, 999),
       'en-US',
+      new Date(2026, 7, 15),
     );
     expect(label).toBe('August');
     expect(range).toContain('Aug');
@@ -116,6 +117,7 @@ describe('formatFinancialMonth', () => {
       new Date(2026, 7, 1),
       new Date(2026, 7, 31, 23, 59, 59, 999),
       'en-US',
+      new Date(2026, 7, 15),
     );
     expect(label).toBe('August');
     expect(range).toContain('Aug');

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { View, Text, TouchableOpacity, ScrollView } from 'react-native';
+import { View, ScrollView } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { parseAmountExpression, isAmountExpressionInvalid } from '@/utils/amount';
 import { AmountExpressionHelper } from '@/components/AmountExpressionHelper';
@@ -13,7 +13,6 @@ import type { PaymentMethod } from '@budget/shared-types';
 import { applyTip } from '@/features/expenses/tip';
 import { KeyboardAvoidingScreen as KeyboardAvoidingView } from '@/components/KeyboardAvoidingScreen';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useExpenseStore } from '@/stores/expenseStore';
 import {
@@ -63,7 +62,8 @@ import { expenseDraftScopeKey } from '@/stores/expenseDraftStore';
 import { snapshotOverBudget, hapticsAfterSave } from '@/utils/haptics';
 import { generateUUID } from '@budget/shared-utils';
 import type { Currency, ShareType } from '@budget/shared-types';
-import { useTheme, useStyles, type Theme } from '@/theme';
+import { Button } from '@/components/shared/Button';
+import { useStyles, type Theme } from '@/theme';
 import { CategoryPickerField } from '@/components/categories/CategoryPickerField';
 import { captureCurrentLocation, type CapturedLocation } from '@/services/locationCapture';
 import { trackAction } from '@/services/telemetry';
@@ -147,7 +147,6 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
   }, []);
 
   const { t } = useTranslation();
-  const theme = useTheme();
   const styles = useStyles(createStyles);
 
   const { addExpense } = useExpenseStore();
@@ -802,16 +801,13 @@ export function ExpenseCreateForm({ initial: rawInitial, onDone }: ExpenseCreate
 
         {/* Submit Button */}
         <View style={styles.footer}>
-          <TouchableOpacity
-            style={[styles.submitButton, (isSubmitting || isAmountExpressionInvalid(amount)) && styles.submitButtonDisabled]}
+          <Button
+            label={isSubmitting ? t('expenseNew.saving') : t('expenseNew.saveExpense')}
+            icon="checkmark"
             onPress={() => handleSubmit()}
-            disabled={isSubmitting || isAmountExpressionInvalid(amount)}
-          >
-            <Ionicons name="checkmark" size={22} color={theme.colors.textInverse} />
-            <Text style={styles.submitButtonText}>
-              {isSubmitting ? t('expenseNew.saving') : t('expenseNew.saveExpense')}
-            </Text>
-          </TouchableOpacity>
+            loading={isSubmitting}
+            disabled={isAmountExpressionInvalid(amount)}
+          />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
@@ -836,21 +832,5 @@ const createStyles = (theme: Theme) => ({
     backgroundColor: theme.colors.surface,
     borderTopWidth: 1,
     borderTopColor: theme.colors.divider,
-  },
-  submitButton: {
-    backgroundColor: theme.colors.primary,
-    flexDirection: 'row' as const,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[4],
-    borderRadius: theme.borderRadius.lg,
-    gap: theme.spacing[2],
-  },
-  submitButtonDisabled: {
-    opacity: 0.6,
-  },
-  submitButtonText: {
-    ...theme.textStyles.h3,
-    color: theme.colors.textInverse,
   },
 });

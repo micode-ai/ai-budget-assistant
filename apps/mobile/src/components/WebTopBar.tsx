@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import { usePathname, router } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '@/theme';
 import { usePrivacyStore } from '@/stores/privacyStore';
@@ -14,6 +13,7 @@ import { AlertsPanel } from '@/components/alerts/desktop/AlertsPanel';
 import { alertsBadgeCount } from '@/features/alerts/alertsPanelItems';
 import { isSettingsRootPath } from '@/features/settings/settingsRegistry';
 import { AccountSwitcher } from '@/components/AccountSwitcher';
+import { IconButton } from '@/components/shared/IconButton';
 import { WebSidebar } from '@/components/WebSidebar';
 import { TopBarSearchField } from '@/components/catalog/desktop/TopBarSearchField';
 import { TOP_BAR_HEIGHT, WEB_TOP_BAR_PADDING_X } from '@/components/webLayout.constants';
@@ -132,12 +132,10 @@ export function WebTopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
   // real navigation, and the only one back to the overview and its sign-out.
   const inSettingsArea = pathname.startsWith('/settings');
 
-  const btn = {
-    width: 34,
-    height: 34,
-    borderRadius: 17,
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
+  const icon = {
+    size: 34,
+    iconSize: 20,
+    color: theme.colors.textInverse,
     backgroundColor: 'rgba(255,255,255,0.18)',
   };
 
@@ -222,59 +220,48 @@ export function WebTopBar({ onOpenSearch }: { onOpenSearch: () => void }) {
 
         {/* Tier 2. Icon-only, unchanged - correct in themselves, and only ever
             wrong relative to the account control. */}
-        <TouchableOpacity
-          onPress={() => setAlertsOpen(true)}
-          style={btn}
-          accessibilityRole="button"
-          accessibilityLabel={t('alerts.title')}
-        >
-          <Ionicons name="notifications-outline" size={20} color={theme.colors.textInverse} />
-          {unreadAlertCount > 0 && (
-            <View style={badge}>
-              <Text style={badgeText}>{unreadAlertCount > 9 ? '9+' : unreadAlertCount}</Text>
-            </View>
-          )}
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={togglePrivacy}
-          // `title` is the browser tooltip (react-native-web forwards it).
-          // Pressed state: a stronger wash plus a 1px ring, both
-          // `textInverse`-derived so it reads on light and dark accents.
-          // @ts-expect-error web-only prop, absent from RN's typings
-          title={privacyLabel}
-          style={[
-            btn,
-            privacyView.pressed && {
-              backgroundColor: 'rgba(255,255,255,0.34)',
-              borderWidth: 1,
-              borderColor: theme.colors.textInverse,
-            },
-          ]}
-          accessibilityRole="button"
-          accessibilityLabel={privacyLabel}
-          accessibilityState={{ selected: privacyView.pressed }}
-          aria-pressed={privacyView.pressed}
-        >
-          <Ionicons name={privacyView.icon} size={20} color={theme.colors.textInverse} />
-        </TouchableOpacity>
-        <TouchableOpacity
-          // Dead only where it points. Pushing `/settings` while already there
-          // stacks a second whole shell, so the gear no-ops at the settings
-          // root and nowhere else - from a pane it is still a real navigation,
-          // and the only one back to the overview and its sign-out button.
-          onPress={atSettingsRoot ? undefined : () => router.push('/settings')}
-          // The wash is `WebSidebar`'s literal, not a token and not a value of
-          // its own: these two active states sit 200px apart in one bar, so a
-          // second opinion about what "active" looks like would be visible.
-          // The literal's weakness is shared too — it is faint on a light
-          // accent — and is worth fixing in one place, for both, if ever.
-          style={[btn, inSettingsArea && { backgroundColor: 'rgba(255,255,255,0.18)' }]}
-          accessibilityRole="button"
-          accessibilityLabel={t('nav.settings')}
-          aria-current={inSettingsArea ? 'page' : undefined}
-        >
-          <Ionicons name="settings-outline" size={20} color={theme.colors.textInverse} />
-        </TouchableOpacity>
+        <View style={styles.icons}>
+          <IconButton
+            icon="notifications-outline"
+            accessibilityLabel={t('alerts.title')}
+            onPress={() => setAlertsOpen(true)}
+            {...icon}
+          >
+            {unreadAlertCount > 0 && (
+              <View style={badge}>
+                <Text style={badgeText}>{unreadAlertCount > 9 ? '9+' : unreadAlertCount}</Text>
+              </View>
+            )}
+          </IconButton>
+          <IconButton
+            icon={privacyView.icon}
+            accessibilityLabel={privacyLabel}
+            onPress={togglePrivacy}
+            pressed={privacyView.pressed}
+            {...icon}
+            // Pressed state: a stronger wash plus a 1px ring, both
+            // `textInverse`-derived so it reads on light and dark accents.
+            circleStyle={
+              privacyView.pressed && {
+                backgroundColor: 'rgba(255,255,255,0.34)',
+                borderWidth: 1,
+                borderColor: theme.colors.textInverse,
+              }
+            }
+          />
+          <IconButton
+            icon="settings-outline"
+            accessibilityLabel={t('nav.settings')}
+            // Dead only where it points. Pushing `/settings` while already there
+            // stacks a second whole shell, so the gear no-ops at the settings
+            // root and nowhere else - from a pane it is still a real navigation,
+            // and the only one back to the overview and its sign-out button.
+            onPress={atSettingsRoot ? undefined : () => router.push('/settings')}
+            current={inSettingsArea}
+            edge="end"
+            {...icon}
+          />
+        </View>
       </View>
 
       {alertsOpen && <AlertsPanel onClose={() => setAlertsOpen(false)} />}
@@ -302,6 +289,7 @@ const styles = StyleSheet.create({
   brand: { fontFamily: fontFamilies.regular, fontSize: 18, marginRight: 16 },
   spacer: { flex: 1 },
   controls: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  icons: { flexDirection: 'row', alignItems: 'center' },
   // 1px hairline at low opacity - the colour is applied inline from
   // `textInverse` so it tracks the accent's own on-colour rather than being a
   // literal white that would vanish on a light accent. `marginHorizontal`

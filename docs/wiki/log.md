@@ -676,6 +676,7 @@ Newest last within each section.
 - 2026-12-31 · [ABA-1126](https://github.com/micode-ai/ai-budget-assistant/issues/1169) — the first saved receipt ends on a result screen (products, discounts, category, "Scan another"), once per user, phone and desktop — `features/first-receipt-result.md`.
 - 2026-12-31 · ABA-1130 — a storage key with a colon failed on phones only and left no current account after a sign-in until a restart; the native storage now accepts any key — `features/web-data-loading.md`.
 - 2026-12-31 · [ABA-1127](https://github.com/micode-ai/ai-budget-assistant/issues/1170) — bank-notification capture is offered after a saved expense and confirms each recorded payment; the settings screen now notices the granted permission on return — `features/bank-notification-capture.md`.
+- 2027-01-01 · [ABA-1128](https://github.com/micode-ai/ai-budget-assistant/issues/1171) — shared `IconButton` (48px, label required), a lint rule against new raw buttons and spinners, `npm run screens`, budget and income/expenses first on a new user's dashboard; the goals page no longer says "no goals" before they load — `features/shared-ui-primitives.md`, `features/screen-captures.md`, `features/home-screen.md`.
 
 ## Queries
 

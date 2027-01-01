@@ -13,7 +13,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
 import { EmergencyRunwayCard } from '@/components/widgets/EmergencyRunwayCard';
+import { useAccountStore } from '@/stores/accountStore';
 import { useGoalStore } from '@/stores/goalStore';
+import { EmptyState } from '@/components/shared/EmptyState';
+import { IconButton } from '@/components/shared/IconButton';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { SavingsGoal, GoalStatus } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
@@ -22,13 +25,18 @@ export default function GoalsScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { goals, isLoading, loadGoals } = useGoalStore();
+  const { goals, isLoading, loadGoals, loadedAccountId, errorAccountId } = useGoalStore();
+  const currentAccountId = useAccountStore((s) => s.currentAccountId);
+  // "No goals yet" is a claim, so it waits for this account's own answer.
+  const loaded = currentAccountId !== null && loadedAccountId === currentAccountId;
+  const failed = currentAccountId !== null && errorAccountId === currentAccountId;
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
-    loadGoals();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    // On web a reload of this page mounts it before the account is known, and the store drops goals
+    // that arrive for an account other than the current one.
+    if (currentAccountId) loadGoals();
+  }, [currentAccountId, loadGoals]);
 
   const onRefresh = useCallback(async () => {
     setRefreshing(true);
@@ -257,25 +265,20 @@ export default function GoalsScreen() {
       <Stack.Screen
         options={{
           title: t('goals.title') || 'Savings Goals',
-          headerStyle: { backgroundColor: theme.colors.background },
-          headerTintColor: theme.colors.textPrimary,
-          headerRight: () => (
-            <TouchableOpacity
-              accessibilityRole="button" accessibilityLabel={t('a11y.add')}
+          // The header's own ink: orange bar on a phone, light bar on desktop.
+          headerRight: ({ tintColor }) => (
+            <IconButton
+              icon="add-circle"
+              iconSize={28}
+              color={tintColor}
+              accessibilityLabel={t('a11y.add')}
               onPress={() => router.push('/goals/new')}
-              style={{ marginRight: 16 }}
-            >
-              <Ionicons
-                name="add-circle"
-                size={28}
-                color={theme.colors.textInverse}
-              />
-            </TouchableOpacity>
+            />
           ),
         }}
       />
 
-      {isLoading && goals.length === 0 ? (
+      {goals.length === 0 && (isLoading || (!loaded && !failed)) ? (
         <View style={styles.loadingContainer}>
           <ActivityIndicator size="large" color={theme.colors.primary} />
         </View>
@@ -293,7 +296,17 @@ export default function GoalsScreen() {
             />
           }
           ListHeaderComponent={<EmergencyRunwayCard />}
-          ListEmptyComponent={ListEmptyComponent}
+          ListEmptyComponent={
+            failed ? (
+              <EmptyState
+                icon="cloud-offline-outline"
+                title={t('plan.retry')}
+                action={{ label: t('common.retry'), onPress: loadGoals }}
+              />
+            ) : (
+              ListEmptyComponent
+            )
+          }
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
       )}

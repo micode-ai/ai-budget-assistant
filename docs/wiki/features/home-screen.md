@@ -78,6 +78,12 @@ lines as each card was written inline. The same rule holds for quick actions in
 **Do not revert the widget list to sequential `if` blocks.** Order is user data; only the map over
 `widgetOrder` honours it.
 
+**Changing the default order does not move an existing user's widgets** ([ABA-1128](https://github.com/micode-ai/ai-budget-assistant/issues/1171)). An install that never
+reordered has no saved order, so a new default would reshuffle it. `keepOrderOfEstablishedUser` runs once,
+before the store is created, and saves the frozen `LEGACY_WIDGET_ORDER` for an install past its first run.
+"Reset to default order" gives the new order to everyone. Budget and income/expenses now come right after
+safe-to-spend, above inflation, financial health and achievements.
+
 **`ReorderableToggleList`'s `order` prop must be referentially stable** — read straight from the
 store, never a fresh `.slice()` or literal per render — or the during-render sync with its local
 drag order loops.
@@ -97,4 +103,4 @@ either store.
 ABA-189 (widget order) · ABA-207 (configurable quick actions, `ReorderableToggleList`, the
 two-section settings screen) · ABA-304 (the home screen split out of a 1,145-line route) · ABA-332
 (`shopping_hub`) · ABA-456 (the shared factory) · the `home-widget-switch-regrowth` tech-debt (cards
-moved into `widgets/`).
+moved into `widgets/`) · ABA-1128 (budget and income/expenses first by default).

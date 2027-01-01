@@ -13,6 +13,7 @@
     "lint": "eslint . --ext .ts,.tsx",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "screens": "node scripts/capture-screens.mjs",
     "eas-build-pre-install": "node scripts/write-google-services.js",
     "generate:map-html": "node scripts/build-map-html.js"
   },

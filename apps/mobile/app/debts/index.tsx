@@ -121,8 +121,6 @@ export default function DebtsScreen() {
       <Stack.Screen
         options={{
           title: t('debt.debtsAndLoans'),
-          headerStyle: { backgroundColor: theme.colors.background },
-          headerTintColor: theme.colors.textPrimary,
         }}
       />
       <FlatList
