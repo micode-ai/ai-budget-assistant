@@ -21,6 +21,7 @@ Runway = wallet balance (all currencies converted to the base) ÷ average spend 
 ## Invariants
 
 - All copy frames the figure as an estimate, never advice.
+- The months figure is formatted with `getIntlLocale()` before it goes into the string: a raw number prints a dot in every language.
 - Never average in months before the first spend, or a new account looks like it spends a third of reality.
 - No API twin: nothing server-side reads it. If a server consumer appears, add a mirrored pair and a parity test.
 - A new `WidgetKey` needs `WIDGET_KEYS`, a `HomeWidgetSwitch` case and the `WidgetsSettings` label.

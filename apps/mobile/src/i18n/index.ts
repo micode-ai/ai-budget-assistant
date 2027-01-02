@@ -1,3 +1,4 @@
+import { pluralRule } from './pluralRules';
 import i18n from 'i18next';
 import { Platform } from 'react-native';
 import { initReactI18next } from 'react-i18next';
@@ -83,29 +84,15 @@ if (Platform.OS === 'web') {
   i18n.on('languageChanged', applyDocumentLang);
 }
 
-// i18next picks plural forms with `new Intl.PluralRules(lng)`. Raw `br` is Breton to Intl
-// (one/two/few/many/other — "2 weeks" would fall through to English) and bare `pt` is ICU's
-// Brazilian rule (0 singular). Resolve plurals through the real Intl tags instead.
-//
-// Only the OUTERMOST call is remapped. When `new Intl.PluralRules('pt-PT')` throws — always on
-// Android, where Hermes has no Intl.PluralRules — i18next retries with the language part via
-// `this.getRule('pt')`, which lands back here. Remapping that inner call to `pt-PT` again recursed
-// until the stack overflowed, and every pt/br user on Android got the error screen on the home tab.
-const pluralLocaleMap: Record<string, string> = { br: 'pt-BR', pt: 'pt-PT' };
+// i18next picks plural forms with `new Intl.PluralRules(lng)`, which is missing or wrong for our codes:
+// see `pluralRules.ts`. Nothing may call `getRule` again from here — a retry through it once recursed
+// until the stack overflowed for every pt/br user on Android.
 const pluralResolver = i18n.services.pluralResolver as {
-  getRule: (code: string, options?: object) => Intl.PluralRules | undefined;
+  getRule: (code: string, options?: { ordinal?: boolean }) => unknown;
 };
-const getPluralRule = pluralResolver.getRule.bind(pluralResolver);
-let resolvingPluralRule = false;
-pluralResolver.getRule = (code, options) => {
-  if (resolvingPluralRule) return getPluralRule(code, options);
-  resolvingPluralRule = true;
-  try {
-    return getPluralRule(pluralLocaleMap[code] ?? code, options);
-  } finally {
-    resolvingPluralRule = false;
-  }
-};
+const getIntlRule = pluralResolver.getRule.bind(pluralResolver);
+pluralResolver.getRule = (code, options) =>
+  options?.ordinal ? getIntlRule(code, options) : pluralRule(code);
 
 export async function loadSavedLanguage() {
   const saved = await secureStorage.getItem('appLanguage');

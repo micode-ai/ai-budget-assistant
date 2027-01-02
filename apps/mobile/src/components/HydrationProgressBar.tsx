@@ -62,6 +62,7 @@ export function HydrationProgressBar() {
 
   return (
     <Animated.View
+      testID="loading-bar"
       pointerEvents="none"
       style={[
         styles.container,

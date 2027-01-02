@@ -86,6 +86,8 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     justifyContent: 'space-between' as const,
+    // On a narrow phone the clear-checked label moves below instead of cutting the list name to a letter.
+    flexWrap: 'wrap' as const,
     gap: theme.spacing[2],
     marginBottom: theme.spacing[3],
   },
@@ -98,8 +100,9 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     gap: theme.spacing[2],
-    flex: 1,
+    flexGrow: 1,
     flexShrink: 1,
+    maxWidth: '100%' as const,
   },
   templatesIconBtn: {
     width: 36,
@@ -116,6 +119,7 @@ const createStyles = (theme: Theme) => ({
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     flexShrink: 1,
+    marginLeft: 'auto' as const,
     gap: theme.spacing[1],
     paddingVertical: theme.spacing[2],
     paddingHorizontal: theme.spacing[1],

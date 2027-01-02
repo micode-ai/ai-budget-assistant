@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
+import { getIntlLocale } from '@/i18n';
 import { showAlert } from '@/utils/alert';
 import { toDateInputValue } from '@/utils/dateInput';
 import { useTheme, useStyles, type Theme } from '@/theme';
@@ -58,7 +59,7 @@ export function EmergencyRunwayCard() {
           <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.textTertiary} style={styles.chevron} />
         </View>
         {hasRunway ? (
-          <Text style={styles.value}>{t('emergencyRunway.headline', { months: data.runwayMonths })}</Text>
+          <Text style={styles.value}>{t('emergencyRunway.headline', { months: data.runwayMonths?.toLocaleString(getIntlLocale(), { maximumFractionDigits: 1 }) })}</Text>
         ) : (
           <Text style={styles.hint}>{t('emergencyRunway.noData')}</Text>
         )}

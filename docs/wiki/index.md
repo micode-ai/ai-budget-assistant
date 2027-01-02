@@ -219,6 +219,8 @@ the section you came for — it states what must not break and why. A missing se
   contrast-tested; adopt them where a task touches a screen
 - [screen-captures](features/screen-captures.md) — one command that pictures 12 screens in PL and DE, both
   themes, phone and desktop, on sample data
+- [plural-forms](features/plural-forms.md) — own plural rules instead of `Intl.PluralRules`, and the forms
+  every Slavic string needs
 - [text-size-setting](features/text-size-setting.md) — in-app Text size multiplier applied in Text.render, device-local, capped 1.4× with OS scale
 - [haptic-feedback](features/haptic-feedback.md) — wrapper + device-local toggle for save/delete/budget-cross taps
 - [typography](features/typography.md) — every text style in Montserrat: a weight is a family, never

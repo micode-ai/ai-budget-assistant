@@ -162,21 +162,23 @@ export default function SubscriptionsScreen() {
             />
           </View>
           <View style={styles.cardInfo}>
-            <Text style={[styles.subName, !item.isActive && styles.textInactive]}>{item.name}</Text>
-            <Text style={styles.cycleLabel}>{cycleLabel}</Text>
-          </View>
-          <View style={styles.cardRight}>
-            <Text style={[styles.amount, !item.isActive && styles.textInactive]}>
-              {formatCurrency(item.amount, item.currencyCode as any)}
-            </Text>
-            {item.isActive && (
-              <Text style={[styles.renewalLabel, { color: renewalColor }]}>
-                {getRenewalLabel(renewalDays)}
+            {/* Name with amount, cycle with renewal: the long renewal text must not take width from the name. */}
+            <View style={styles.cardLine}>
+              <Text style={[styles.subName, !item.isActive && styles.textInactive]}>{item.name}</Text>
+              <Text style={[styles.amount, !item.isActive && styles.textInactive]}>
+                {formatCurrency(item.amount, item.currencyCode as any)}
               </Text>
-            )}
-            {!item.isActive && (
-              <Text style={styles.inactiveLabel}>{t('subscriptionManager.inactive')}</Text>
-            )}
+            </View>
+            <View style={[styles.cardLine, styles.cardLineWrap]}>
+              <Text style={styles.cycleLabel}>{cycleLabel}</Text>
+              {item.isActive ? (
+                <Text style={[styles.renewalLabel, { color: renewalColor }]}>
+                  {getRenewalLabel(renewalDays)}
+                </Text>
+              ) : (
+                <Text style={styles.inactiveLabel}>{t('subscriptionManager.inactive')}</Text>
+              )}
+            </View>
           </View>
           {canEdit && (
             <TouchableOpacity
@@ -474,15 +476,20 @@ const createStyles = (theme: Theme) => ({
   },
   subName: {
     ...theme.textStyles.bodyMedium,
+    flex: 1,
     color: theme.colors.textPrimary,
   },
   cycleLabel: {
     ...theme.textStyles.caption,
     color: theme.colors.textTertiary,
   },
-  cardRight: {
-    alignItems: 'flex-end' as const,
-    gap: theme.spacing[0.5],
+  cardLine: {
+    flexDirection: 'row' as const,
+    justifyContent: 'space-between' as const,
+    columnGap: theme.spacing[2],
+  },
+  cardLineWrap: {
+    flexWrap: 'wrap' as const,
   },
   amount: {
     ...theme.textStyles.bodyMedium,

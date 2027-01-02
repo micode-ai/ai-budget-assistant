@@ -38,3 +38,15 @@ describe.each(['pt', 'br'])('%s plurals without Intl.PluralRules (Hermes on Andr
     expect(i18n.t('dates.weeksAgo', { count: 1 })).toBe('Há 1 semana');
   });
 });
+
+describe.each([
+  ['pl', ['1 aktywna', '3 aktywne', '5 aktywnych', '22 aktywne']],
+  ['ua', ['1 активна', '3 активні', '5 активних', '22 активні']],
+  ['ru', ['1 активная', '3 активные', '5 активных', '22 активные']],
+  ['be', ['1 актыўная', '3 актыўныя', '5 актыўных', '22 актыўныя']],
+])('%s without Intl.PluralRules', (lng, expected) => {
+  it('uses every plural form, not only one/other', async () => {
+    await i18n.changeLanguage(lng);
+    expect([1, 3, 5, 22].map((count) => i18n.t('subscriptionManager.activeCount', { count }))).toEqual(expected);
+  });
+});

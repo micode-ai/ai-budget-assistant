@@ -27,6 +27,7 @@ const PORT = 4317;
 const ORIGIN = `http://localhost:${PORT}`;
 const PARALLEL = 4;
 const QUIET_MS = 700;
+const CALM_CHECKS = 6; // 100 ms apart
 const SIZES = {
   phone: { width: 390, height: 844, deviceScaleFactor: 2, mobile: true },
   desktop: { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false },
@@ -196,11 +197,18 @@ function pageSetup({ lang, theme }) {
   })();`;
 }
 
-/** Still for a moment: nothing redrawn, no spinner (ActivityIndicator is a progressbar holding an svg). */
+/**
+ * Still for a moment: nothing redrawn and nothing that stands for loading: a spinner (ActivityIndicator is
+ * a progressbar holding an svg), a skeleton, the bar at the top. Quiet alone is not enough, a busy machine
+ * pauses a page long enough to look finished.
+ */
 const SETTLED = `(() => {
   if (document.readyState !== 'complete' || document.getElementById('boot-splash')) return false;
   if (document.fonts.status !== 'loaded' || performance.now() - window.__lastChange < ${QUIET_MS}) return false;
-  return !document.querySelector('[role=progressbar] svg') && (document.getElementById('root')?.innerText ?? '').trim().length > 40;
+  if ([...document.images].some((image) => !image.complete)) return false;
+  const bar = document.querySelector('[data-testid=loading-bar]');
+  if (bar && Number(getComputedStyle(bar).opacity) > 0) return false;
+  return !document.querySelector('[role=progressbar] svg, [data-testid=skeleton]') && (document.getElementById('root')?.innerText ?? '').trim().length > 40;
 })()`;
 
 async function captureCombo(cdp, combo, screens, report) {
@@ -209,6 +217,8 @@ async function captureCombo(cdp, combo, screens, report) {
   const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
   const send = (method, params) => cdp.send(method, params, sessionId);
   const pending = new Map(); // request id -> the page load it belongs to
+  const left = new Set(); // page loads already navigated away from
+  let current;
   let lastChange = Date.now();
   let errors = [];
   cdp.listen(sessionId, (method, p) => {
@@ -227,6 +237,8 @@ async function captureCombo(cdp, combo, screens, report) {
   });
   await Promise.all([send('Page.enable'), send('Network.enable'), send('Runtime.enable'), send('Fetch.enable', { patterns: [{ urlPattern: '*/api/v1/*' }] })]);
   await send('Emulation.setDeviceMetricsOverride', SIZES[combo.size]);
+  // Each page draws as if it were the one in front; a page in the background gets no animation frames.
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
   await send('Emulation.setTimezoneOverride', { timezoneId: 'Europe/Warsaw' });
   await send('Emulation.setLocaleOverride', { locale: combo.lang });
   await send('Emulation.setEmulatedMedia', {
@@ -242,16 +254,18 @@ async function captureCombo(cdp, combo, screens, report) {
     const problems = [];
     errors = [];
     lastChange = Date.now();
-    // A request cut off by leaving the last page never reports its end, so only this page's count.
-    const { loaderId } = await send('Page.navigate', { url: ORIGIN + route });
+    // A request cut off by leaving a page never reports its end, so those of earlier pages do not count.
+    if (current) left.add(current);
+    current = (await send('Page.navigate', { url: ORIGIN + route })).loaderId;
     const deadline = Date.now() + 30_000;
-    let settled = false;
-    while (!settled && Date.now() < deadline) {
+    // Several calm answers in a row: one may fall between a long script and the request it is about to send.
+    let calm = 0;
+    while (calm < CALM_CHECKS && Date.now() < deadline) {
       await sleep(100);
-      const quiet = ![...pending.values()].includes(loaderId) && Date.now() - lastChange > QUIET_MS;
-      settled = quiet && (await send('Runtime.evaluate', { expression: SETTLED })).result.value === true;
+      const quiet = [...pending.values()].every((page) => left.has(page)) && Date.now() - lastChange > QUIET_MS;
+      calm = quiet && (await send('Runtime.evaluate', { expression: SETTLED })).result.value === true ? calm + 1 : 0;
     }
-    if (!settled) problems.push('did not settle in 30 s');
+    if (calm < CALM_CHECKS) problems.push('did not settle in 30 s');
     // A redirect would give a good-looking picture of the wrong screen.
     const at = (await send('Runtime.evaluate', { expression: 'location.pathname' })).result.value;
     if (at !== route) problems.push(`ended on ${at} instead of ${route}`);

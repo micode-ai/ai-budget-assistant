@@ -47,16 +47,11 @@ Brazilian user can keep their books in their own money.
   exist (ABA-757). Feature names are translated: Fat Finder is "Auditoria de despesas", Financial
   Wrapped is "Resumo do ano", in the app, help and landing alike.
 
-- The `getRule` wrapper remaps only the OUTERMOST call. Hermes on Android has no
-  `Intl.PluralRules`, so `pt-PT` always throws there and i18next retries with `this.getRule('pt')`;
-  remapping that retry recursed forever and crashed the home tab for every pt/br Android user
-  (ABA-835). Pinned by `__tests__/pluralRulesWithoutIntl.test.ts`.
+- Plural forms follow pt-PT and pt-BR on every platform through the app's own rules, not
+  `Intl.PluralRules` ([ABA-1131](https://github.com/micode-ai/ai-budget-assistant/issues/1174)); see [plural-forms](plural-forms.md), including the ABA-835 crash.
 
 ## Known gaps
-- On Android every language uses i18next's one/other fallback (no `Intl.PluralRules` in Hermes),
-  so the pt-PT/pt-BR distinction this page describes only takes effect on web.
-- Report PDF labels have no pt/br. Exact-million counts hit ICU's `many` category and fall back to
-  English (as es/fr already do).
+- Report PDF labels have no pt/br.
 - A Breton-locale external tag `br` resolves to Brazilian Portuguese, on purpose.
 
 ## History

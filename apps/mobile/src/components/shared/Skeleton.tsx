@@ -46,6 +46,7 @@ export function Skeleton({ width = '100%', height = 12, radius, style }: Skeleto
 
   return (
     <Animated.View
+      testID="skeleton"
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
       style={[
