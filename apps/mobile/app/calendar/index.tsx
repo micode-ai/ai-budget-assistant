@@ -5,6 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { CategoryIcon } from '@/components/CategoryIcon';
 import { useTranslation } from 'react-i18next';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { formatCurrency } from '@budget/shared-utils';
 import { useCalendarData, type TransactionItem } from '@/hooks/useCalendarData';
@@ -16,6 +18,8 @@ export default function CalendarScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const params = useLocalSearchParams<{ month?: string; year?: string }>();
+
+  const loaded = useTransactionsStatus();
 
   const now = new Date();
   const [selectedMonth, setSelectedMonth] = useState(
@@ -192,6 +196,8 @@ export default function CalendarScreen() {
             transactions.map((item) => (
               <View key={item.id}>{renderTransaction({ item })}</View>
             ))
+          ) : loaded.status !== 'ready' ? (
+            <LoadGate failed={loaded.status === 'failed'} onRetry={loaded.retry} rows={3} />
           ) : (
             <View style={styles.emptyState}>
               <Ionicons name="receipt-outline" size={48} color={theme.colors.textTertiary} />

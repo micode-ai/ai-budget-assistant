@@ -9,6 +9,8 @@ import { useInvestmentStore } from '@/stores/investmentStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { InteractiveLineChart } from '@/components/interactive-charts';
 import { formatCurrency, formatPercentageChange } from '@budget/shared-utils';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, fontSizes, type Theme } from '@/theme';
 import type { Currency, ChartDataPoint } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
@@ -32,8 +34,9 @@ export default function AssetDetailScreen() {
   const { holdingId } = useLocalSearchParams<{ holdingId: string }>();
   const {
     holdings, transactions, assetPriceHistory, assetPriceLoading,
-    loadTransactions, loadAssetPriceHistory, removeTransaction, removeHolding,
+    loadHoldings, loadTransactions, loadAssetPriceHistory, removeTransaction, removeHolding, error,
   } = useInvestmentStore();
+  const status = useListLoad('holdings', loadHoldings);
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const accounts = useAccountStore((s) => s.accounts);
   const [chartPeriod, setChartPeriod] = useState(30);
@@ -42,15 +45,17 @@ export default function AssetDetailScreen() {
   const currency = (currentAccount?.currencyCode || 'USD') as Currency;
 
   const holding = holdings?.find((h: any) => h.id === holdingId);
+  const holdingKnown = holding !== undefined;
   const holdingTransactions = transactions?.[holdingId || ''] || [];
   const priceHistory = holdingId ? assetPriceHistory[holdingId] : null;
 
   useEffect(() => {
-    if (holdingId) {
+    // Waits for the holding: a reload in the browser mounts this screen before it is known.
+    if (holdingId && holdingKnown) {
       loadTransactions(holdingId);
       loadAssetPriceHistory(holdingId, chartPeriod);
     }
-  }, [holdingId, loadTransactions, loadAssetPriceHistory, chartPeriod]);
+  }, [holdingId, holdingKnown, loadTransactions, loadAssetPriceHistory, chartPeriod]);
 
   const chartData: ChartDataPoint[] = useMemo(() => {
     if (!priceHistory?.dates?.length) return [];
@@ -98,6 +103,14 @@ export default function AssetDetailScreen() {
       ]
     );
   };
+
+  if (!holding && status !== 'ready') {
+    return (
+      <SafeAreaView style={styles.container} edges={[]}>
+        <LoadGate failed={status === 'failed'} onRetry={() => void loadHoldings()} />
+      </SafeAreaView>
+    );
+  }
 
   if (!holding) {
     return (
@@ -324,7 +337,13 @@ export default function AssetDetailScreen() {
         contentContainerStyle={styles.listContent}
         ListHeaderComponent={ListHeaderComponent}
         ListFooterComponent={ListFooterComponent}
-        ListEmptyComponent={EmptyTransactions}
+        ListEmptyComponent={
+          transactions[holdingId] ? (
+            EmptyTransactions
+          ) : (
+            <LoadGate failed={error !== null} onRetry={() => void loadTransactions(holdingId)} rows={3} />
+          )
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
     </SafeAreaView>

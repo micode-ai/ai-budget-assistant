@@ -5,6 +5,8 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { showAlert } from '@/utils/alert';
 import { joinErrorMessage } from '@/utils/joinError';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { useAlertStore } from '@/stores/alertStore';
@@ -103,8 +105,8 @@ export function AlertsPanel({ onClose }: Props) {
 
   const alerts = useAlertStore((s) => s.alerts);
   const unreadCount = useAlertStore((s) => s.unreadCount);
-  const isLoadingAlerts = useAlertStore((s) => s.isLoading);
   const loadAlerts = useAlertStore((s) => s.loadAlerts);
+  const alertsStatus = useListLoad('alerts', loadAlerts);
   const markAllRead = useAlertStore((s) => s.markAllRead);
   const dismiss = useAlertStore((s) => s.dismiss);
 
@@ -226,7 +228,15 @@ export function AlertsPanel({ onClose }: Props) {
 
           <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
             {items.length === 0 && notifications.length === 0 ? (
-              isLoadingAlerts || isLoadingNotifications ? (
+              alertsStatus === 'failed' || notificationsFailed ? (
+                <LoadGate
+                  failed
+                  onRetry={() => {
+                    void loadAlerts();
+                    void loadNotifications();
+                  }}
+                />
+              ) : alertsStatus === 'loading' || isLoadingNotifications ? (
                 <ActivityIndicator
                   size="small"
                   color={theme.colors.primary}
@@ -245,7 +255,7 @@ export function AlertsPanel({ onClose }: Props) {
                     color={theme.colors.textTertiary}
                   />
                   <Text style={styles.emptyText}>
-                    {t(notificationsFailed ? 'alerts.notificationsLoadFailed' : 'alerts.empty')}
+                    {t('alerts.empty')}
                   </Text>
                   <Text style={styles.emptySubText}>{t('alerts.invitationsEmpty')}</Text>
                 </View>

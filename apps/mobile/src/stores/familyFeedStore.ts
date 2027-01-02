@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
+import { useAccountStore } from '@/stores/accountStore';
 import { useAuthStore } from '@/stores/authStore';
 import type { FeedGroup } from '@budget/shared-types';
 
@@ -18,13 +20,17 @@ export const useFamilyFeedStore = create<FamilyFeedState>()((set, get) => ({
   isLoading: false,
 
   loadFeed: async () => {
+    const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('familyFeed', accountId);
     set({ isLoading: true });
     try {
       const groups = await api.getFamilyFeed();
       set({ groups, isLoading: false });
+      endListLoad('familyFeed', accountId, true);
     } catch (e) {
       console.warn('[familyFeedStore] loadFeed failed', e);
       set({ isLoading: false });
+      endListLoad('familyFeed', accountId, false);
     }
   },
 

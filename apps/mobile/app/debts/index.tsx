@@ -8,6 +8,8 @@ import { useDebtStore } from '@/stores/debtStore';
 import { useAuthStore } from '@/stores/authStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExchangeRateStore, convertAmount } from '@/stores/exchangeRateStore';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { DebtSummary } from '@budget/shared-types';
 import { DebtSummaryCards } from '@/components/debts/DebtSummaryCards';
@@ -42,13 +44,23 @@ export default function DebtsScreen() {
   } = useDebtStore();
 
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
+  // On web debts are worked out from the transactions, so they are known only after those.
+  const transactions = useTransactionsStatus();
+  const transactionsReady = transactions.status === 'ready';
+  const [knownFor, setKnownFor] = useState<string | null>(null);
+  const status = !transactionsReady ? transactions.status : knownFor === currentAccountId ? 'ready' : 'loading';
   const userCurrency = useAuthStore((s) => s.user?.currencyCode || 'USD');
   const rates = useExchangeRateStore((s) => s.rates);
 
   useEffect(() => {
-    loadDebts();
+    void loadDebts().finally(() => {
+      if (transactionsReady) setKnownFor(currentAccountId);
+    });
+  }, [currentAccountId, transactionsReady, loadDebts]);
+
+  useEffect(() => {
     loadFollowUps();
-  }, [currentAccountId, loadDebts, loadFollowUps]);
+  }, [currentAccountId, loadFollowUps]);
 
   useFocusEffect(
     useCallback(() => {
@@ -103,8 +115,8 @@ export default function DebtsScreen() {
   const listHeader = (
     <View>
       <DebtSummaryCards
-        totalLent={totalLent}
-        totalBorrowed={totalBorrowed}
+        totalLent={status === 'ready' ? totalLent : null}
+        totalBorrowed={status === 'ready' ? totalBorrowed : null}
         currencyCode={userCurrency}
       />
       {/* Instalment / BNPL plans (ABA-914): money owed on a schedule, beside the debts. */}
@@ -132,7 +144,9 @@ export default function DebtsScreen() {
           <RefreshControl refreshing={refreshing || isLoading} onRefresh={onRefresh} />
         }
         ListHeaderComponent={listHeader}
-        ListEmptyComponent={DebtsEmptyState}
+        ListEmptyComponent={
+          status === 'ready' ? DebtsEmptyState : <LoadGate failed={status === 'failed'} onRetry={transactions.retry} rows={3} />
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
       <TouchableOpacity

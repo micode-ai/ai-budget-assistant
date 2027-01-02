@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { randomUUID } from 'expo-crypto';
 import type { Tag } from '@budget/shared-types';
 import * as tagRepo from '@/db/tagRepository';
+import { Platform } from 'react-native';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from './accountStore';
 import { api } from '@/services/api';
 import { maybeDecrypt } from '@/services/encryptionHelper';
@@ -32,10 +34,13 @@ export const useTagStore = create<TagState>((set, get) => ({
   loadTags: async () => {
     const accountId = useAccountStore.getState().currentAccountId;
     if (!accountId) return;
+    startListLoad('tags', accountId);
     set({ isLoading: true });
     try {
       const tags = await tagRepo.getAllTags(accountId);
       set({ tags });
+      // On web the local read is always empty, so only the server's answer counts.
+      if (Platform.OS !== 'web') endListLoad('tags', accountId, true);
       // Fire-and-forget: send what is queued, then fetch from server
       void (async () => {
         await drainEntityQueue(accountId);
@@ -43,13 +48,17 @@ export const useTagStore = create<TagState>((set, get) => ({
         const changed = trackEntityChanges();
         try {
           const serverTags = await api.getTags();
-          if (!serverTags) return;
+          if (!serverTags) throw new Error('no answer');
           await get().syncFromServer(serverTags, changed.ids);
+          endListLoad('tags', accountId, true);
         } finally {
           changed.stop();
         }
         await queueUnsentRows('tag', accountId, await tagRepo.getAllTags(accountId));
-      })().catch((e) => console.warn('[tagStore] tag sync deferred (offline?):', e?.message ?? e));
+      })().catch((e) => {
+        console.warn('[tagStore] tag sync deferred (offline?):', e?.message ?? e);
+        endListLoad('tags', accountId, false);
+      });
     } finally {
       set({ isLoading: false });
     }

@@ -73,6 +73,11 @@ briefly said "no transactions" or 0, and an expense opened by its address said "
 
 - `useTransactionsStatus()` (`features/loading/useTransactionsStatus.ts`) for anything derived from expenses
   and incomes; it also starts the load and offers `retry`.
+- `useListLoad(key, load)` (`features/loading/useListLoad.ts`) for a list whose store reports to
+  `features/loading/listLoads.ts` ([ABA-1133](https://github.com/micode-ai/ai-budget-assistant/issues/1176)):
+  the store calls `startListLoad` and `endListLoad(key, accountId, ok)`. On native `ok` comes after the local
+  read for a list kept in SQLite; on web only after the server's answer. A failed refresh of a known list
+  stays `ready`. The records are cleared with the account caches and on sign-out.
 - `accountListStatus()` (`features/loading/loadStatus.ts`) for a store with `loadedAccountId` and
   `errorAccountId`.
 
@@ -183,9 +188,12 @@ it arrived, so a slow large load needs the long one. A new slow route goes into 
   Returning `false` for them signed users out on a bad connection.
 - A raw `fetch` to the API goes through `fetchWithTimeout`.
 
+**A store that reads SQLite back after a pull shows nothing on web** (ABA-1133). Investments did: the
+portfolio was always empty in the browser although the server had sent it. On web such a store keeps the rows
+built from the response (`investmentHoldingActions.ts`, `investmentTransactionActions.ts`, `walletSync.ts`).
+
 ## Known gaps
 
-- Other list screens (debts, wishlist, loans and similar) have not been checked for the ABA-1132 defect.
 - The dashboard still asks for more than twenty endpoints on a cold start, now six at a time. One endpoint for
   the whole first screen would be the real fix.
 - The 429 path is deployed but has never been observed firing.

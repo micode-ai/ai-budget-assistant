@@ -1,6 +1,7 @@
 /**
  * investmentTransactionActions.ts — transactions CRUD extracted from investmentStore.ts.
  */
+import { Platform } from 'react-native';
 import { api } from '../services/api';
 import * as investmentRepo from '../db/investmentRepository';
 import type { Asset, PortfolioHolding, InvestmentTransaction } from '@budget/shared-types';
@@ -20,6 +21,33 @@ export const createTransactionActions = (
   get: InvestmentGet,
 ): Pick<InvestmentState, 'loadTransactions' | 'addTransaction' | 'removeTransaction'> => ({
   loadTransactions: async (holdingId) => {
+    // Web has no local DB to merge into, so the server's rows are the list.
+    if (Platform.OS === 'web') {
+      const accountId = getAccountId();
+      try {
+        const serverId = get().holdings.find((h) => h.id === holdingId)?.serverId || holdingId;
+        const rows = (await api.getInvestmentTransactions(serverId)) ?? [];
+        if (switchedAway(accountId)) return;
+        const txs = rows
+          .filter((row) => !row.isDeleted)
+          .map((row): InvestmentTransaction => ({
+            ...row,
+            localId: row.clientId || row.id,
+            serverId: row.id,
+            holdingId,
+            quantity: Number(row.quantity),
+            pricePerUnit: Number(row.pricePerUnit),
+            totalAmount: Number(row.totalAmount),
+            fee: Number(row.fee),
+            syncStatus: 'synced',
+          }))
+          .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+        set((state) => ({ transactions: { ...state.transactions, [holdingId]: txs }, error: null }));
+      } catch (error) {
+        if (!switchedAway(accountId)) set({ error: (error as Error).message });
+      }
+      return;
+    }
     try {
       // Deduplicate any existing duplicates first
       await investmentRepo.deduplicateTransactions();
@@ -122,8 +150,8 @@ export const createTransactionActions = (
 
     await investmentRepo.insertTransaction(tx);
 
-    // Recalculate holding
-    const result = await investmentRepo.recalculateHolding(dto.holdingId);
+    // Recalculate holding. Web has no local rows to count, so it waits for the server's figures below.
+    const result = Platform.OS === 'web' ? null : await investmentRepo.recalculateHolding(dto.holdingId);
 
     // Update local state
     set((state) => {
@@ -132,7 +160,7 @@ export const createTransactionActions = (
       return {
         transactions: { ...state.transactions, [dto.holdingId]: holdingTxs },
         holdings: state.holdings.map((h) =>
-          h.id === dto.holdingId
+          result && h.id === dto.holdingId
             ? { ...h, quantity: result.quantity, averageCostBasis: result.averageCostBasis, totalInvested: result.totalInvested }
             : h,
         ),
@@ -153,6 +181,7 @@ export const createTransactionActions = (
         date: dto.date.toISOString(),
         notes: dto.notes,
       });
+      if (!result) await Promise.all([get().loadHoldings(), get().loadTransactions(dto.holdingId)]);
     } catch (error) {
       console.error('[InvestmentStore] Failed to sync transaction:', error);
     }
@@ -166,7 +195,7 @@ export const createTransactionActions = (
     const serverTxId = tx?.serverId || txId;
 
     await investmentRepo.softDeleteTransaction(txId);
-    const result = await investmentRepo.recalculateHolding(holdingId);
+    const result = Platform.OS === 'web' ? null : await investmentRepo.recalculateHolding(holdingId);
 
     set((state) => ({
       transactions: {
@@ -174,7 +203,7 @@ export const createTransactionActions = (
         [holdingId]: (state.transactions[holdingId] || []).filter((t) => t.id !== txId),
       },
       holdings: state.holdings.map((h) =>
-        h.id === holdingId
+        result && h.id === holdingId
           ? { ...h, quantity: result.quantity, averageCostBasis: result.averageCostBasis, totalInvested: result.totalInvested }
           : h,
       ),
@@ -182,6 +211,7 @@ export const createTransactionActions = (
 
     try {
       await api.deleteInvestmentTransaction(serverTxId);
+      if (!result) await get().loadHoldings();
     } catch (error) {
       console.error('[InvestmentStore] Failed to remove transaction on server:', error);
     }

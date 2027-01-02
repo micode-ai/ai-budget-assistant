@@ -19,6 +19,9 @@
  * it had no catch.
  */
 
+jest.mock('../accountStore', () => ({
+  useAccountStore: { getState: () => ({ currentAccountId: 'acc-1' }) },
+}));
 jest.mock('@/services/api', () => ({
   api: {
     backfillProductNames: jest.fn(),

@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from './accountStore';
 import { confirmOutcome, isFeatureUnavailable } from '@/features/inboundMail/inboundMail';
 import { clearInboundDocumentCache, deleteInboundDocumentCache } from '@/features/inboundMail/documentUri';
@@ -141,10 +142,14 @@ export const useInboundReceiptStore = create<InboundReceiptState>()((set, get) =
     },
 
     loadAddress: async () => {
+      const accountId = useAccountStore.getState().currentAccountId;
+      startListLoad('inboundAddress', accountId);
       try {
         applyAddress((await api.getInboundMailAddress()) ?? null);
+        endListLoad('inboundAddress', accountId, true);
       } catch (e) {
         noteFailure('loadAddress', e);
+        endListLoad('inboundAddress', accountId, false);
       }
     },
 

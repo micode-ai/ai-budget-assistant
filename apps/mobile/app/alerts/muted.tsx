@@ -1,8 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { View, Text, TouchableOpacity, FlatList, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { Ionicons } from '@expo/vector-icons';
+import { LoadGate } from '@/components/shared/LoadGate';
+import type { LoadStatus } from '@/features/loading/loadStatus';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { api } from '@/services/api';
 import { useAccountStore } from '@/stores/accountStore';
@@ -15,17 +17,20 @@ export default function MutedAlertsScreen() {
   const styles = useStyles(createStyles);
   const canEdit = useAccountStore((s) => s.canEdit());
   const [items, setItems] = useState<AnomalySuppression[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [status, setStatus] = useState<LoadStatus>('loading');
+  const currentAccountId = useAccountStore((s) => s.currentAccountId);
 
   const load = useCallback(async () => {
+    if (!currentAccountId) return;
+    setStatus('loading');
     try {
       setItems(await api.listAlertSuppressions());
+      setStatus('ready');
     } catch (e) {
       console.warn('Failed to load muted alerts:', e);
-    } finally {
-      setLoading(false);
+      setStatus('failed');
     }
-  }, []);
+  }, [currentAccountId]);
 
   useEffect(() => {
     void load();
@@ -41,11 +46,11 @@ export default function MutedAlertsScreen() {
     }
   };
 
-  if (loading) {
+  if (status !== 'ready') {
     return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color={theme.colors.primary} />
-      </View>
+      <SafeAreaView style={styles.container} edges={['bottom']}>
+        <LoadGate failed={status === 'failed'} onRetry={() => void load()} />
+      </SafeAreaView>
     );
   }
 

@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { useWalletStore } from '@/stores/walletStore';
 import { useAccountStore } from '@/stores/accountStore';
 import { formatCurrency } from '@budget/shared-utils';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { AccountTransfer } from '@budget/shared-types';
@@ -23,6 +25,7 @@ export default function TransferHistoryScreen() {
   const [refreshing, setRefreshing] = useState(false);
 
   const { transfers, loadWallet, isLoading } = useWalletStore();
+  const status = useListLoad('walletTransfers', loadWallet);
   const accounts = useAccountStore((s) => s.accounts);
 
   useFocusEffect(
@@ -220,7 +223,9 @@ export default function TransferHistoryScreen() {
           <RefreshControl refreshing={refreshing || isLoading} onRefresh={onRefresh} />
         }
         ListHeaderComponent={ListHeaderComponent}
-        ListEmptyComponent={ListEmptyComponent}
+        ListEmptyComponent={
+          status === 'ready' ? ListEmptyComponent : <LoadGate failed={status === 'failed'} onRetry={() => void loadWallet()} />
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
     </SafeAreaView>

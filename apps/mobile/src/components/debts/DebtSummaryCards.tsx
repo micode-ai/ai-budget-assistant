@@ -5,8 +5,9 @@ import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
 interface DebtSummaryCardsProps {
-  totalLent: number;
-  totalBorrowed: number;
+  /** `null` while the debts are not known. */
+  totalLent: number | null;
+  totalBorrowed: number | null;
   currencyCode: string;
 }
 
@@ -21,14 +22,14 @@ export function DebtSummaryCards({ totalLent, totalBorrowed, currencyCode }: Deb
         <Ionicons name="arrow-down-circle-outline" size={24} color={theme.colors.success} />
         <Text style={styles.summaryLabel}>{t('debt.peopleOweYou')}</Text>
         <Text style={[styles.summaryAmount, { color: theme.colors.success }]}>
-          {formatCurrency(totalLent, currencyCode)}
+          {totalLent === null ? '—' : formatCurrency(totalLent, currencyCode)}
         </Text>
       </View>
       <View style={[styles.summaryCard, styles.summaryCardBorrowed]}>
         <Ionicons name="arrow-up-circle-outline" size={24} color={theme.colors.danger} />
         <Text style={styles.summaryLabel}>{t('debt.youOwe')}</Text>
         <Text style={[styles.summaryAmount, { color: theme.colors.danger }]}>
-          {formatCurrency(totalBorrowed, currencyCode)}
+          {totalBorrowed === null ? '—' : formatCurrency(totalBorrowed, currencyCode)}
         </Text>
       </View>
     </View>

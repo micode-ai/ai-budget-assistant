@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from './accountStore';
 import type { MyInvitation } from '@/services/accounts.api';
 
@@ -16,14 +17,18 @@ export const useInvitationStore = create<InvitationState>((set, get) => ({
   isLoading: false,
 
   async loadInvitations() {
+    const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('invitations', accountId);
     set({ isLoading: true });
     try {
       const invitations = await api.getMyInvitations();
       set({ invitations, isLoading: false });
+      endListLoad('invitations', accountId, true);
     } catch (e) {
       // Offline or server error — keep whatever we had; this store is server-backed only.
       console.warn('Failed to load invitations:', e);
       set({ isLoading: false });
+      endListLoad('invitations', accountId, false);
     }
   },
 

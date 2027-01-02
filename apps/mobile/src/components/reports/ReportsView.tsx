@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useListLoad } from '@/features/loading/useListLoad';
+import { useReportStore } from '@/stores/reportStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { ReportsState } from '@/hooks/useReports';
 import { ReportGeneratorSection } from './ReportGeneratorSection';
@@ -13,6 +15,8 @@ import { RecentReportsList } from './RecentReportsList';
  */
 export function ReportsView({ state }: { state: ReportsState }) {
   const theme = useTheme();
+  const loadReports = useReportStore((s) => s.loadReports);
+  const status = useListLoad('reports', loadReports);
   const styles = useStyles(createStyles);
 
   return (
@@ -21,7 +25,8 @@ export function ReportsView({ state }: { state: ReportsState }) {
       {state.digest && <MonthlyDigestCard digest={state.digest} currency={state.currency} />}
       <RecentReportsList
         reports={state.reports}
-        isLoading={state.isLoading}
+        status={status}
+        onRetry={() => void loadReports()}
         onDownload={state.handleDownload}
         onShare={state.handleShare}
         onDelete={state.handleDelete}

@@ -9,6 +9,8 @@ import { useExchangeRateStore, convertAmount } from '@/stores/exchangeRateStore'
 import { useAuthStore } from '@/stores/authStore';
 import { formatCurrency, SUPPORTED_CURRENCIES } from '@budget/shared-utils';
 import { useTranslation } from 'react-i18next';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import { WalletBalanceCard } from '@/components/wallet/WalletBalanceCard';
@@ -26,6 +28,7 @@ export default function WalletScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const { t } = useTranslation();
   const { walletSummary, walletBalances, exchanges, transfers, loadWallet } = useWalletStore();
+  const status = useListLoad('wallet', loadWallet);
   const canEdit = useAccountStore((s) => s.canEdit());
   const accounts = useAccountStore((s) => s.accounts);
   const { rates } = useExchangeRateStore();
@@ -113,7 +116,9 @@ export default function WalletScreen() {
           </View>
         )}
 
-        {walletSummary.length === 0 ? (
+        {walletSummary.length === 0 && status !== 'ready' ? (
+          <LoadGate failed={status === 'failed'} onRetry={() => void loadWallet()} />
+        ) : walletSummary.length === 0 ? (
           <View style={styles.emptyState}>
             <Ionicons name="wallet-outline" size={64} color={theme.colors.textTertiary} />
             <Text style={styles.emptyTitle}>{t('wallet.noBalances')}</Text>

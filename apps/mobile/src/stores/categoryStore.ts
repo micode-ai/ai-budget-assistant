@@ -14,6 +14,7 @@ import { archiveCascadeIds, pickableCategories } from '@/features/categories/cat
 import { useConnectivityStore } from '@/services/connectivity';
 import { CATEGORY_SEEDS, seedForKey, seedForName } from '@/features/categories/categorySeeds';
 import { setLastSyncTime } from '@/db/syncMetadataRepository';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from './accountStore';
 import { useAuthStore } from './authStore';
 import { api } from '@/services/api';
@@ -169,6 +170,7 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
   loadCategories: async () => {
     const accountId = useAccountStore.getState().currentAccountId;
     if (!accountId) return;
+    startListLoad('categories', accountId);
     set({ isLoading: true });
     try {
       // Fast path: this account was already seeded + color-patched in this
@@ -317,6 +319,8 @@ export const useCategoryStore = create<CategoryState>((set, get) => ({
       set({ categories, isInitialized: true });
     } finally {
       set({ isLoading: false });
+      // Every path that got an answer leaves `isInitialized` set, and only those do.
+      endListLoad('categories', accountId, get().isInitialized);
     }
   },
 

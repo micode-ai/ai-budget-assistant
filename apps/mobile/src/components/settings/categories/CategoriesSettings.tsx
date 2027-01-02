@@ -15,6 +15,8 @@ import { CategoryIcon } from '@/components/CategoryIcon';
 import { useTranslation } from 'react-i18next';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { useAccountStore } from '@/stores/accountStore';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { readableOn } from '@/theme/deriveAccent';
 import type { Category } from '@budget/shared-types';
@@ -93,6 +95,8 @@ export function CategoriesSettings() {
     createCategory,
     updateCategory,
   } = useCategoryStore();
+  const loadCategories = useCategoryStore((s) => s.loadCategories);
+  const status = useListLoad('categories', loadCategories);
 
   const expenseCategories = getExpenseCategories();
   const incomeCategories = getIncomeCategories();
@@ -358,7 +362,9 @@ export function CategoriesSettings() {
         <Text style={styles.dragHint}>{t('categories.dragHint')}</Text>
       )}
       <View style={styles.card}>
-        {items.length === 0 ? (
+        {items.length === 0 && status !== 'ready' ? (
+          <LoadGate failed={status === 'failed'} onRetry={() => void loadCategories()} rows={3} />
+        ) : items.length === 0 ? (
           <Text style={styles.empty}>{t('categories.empty')}</Text>
         ) : (
           <CategoryDragList

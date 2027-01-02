@@ -1,7 +1,9 @@
 import React, { useCallback } from 'react';
-import { View, FlatList, Text, ActivityIndicator, StyleSheet, RefreshControl } from 'react-native';
+import { View, FlatList, Text, StyleSheet, RefreshControl } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
 import { FeedGroupCard } from '@/components/feed/FeedGroupCard';
@@ -13,6 +15,7 @@ export default function FamilyFeedScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const { groups, isLoading, loadFeed } = useFamilyFeedStore();
+  const status = useListLoad('familyFeed', loadFeed);
 
   useFocusEffect(
     useCallback(() => {
@@ -23,12 +26,8 @@ export default function FamilyFeedScreen() {
   const renderItem = useCallback(({ item }: { item: FeedGroup }) => <FeedGroupCard group={item} />, []);
   const keyExtractor = useCallback((item: FeedGroup) => item.id, []);
 
-  if (isLoading && groups.length === 0) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator color={theme.colors.primary} />
-      </View>
-    );
+  if (groups.length === 0 && status !== 'ready') {
+    return <LoadGate failed={status === 'failed'} onRetry={() => void loadFeed()} />;
   }
 
   return (
@@ -52,7 +51,6 @@ export default function FamilyFeedScreen() {
 
 const createStyles = (theme: Theme) =>
   StyleSheet.create({
-    center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
     list: { padding: 16, paddingBottom: 40 },
     emptyContainer: { flex: 1 },
     empty: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 8, paddingHorizontal: 32 },

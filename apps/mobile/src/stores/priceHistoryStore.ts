@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
+import { useAccountStore } from './accountStore';
 import type { PriceHistoryResponse, PriceHistoryProduct, ProductListItem } from '@budget/shared-types';
 
 interface PriceHistoryState {
@@ -51,13 +53,17 @@ export const usePriceHistoryStore = create<PriceHistoryState>()((set, get) => ({
   },
 
   loadProducts: async () => {
+    const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('products', accountId);
     set({ isLoadingProducts: true });
     try {
       const products = await api.getProducts();
       set({ products, isLoadingProducts: false });
+      endListLoad('products', accountId, true);
     } catch (e) {
       console.warn('[priceHistoryStore] loadProducts failed', e);
       set({ isLoadingProducts: false });
+      endListLoad('products', accountId, false);
     }
   },
 

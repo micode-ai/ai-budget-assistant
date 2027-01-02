@@ -1,20 +1,24 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import type { ReportListItem } from '@budget/shared-types';
+import { LoadGate } from '@/components/shared/LoadGate';
+import type { LoadStatus } from '@/features/loading/loadStatus';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { fontFamilies } from '@/theme/typography';
 
 type Props = {
   reports: ReportListItem[];
-  isLoading: boolean;
+  /** "No reports" is a claim, so it is made only when this is `ready`. */
+  status: LoadStatus;
+  onRetry: () => void;
   onDownload: (report: ReportListItem) => void;
   onShare: (report: ReportListItem) => void;
   onDelete: (report: ReportListItem) => void;
 };
 
-export function RecentReportsList({ reports, isLoading, onDownload, onShare, onDelete }: Props) {
+export function RecentReportsList({ reports, status, onRetry, onDownload, onShare, onDelete }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -22,8 +26,8 @@ export function RecentReportsList({ reports, isLoading, onDownload, onShare, onD
   return (
     <View style={styles.section}>
       <Text style={styles.sectionTitle}>{t('reports.recentReports')}</Text>
-      {isLoading ? (
-        <ActivityIndicator size="small" color={theme.colors.primary} />
+      {reports.length === 0 && status !== 'ready' ? (
+        <LoadGate failed={status === 'failed'} onRetry={onRetry} rows={2} />
       ) : reports.length === 0 ? (
         <View style={styles.emptyCard}>
           <Ionicons name="document-outline" size={40} color={theme.colors.textDisabled} />

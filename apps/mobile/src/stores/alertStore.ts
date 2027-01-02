@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
+import { useAccountStore } from './accountStore';
 import type { AnomalyAlert, PriceCheckSummary } from '@budget/shared-types';
 
 interface AlertState {
@@ -25,14 +27,18 @@ export const useAlertStore = create<AlertState>((set, get) => ({
   priceCheckSummary: null,
 
   async loadAlerts() {
+    const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('alerts', accountId);
     set({ isLoading: true });
     try {
       const { alerts, unreadCount } = await api.listAlerts();
       set({ alerts, unreadCount, isLoading: false });
+      endListLoad('alerts', accountId, true);
     } catch (e) {
       // Offline or server error — keep whatever we had; feed is server-backed only.
       console.warn('Failed to load alerts:', e);
       set({ isLoading: false });
+      endListLoad('alerts', accountId, false);
     }
   },
 

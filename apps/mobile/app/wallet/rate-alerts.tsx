@@ -9,6 +9,7 @@ import { parseAmount } from '@/utils/amount';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { useExchangeRateWatchStore } from '@/stores/exchangeRateWatchStore';
 import { partitionRateAlerts } from '@/features/wallet/rateAlerts';
+import { LoadGate } from '@/components/shared/LoadGate';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { Currency, RateWatchDirection, ExchangeRateWatch } from '@budget/shared-types';
@@ -48,7 +49,7 @@ export default function RateAlertsScreen() {
   const styles = useStyles(createStyles);
   const locale = getIntlLocale();
 
-  const { watches, loadWatches, createWatch, deleteWatch, isLoading } =
+  const { watches, loadWatches, createWatch, deleteWatch, loadedForUserId, error } =
     useExchangeRateWatchStore();
 
   const [refreshing, setRefreshing] = useState(false);
@@ -236,9 +237,13 @@ export default function RateAlertsScreen() {
           </View>
         )}
 
-        {!isLoading && active.length === 0 && triggered.length === 0 && (
-          <Text style={styles.empty}>{t('exchange.noAlertsYet')}</Text>
-        )}
+        {active.length === 0 &&
+          triggered.length === 0 &&
+          (loadedForUserId !== null ? (
+            <Text style={styles.empty}>{t('exchange.noAlertsYet')}</Text>
+          ) : (
+            <LoadGate failed={error !== null} onRetry={() => void loadWatches()} rows={2} />
+          ))}
       </KeyboardAwareScreen>
     </SafeAreaView>
   );

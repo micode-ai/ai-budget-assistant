@@ -1,12 +1,14 @@
 import React, { useCallback, useState } from 'react';
 import {
-  View, Text, FlatList, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl,
+  View, Text, FlatList, TouchableOpacity, StyleSheet, RefreshControl,
 } from 'react-native';
 import { useRouter, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { usePurchaseRequestStore } from '@/stores/purchaseRequestStore';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme } from '@/theme';
 import type { PurchaseRequest } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
@@ -19,6 +21,7 @@ export default function PurchaseRequestsScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { requests, isLoading, loadRequests } = usePurchaseRequestStore();
+  const status = useListLoad('purchaseRequests', () => loadRequests());
   const [activeTab, setActiveTab] = useState<Tab>('PENDING');
 
   useFocusEffect(useCallback(() => { void loadRequests(); }, [loadRequests]));
@@ -82,8 +85,8 @@ export default function PurchaseRequestsScreen() {
         ))}
       </View>
 
-      {isLoading ? (
-        <ActivityIndicator style={{ marginTop: 32 }} color={theme.colors.primary} />
+      {requests.length === 0 && status !== 'ready' ? (
+        <LoadGate failed={status === 'failed'} onRetry={() => void loadRequests()} />
       ) : filtered.length === 0 ? (
         <View style={styles.empty}>
           <Ionicons name="cart-outline" size={48} color={theme.colors.textSecondary} />
@@ -101,7 +104,7 @@ export default function PurchaseRequestsScreen() {
           renderItem={renderItem}
           contentContainerStyle={{ padding: 16, gap: 12 }}
           refreshControl={
-            <RefreshControl refreshing={isLoading} onRefresh={loadRequests} />
+            <RefreshControl refreshing={isLoading} onRefresh={() => void loadRequests()} />
           }
         />
       )}

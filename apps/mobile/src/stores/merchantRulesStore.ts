@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
+import { useAccountStore } from './accountStore';
 import type { MerchantCategoryRule, MerchantRuleReapplyPreview } from '@budget/shared-types';
 
 interface MerchantRulesState {
@@ -29,11 +31,15 @@ export const useMerchantRulesStore = create<MerchantRulesState>((set, get) => ({
   isLoaded: false,
 
   loadRules: async () => {
+    const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('merchantRules', accountId);
     try {
       const rules = await api.listRules();
       set({ rules, isLoaded: true });
+      endListLoad('merchantRules', accountId, true);
     } catch {
-      // fail silently; merchant rules are a quality-of-life feature
+      // No message here; the merchants screen offers a retry.
+      endListLoad('merchantRules', accountId, false);
     }
   },
 

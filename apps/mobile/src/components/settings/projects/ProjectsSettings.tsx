@@ -12,6 +12,8 @@ import { useTranslation } from 'react-i18next';
 import { useProjectStore } from '@/stores/projectStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { Project } from '@budget/shared-types';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
 import { fontFamilies } from '@/theme/typography';
@@ -65,6 +67,7 @@ export function ProjectsSettings() {
   const { loadProjects, getActiveProjects, getArchivedProjects, deleteProject } =
     useProjectStore();
 
+  const status = useListLoad('projects', loadProjects);
   const [modalVisible, setModalVisible] = useState(false);
   useEffect(() => {
     loadProjects();
@@ -90,7 +93,9 @@ export function ProjectsSettings() {
           )}
         </View>
         <View style={styles.card}>
-          {items.length === 0 ? (
+          {items.length === 0 && status !== 'ready' ? (
+            <LoadGate failed={status === 'failed'} onRetry={() => void loadProjects()} rows={3} />
+          ) : items.length === 0 ? (
             <Text style={styles.empty}>{t('projects.noProjects')}</Text>
           ) : (
             items.map((project, i) => (

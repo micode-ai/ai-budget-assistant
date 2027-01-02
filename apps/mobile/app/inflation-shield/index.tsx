@@ -1,9 +1,10 @@
 import React, { useRef, useState, useCallback } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, RefreshControl, Share, Switch, Platform, TouchableOpacity } from 'react-native';
+import { View, Text, ScrollView, RefreshControl, Share, Switch, Platform, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
+import { LoadGate } from '@/components/shared/LoadGate';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useInflationShield } from '@/features/insights/useInflationShield';
 import { useInflationShieldStore } from '@/stores/inflationShieldStore';
@@ -17,6 +18,7 @@ export default function InflationShieldScreen() {
   const styles = useStyles(createStyles);
   const { data, loading, hasEnoughData } = useInflationShield();
   const load = useInflationShieldStore((s) => s.load);
+  const failed = useInflationShieldStore((s) => s.error);
 
   const currency = data?.baseCurrency ?? 'USD';
   const items = data?.items ?? [];
@@ -60,7 +62,7 @@ export default function InflationShieldScreen() {
         {/* Hero: saved so far */}
         <View style={styles.hero}>
           <Ionicons name="shield-checkmark" size={28} color={theme.colors.primary} />
-          <Text style={styles.heroValue}>{formatCurrency(data?.savedSoFar ?? 0, currency)}</Text>
+          <Text style={styles.heroValue}>{data ? formatCurrency(data.savedSoFar ?? 0, currency) : '—'}</Text>
           <Text style={styles.heroLabel}>{t('inflationShield.savedSoFar')} · {t('inflationShield.estimated')}</Text>
           {data?.basketMonthlyForecastPct != null && (
             <Text style={styles.basket}>
@@ -81,8 +83,8 @@ export default function InflationShieldScreen() {
           )}
         </View>
 
-        {loading && items.length === 0 ? (
-          <ActivityIndicator style={styles.spinner} size="large" color={theme.colors.primary} />
+        {!data ? (
+          <LoadGate failed={failed} onRetry={() => void load()} rows={3} />
         ) : !hasEnoughData || items.length === 0 ? (
           <View style={styles.empty}>
             <Ionicons name="receipt-outline" size={40} color={theme.colors.textTertiary} />
@@ -137,7 +139,6 @@ const createStyles = (theme: Theme) => ({
   shareBtnText: { ...theme.textStyles.bodyMedium, color: theme.colors.textInverse },
   hideRow: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'center' as const, gap: theme.spacing[2], marginTop: theme.spacing[2] },
   hideLabel: { ...theme.textStyles.bodySm, color: theme.colors.textTertiary },
-  spinner: { paddingVertical: theme.spacing[10] },
   empty: { alignItems: 'center' as const, paddingVertical: theme.spacing[10], gap: theme.spacing[2] },
   emptyText: { ...theme.textStyles.body, color: theme.colors.textSecondary },
   emptySub: { ...theme.textStyles.bodySm, color: theme.colors.textTertiary, textAlign: 'center' as const },

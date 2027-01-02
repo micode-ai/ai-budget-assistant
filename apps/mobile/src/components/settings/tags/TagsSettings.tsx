@@ -12,6 +12,8 @@ import { useTranslation } from 'react-i18next';
 import { useTagStore } from '@/stores/tagStore';
 import { useAccountStore } from '@/stores/accountStore';
 import type { Tag } from '@budget/shared-types';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { readableOn } from '@/theme/deriveAccent';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
@@ -107,6 +109,7 @@ export function TagsSettings() {
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const { tags, loadTags, createTag, deleteTag, updateTag } = useTagStore();
 
+  const status = useListLoad('tags', loadTags);
   const [modalVisible, setModalVisible] = useState(false);
   const [editingTag, setEditingTag] = useState<Tag | null>(null);
   const [name, setName] = useState('');
@@ -174,7 +177,9 @@ export function TagsSettings() {
         </View>
 
         <View style={styles.card}>
-          {tags.length === 0 ? (
+          {tags.length === 0 && status !== 'ready' ? (
+            <LoadGate failed={status === 'failed'} onRetry={() => void loadTags()} rows={3} />
+          ) : tags.length === 0 ? (
             <Text style={styles.empty}>{t('tags.noTags')}</Text>
           ) : (
             tags.map((tag, i) => (

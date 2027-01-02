@@ -12,6 +12,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { usePriceHistoryStore } from '@/stores/priceHistoryStore';
 import { useAccountStore } from '@/stores/accountStore';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useProductMultiSelect } from '@/hooks/useProductMultiSelect';
 import { useProductRename } from '@/hooks/useProductRename';
@@ -151,7 +153,6 @@ export function ProductsSettings() {
 
   const {
     products,
-    isLoadingProducts,
     loadProducts,
     upsertAlias,
     backfillWithAi,
@@ -168,6 +169,7 @@ export function ProductsSettings() {
   // runs, so the switch cannot paint the previous account's products while the
   // fetch is in flight, nor leave them on screen if it fails.
   useEffect(() => { loadProducts(); }, [currentAccountId]);
+  const status = useListLoad('products', loadProducts);
 
   const {
     editing,
@@ -510,8 +512,8 @@ export function ProductsSettings() {
   const ListEmpty = useMemo(
     () => (
       <View style={styles.card}>
-        {isLoadingProducts ? (
-          <ActivityIndicator color={theme.colors.primary} style={{ paddingVertical: theme.spacing[6] }} />
+        {status !== 'ready' ? (
+          <LoadGate failed={status === 'failed'} onRetry={() => void loadProducts()} />
         ) : (
           <View style={styles.emptyWrap}>
             <Ionicons name="bar-chart-outline" size={32} color={theme.colors.textTertiary} />
@@ -522,13 +524,13 @@ export function ProductsSettings() {
         )}
       </View>
     ),
-    [isLoadingProducts, q, t, theme, styles],
+    [status, loadProducts, q, t, theme, styles],
   );
 
   return (
     <>
       <SettingsScreenList
-        data={isLoadingProducts ? [] : filteredProducts}
+        data={filteredProducts}
         keyExtractor={(item) => item.rawName}
         renderItem={renderItem}
         ListHeaderComponent={listHeader}

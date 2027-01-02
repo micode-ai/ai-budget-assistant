@@ -4,6 +4,8 @@ import { useFocusEffect, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { useTranslation } from 'react-i18next';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { showAlert } from '@/utils/alert';
 import { useAccountStore } from '@/stores/accountStore';
@@ -36,6 +38,8 @@ export function EmailReceiptsSettings() {
   const addressLoaded = useInboundReceiptStore((s) => s.addressLoaded);
   const accounts = useAccountStore((s) => s.accounts);
   const canEdit = useAccountStore((s) => s.canEdit());
+  const loadAddress = useInboundReceiptStore((s) => s.loadAddress);
+  const status = useListLoad('inboundAddress', loadAddress);
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -98,11 +102,7 @@ export function EmailReceiptsSettings() {
       return <Text style={styles.muted}>{t('emailReceipts.unavailable')}</Text>;
     }
     if (!addressLoaded) {
-      return (
-        <View style={styles.centered}>
-          <ActivityIndicator color={theme.colors.primary} />
-        </View>
-      );
+      return <LoadGate failed={status === 'failed'} onRetry={() => void loadAddress()} rows={3} />;
     }
     return (
       <>

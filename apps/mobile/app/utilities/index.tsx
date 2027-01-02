@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import type { UtilityKindStats, UtilitySummary, UtilityUnit } from '@budget/shared-types';
@@ -7,7 +7,8 @@ import { InstallmentPlansSection } from '@/components/installments/InstallmentPl
 import { ServiceCostsCard } from '@/components/utilities/ServiceCostsCard';
 import { useServiceCosts } from '@/features/utilities/useServiceCosts';
 import { api } from '@/services/api';
-import { useTheme, useStyles, type Theme } from '@/theme';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useStyles, type Theme } from '@/theme';
 
 const UNIT_LABEL: Record<UtilityUnit, string> = { kwh: 'kWh', m3: 'm³', gj: 'GJ' };
 
@@ -18,7 +19,6 @@ const UNIT_LABEL: Record<UtilityUnit, string> = { kwh: 'kWh', m3: 'm³', gj: 'GJ
  */
 export default function UtilitiesScreen() {
   const { t } = useTranslation();
-  const theme = useTheme();
   const styles = useStyles(createStyles);
   const [summary, setSummary] = useState<UtilitySummary | null>(null);
   const [property, setProperty] = useState<string | undefined>(undefined);
@@ -44,11 +44,7 @@ export default function UtilitiesScreen() {
   return (
     <ScrollView contentContainerStyle={styles.content}>
       <InstallmentPlansSection scope="services" />
-      {failed ? (
-        <Text style={styles.muted}>{t('utilities.loadFailed')}</Text>
-      ) : !summary ? (
-        <ActivityIndicator color={theme.colors.primary} />
-      ) : null}
+      {(failed || !summary) && <LoadGate failed={failed} onRetry={() => void load()} rows={3} />}
       {!!summary && summary.properties.length > 0 && (
         <View style={styles.chips}>
           {[undefined, ...summary.properties].map((p) => (

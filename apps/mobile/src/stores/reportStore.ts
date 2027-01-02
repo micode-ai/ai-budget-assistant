@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { api } from '@/services/api';
 import { useAccountStore } from '@/stores/accountStore';
 import { useBackupStatusStore } from '@/stores/backupStatusStore';
@@ -118,15 +119,18 @@ export const useReportStore = create<ReportState>()((set, get) => ({
   },
 
   loadReports: async () => {
+    const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('reports', accountId);
     set({ isLoading: true, error: null });
     try {
       const response = await api.listReports();
       set({ reports: response.reports, isLoading: false });
+      endListLoad('reports', accountId, true);
     } catch (err) {
-      set({
-        isLoading: false,
-        error: err instanceof Error ? err.message : 'Failed to load reports',
-      });
+      // The list itself says so, with a retry; `error` is for the actions.
+      console.warn('[reportStore] loadReports failed', err);
+      set({ isLoading: false });
+      endListLoad('reports', accountId, false);
     }
   },
 

@@ -11,6 +11,9 @@ import { useMerchantSuggestionStore } from '@/stores/merchantSuggestionStore';
 import { useMerchantRulesStore } from '@/stores/merchantRulesStore';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { getMerchantCounts, suggestMerchantGroups } from '@/utils/merchant';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { BulkActionBar } from '@/components/BulkActionBar';
 import { SettingsScreenScroll } from '../SettingsScreenScroll';
@@ -104,6 +107,8 @@ export function MerchantsSettings() {
   const isRulesLoaded = useMerchantRulesStore((s) => s.isLoaded);
   const loadRules = useMerchantRulesStore((s) => s.loadRules);
   const deleteRule = useMerchantRulesStore((s) => s.deleteRule);
+  const transactions = useTransactionsStatus();
+  const rulesStatus = useListLoad('merchantRules', loadRules);
 
   // Keyed on the account: the rules are scoped server-side to `X-Account-Id`.
   // `accountStore` clears `isLoaded` on a switch, so this re-fetches then while
@@ -250,7 +255,9 @@ export function MerchantsSettings() {
         {!selecting && <MerchantCapsCard suggestions={merchants.map((m) => m.merchant)} />}
 
         <View style={styles.card}>
-          {merchants.length === 0 ? (
+          {merchants.length === 0 && transactions.status !== 'ready' ? (
+            <LoadGate failed={transactions.status === 'failed'} onRetry={transactions.retry} rows={3} />
+          ) : merchants.length === 0 ? (
             <Text style={styles.empty}>{t('merchants.empty')}</Text>
           ) : (
             merchants.map(({ merchant, count }, i) => {
@@ -314,7 +321,9 @@ export function MerchantsSettings() {
         </View>
 
         <View style={styles.card}>
-          {rules.length === 0 ? (
+          {rules.length === 0 && rulesStatus !== 'ready' ? (
+            <LoadGate failed={rulesStatus === 'failed'} onRetry={() => void loadRules()} rows={2} />
+          ) : rules.length === 0 ? (
             <Text style={styles.empty}>{t('merchants.noRules')}</Text>
           ) : (
             rules.map((rule, i) => {

@@ -13,6 +13,8 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '@/i18n';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { useAlertStore } from '@/stores/alertStore';
 import { useAccountStore } from '@/stores/accountStore';
@@ -62,6 +64,8 @@ export default function AlertsScreen() {
   });
   const { invitations, isLoading: invitationsLoading, loadInvitations, respond } = useInvitationStore();
   const canEdit = useAccountStore((s) => s.canEdit());
+  const alertsStatus = useListLoad('alerts', loadAlerts);
+  const invitationsStatus = useListLoad('invitations', loadInvitations);
 
   useEffect(() => {
     loadAlerts();
@@ -322,10 +326,8 @@ export default function AlertsScreen() {
           />
         )
       ) : activeTab === 'invitations' ? (
-        invitationsLoading && invitations.length === 0 ? (
-          <View style={styles.center}>
-            <ActivityIndicator size="large" color={theme.colors.primary} />
-          </View>
+        invitations.length === 0 && invitationsStatus !== 'ready' ? (
+          <LoadGate failed={invitationsStatus === 'failed'} onRetry={() => void loadInvitations()} />
         ) : invitations.length === 0 ? (
           <View style={styles.center}>
             <Ionicons name="mail-open-outline" size={56} color={theme.colors.textTertiary} />
@@ -347,10 +349,8 @@ export default function AlertsScreen() {
             showsVerticalScrollIndicator={false}
           />
         )
-      ) : isLoading && alerts.length === 0 ? (
-        <View style={styles.center}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
+      ) : alerts.length === 0 && alertsStatus !== 'ready' ? (
+        <LoadGate failed={alertsStatus === 'failed'} onRetry={() => void loadAlerts()} />
       ) : alerts.length === 0 ? (
         <View style={styles.center}>
           <Ionicons name="notifications-off-outline" size={56} color={theme.colors.textTertiary} />

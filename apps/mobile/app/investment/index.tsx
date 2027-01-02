@@ -10,6 +10,8 @@ import { useAuthStore } from '@/stores/authStore';
 import { useExchangeRateStore, convertAmount } from '@/stores/exchangeRateStore';
 import { InteractiveLineChart } from '@/components/interactive-charts';
 import { formatCurrency, formatPercentageChange } from '@budget/shared-utils';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, fontSizes, type Theme } from '@/theme';
 import type { Currency, ChartDataPoint } from '@budget/shared-types';
 import { fontFamilies } from '@/theme/typography';
@@ -32,6 +34,9 @@ export default function InvestmentDashboardScreen() {
     holdings, summary, performanceData, performanceLoading,
     loadHoldings, loadSummary, loadPerformance, refreshPrices,
   } = useInvestmentStore();
+  const status = useListLoad('holdings', loadHoldings);
+  // No figure before the summary or the (empty) list is known; offline the summary never comes.
+  const totalsKnown = summary !== null || (status === 'ready' && holdings.length === 0);
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const userCurrency = useAuthStore((s) => s.user?.currencyCode || 'USD') as Currency;
   const { rates, loadRates } = useExchangeRateStore();
@@ -171,9 +176,9 @@ export default function InvestmentDashboardScreen() {
       <View style={styles.heroSection}>
         <Text style={styles.heroLabel}>{t('investments.portfolio')}</Text>
         <Text style={styles.heroValue}>
-          {formatCurrency(convert(totalValue), displayCurrency)}
+          {totalsKnown ? formatCurrency(convert(totalValue), displayCurrency) : '—'}
         </Text>
-        <View style={styles.heroPnlRow}>
+        {totalsKnown && <View style={styles.heroPnlRow}>
           <Ionicons
             name={isPositive ? 'arrow-up' : 'arrow-down'}
             size={16}
@@ -187,7 +192,7 @@ export default function InvestmentDashboardScreen() {
           <Text style={styles.heroPnlAbsolute}>
             ({isPositive ? '+' : ''}{formatCurrency(convert(Math.abs(totalPnl)), displayCurrency)})
           </Text>
-        </View>
+        </View>}
         {summary?.fxApproximate && <Text style={styles.heroLabel}>{t('analytics.billsFx')}</Text>}
       </View>
 
@@ -275,7 +280,7 @@ export default function InvestmentDashboardScreen() {
           <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
         }
         ListHeaderComponent={ListHeaderComponent}
-        ListEmptyComponent={EmptyComponent}
+        ListEmptyComponent={status === 'ready' ? EmptyComponent : <LoadGate failed={status === 'failed'} onRetry={() => void Promise.all([loadHoldings(), loadSummary(), loadRates()])} />}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
 

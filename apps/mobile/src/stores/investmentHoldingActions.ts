@@ -1,6 +1,8 @@
 /**
  * investmentHoldingActions.ts — holdings CRUD extracted from investmentStore.ts.
  */
+import { Platform } from 'react-native';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { api } from '../services/api';
 import * as investmentRepo from '../db/investmentRepository';
 import type { Asset, PortfolioHolding, InvestmentTransaction } from '@budget/shared-types';
@@ -15,6 +17,25 @@ import {
   type InvestmentState,
 } from './investmentShared';
 
+/** A server row as the screen needs it: Prisma sends decimals as strings. */
+function webHolding(
+  sh: PortfolioHolding,
+  priced?: { currentPrice?: number; allocationPercent?: number },
+): InvestmentState['holdings'][number] {
+  const price = priced?.currentPrice ?? sh.asset?.currentPrice;
+  return {
+    ...sh,
+    localId: sh.clientId || sh.id,
+    serverId: sh.id,
+    quantity: Number(sh.quantity),
+    averageCostBasis: Number(sh.averageCostBasis),
+    totalInvested: Number(sh.totalInvested),
+    syncStatus: 'synced',
+    asset: sh.asset && { ...sh.asset, currentPrice: price ? Number(price) : undefined },
+    allocationPercent: priced?.allocationPercent,
+  };
+}
+
 export const createHoldingActions = (
   set: InvestmentSet,
   get: InvestmentGet,
@@ -24,7 +45,15 @@ export const createHoldingActions = (
     if (!accountId) return;
     claimAccount(set, accountId);
 
+    startListLoad('holdings', accountId);
     set({ isLoading: true, error: null });
+
+    // Web has no local DB: reading it back would say "no holdings" whatever the server answers.
+    if (Platform.OS === 'web') {
+      await get().loadHoldingsFromServer();
+      if (!switchedAway(accountId)) set({ isLoading: false });
+      return;
+    }
 
     try {
       // Load from local DB first
@@ -40,11 +69,13 @@ export const createHoldingActions = (
 
       if (switchedAway(accountId)) return;
       set({ holdings: holdingsWithAssets, isLoading: false });
+      endListLoad('holdings', accountId, true);
 
       // Then sync from server in background
       get().loadHoldingsFromServer();
     } catch (error) {
       set({ error: (error as Error).message, isLoading: false });
+      endListLoad('holdings', accountId, false);
     }
   },
 
@@ -53,6 +84,17 @@ export const createHoldingActions = (
     try {
       const serverHoldings = await api.getPortfolioHoldings();
       if (switchedAway(requestAccountId)) return;
+      if (Platform.OS === 'web') {
+        // Summary prices, when they came first, are fresher than the asset row.
+        const prices = new Map((get().summary?.holdings ?? []).map((h) => [h.holdingId, h]));
+        set({
+          holdings: (serverHoldings ?? [])
+            .filter((sh) => !sh.isDeleted)
+            .map((sh) => webHolding(sh, prices.get(sh.id))),
+        });
+        endListLoad('holdings', requestAccountId, true);
+        return;
+      }
       if (!serverHoldings || serverHoldings.length === 0) return;
 
       // Upsert assets and holdings locally
@@ -144,7 +186,8 @@ export const createHoldingActions = (
       // Reload performance data now that server has synced transactions
       get().loadPerformance();
     } catch (error) {
-      console.error('[InvestmentStore] Failed to sync from server:', error);
+      console.warn('[InvestmentStore] Failed to sync from server:', error);
+      endListLoad('holdings', requestAccountId, false);
     }
   },
 

@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { randomUUID } from 'expo-crypto';
 import type { Project, Currency } from '@budget/shared-types';
 import * as projectRepo from '@/db/projectRepository';
+import { Platform } from 'react-native';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from './accountStore';
 import { api } from '@/services/api';
 import { maybeDecrypt } from '@/services/encryptionHelper';
@@ -48,10 +50,13 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
   loadProjects: async () => {
     const accountId = useAccountStore.getState().currentAccountId;
     if (!accountId) return;
+    startListLoad('projects', accountId);
     set({ isLoading: true });
     try {
       const projects = await projectRepo.getAllProjects(accountId);
       set({ projects });
+      // On web the local read is always empty, so only the server's answer counts.
+      if (Platform.OS !== 'web') endListLoad('projects', accountId, true);
       // Fire-and-forget: send what is queued, then fetch from server
       void (async () => {
         await drainEntityQueue(accountId);
@@ -59,13 +64,17 @@ export const useProjectStore = create<ProjectState>((set, get) => ({
         const changed = trackEntityChanges();
         try {
           const serverProjects = await api.getProjects(true);
-          if (!serverProjects) return;
+          if (!serverProjects) throw new Error('no answer');
           await get().syncFromServer(serverProjects, changed.ids);
+          endListLoad('projects', accountId, true);
         } finally {
           changed.stop();
         }
         await queueUnsentRows('project', accountId, await projectRepo.getAllProjects(accountId));
-      })().catch((e) => console.warn('[projectStore] project sync deferred (offline?):', e?.message ?? e));
+      })().catch((e) => {
+        console.warn('[projectStore] project sync deferred (offline?):', e?.message ?? e);
+        endListLoad('projects', accountId, false);
+      });
     } finally {
       set({ isLoading: false });
     }

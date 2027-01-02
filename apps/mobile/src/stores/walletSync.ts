@@ -42,13 +42,15 @@ type StoreGet = () => WalletSyncState & {
  * Pulls balances/exchanges/transfers from the server, merges them into local
  * SQLite, and refreshes in-memory state + the computed summary. Never throws
  * — a failed sync leaves the already-loaded local data in place (offline or
- * server hiccup), matching the original `loadWallet` behavior.
+ * server hiccup), matching the original `loadWallet` behavior. Returns which of
+ * the two parts the server answered: a failed transfer pull does not fail the rest.
  */
 export async function syncWalletFromServer(
   set: StoreSet,
   get: StoreGet,
   accountId: string,
-): Promise<void> {
+): Promise<{ wallet: boolean; transfers: boolean }> {
+  const result = { wallet: false, transfers: false };
   try {
     // Collect freshly-built server rows so web (no real SQLite) can fall
     // back to them when the post-sync read-back comes up empty.
@@ -58,7 +60,7 @@ export async function syncWalletFromServer(
 
     const serverBalances = await api.getWalletBalances();
     // Guard: abort if account switched during server call
-    if (useAccountStore.getState().currentAccountId !== accountId) return;
+    if (useAccountStore.getState().currentAccountId !== accountId) return result;
     if (Array.isArray(serverBalances)) {
       for (const sb of serverBalances) {
         // Decrypt encrypted fields if present
@@ -86,7 +88,7 @@ export async function syncWalletFromServer(
 
     const serverExchanges = await api.getCurrencyExchanges();
     // Guard: abort if account switched
-    if (useAccountStore.getState().currentAccountId !== accountId) return;
+    if (useAccountStore.getState().currentAccountId !== accountId) return result;
     if (Array.isArray(serverExchanges)) {
       for (const se of serverExchanges) {
         // Decrypt encrypted fields if present
@@ -120,7 +122,7 @@ export async function syncWalletFromServer(
     // Sync transfers from server
     try {
       const serverTransfers = await api.getAccountTransfers();
-      if (useAccountStore.getState().currentAccountId !== accountId) return;
+      if (useAccountStore.getState().currentAccountId !== accountId) return result;
       // A row still waiting in the write queue must NOT be overwritten by the
       // server's copy: insertTransfer is INSERT OR REPLACE, so the pull would
       // silently revert an edit made offline (the shopping-list merge guards
@@ -161,6 +163,7 @@ export async function syncWalletFromServer(
           }
         }
       }
+      result.transfers = true;
     } catch (e) {
       console.warn('Transfer server sync skipped:', e);
     }
@@ -170,7 +173,7 @@ export async function syncWalletFromServer(
     const mergedExchanges = await loadAllExchanges(accountId);
     const mergedTransfers = await loadTransfersByAccount(accountId);
     // Guard: abort if account switched during merge
-    if (useAccountStore.getState().currentAccountId !== accountId) return;
+    if (useAccountStore.getState().currentAccountId !== accountId) return result;
     // Web (no real SQLite): read-back is empty — fall back to built rows.
     set({
       walletBalances: merged.length > 0 ? merged : builtBalances.filter((b) => !b.isDeleted),
@@ -182,7 +185,7 @@ export async function syncWalletFromServer(
     // not change it. Ask again only when that request left nothing.
     const current = get().walletSummary;
     const updatedSummary = Platform.OS === 'web' && current.length > 0 ? current : await get().computeWalletSummary();
-    if (useAccountStore.getState().currentAccountId !== accountId) return;
+    if (useAccountStore.getState().currentAccountId !== accountId) return result;
     // `lastPullAt` is written HERE and nowhere else: past every account-switch
     // guard, past the `catch` that swallows a failed pull, and only once the
     // server's own rows have actually landed. An assignment any earlier — or
@@ -190,7 +193,9 @@ export async function syncWalletFromServer(
     // no balances", which is the exact confusion this field exists to end.
     set({ walletSummary: updatedSummary, lastPullAt: Date.now(), lastPullAccountId: accountId });
     setLastSyncTime(Date.now());
+    result.wallet = true;
   } catch (e) {
     console.warn('Wallet server sync skipped:', e);
   }
+  return result;
 }

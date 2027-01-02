@@ -14,6 +14,7 @@ import { loadAllExchanges } from '@/db/currencyExchangeRepository';
 import { loadTransfersByAccount } from '@/db/accountTransferRepository';
 import { api } from '@/services/api';
 import { filterConsumption, filterIncomeConsumption } from '@/utils/consumption';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from './accountStore';
 import { useExpenseStore } from './expenseStore';
 import { useIncomeStore } from './incomeStore';
@@ -297,12 +298,15 @@ export const useWalletStore = create<WalletState>()(
 
     _loadWalletOnce: async () => {
       set({ isLoading: true, error: null });
+      const accountId = useAccountStore.getState().currentAccountId;
       try {
-        const accountId = useAccountStore.getState().currentAccountId;
         if (!accountId) {
           set({ isLoading: false });
           return;
         }
+
+        startListLoad('wallet', accountId);
+        startListLoad('walletTransfers', accountId);
 
         if (_walletAccountId !== accountId) {
           _walletAccountId = accountId;
@@ -321,6 +325,10 @@ export const useWalletStore = create<WalletState>()(
         const summary = await get().computeWalletSummary();
         if (useAccountStore.getState().currentAccountId !== accountId) return;
         set({ walletSummary: summary, isLoading: false });
+        if (Platform.OS !== 'web') {
+          endListLoad('wallet', accountId, true);
+          endListLoad('walletTransfers', accountId, true);
+        }
 
         // 3. Push queued writes, then sync from server. Order matters: the pull
         // skips pending rows, so anything the push just landed is picked up with the
@@ -329,13 +337,17 @@ export const useWalletStore = create<WalletState>()(
         if (useAccountStore.getState().currentAccountId !== accountId) return;
 
         // 4. Sync from server
-        await syncWalletFromServer(set, get, accountId);
+        const pulled = await syncWalletFromServer(set, get, accountId);
+        endListLoad('wallet', accountId, pulled.wallet);
+        endListLoad('walletTransfers', accountId, pulled.transfers);
         // True-ups live only on the server; pull their totals so the offline summary matches.
         // On web the summary above is the server's own and already counts them.
         void get().refreshAdjustments({ totalsOnly: Platform.OS === 'web' });
       } catch (e) {
         console.error('Failed to load wallet:', e);
         set({ error: 'Failed to load wallet', isLoading: false });
+        endListLoad('wallet', accountId, false);
+        endListLoad('walletTransfers', accountId, false);
       }
     },
 

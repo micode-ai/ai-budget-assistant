@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { api } from '@/services/api';
+import { endListLoad, startListLoad } from '@/features/loading/listLoads';
 import { useAccountStore } from '@/stores/accountStore';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useFamilyFeedStore } from '@/stores/familyFeedStore';
@@ -43,14 +44,17 @@ export const usePurchaseRequestStore = create<PurchaseRequestState>()((set, get)
 
   loadRequests: async (status?) => {
     const accountId = useAccountStore.getState().currentAccountId;
+    startListLoad('purchaseRequests', accountId);
     set({ isLoading: true });
     try {
       const requests = await api.getPurchaseRequests(status);
       const stillCurrent = !!accountId && useAccountStore.getState().currentAccountId === accountId;
       set({ requests, isLoading: false, loadedAccountId: !status && stillCurrent ? accountId : null });
+      endListLoad('purchaseRequests', accountId, true);
     } catch (e) {
       console.warn('[purchaseRequestStore] loadRequests failed', e);
       set({ isLoading: false });
+      endListLoad('purchaseRequests', accountId, false);
     }
   },
 

@@ -6,6 +6,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useWalletStore } from '@/stores/walletStore';
 import { formatCurrency } from '@budget/shared-utils';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useListLoad } from '@/features/loading/useListLoad';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { getIntlLocale } from '@/i18n';
 import type { CurrencyExchange, Currency } from '@budget/shared-types';
@@ -19,6 +21,7 @@ export default function ExchangeHistoryScreen() {
   const locale = getIntlLocale();
 
   const { exchanges, loadWallet, isLoading } = useWalletStore();
+  const status = useListLoad('wallet', loadWallet);
 
   const [refreshing, setRefreshing] = useState(false);
   const [currencyFilter, setCurrencyFilter] = useState<Currency | 'all'>('all');
@@ -247,7 +250,9 @@ export default function ExchangeHistoryScreen() {
           <RefreshControl refreshing={refreshing || isLoading} onRefresh={onRefresh} />
         }
         ListHeaderComponent={ListHeaderComponent}
-        ListEmptyComponent={ListEmptyComponent}
+        ListEmptyComponent={
+          status === 'ready' ? ListEmptyComponent : <LoadGate failed={status === 'failed'} onRetry={() => void loadWallet()} />
+        }
         ItemSeparatorComponent={() => <View style={styles.separator} />}
       />
     </SafeAreaView>
