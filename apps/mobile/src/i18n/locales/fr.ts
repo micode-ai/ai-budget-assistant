@@ -40,6 +40,7 @@ export default {
     copy: 'Copier',
     share: 'Partager',
     retry: 'Réessayer',
+    loadFailed: "Impossible de charger les données",
     clear: 'Effacer',
     yes: 'Oui',
     no: 'Non',

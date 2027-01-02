@@ -60,8 +60,7 @@ export function MonthlyBudgetCard({ ctx, segments, projection }: MonthlyBudgetCa
    * flattering possible lie. `totalBudget` comes from the budget list and is
    * fine once that has landed, so it keeps rendering.
    *
-   * Absent readiness means ready: the phone passes none and its SQLite mirror
-   * is authoritative offline (`HomeWidgetContext.readiness`).
+   * Absent readiness means ready (`HomeWidgetContext.readiness`).
    */
   const spentKnown = readiness?.transactions !== false;
 

@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { View, Text, ScrollView, ActivityIndicator, useWindowDimensions } from 'react-native';
+import { View, Text, ScrollView, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles, type Theme } from '@/theme';
-import { useHydrationStore } from '@/stores/hydrateTransactions';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { InflationIndexSection, HabitCostCard } from '@/components/analytics';
 import { DrillDownDialog } from './DrillDownDialog';
 import { StoryDialog } from './StoryDialog';
@@ -91,7 +92,7 @@ export function AnalyticsDesktop() {
   const styles = useStyles(createStyles);
   const { width } = useWindowDimensions();
   const isWideGrid = width >= FACET_RAIL_MIN_WIDTH;
-  const isHydrating = useHydrationStore((s) => s.isHydrating);
+  const transactions = useTransactionsStatus();
 
   const {
     selectedRange,
@@ -196,16 +197,13 @@ export function AnalyticsDesktop() {
             currency={currency}
             topCategory={categorySpending[0] ?? null}
             onPress={() => setDrillDownOpen(true)}
+            status={transactions.status}
           />
 
-          {isHydrating ? (
-            // Desktop web has no SQLite mirror (see the design's "Loading"
-            // state) — the first load of a session has genuinely empty
-            // stores until the API pull resolves. A neutral spinner here
-            // avoids flashing "no transactions" before real numbers land.
-            <View style={styles.loadingBlock}>
-              <ActivityIndicator size="large" color={theme.colors.primary} />
-            </View>
+          {transactions.status !== 'ready' ? (
+            // Desktop web has no SQLite mirror: the stores are empty until the first pull lands.
+            // Keyed on that answer, not on "a load is running", which is false before it starts.
+            <LoadGate failed={transactions.status === 'failed'} onRetry={transactions.retry} />
           ) : isEmptyPeriod ? (
             <View style={styles.emptyBlock}>
               <Ionicons name="pie-chart-outline" size={64} color={theme.colors.textDisabled} />
@@ -278,7 +276,7 @@ export function AnalyticsDesktop() {
             currency={currency}
             aiInsights={aiInsights}
             aiInsightsProGated={aiInsightsProGated}
-            suppressDeterministicTiles={isEmptyPeriod}
+            suppressDeterministicTiles={isEmptyPeriod || transactions.status !== 'ready'}
           />
 
           {/* `desktop` triggers its own internal reflow + dialog chrome —
@@ -329,11 +327,6 @@ const createStyles = (theme: Theme) => ({
     padding: theme.spacing[5],
     paddingBottom: theme.spacing[8],
     gap: theme.spacing[5],
-  },
-  loadingBlock: {
-    alignItems: 'center' as const,
-    justifyContent: 'center' as const,
-    paddingVertical: theme.spacing[16],
   },
   emptyBlock: {
     alignItems: 'center' as const,

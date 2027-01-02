@@ -6,6 +6,8 @@ import { useTheme, useStyles, type Theme } from '@/theme';
 import { useCategoryStore } from '@/stores/categoryStore';
 import { summarise, type LedgerRow } from '@/features/expenses/desktopTable';
 import { categoryLabel } from '@/utils/entityLabel';
+import { Skeleton } from '@/components/shared/Skeleton';
+import type { LoadStatus } from '@/features/loading/loadStatus';
 
 interface Props {
   rows: LedgerRow[];
@@ -13,6 +15,8 @@ interface Props {
    *  to lead with when a currency mixes several. Never used to convert one
    *  currency into another: this app performs no FX inside a ledger total. */
   baseCurrency: string;
+  /** Until the rows are known the tiles hold no figure, not even a zero. */
+  status: LoadStatus;
 }
 
 interface CurrencyPick {
@@ -41,7 +45,7 @@ function pickPrimaryCurrency(byCurrency: Map<string, number>, preferred: string)
  * category" is derived here from the same rows, scoped to whichever currency
  * `pickPrimaryCurrency` chose for spend, for the same reason.
  */
-export function SummaryStrip({ rows, baseCurrency }: Props) {
+export function SummaryStrip({ rows, baseCurrency, status }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
@@ -72,6 +76,23 @@ export function SummaryStrip({ rows, baseCurrency }: Props) {
     // so nothing downstream needs a non-null assertion to use it.
     return { name: category ? categoryLabel(category) : t('common.uncategorized'), color: category?.color, amount, currency: spendPick.currency };
   }, [rows, spendPick, categories, t]);
+
+  if (status !== 'ready') {
+    return (
+      <View style={styles.strip}>
+        {['wallet.totalSpent', 'wallet.totalIncome', 'expensesDesktop.summaryCount', 'analytics.topCategory'].map((key) => (
+          <View key={key} style={styles.tile}>
+            <Text style={styles.label}>{t(key)}</Text>
+            {status === 'loading' ? (
+              <Skeleton width="60%" height={24} />
+            ) : (
+              <Text style={[styles.value, { color: theme.colors.textTertiary }]}>—</Text>
+            )}
+          </View>
+        ))}
+      </View>
+    );
+  }
 
   return (
     <View style={styles.strip}>

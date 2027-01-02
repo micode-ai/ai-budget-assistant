@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { Platform, View, Text, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
+import { useAccountStore } from '@/stores/accountStore';
 import { useBudgetStore } from '@/stores/budgetStore';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import { BudgetEditForm } from '@/components/budget/BudgetEditForm';
 import { BudgetDetailView } from '@/components/budgets/BudgetDetailView';
-import { BudgetProgressGate } from '@/components/budgets/BudgetProgressGate';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { pullStampForAccount } from '@/features/dashboard/dataReadiness';
 import { useBudgetProgressStatus } from '@/features/budgets/useBudgetProgress';
 import { fontFamilies } from '@/theme/typography';
 
@@ -17,7 +19,8 @@ export default function BudgetDetailScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { budgets, loadBudgets, isLoading } = useBudgetStore();
+  const { budgets, loadBudgets, isLoading, lastPullAt, lastPullAccountId } = useBudgetStore();
+  const currentAccountId = useAccountStore((s) => s.currentAccountId);
   // Deep-links (e.g. a `budget_alert` push) carry the SERVER budget id, but on a
   // device the local row id is the clientId and the server PK lives in `serverId`.
   // Match all four so tapping a budget notification resolves the budget instead of
@@ -30,7 +33,7 @@ export default function BudgetDetailScreen() {
   const { status: progressStatus, retry: retryProgress } = useBudgetProgressStatus();
   const [isEditing, setIsEditing] = useState(false);
   const [referenceDate, setReferenceDate] = useState<Date>(new Date());
-  const [triedReload, setTriedReload] = useState(false);
+  const [triedFor, setTriedFor] = useState<string | null>(null);
 
   useEffect(() => {
     setReferenceDate(new Date());
@@ -39,19 +42,23 @@ export default function BudgetDetailScreen() {
   useEffect(() => {
     // Cold-start from a push can mount this screen before the budget store is
     // hydrated. Force one reload before concluding the budget is gone.
-    if (!budget && !triedReload) {
-      setTriedReload(true);
+    // Per account: on web a page reload mounts this before the account is known, and a load
+    // without an account does nothing.
+    if (!budget && currentAccountId && triedFor !== currentAccountId) {
+      setTriedFor(currentAccountId);
       void loadBudgets();
     }
-  }, [budget, triedReload, loadBudgets]);
+  }, [budget, currentAccountId, triedFor, loadBudgets]);
 
   if (!budget) {
-    if (isLoading || !triedReload) {
+    const loading = isLoading || !currentAccountId || triedFor !== currentAccountId;
+    // On web "not found" needs an answer from the server; a failed pull is not one.
+    const failed =
+      Platform.OS === 'web' && pullStampForAccount(lastPullAt, lastPullAccountId, currentAccountId) === null;
+    if (loading || failed) {
       return (
         <SafeAreaView style={styles.container}>
-          <View style={styles.centered}>
-            <ActivityIndicator size="large" color={theme.colors.primary} />
-          </View>
+          <LoadGate failed={!loading} onRetry={() => void loadBudgets()} />
         </SafeAreaView>
       );
     }
@@ -71,7 +78,7 @@ export default function BudgetDetailScreen() {
   if (progressStatus !== 'ready') {
     return (
       <SafeAreaView style={styles.container}>
-        <BudgetProgressGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
+        <LoadGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
       </SafeAreaView>
     );
   }

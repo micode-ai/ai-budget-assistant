@@ -41,6 +41,7 @@ export default {
     copy: 'Copy',
     share: 'Share',
     retry: 'Retry',
+    loadFailed: "Couldn't load the data",
     clear: 'Clear',
     yes: 'Yes',
     no: 'No',

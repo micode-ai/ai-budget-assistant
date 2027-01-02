@@ -67,6 +67,19 @@ created row, so on web the list collapsed to that one category until a reload. A
 `{ partial: true }` and is merged into the in-memory list, replacing rows it supersedes by `id` or
 `clientId`; a full pull still replaces, so a row deleted elsewhere leaves the list.
 
+**An empty store is not an empty account until the current account's own answer is in** ([ABA-1132](https://github.com/micode-ai/ai-budget-assistant/issues/1175)). Screens keyed
+their empty state on `isLoading`, which is false before the first request starts, so a reload in the browser
+briefly said "no transactions" or 0, and an expense opened by its address said "not found". A screen asks one of:
+
+- `useTransactionsStatus()` (`features/loading/useTransactionsStatus.ts`) for anything derived from expenses
+  and incomes; it also starts the load and offers `retry`.
+- `accountListStatus()` (`features/loading/loadStatus.ts`) for a store with `loadedAccountId` and
+  `errorAccountId`.
+
+Both say `loading`, `failed` or `ready`; `components/shared/LoadGate` draws the first two. On native the
+local read is the answer, so transactions are never `failed` there. Once `ready`, a refresh does not take
+the figures away. The phone dashboard passes `readiness` to its widgets too: that layout also runs in a browser.
+
 **Read persisted state on the path that actually runs on web.** `loadAccounts` read the persisted
 `currentAccountId` after a local-rows branch that web never passes, so the chosen account reset on
 every refresh (ABA-498). `loadAccountsFromServer` resolves `currentAccountId ?? stored value` —
@@ -172,6 +185,7 @@ it arrived, so a slow large load needs the long one. A new slow route goes into 
 
 ## Known gaps
 
+- Other list screens (debts, wishlist, loans and similar) have not been checked for the ABA-1132 defect.
 - The dashboard still asks for more than twenty endpoints on a cold start, now six at a time. One endpoint for
   the whole first screen would be the real fix.
 - The 429 path is deployed but has never been observed firing.

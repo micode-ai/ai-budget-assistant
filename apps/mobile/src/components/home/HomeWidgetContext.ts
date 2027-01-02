@@ -35,12 +35,10 @@ export interface HomeWidgetContext {
    * (`useDashboardReadiness`). Widgets whose figure is meaningless without an
    * answer draw a dash instead of a zero when their own domain is not ready.
    *
-   * **Optional, and absent means ready.** The phone builds this same context
-   * and passes nothing: on native SQLite holds the whole account and works
-   * offline, so a missing pull says nothing about whether there is data —
-   * drawing dashes there would hide correct figures. See
-   * `resolveDashboardReadiness`, which short-circuits on exactly that
-   * reasoning.
+   * Optional, and absent means ready. Both dashboards pass it (ABA-1132): the
+   * phone layout also runs in a browser, which has no local copy. On native
+   * `resolveDashboardReadiness` always answers "ready", because SQLite holds
+   * the whole account and works offline.
    */
   readiness?: DashboardReadiness;
   /**

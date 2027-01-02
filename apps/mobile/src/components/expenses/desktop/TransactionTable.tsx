@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, ActivityIndicator } from 'react-native';
+import { View, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { formatCurrency } from '@budget/shared-utils';
 import { getIntlLocale } from '@/i18n';
+import { LoadGate } from '@/components/shared/LoadGate';
+import type { LoadStatus } from '@/features/loading/loadStatus';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { useTheme, useStyles } from '@/theme';
 import { useCategoryStore } from '@/stores/categoryStore';
@@ -22,7 +24,9 @@ import type { SortKey, SortDir } from './transactionTable/tableTypes';
 
 interface Props {
   rows: LedgerRow[];
-  isLoading: boolean;
+  /** An empty table is a claim, so it is made only when this is `ready`. */
+  status: LoadStatus;
+  onRetry: () => void;
   selectedRowId: string | null;
   onSelectRow: (row: LedgerRow) => void;
   /** Fallback currency label for a day whose spend rows are (rare, but
@@ -80,7 +84,8 @@ interface Props {
  */
 export function TransactionTable({
   rows,
-  isLoading,
+  status,
+  onRetry,
   selectedRowId,
   onSelectRow,
   baseCurrency,
@@ -203,12 +208,8 @@ export function TransactionTable({
     }
   };
 
-  if (isLoading && rows.length === 0) {
-    return (
-      <View style={styles.emptyState}>
-        <ActivityIndicator size="large" color={theme.colors.primary} />
-      </View>
-    );
+  if (rows.length === 0 && status !== 'ready') {
+    return <LoadGate failed={status === 'failed'} onRetry={onRetry} rows={8} />;
   }
 
   if (rows.length === 0 && onClearFilters) {

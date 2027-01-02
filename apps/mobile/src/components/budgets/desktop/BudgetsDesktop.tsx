@@ -16,7 +16,7 @@ import { BudgetCard } from './BudgetCard';
 import { BudgetDialog } from './BudgetDialog';
 import { BudgetCreateDialog } from './BudgetCreateDialog';
 import { BudgetSuggestionsEntry } from '../BudgetSuggestions';
-import { BudgetProgressGate } from '../BudgetProgressGate';
+import { LoadGate } from '@/components/shared/LoadGate';
 
 /**
  * Desktop Budgets screen (`docs/design/2026-09-05-budgets-web.md`). Follows
@@ -115,7 +115,7 @@ export function BudgetsDesktop() {
               </View>
             </View>
           ) : progressStatus !== 'ready' ? (
-            <BudgetProgressGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
+            <LoadGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
           ) : (
             <>
               <BudgetsSummaryStrip

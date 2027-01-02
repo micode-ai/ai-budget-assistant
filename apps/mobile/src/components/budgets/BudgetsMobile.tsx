@@ -10,7 +10,7 @@ import type { Budget } from '@budget/shared-types';
 import { useBudgetsScreenData } from '@/features/budgets/useBudgetsScreenData';
 import { fontFamilies } from '@/theme/typography';
 import { BudgetSuggestionsEntry } from './BudgetSuggestions';
-import { BudgetProgressGate } from './BudgetProgressGate';
+import { LoadGate } from '@/components/shared/LoadGate';
 
 export function BudgetsMobile() {
   const { t } = useTranslation();
@@ -147,7 +147,7 @@ export function BudgetsMobile() {
         }
         ListEmptyComponent={
           gated ? (
-            <BudgetProgressGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
+            <LoadGate failed={progressStatus === 'failed'} onRetry={retryProgress} />
           ) : (
             ListEmptyComponent
           )

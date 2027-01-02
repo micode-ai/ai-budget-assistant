@@ -39,8 +39,7 @@ export function IncomeExpensesCard({ ctx, showCounts = false }: IncomeExpensesCa
   const theme = useTheme();
   const styles = useStyles(createStyles);
   const { convertedIncomeTotal, convertedExpenseTotal, currency, readiness } = ctx;
-  // Absent readiness means ready — the phone passes none, and its SQLite
-  // mirror is authoritative offline. See `HomeWidgetContext.readiness`.
+  // Absent readiness means ready. See `HomeWidgetContext.readiness`.
   const known = readiness?.transactions !== false;
 
   // Same filter chain as `computeExpenseTotalsByCurrency` (this month,
@@ -83,7 +82,7 @@ export function IncomeExpensesCard({ ctx, showCounts = false }: IncomeExpensesCa
           ) : (
             <PendingValue style={styles.expenseTotalAmount} />
           )}
-          {showCounts && (
+          {showCounts && known && (
             <Text style={styles.countSubline}>
               {t('bankImport.transactionCount', { count: expenseCount })}
             </Text>

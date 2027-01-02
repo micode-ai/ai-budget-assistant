@@ -1,32 +1,29 @@
-import { View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import { useTheme, useStyles } from '@/theme';
+import { LoadGate } from '@/components/shared/LoadGate';
+import type { LoadStatus } from '@/features/loading/loadStatus';
 import { EmptyState } from '@/components/shared/EmptyState';
 import { createStyles } from './emptyStyles';
 
 interface Props {
   kind: 'expense' | 'income';
-  loading: boolean;
+  status: LoadStatus;
+  onRetry: () => void;
   /** Set when a filter or the search is on: the list is empty because of them, not because nothing was added. */
   onClearFilters?: () => void;
 }
 
-/** Empty state of the phone list: a spinner on the first load, "nothing found" under filters, else "add first". */
-export function ExpensesMobileEmpty({ kind, loading, onClearFilters }: Props) {
+/** Empty state of the phone list: placeholders until the first answer, a retry when it failed, "nothing found" under filters, else "add first". */
+export function ExpensesMobileEmpty({ kind, status, onRetry, onClearFilters }: Props) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
-  if (loading) {
-    return (
-      <View style={styles.emptyState}>
-        <ActivityIndicator size="large" color={theme.colors.primary} />
-      </View>
-    );
-  }
+  if (status !== 'ready') return <LoadGate failed={status === 'failed'} onRetry={onRetry} rows={7} />;
   if (onClearFilters) {
     return (
       <EmptyState

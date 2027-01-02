@@ -40,6 +40,7 @@ export default {
     copy: 'Kopiëren',
     share: 'Delen',
     retry: 'Opnieuw',
+    loadFailed: "De gegevens konden niet worden geladen",
     clear: 'Wissen',
     yes: 'Ja',
     no: 'Nee',

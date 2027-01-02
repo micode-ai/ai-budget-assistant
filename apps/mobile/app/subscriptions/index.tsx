@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   ScrollView,
   RefreshControl,
-  ActivityIndicator,
 } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -20,6 +19,8 @@ import { formatCurrency } from '@budget/shared-utils';
 import type { UserSubscription } from '@budget/shared-types';
 import { SubscriptionCalendarView } from '@/components/subscriptions/SubscriptionCalendarView';
 import { fontFamilies } from '@/theme/typography';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { accountListStatus } from '@/features/loading/loadStatus';
 import { InsuranceLink } from '@/components/subscriptions/InsuranceLink';
 import { OverlapCard } from '@/components/subscriptions/OverlapCard';
 import { findOverlapGroups } from '@/features/subscriptions/overlapGroups';
@@ -44,7 +45,7 @@ export default function SubscriptionsScreen() {
   const theme = useTheme();
   const styles = useStyles(createStyles);
 
-  const { subscriptions, isLoading, loadSubscriptions, deleteSubscription, getTotalMonthlyEquivalent } =
+  const { subscriptions, loadedAccountId, errorAccountId, loadSubscriptions, deleteSubscription, getTotalMonthlyEquivalent } =
     useUserSubscriptionStore();
   const userCurrency = useAuthStore((s) => s.user?.currencyCode || 'USD');
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
@@ -212,12 +213,11 @@ export default function SubscriptionsScreen() {
 
   const cancelledSavings = computeCancelledSavings(subscriptions, userCurrency);
 
-  if (isLoading && subscriptions.length === 0) {
+  const status = accountListStatus({ currentAccountId, loadedAccountId, errorAccountId });
+  if (subscriptions.length === 0 && status !== 'ready') {
     return (
       <SafeAreaView style={styles.container} edges={['bottom']}>
-        <View style={styles.center}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
+        <LoadGate failed={status === 'failed'} onRetry={loadSubscriptions} />
       </SafeAreaView>
     );
   }

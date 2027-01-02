@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { Platform } from 'react-native';
+import { pullStampForAccount } from '@/features/dashboard/dataReadiness';
 import { computeEmergencyRunway, type EmergencyRunway } from '@budget/shared-utils';
 import { useExpenseStore } from '@/stores/expenseStore';
 import { useWalletStore } from '@/stores/walletStore';
@@ -16,7 +18,7 @@ export interface UseEmergencyRunwayResult {
  * Deterministic, device-side (ABA-880). Liquid money is the account's wallet
  * balance across currencies; spend is the account's last full months of
  * expenses. Planned, deleted, debt and split-receivable rows are not spending.
- * Returns null data when there is no wallet at all, so callers hide the card.
+ * Returns null data when there is no wallet at all or the expenses are not loaded yet, so callers hide the card.
  */
 export function useEmergencyRunway(): UseEmergencyRunwayResult {
   const rawExpenses = useExpenseStore((s) => s.expenses);
@@ -26,8 +28,13 @@ export function useEmergencyRunway(): UseEmergencyRunwayResult {
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const currency = user?.currencyCode ?? 'USD';
 
+  // Web has no local copy: until the pull lands, "needs a full month of spending" is not known.
+  const known = useExpenseStore(
+    (s) => Platform.OS !== 'web' || pullStampForAccount(s.lastPullAt, s.lastPullAccountId, currentAccountId) !== null,
+  );
+
   const data = useMemo(() => {
-    if (!currentAccountId || walletSummary.length === 0) return null;
+    if (!known || !currentAccountId || walletSummary.length === 0) return null;
     const liquidBalance = walletSummary.reduce(
       (sum, ws) => sum + convertAmount(ws.currentBalance, ws.currencyCode || currency, currency, rates),
       0,
@@ -39,7 +46,7 @@ export function useEmergencyRunway(): UseEmergencyRunwayResult {
         date: e.date,
       }));
     return computeEmergencyRunway({ liquidBalance, spends, now: new Date() });
-  }, [rawExpenses, walletSummary, rates, currency, currentAccountId]);
+  }, [known, rawExpenses, walletSummary, rates, currency, currentAccountId]);
 
   return { data, currency };
 }

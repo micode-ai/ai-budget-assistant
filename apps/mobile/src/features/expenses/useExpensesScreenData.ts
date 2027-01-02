@@ -55,8 +55,6 @@ export function useExpensesScreenData() {
   const { loadIncomes, getFilteredIncomes, deleteIncome, filters: incomeFilters, setFilters: setIncomeFilters } =
     useIncomeStore();
 
-  const expensesLoading = useExpenseStore((s) => s.isLoading);
-  const incomesLoading = useIncomeStore((s) => s.isLoading);
   const canEdit = useAccountStore((s) => s.canEdit());
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const expenses = getFilteredExpenses();
@@ -341,8 +339,6 @@ export function useExpensesScreenData() {
     setExpenseFilters,
     incomeFilters,
     setIncomeFilters,
-    expensesLoading,
-    incomesLoading,
   };
 }
 

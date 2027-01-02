@@ -5,7 +5,6 @@ import {
   TouchableOpacity,
   FlatList,
   RefreshControl,
-  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Stack, router } from 'expo-router';
@@ -15,7 +14,8 @@ import { getIntlLocale } from '@/i18n';
 import { EmergencyRunwayCard } from '@/components/widgets/EmergencyRunwayCard';
 import { useAccountStore } from '@/stores/accountStore';
 import { useGoalStore } from '@/stores/goalStore';
-import { EmptyState } from '@/components/shared/EmptyState';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { accountListStatus } from '@/features/loading/loadStatus';
 import { IconButton } from '@/components/shared/IconButton';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { SavingsGoal, GoalStatus } from '@budget/shared-types';
@@ -25,11 +25,10 @@ export default function GoalsScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
-  const { goals, isLoading, loadGoals, loadedAccountId, errorAccountId } = useGoalStore();
+  const { goals, loadGoals, loadedAccountId, errorAccountId } = useGoalStore();
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   // "No goals yet" is a claim, so it waits for this account's own answer.
-  const loaded = currentAccountId !== null && loadedAccountId === currentAccountId;
-  const failed = currentAccountId !== null && errorAccountId === currentAccountId;
+  const status = accountListStatus({ currentAccountId, loadedAccountId, errorAccountId });
   const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
@@ -278,10 +277,8 @@ export default function GoalsScreen() {
         }}
       />
 
-      {goals.length === 0 && (isLoading || (!loaded && !failed)) ? (
-        <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={theme.colors.primary} />
-        </View>
+      {goals.length === 0 && status !== 'ready' ? (
+        <LoadGate failed={status === 'failed'} onRetry={loadGoals} />
       ) : (
         <FlatList
           data={goals}
@@ -296,17 +293,7 @@ export default function GoalsScreen() {
             />
           }
           ListHeaderComponent={<EmergencyRunwayCard />}
-          ListEmptyComponent={
-            failed ? (
-              <EmptyState
-                icon="cloud-offline-outline"
-                title={t('plan.retry')}
-                action={{ label: t('common.retry'), onPress: loadGoals }}
-              />
-            ) : (
-              ListEmptyComponent
-            )
-          }
+          ListEmptyComponent={ListEmptyComponent}
           ItemSeparatorComponent={() => <View style={styles.separator} />}
         />
       )}
@@ -318,11 +305,6 @@ const createStyles = (theme: Theme) => ({
   container: {
     flex: 1,
     backgroundColor: theme.colors.background,
-  },
-  loadingContainer: {
-    flex: 1,
-    justifyContent: 'center' as const,
-    alignItems: 'center' as const,
   },
   listContent: {
     padding: theme.spacing[4],

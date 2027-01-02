@@ -40,6 +40,7 @@ export default {
     copy: 'Kopiuj',
     share: 'Udostępnij',
     retry: 'Ponów',
+    loadFailed: "Nie udało się wczytać danych",
     clear: 'Wyczyść',
     yes: 'Tak',
     no: 'Nie',

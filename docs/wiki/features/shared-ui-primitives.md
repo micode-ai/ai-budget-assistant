@@ -14,6 +14,7 @@ from the theme, so a contrast or brand change is made once.
 - `apps/mobile/src/components/shared/IconButton.tsx` and its size rule `iconButtonSize.ts`
 - `apps/mobile/src/components/shared/EmptyState.tsx`
 - `apps/mobile/src/components/shared/Skeleton.tsx`
+- `apps/mobile/src/components/shared/LoadGate.tsx`
 - `apps/mobile/src/components/shared/__tests__/buttonColors.test.ts`
 - `apps/mobile/eslint/raw-controls.js`, `raw-controls-baseline.json` — the lint rule and the files older
   than it
@@ -34,6 +35,9 @@ next step. The component is layout only: the caller passes translated copy and i
 
 **Skeleton.** A block shaped like the content it stands for, so the layout does not jump when data
 arrives. It pulses gently and holds still when the OS asks for reduced motion.
+
+**LoadGate.** Stands in for a list or figures that are not known yet: skeleton rows, or "couldn't load" with a
+retry. When to show it: [web-data-loading](web-data-loading.md).
 
 ## Invariants
 
@@ -67,8 +71,6 @@ stay as they are until a neutral variant is genuinely needed.
 
 ## Known gaps
 
-- `Skeleton` has no consumer yet. First candidates: the desktop dashboard rail cards that spin while
-  loading — the place where "never draw unloaded data as fact" applies most.
 - Not seen on a device yet.
 - The green save button of the income form is still local: `Button` has no success variant.
 

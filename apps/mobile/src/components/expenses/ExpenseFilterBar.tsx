@@ -56,7 +56,8 @@ interface Props {
   setIncomeFilters: (update: Partial<IncomeFilters>) => void;
   categories: Category[];
   merchantList: string[];
-  filteredTotal: number;
+  /** `null` while the rows it sums are not known. */
+  filteredTotal: number | null;
   baseCurrency: string;
   /** A slot ranked above H6 draws its hint (one hint per screen, `pickScreenSlot`). */
   merchantHintSuppressed?: boolean;
@@ -296,7 +297,7 @@ export function ExpenseFilterBar({
           </TouchableOpacity>
         )}
         <Text style={[styles.filterTotal, { color: theme.colors.textPrimary }]} numberOfLines={1}>
-          {formatCurrency(filteredTotal, baseCurrency)}
+          {filteredTotal === null ? '—' : formatCurrency(filteredTotal, baseCurrency)}
         </Text>
       </View>
 

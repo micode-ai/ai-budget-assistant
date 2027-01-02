@@ -3,6 +3,8 @@ import { View, Text, TouchableOpacity } from 'react-native';
 import { showAlert } from '@/utils/alert';
 import { KeyboardAwareScreen } from '@/components/KeyboardAwareScreen';
 import { Button } from '@/components/shared/Button';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { useAuthStore } from '@/stores/authStore';
 import { ConvertToTransferDialog } from '@/components/shared/ConvertToTransferDialog';
 import { canConvertToTransfer, convertTargets } from '@/features/convertTransfer/convertToTransfer';
@@ -32,6 +34,7 @@ export default function IncomeDetailScreen() {
   const [showConvert, setShowConvert] = useState(false);
   const { id, edit, openComments } = useLocalSearchParams<{ id: string; edit?: string; openComments?: string }>();
   const { incomes, deleteIncome } = useIncomeStore();
+  const transactions = useTransactionsStatus();
   const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
   // Match the server PK and clientId too: a comment push (ABA-917) carries the
   // server id, which on a device is `serverId` (the local row id is the clientId).
@@ -50,6 +53,14 @@ export default function IncomeDetailScreen() {
     if (!categoriesInitialized) loadCategories();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
+
+  if (!income && transactions.status !== 'ready') {
+    return (
+      <SafeAreaView style={styles.container} edges={['bottom']}>
+        <LoadGate failed={transactions.status === 'failed'} onRetry={transactions.retry} />
+      </SafeAreaView>
+    );
+  }
 
   if (!income) {
     return (

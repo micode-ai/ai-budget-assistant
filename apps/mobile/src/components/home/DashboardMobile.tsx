@@ -138,6 +138,7 @@ export function DashboardMobile() {
     rates,
     safeToSpendData,
     hasSafeToSpend,
+    readiness,
     forYou,
     homeTotalHint,
   };

@@ -40,6 +40,7 @@ export default {
     copy: 'Капіяваць',
     share: 'Падзяліцца',
     retry: 'Паўтарыць',
+    loadFailed: "Не ўдалося загрузіць даныя",
     clear: 'Ачысціць',
     showAll: 'Паказаць усё',
     duplicate: 'Дубліраваць',

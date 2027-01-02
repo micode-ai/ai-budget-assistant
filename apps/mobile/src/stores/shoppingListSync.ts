@@ -260,6 +260,10 @@ async function _doPullAndMerge(accountId: string, set: StoreSet): Promise<void> 
     } catch (e) {
       // Offline — local data (already set above) stays displayed.
       console.warn('Shopping list server pull skipped (offline?):', e);
+      // Web has no local copy: without this the screen would say the account has no lists.
+      if (Platform.OS === 'web' && useAccountStore.getState().currentAccountId === accountId) {
+        set({ error: 'Failed to load shopping lists' });
+      }
       return;
     }
     if (useAccountStore.getState().currentAccountId !== accountId) return;

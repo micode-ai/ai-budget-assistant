@@ -17,6 +17,8 @@ import { useTranslation } from 'react-i18next';
 import { useHomeEquivalent } from '@/hooks/useHomeEquivalent';
 import { haptics } from '@/utils/haptics';
 import { useExpenseStore } from '@/stores/expenseStore';
+import { LoadGate } from '@/components/shared/LoadGate';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { offerReopenInstallment } from '@/features/installments/offerReopenInstallment';
 import { getTagsForExpense } from '@/db/tagRepository';
 import { buildRepeatExpenseData, canRepeatExpense } from '@/features/expenses/repeatExpense';
@@ -57,6 +59,7 @@ export default function ExpenseDetailScreen() {
   const currentAccountId = useAccountStore((s) => s.currentAccountId);
   const { id, edit, openComments } = useLocalSearchParams<{ id: string; edit?: string; openComments?: string }>();
   const { expenses, addExpense, deleteExpense, updateExpense, moveExpense } = useExpenseStore();
+  const transactions = useTransactionsStatus();
   const { loadProjects } = useProjectStore();
   const { loadCategories, isInitialized: categoriesInitialized } = useCategoryStore();
   // Match local id, the server PK (`serverId`), or the clientId — anomaly-alert
@@ -126,6 +129,14 @@ export default function ExpenseDetailScreen() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentAccount?.id, isTripAccount]);
+
+  if (!expense && transactions.status !== 'ready') {
+    return (
+      <SafeAreaView style={styles.container}>
+        <LoadGate failed={transactions.status === 'failed'} onRetry={transactions.retry} />
+      </SafeAreaView>
+    );
+  }
 
   if (!expense) {
     return (

@@ -18,6 +18,7 @@ import { useExpensesMobile } from './mobile/useExpensesMobile';
 import { ExpensesMobileHeader } from './mobile/ExpensesMobileHeader';
 import { ExpensesMobileEmpty } from './mobile/ExpensesMobileEmpty';
 import { ExpensesMobileMap } from './mobile/ExpensesMobileMap';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { ExpensesMobileFab } from './mobile/ExpensesMobileFab';
 import { ExpensesMobileBulkBar } from './mobile/ExpensesMobileBulkBar';
 import { ExpensesMobileBulkSheets } from './mobile/ExpensesMobileBulkSheets';
@@ -38,6 +39,7 @@ const ItemSeparator = () => {
 export function ExpensesMobile() {
   const styles = useStyles(createStyles);
   const s = useExpensesMobile();
+  const transactions = useTransactionsStatus();
   const { multiSelect, activeTab, handleLongPress } = s;
   const hasDraft = useExpenseDraftStore((state) => !!state.draft);
 
@@ -115,7 +117,11 @@ export function ExpensesMobile() {
         setIncomeFilters={s.setIncomeFilters}
         categories={s.categories}
         merchantList={s.merchantList}
-        filteredTotal={s.filteredTotal}
+        filteredTotal={
+          transactions.status === 'ready' || (activeTab === 'expenses' ? s.expenses : s.incomes).length > 0
+            ? s.filteredTotal
+            : null
+        }
         baseCurrency={s.baseCurrency}
         merchantHintSuppressed={s.merchantHintSuppressed}
         sort={s.sort}
@@ -140,7 +146,8 @@ export function ExpensesMobile() {
           ListEmptyComponent={
             <ExpensesMobileEmpty
               kind="expense"
-              loading={s.expensesLoading && s.expenses.length === 0}
+              status={s.expenses.length > 0 ? 'ready' : transactions.status}
+              onRetry={transactions.retry}
               onClearFilters={narrowsExpenses(s.expenseFilters) ? clearFilters : undefined}
             />
           }
@@ -158,7 +165,8 @@ export function ExpensesMobile() {
           ListEmptyComponent={
             <ExpensesMobileEmpty
               kind="income"
-              loading={s.incomesLoading && s.incomes.length === 0}
+              status={s.incomes.length > 0 ? 'ready' : transactions.status}
+              onRetry={transactions.retry}
               onClearFilters={
                 s.incomeFilters.categoryId !== null || s.incomeFilters.searchQuery.trim() !== '' ? clearFilters : undefined
               }

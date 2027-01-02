@@ -5,6 +5,8 @@ import { formatCurrency } from '@budget/shared-utils';
 import { useTheme, useStyles, type Theme } from '@/theme';
 import type { useAnalyticsScreenData } from '@/features/analytics/useAnalyticsScreenData';
 import type { CategorySpending, TimeRange } from '@/features/analytics/useAnalytics';
+import type { LoadStatus } from '@/features/loading/loadStatus';
+import { Skeleton } from '@/components/shared/Skeleton';
 import { SummaryTile } from './SummaryTile';
 import { fontFamilies } from '@/theme/typography';
 
@@ -15,6 +17,8 @@ export interface AnalyticsSummaryStripProps {
   currency: string;
   topCategory: CategorySpending | null;
   onPress: () => void;
+  /** Until the transactions are known the tiles hold no figure, not even a zero. */
+  status: LoadStatus;
 }
 
 /**
@@ -35,10 +39,27 @@ export function AnalyticsSummaryStrip({
   currency,
   topCategory,
   onPress,
+  status,
 }: AnalyticsSummaryStripProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const styles = useStyles(createStyles);
+
+  if (status !== 'ready') {
+    return (
+      <View style={styles.summaryStrip}>
+        {['analytics.totalSpent', 'analytics.avgPerDay', 'analytics.topCategory', 'drillDown.transactions'].map((key) => (
+          <SummaryTile key={key} label={t(key)}>
+            {status === 'loading' ? (
+              <Skeleton width="60%" height={28} />
+            ) : (
+              <Text style={[styles.summaryValue, { color: theme.colors.textTertiary }]}>—</Text>
+            )}
+          </SummaryTile>
+        ))}
+      </View>
+    );
+  }
 
   return (
     <View style={styles.summaryStrip}>

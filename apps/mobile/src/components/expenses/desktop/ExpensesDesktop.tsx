@@ -16,6 +16,7 @@ import { buildExpenseMapPoints } from '@/components/map/buildMapPoints';
 import { UncategorizedBanner } from '@/components/categorize/UncategorizedBanner';
 import { InboundReceiptsBanner } from '@/components/inboundMail/InboundReceiptsBanner';
 import { FACET_RAIL_MIN_WIDTH } from '@/components/webLayout.constants';
+import { useTransactionsStatus } from '@/features/loading/useTransactionsStatus';
 import { SummaryStrip } from './SummaryStrip';
 import { TransactionTable } from './TransactionTable';
 import { SavedViewsBar } from '../SavedViewsBar';
@@ -96,8 +97,6 @@ export function ExpensesDesktop() {
     baseCurrency,
     canEdit,
     activeChildren,
-    expensesLoading,
-    incomesLoading,
     multiSelect,
     handleLongPress,
     handleDuplicate,
@@ -105,6 +104,7 @@ export function ExpensesDesktop() {
     categories,
     allTags,
   } = useExpensesScreenData();
+  const transactions = useTransactionsStatus();
 
   // Comment badges in the table (ABA-917): one batched count call per kind.
   useCommentCounts('expense', expenses);
@@ -392,7 +392,7 @@ export function ExpensesDesktop() {
           <UncategorizedBanner onPress={() => setShowCategorize('expense')} />
           <UncategorizedBanner entityType="income" onPress={() => setShowCategorize('income')} />
 
-          <SummaryStrip rows={visibleRows} baseCurrency={baseCurrency} />
+          <SummaryStrip rows={visibleRows} baseCurrency={baseCurrency} status={transactions.status} />
 
           {canEdit && multiSelect.selectedIds.size > 0 && (
             <DesktopBulkBar
@@ -436,7 +436,8 @@ export function ExpensesDesktop() {
           ) : (
             <TransactionTable
               rows={visibleRows}
-              isLoading={expensesLoading || incomesLoading}
+              status={transactions.status}
+              onRetry={transactions.retry}
               selectedRowId={selectedRowId}
               onSelectRow={onSelectRow}
               baseCurrency={baseCurrency}

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 import { Stack, router, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,6 +17,7 @@ import { ShoppingListHeader } from '@/components/shopping-list/ShoppingListHeade
 import { ShoppingSuggestionStrips } from '@/components/shopping-list/ShoppingSuggestionStrips';
 import { ShoppingTotalsCard } from '@/components/shopping-list/ShoppingTotalsCard';
 import { ShoppingListRow } from '@/components/shopping-list/ShoppingListRow';
+import { LoadGate } from '@/components/shared/LoadGate';
 import { ShoppingBottomBar } from '@/components/shopping-list/ShoppingBottomBar';
 import { useTheme, useStyles, type Theme } from '@/theme';
 
@@ -36,7 +37,9 @@ export default function ShoppingListScreen() {
   const activeListId = useShoppingListStore((s) => s.activeListId);
   const suggestions = useShoppingListStore((s) => s.suggestions);
   const deals = useShoppingListStore((s) => s.deals);
-  const isLoading = useShoppingListStore((s) => s.isLoading);
+  // On web `isLoading` ends with the (always empty) local read, before the server has answered.
+  const loaded = useShoppingListStore((s) => currentAccountId !== null && s.loadedAccountId === currentAccountId);
+  const loadFailed = useShoppingListStore((s) => s.error !== null);
   const hydrate = useShoppingListStore((s) => s.hydrate);
   const toggleChecked = useShoppingListStore((s) => s.toggleChecked);
   const updateQuantity = useShoppingListStore((s) => s.updateQuantity);
@@ -125,10 +128,8 @@ export default function ShoppingListScreen() {
           />
         )}
 
-        {isLoading && items.length === 0 ? (
-          <View style={styles.emptyState}>
-            <ActivityIndicator size="large" color={theme.colors.primary} />
-          </View>
+        {!loaded && items.length === 0 ? (
+          <LoadGate failed={loadFailed} onRetry={() => void hydrate()} />
         ) : lists.length === 0 ? (
           // All lists archived/deleted — the server no longer resurrects one,
           // so show a clean "create a list" state instead of silently
