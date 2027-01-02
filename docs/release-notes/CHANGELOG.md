@@ -8,6 +8,35 @@ Detailed per-feature notes for individual dates live alongside in `docs/release-
 
 ---
 
+## 1.66.3 - 2027-01-02
+
+**Language**
+
+- **Words after numbers have the right form in Polish, Ukrainian, Russian and Belarusian.** Android knew only two of the
+  forms these languages need, and the web app could show an English phrase on a Polish screen. On the web, Ukrainian
+  no longer follows the language of the browser (ABA-1131).
+
+**Loading**
+
+- **Screens no longer say "nothing here" or show 0 before the data is in.** They show placeholders, and a message with a
+  retry when loading failed: transactions, analytics, expense, income and budget details, goals, subscriptions and the
+  shopping list. Mostly visible in the web app, because the phone app keeps its own copy of the transactions (ABA-1132).
+- On the web, the home screen in the phone layout shows dashes instead of zeros until the transactions are known, and
+  the emergency fund card waits for the expenses (ABA-1132).
+
+**Interface**
+
+- Buttons in the tab headers, the home header and the desktop top bar have a larger touch area and a label for screen
+  readers. The header icons in savings goals and debts are visible again on a phone (ABA-1128).
+- A new user's home screen starts with the budget and income and expenses. Existing users keep their order (ABA-1128).
+- On narrow phones the shopping list name is no longer cut to one letter, and subscription names no longer break inside
+  a word. The months of the emergency fund use the decimal separator of the language (ABA-1131).
+
+**Under the hood**
+
+- A lint rule against new one-off buttons and spinners, and a command that pictures 12 screens in two languages and
+  lists what changed (ABA-1128).
+
 ## 1.66.2 - 2026-12-31
 
 **Signing in**
